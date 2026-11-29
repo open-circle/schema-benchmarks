@@ -37,6 +37,7 @@ await fs.rm("tests", { recursive: true, force: true });
 await fs.rm("remotes", { recursive: true, force: true });
 
 await tar.extract({
+  fs,
   file: tarball,
   cwd: ".",
   strip: 1,
