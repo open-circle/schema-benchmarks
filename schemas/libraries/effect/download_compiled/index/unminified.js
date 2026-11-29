@@ -1,4 +1,4 @@
-// ../node_modules/.pnpm/effect@4.1.6/node_modules/effect/dist/Pipeable.js
+// ../node_modules/.pnpm/effect@4.1.7/node_modules/effect/dist/Pipeable.js
 /**
 * The `Pipeable` module defines the shared interface and implementation helpers
 * for values that support Effect-style method chaining with `.pipe(...)`.
@@ -103,7 +103,7 @@ const Class$1 = /*#__PURE__*/ function() {
 	PipeableBase.prototype = Prototype$1;
 	return PipeableBase;
 }();
-// ../node_modules/.pnpm/effect@4.1.6/node_modules/effect/dist/Function.js
+// ../node_modules/.pnpm/effect@4.1.7/node_modules/effect/dist/Function.js
 /**
 * Creates a function that can be called in data-first style or data-last
 * (`pipe`-friendly) style.
@@ -241,46 +241,6 @@ const identity = (a) => a;
 */
 const constant = (value) => () => value;
 /**
-* Returns `true` when called.
-*
-* **When to use**
-*
-* Use when you need a thunk that returns `true` on every invocation.
-*
-* **Example** (Returning true from a thunk)
-*
-* ```ts import.meta.vitest
-* import { Function } from "effect"
-*
-* Function.constTrue() // => true
-* ```
-*
-* @stability stable
-* @category constants
-* @since 2.0.0
-*/
-const constTrue = /*#__PURE__*/ constant(true);
-/**
-* Returns `undefined` when called.
-*
-* **When to use**
-*
-* Use when you need a thunk that returns `undefined` on every invocation.
-*
-* **Example** (Returning undefined from a thunk)
-*
-* ```ts import.meta.vitest
-* import { Function } from "effect"
-*
-* Function.constUndefined() // => undefined
-* ```
-*
-* @stability stable
-* @category constants
-* @since 2.0.0
-*/
-const constUndefined = /*#__PURE__*/ constant(void 0);
-/**
 * Returns no meaningful value when called.
 *
 * **When to use**
@@ -300,7 +260,7 @@ const constUndefined = /*#__PURE__*/ constant(void 0);
 * @category constants
 * @since 2.0.0
 */
-const constVoid = constUndefined;
+const constVoid = /* @__PURE__ */ constant(void 0);
 /**
 * Creates a memoized function whose input is an object, caching results by
 * object identity.
@@ -374,7 +334,7 @@ function memoizeIdempotent(f) {
 		return result;
 	};
 }
-// ../node_modules/.pnpm/effect@4.1.6/node_modules/effect/dist/internal/equal.js
+// ../node_modules/.pnpm/effect@4.1.7/node_modules/effect/dist/internal/equal.js
 const errorSiteKeys = [
 	"line",
 	"column",
@@ -421,7 +381,6 @@ const toBytes = (u, kind) => {
 		return;
 	}
 };
-// ../node_modules/.pnpm/effect@4.1.6/node_modules/effect/dist/internal/hash.js
 /**
 * Back-edge count used to avoid caching entry-point-dependent hashes and
 * comparisons.
@@ -435,7 +394,674 @@ const addBackEdge = () => {
 };
 /** @internal */
 const hashCache = /*#__PURE__*/ new WeakMap();
-// ../node_modules/.pnpm/effect@4.1.6/node_modules/effect/dist/internal/record.js
+/** @internal */
+const mix = (h) => {
+	h ^= h >>> 16;
+	h = Math.imul(h, 2246822507);
+	h ^= h >>> 13;
+	h = Math.imul(h, 3266489909);
+	return h ^ h >>> 16;
+};
+/**
+* Data-first `Hash.combine` used by `Hash.ts` and runtime data types so
+* hashing does not pull in `Function.dual`.
+*
+* @internal
+*/
+const combine$1 = (self, b) => mix(Math.imul(self, 2654435761) + Math.imul(b, 2246822507));
+// ../node_modules/.pnpm/effect@4.1.7/node_modules/effect/dist/internal/predicate.js
+/**
+* Data-first `Predicate.hasProperty`.
+*
+* The guards of the runtime data types call this directly, so bundles that only
+* run an effect do not carry `Function.dual` for the curried form.
+*
+* @internal
+*/
+const hasProperty$1 = (self, property) => (typeof self === "object" && self !== null || typeof self === "function") && property in self;
+// ../node_modules/.pnpm/effect@4.1.7/node_modules/effect/dist/Hash.js
+/**
+* Computes Effect hash values and defines the interface for objects that want
+* to provide their own hash implementation. Hashes are small numeric
+* fingerprints used by Effect data structures to bucket values quickly; they
+* are not cryptographic digests and they are not proof that two values are
+* equal. The module also includes helpers for primitive, structure, array, and
+* reference-based hashes, plus functions for combining and optimizing numeric
+* hash values.
+*
+* @stability stable
+* @since 2.0.0
+*/
+/**
+* Defines the unique identifier used to identify objects that implement the Hash interface.
+*
+* **When to use**
+*
+* Use as the computed property key for the method that supplies a custom hash
+* value on a `Hash` implementor.
+*
+* @see {@link Hash} for the interface implemented with this symbol
+* @see {@link isHash} for checking whether a value implements `Hash`
+* @see {@link hash} for computing hash values
+*
+* @stability stable
+* @category symbols
+* @since 2.0.0
+*/
+const symbol$1 = "~effect/Hash";
+/**
+* Computes a hash value for any given value.
+*
+* **When to use**
+*
+* Use to compute an Effect hash for primitives, collections, and hashable
+* objects.
+*
+* **Details**
+*
+* This function can hash primitives (numbers, strings, booleans, etc.) as well as
+* objects, arrays, and other complex data structures. It automatically handles
+* different types and provides a consistent hash value for equivalent inputs.
+*
+* **Gotchas**
+*
+* Objects being hashed must be treated as immutable after their first hash
+* computation. Hash results are cached, so mutating an object after hashing will
+* lead to stale cached values and broken hash-based operations. For mutable
+* objects, implement a custom `Hash` interface that hashes the object reference
+* rather than its content.
+*
+* **Example** (Hashing different values)
+*
+* ```ts import.meta.vitest
+* import { Hash } from "effect"
+*
+* Hash.hash(42) === Hash.hash(42) // => true
+* Hash.hash("hello") === Hash.hash("hello") // => true
+* Hash.hash([1, 2, 3]) === Hash.hash([1, 2, 3]) // => true
+* ```
+*
+* @stability stable
+* @category hashing
+* @since 2.0.0
+*/
+const hash = (self) => {
+	switch (typeof self) {
+		case "number": return number$1(self);
+		case "bigint": return string$1(self.toString(10));
+		case "string": return string$1(self);
+		case "function":
+		case "object": {
+			if (self === null) break;
+			const kind = objectKind(self);
+			if (kind === 1) {
+				if (Number.isNaN(self.getTime())) return string$1("Invalid Date");
+				return string$1(self.toISOString());
+			} else if (kind === 2) return string$1(self.toString());
+			else {
+				if (byReferenceInstances.has(self)) return random(self);
+				const cached = hashCache.get(self);
+				if (cached !== void 0) return cached;
+				if (visitedObjects.has(self)) {
+					addBackEdge();
+					return string$1("[Circular]");
+				}
+				visitedObjects.add(self);
+				const seen = backEdges;
+				let h;
+				try {
+					if (isHash(self)) h = self[symbol$1]();
+					else if (typeof self === "function") h = random(self);
+					else if (kind >= 7) {
+						const bytes = toBytes(self, kind);
+						h = bytes === void 0 ? random(self) : hashIndexed(bytes);
+					} else if (kind >= 5) h = hashIndexed(self);
+					else if (kind === 3) h = hashUnordered(mapSeed, self, hashMapEntry);
+					else if (kind === 4) h = hashUnordered(setSeed, self, hashSetElement);
+					else h = structure(self);
+				} finally {
+					visitedObjects.delete(self);
+				}
+				if (seen === backEdges) hashCache.set(self, h);
+				return h;
+			}
+		}
+	}
+	return optimize(mix(string$1(String(self))));
+};
+/**
+* Generates a random hash value for an object and caches it.
+*
+* **When to use**
+*
+* Use to hash an object by reference identity instead of structural content.
+*
+* **Details**
+*
+* This function creates a random hash value for objects that don't have their own
+* hash implementation. The hash value is cached using a WeakMap, so the same object
+* will always return the same hash value during its lifetime.
+*
+* **Example** (Hashing objects by reference)
+*
+* ```ts import.meta.vitest
+* import { Hash } from "effect"
+*
+* const obj1 = { a: 1 }
+* const obj2 = { a: 1 }
+*
+* Hash.random(obj1) === Hash.random(obj1) // => true
+*
+* typeof Hash.random(obj2) // => "number"
+* ```
+*
+* @stability stable
+* @category hashing
+* @since 2.0.0
+*/
+const random = (self) => {
+	let h = randomHashCache.get(self);
+	if (h === void 0) randomHashCache.set(self, h = optimize(Math.random() * 4294967296 | 0));
+	return h;
+};
+/**
+* Combines two hash values into a single hash value.
+*
+* **When to use**
+*
+* Use to build a hash for a composite value by folding together hash values for
+* its parts.
+*
+* **Details**
+*
+* Supports direct and pipeable usage. Argument order affects the result.
+*
+* **Example** (Combining hash values)
+*
+* ```ts import.meta.vitest
+* import { Hash, pipe } from "effect"
+*
+* const hash1 = Hash.hash("hello")
+* const hash2 = Hash.hash("world")
+*
+* const combined = Hash.combine(hash2)(hash1)
+* combined === pipe(hash1, Hash.combine(hash2)) // => true
+* ```
+*
+* @see {@link hash} for computing hash values from arbitrary inputs
+* @see {@link structureKeys} for hashing selected object fields without manual combination
+*
+* @stability stable
+* @category hashing
+* @since 2.0.0
+*/
+const combine = /*#__PURE__*/ dual(2, combine$1);
+/**
+* Applies bit manipulation techniques to optimize a hash value.
+*
+* **When to use**
+*
+* Use to improve the bit distribution of a raw numeric hash value.
+*
+* **Details**
+*
+* This function takes a hash value and applies bitwise operations to improve
+* the distribution of hash values, reducing the likelihood of collisions.
+*
+* **Example** (Optimizing a hash value)
+*
+* ```ts import.meta.vitest
+* import { Hash } from "effect"
+*
+* Hash.optimize(1234567890) // => 160826066
+* ```
+*
+* @stability stable
+* @category hashing
+* @since 2.0.0
+*/
+const optimize = (n) => n & 3221225471 | n >>> 1 & 1073741824;
+/**
+* Checks whether a value implements the Hash interface.
+*
+* **When to use**
+*
+* Use to detect whether an unknown value provides a custom hash implementation.
+*
+* **Details**
+*
+* This function determines whether a given value has a function under the Hash
+* symbol, indicating that it can provide its own hash value implementation.
+* Data that merely carries the key, such as parsed JSON, is hashed as data.
+*
+* **Example** (Checking for Hash support)
+*
+* ```ts import.meta.vitest
+* import { Hash } from "effect"
+*
+* class MyHashable implements Hash.Hash {
+*   [Hash.symbol]() {
+*     return 42
+*   }
+* }
+*
+* Hash.isHash(new MyHashable()) // => true
+* Hash.isHash({}) // => false
+* Hash.isHash("string") // => false
+* ```
+*
+* @stability stable
+* @category guards
+* @since 2.0.0
+*/
+const isHash = (u) => hasProperty$1(u, "~effect/Hash") && typeof u["~effect/Hash"] === "function";
+const float64 = /*#__PURE__*/ new DataView(/*#__PURE__*/ new ArrayBuffer(8));
+/**
+* Computes a hash value for a number.
+*
+* **When to use**
+*
+* Use to hash a JavaScript number with Effect's numeric hash semantics.
+*
+* **Details**
+*
+* Int32 values hash to themselves. Other numbers hash from their IEEE-754 bits,
+* with a canonical representation for `NaN`.
+*
+* **Example** (Hashing numbers)
+*
+* ```ts import.meta.vitest
+* import { Hash } from "effect"
+*
+* Number.isInteger(Hash.number(42)) // => true
+* Number.isInteger(Hash.number(3.14)) // => true
+* Hash.number(NaN) === Hash.number(NaN) // => true
+* Hash.number(Infinity) === Hash.number(Infinity) // => true
+* Hash.number(100) === Hash.number(100) // => true
+* ```
+*
+* @stability stable
+* @category hashing
+* @since 2.0.0
+*/
+const number$1 = (n) => {
+	const h = n | 0;
+	if (h === n) return optimize(h);
+	float64.setFloat64(0, n !== n ? NaN : n);
+	return optimize(combine$1(float64.getInt32(0), float64.getInt32(4)));
+};
+/**
+* Computes a hash value for a string using the djb2 algorithm.
+*
+* **When to use**
+*
+* Use when you need a string field to contribute to a custom structural hash
+* implementation.
+*
+* **Details**
+*
+* This function implements a variation of the djb2 hash algorithm, which is
+* known for its good distribution properties and speed. It processes each
+* character of the string to produce a consistent hash value.
+*
+* **Example** (Hashing strings)
+*
+* ```ts import.meta.vitest
+* import { Hash } from "effect"
+*
+* Hash.string("hello") // => 181380007
+* Hash.string("world") // => 164394279
+* Hash.string("") // => 5381
+* Hash.string("test") === Hash.string("test") // => true
+* ```
+*
+* @stability stable
+* @category hashing
+* @since 2.0.0
+*/
+const string$1 = (str) => {
+	let h = 5381, i = str.length;
+	while (i) h = h * 33 ^ str.charCodeAt(--i);
+	return optimize(h);
+};
+/**
+* Computes a hash value for an object using only the specified keys.
+*
+* **When to use**
+*
+* Use to hash an object by a selected set of property keys.
+*
+* **Details**
+*
+* This function allows you to hash an object by considering only specific keys,
+* which is useful when you want to create a hash based on a subset of an object's
+* properties.
+*
+* **Example** (Hashing selected object keys)
+*
+* ```ts import.meta.vitest
+* import { Hash } from "effect"
+*
+* const person = { name: "John", age: 30, city: "New York" }
+*
+* const hash1 = Hash.structureKeys(person, ["name", "age"])
+* const hash2 = Hash.structureKeys(person, ["name", "city"])
+*
+* hash1 // => -731887653
+* hash2 // => 148523102
+*
+* const person2 = { name: "John", age: 30, city: "Boston" }
+* const hash3 = Hash.structureKeys(person2, ["name", "age"])
+* hash1 === hash3 // => true
+* ```
+*
+* @stability stable
+* @category hashing
+* @since 2.0.0
+*/
+const structureKeys = (o, keys) => hashUnordered(12289, keys, (key) => combine$1(hash(key), hash(o[key])));
+/**
+* Computes a structural hash for an object using Effect's object key collection.
+*
+* **When to use**
+*
+* Use to hash an object from all structural keys collected by Effect.
+*
+* **Details**
+*
+* The hash is based on the object's structural keys and their values, including
+* symbol keys and relevant prototype keys for non-plain objects.
+*
+* **Example** (Hashing object structures)
+*
+* ```ts import.meta.vitest
+* import { Hash } from "effect"
+*
+* const obj1 = { name: "John", age: 30 }
+* const obj2 = { name: "Jane", age: 25 }
+* const obj3 = { name: "John", age: 30 }
+*
+* Hash.structure(obj1) // => -731887653
+* Hash.structure(obj2) // => -222100417
+* Hash.structure(obj3) // => -731887653
+* Hash.structure(obj1) === Hash.structure(obj3) // => true
+* ```
+*
+* @stability stable
+* @category hashing
+* @since 2.0.0
+*/
+const structure = (o) => structureKeys(o, getAllObjectKeys(o));
+const hashUnordered = (seed, iter, f) => {
+	let h = seed;
+	for (const element of iter) h ^= f(element);
+	return optimize(h);
+};
+/**
+* Computes a hash value for an iterable by hashing all of its elements.
+*
+* **When to use**
+*
+* Use to hash the values yielded by an iterable with Effect hash semantics.
+*
+* **Details**
+*
+* Folds element hashes with {@link combine}, so order and length affect the
+* result.
+*
+* **Gotchas**
+*
+* A hash is not an equality proof. Distinct inputs can still share a hash.
+*
+* **Example** (Hashing arrays)
+*
+* ```ts import.meta.vitest
+* import { Hash } from "effect"
+*
+* const arr1 = [1, 2, 3]
+* const arr2 = [1, 2, 3]
+* const arr3 = [3, 2, 1]
+*
+* Hash.array(arr1) === Hash.array(arr2) // => true
+* Hash.array(arr1) === Hash.array(arr3) // => false
+* ```
+*
+* @see {@link hash} for the general-purpose hash dispatcher
+*
+* @stability stable
+* @category hashing
+* @since 2.0.0
+*/
+const array = (arr) => {
+	let h = 6151;
+	for (const element of arr) h = combine$1(h, hash(element));
+	return optimize(h);
+};
+const hashIndexed = (arr) => {
+	let h = 6151;
+	for (let i = 0; i < arr.length; i++) h = combine$1(h, hash(arr[i]));
+	return optimize(h);
+};
+const mapSeed = /*#__PURE__*/ string$1("Map");
+const setSeed = /*#__PURE__*/ string$1("Set");
+const hashMapEntry = ([k, v]) => combine$1(hash(k), hash(v));
+const hashSetElement = (element) => combine$1(setSeed, hash(element));
+const randomHashCache = /*#__PURE__*/ new WeakMap();
+const visitedObjects = /*#__PURE__*/ new WeakSet();
+// ../node_modules/.pnpm/effect@4.1.7/node_modules/effect/dist/Equal.js
+/**
+* Defines the unique string identifier for the `Equal` interface.
+*
+* **When to use**
+*
+* Use when you implement custom equality and need the computed property key for
+* the equality method.
+*
+* **Details**
+*
+* This is a pure constant with no allocation or side effects.
+*
+* **Example** (Implementing Equal on a class)
+*
+* ```ts import.meta.vitest
+* import { Equal, Hash } from "effect"
+*
+* class UserId implements Equal.Equal {
+*   constructor(readonly id: string) {}
+*
+*   [Equal.symbol](that: Equal.Equal): boolean {
+*     return that instanceof UserId && this.id === that.id
+*   }
+*
+*   [Hash.symbol](): number {
+*     return Hash.string(this.id)
+*   }
+* }
+*
+* Equal.equals(new UserId("1"), new UserId("1")) // => true
+* Equal.equals(new UserId("1"), new UserId("2")) // => false
+* ```
+*
+* @see {@link Equal} — the interface that uses this symbol
+* @see {@link isEqual} — type guard for `Equal` implementors
+* @stability stable
+* @category symbols
+* @since 2.0.0
+*/
+const symbol = "~effect/Equal";
+function equals$1() {
+	if (arguments.length === 1) return (self) => compareBoth(self, arguments[0]);
+	return compareBoth(arguments[0], arguments[1]);
+}
+function compareBoth(self, that) {
+	if (self == null || that == null) return self === that;
+	const selfType = typeof self;
+	if (selfType !== "object" && selfType !== "function") return self === that || self !== self && that !== that;
+	if (self === that) {
+		if (pathLeft.length > 0 && !hashCache.has(self)) hash(self);
+		return true;
+	}
+	if (selfType !== typeof that || byReferenceInstances.has(self) || byReferenceInstances.has(that)) return false;
+	return compareObjects(self, that);
+}
+function compareObjects(self, that) {
+	const depth = pathLeft.length;
+	const prev = seen.get(self);
+	if (prev === that) return true;
+	let known;
+	if (!depth || prev !== void 0) {
+		known = results.get(self);
+		const cached = known?.get(that);
+		if (cached !== void 0) return cached;
+	}
+	let revisited = false;
+	for (let i = depth; i-- > 0;) {
+		const sameLeft = pathLeft[i] === self;
+		if (sameLeft || pathRight[i] === that) {
+			addBackEdge();
+			if (sameLeft && pathRight[i] === that) return true;
+			revisited = true;
+		}
+	}
+	if (revisited && hash(self) !== hash(that)) return false;
+	const seenBack = backEdges;
+	pathLeft.push(self);
+	pathRight.push(that);
+	let result;
+	try {
+		result = compareStructure(self, that);
+	} finally {
+		pathLeft.pop();
+		pathRight.pop();
+		if (!depth) seen.clear();
+	}
+	if (seenBack !== backEdges) return result && hash(self) === hash(that);
+	if (depth && prev === void 0) {
+		if (result) seen.set(self, that);
+	} else {
+		if (!known) results.set(self, known = /* @__PURE__ */ new WeakMap());
+		known.set(that, result);
+	}
+	return result;
+}
+const pathLeft = [];
+const pathRight = [];
+const seen = /*#__PURE__*/ new Map();
+const results = /*#__PURE__*/ new WeakMap();
+function compareStructure(self, that) {
+	const selfHash = hashCache.get(self);
+	if (selfHash !== void 0 && selfHash !== (hashCache.get(that) ?? selfHash)) return false;
+	const kind = objectKind(self);
+	if (kind === 1 || kind === 2) {
+		if (objectKind(that) !== kind) return false;
+		if (kind === 2) return self.toString() === that.toString();
+		if (hash(self) !== hash(that)) return false;
+		const a = self.getTime();
+		const b = that.getTime();
+		return a === b || a !== a && b !== b;
+	}
+	const bothEquals = isEqual(self);
+	if (bothEquals !== isEqual(that) || typeof self === "function" && !bothEquals) return false;
+	if ((bothEquals || isHash(self) || isHash(that)) && hash(self) !== hash(that)) return false;
+	if (bothEquals) return self[symbol](that);
+	if (kind !== objectKind(that)) return false;
+	if (kind >= 7) {
+		const selfBytes = toBytes(self, kind);
+		const thatBytes = toBytes(that, kind);
+		return selfBytes !== void 0 && thatBytes !== void 0 && compareTypedArrays(selfBytes, thatBytes);
+	} else if (kind === 5) return compareArrays(self, that);
+	else if (kind === 6) return self.byteLength === that.byteLength && compareTypedArrays(self, that);
+	else if (kind === 3) return self.size === that.size && compareHashed(self, that, entryHash, equalEntries);
+	else if (kind === 4) return self.size === that.size && compareHashed(self, that, hash, compareBoth);
+	return compareRecords(self, that);
+}
+function compareArrays(self, that) {
+	if (self.length !== that.length) return false;
+	for (let i = 0; i < self.length; i++) if (!compareBoth(self[i], that[i])) return false;
+	return true;
+}
+function compareTypedArrays(self, that) {
+	if (self.length !== that.length) return false;
+	for (let i = 0; i < self.length; i++) if (self[i] !== that[i]) return false;
+	return true;
+}
+function compareRecords(self, that) {
+	const selfKeys = getAllObjectKeys(self);
+	const thatKeys = getAllObjectKeys(that);
+	const thatIsSet = thatKeys instanceof Set;
+	if ((selfKeys instanceof Set ? selfKeys.size : selfKeys.length) !== (thatIsSet ? thatKeys.size : thatKeys.length)) return false;
+	for (const key of selfKeys) if (!(thatIsSet ? thatKeys.has(key) : Object.hasOwn(that, key)) || !compareBoth(self[key], that[key])) return false;
+	return true;
+}
+function compareHashed(self, that, hashOf, equivalent) {
+	const groups = /* @__PURE__ */ new Map();
+	let remaining = 0;
+	for (const item of that) {
+		const h = hashOf(item);
+		const group = groups.get(h);
+		if (group) group.push(item);
+		else groups.set(h, [item]);
+		remaining++;
+	}
+	outer: for (const item of self) {
+		const group = groups.get(hashOf(item));
+		if (group) {
+			for (let i = 0; i < group.length; i++) if (equivalent(item, group[i])) {
+				group[i] = group[group.length - 1];
+				group.pop();
+				remaining--;
+				continue outer;
+			}
+		}
+		return false;
+	}
+	return remaining === 0;
+}
+const entryHash = (entry) => hash(entry[0]);
+const equalEntries = (self, that) => compareBoth(self[0], that[0]) && compareBoth(self[1], that[1]);
+/**
+* Checks whether a value implements the {@link Equal} interface.
+*
+* **When to use**
+*
+* Use when you need generic utility code to distinguish `Equal` implementors
+* from plain values before calling `[Equal.symbol]` directly.
+*
+* **Details**
+*
+* - Pure function, no side effects.
+* - Returns `true` if and only if `u` has a function keyed by {@link symbol}.
+*   Data that merely carries the key, such as parsed JSON, is not `Equal`.
+* - Acts as a TypeScript type guard, narrowing the input to {@link Equal}.
+*
+* **Example** (Checking Equal values)
+*
+* ```ts import.meta.vitest
+* import { Equal, Hash } from "effect"
+*
+* class Token implements Equal.Equal {
+*   constructor(readonly value: string) {}
+*   [Equal.symbol](that: Equal.Equal): boolean {
+*     return that instanceof Token && this.value === that.value
+*   }
+*   [Hash.symbol](): number {
+*     return Hash.string(this.value)
+*   }
+* }
+*
+* Equal.isEqual(new Token("abc")) // => true
+* Equal.isEqual({ x: 1 }) // => false
+* Equal.isEqual(42) // => false
+* ```
+*
+* @see {@link Equal} — the interface being checked
+* @see {@link symbol} — the property key that signals `Equal` support
+* @stability stable
+* @category guards
+* @since 2.0.0
+*/
+const isEqual = (u) => hasProperty$1(u, "~effect/Equal") && typeof u["~effect/Equal"] === "function";
+// ../node_modules/.pnpm/effect@4.1.7/node_modules/effect/dist/internal/record.js
 /**
 * Lists own enumerable string and symbol keys without reading property values.
 * Use this when discovering struct fields; explicitly selected fields are read
@@ -466,7 +1092,13 @@ function assignProperties(self, source) {
 	}
 	for (const key of ownEnumerableKeys(source)) assignProperty(self, key, source[key]);
 }
-// ../node_modules/.pnpm/effect@4.1.6/node_modules/effect/dist/Predicate.js
+// ../node_modules/.pnpm/effect@4.1.7/node_modules/effect/dist/internal/array.js
+/**
+* @since 2.0.0
+*/
+/** @internal */
+const isArrayNonEmpty$1 = (self) => self.length > 0;
+// ../node_modules/.pnpm/effect@4.1.7/node_modules/effect/dist/Predicate.js
 /**
 * Defines runtime checks for values.
 *
@@ -694,666 +1326,8 @@ function isObjectKeyword(input) {
 * @category guards
 * @since 2.0.0
 */
-const hasProperty = /*#__PURE__*/ dual(2, (self, property) => isObjectKeyword(self) && property in self);
-// ../node_modules/.pnpm/effect@4.1.6/node_modules/effect/dist/Hash.js
-/**
-* Computes Effect hash values and defines the interface for objects that want
-* to provide their own hash implementation. Hashes are small numeric
-* fingerprints used by Effect data structures to bucket values quickly; they
-* are not cryptographic digests and they are not proof that two values are
-* equal. The module also includes helpers for primitive, structure, array, and
-* reference-based hashes, plus functions for combining and optimizing numeric
-* hash values.
-*
-* @stability stable
-* @since 2.0.0
-*/
-/**
-* Defines the unique identifier used to identify objects that implement the Hash interface.
-*
-* **When to use**
-*
-* Use as the computed property key for the method that supplies a custom hash
-* value on a `Hash` implementor.
-*
-* @see {@link Hash} for the interface implemented with this symbol
-* @see {@link isHash} for checking whether a value implements `Hash`
-* @see {@link hash} for computing hash values
-*
-* @stability stable
-* @category symbols
-* @since 2.0.0
-*/
-const symbol$1 = "~effect/Hash";
-/**
-* Computes a hash value for any given value.
-*
-* **When to use**
-*
-* Use to compute an Effect hash for primitives, collections, and hashable
-* objects.
-*
-* **Details**
-*
-* This function can hash primitives (numbers, strings, booleans, etc.) as well as
-* objects, arrays, and other complex data structures. It automatically handles
-* different types and provides a consistent hash value for equivalent inputs.
-*
-* **Gotchas**
-*
-* Objects being hashed must be treated as immutable after their first hash
-* computation. Hash results are cached, so mutating an object after hashing will
-* lead to stale cached values and broken hash-based operations. For mutable
-* objects, implement a custom `Hash` interface that hashes the object reference
-* rather than its content.
-*
-* **Example** (Hashing different values)
-*
-* ```ts import.meta.vitest
-* import { Hash } from "effect"
-*
-* Hash.hash(42) === Hash.hash(42) // => true
-* Hash.hash("hello") === Hash.hash("hello") // => true
-* Hash.hash([1, 2, 3]) === Hash.hash([1, 2, 3]) // => true
-* ```
-*
-* @stability stable
-* @category hashing
-* @since 2.0.0
-*/
-const hash = (self) => {
-	switch (typeof self) {
-		case "number": return number$1(self);
-		case "bigint": return string$1(self.toString(10));
-		case "string": return string$1(self);
-		case "function":
-		case "object": {
-			if (self === null) break;
-			const kind = objectKind(self);
-			if (kind === 1) {
-				if (Number.isNaN(self.getTime())) return string$1("Invalid Date");
-				return string$1(self.toISOString());
-			} else if (kind === 2) return string$1(self.toString());
-			else {
-				if (byReferenceInstances.has(self)) return random(self);
-				const cached = hashCache.get(self);
-				if (cached !== void 0) return cached;
-				if (visitedObjects.has(self)) {
-					addBackEdge();
-					return string$1("[Circular]");
-				}
-				visitedObjects.add(self);
-				const seen = backEdges;
-				let h;
-				try {
-					if (isHash(self)) h = self[symbol$1]();
-					else if (typeof self === "function") h = random(self);
-					else if (kind >= 7) {
-						const bytes = toBytes(self, kind);
-						h = bytes === void 0 ? random(self) : hashIndexed(bytes);
-					} else if (kind >= 5) h = hashIndexed(self);
-					else if (kind === 3) h = hashMap(self);
-					else if (kind === 4) h = hashSet(self);
-					else h = structure(self);
-				} finally {
-					visitedObjects.delete(self);
-				}
-				if (seen === backEdges) hashCache.set(self, h);
-				return h;
-			}
-		}
-	}
-	return optimize(mix(string$1(String(self))));
-};
-/**
-* Generates a random hash value for an object and caches it.
-*
-* **When to use**
-*
-* Use to hash an object by reference identity instead of structural content.
-*
-* **Details**
-*
-* This function creates a random hash value for objects that don't have their own
-* hash implementation. The hash value is cached using a WeakMap, so the same object
-* will always return the same hash value during its lifetime.
-*
-* **Example** (Hashing objects by reference)
-*
-* ```ts import.meta.vitest
-* import { Hash } from "effect"
-*
-* const obj1 = { a: 1 }
-* const obj2 = { a: 1 }
-*
-* Hash.random(obj1) === Hash.random(obj1) // => true
-*
-* typeof Hash.random(obj2) // => "number"
-* ```
-*
-* @stability stable
-* @category hashing
-* @since 2.0.0
-*/
-const random = (self) => {
-	let h = randomHashCache.get(self);
-	if (h === void 0) randomHashCache.set(self, h = optimize(Math.random() * 4294967296 | 0));
-	return h;
-};
-const mix = (h) => {
-	h ^= h >>> 16;
-	h = Math.imul(h, 2246822507);
-	h ^= h >>> 13;
-	h = Math.imul(h, 3266489909);
-	return h ^ h >>> 16;
-};
-/**
-* Combines two hash values into a single hash value.
-*
-* **When to use**
-*
-* Use to build a hash for a composite value by folding together hash values for
-* its parts.
-*
-* **Details**
-*
-* Supports direct and pipeable usage. Argument order affects the result.
-*
-* **Example** (Combining hash values)
-*
-* ```ts import.meta.vitest
-* import { Hash, pipe } from "effect"
-*
-* const hash1 = Hash.hash("hello")
-* const hash2 = Hash.hash("world")
-*
-* const combined = Hash.combine(hash2)(hash1)
-* combined === pipe(hash1, Hash.combine(hash2)) // => true
-* ```
-*
-* @see {@link hash} for computing hash values from arbitrary inputs
-* @see {@link structureKeys} for hashing selected object fields without manual combination
-*
-* @stability stable
-* @category hashing
-* @since 2.0.0
-*/
-const combine = /*#__PURE__*/ dual(2, (self, b) => mix(Math.imul(self, 2654435761) + Math.imul(b, 2246822507)));
-/**
-* Applies bit manipulation techniques to optimize a hash value.
-*
-* **When to use**
-*
-* Use to improve the bit distribution of a raw numeric hash value.
-*
-* **Details**
-*
-* This function takes a hash value and applies bitwise operations to improve
-* the distribution of hash values, reducing the likelihood of collisions.
-*
-* **Example** (Optimizing a hash value)
-*
-* ```ts import.meta.vitest
-* import { Hash } from "effect"
-*
-* Hash.optimize(1234567890) // => 160826066
-* ```
-*
-* @stability stable
-* @category hashing
-* @since 2.0.0
-*/
-const optimize = (n) => n & 3221225471 | n >>> 1 & 1073741824;
-/**
-* Checks whether a value implements the Hash interface.
-*
-* **When to use**
-*
-* Use to detect whether an unknown value provides a custom hash implementation.
-*
-* **Details**
-*
-* This function determines whether a given value has a function under the Hash
-* symbol, indicating that it can provide its own hash value implementation.
-* Data that merely carries the key, such as parsed JSON, is hashed as data.
-*
-* **Example** (Checking for Hash support)
-*
-* ```ts import.meta.vitest
-* import { Hash } from "effect"
-*
-* class MyHashable implements Hash.Hash {
-*   [Hash.symbol]() {
-*     return 42
-*   }
-* }
-*
-* Hash.isHash(new MyHashable()) // => true
-* Hash.isHash({}) // => false
-* Hash.isHash("string") // => false
-* ```
-*
-* @stability stable
-* @category guards
-* @since 2.0.0
-*/
-const isHash = (u) => hasProperty(u, "~effect/Hash") && typeof u["~effect/Hash"] === "function";
-const float64 = /*#__PURE__*/ new DataView(/*#__PURE__*/ new ArrayBuffer(8));
-/**
-* Computes a hash value for a number.
-*
-* **When to use**
-*
-* Use to hash a JavaScript number with Effect's numeric hash semantics.
-*
-* **Details**
-*
-* Int32 values hash to themselves. Other numbers hash from their IEEE-754 bits,
-* with a canonical representation for `NaN`.
-*
-* **Example** (Hashing numbers)
-*
-* ```ts import.meta.vitest
-* import { Hash } from "effect"
-*
-* Number.isInteger(Hash.number(42)) // => true
-* Number.isInteger(Hash.number(3.14)) // => true
-* Hash.number(NaN) === Hash.number(NaN) // => true
-* Hash.number(Infinity) === Hash.number(Infinity) // => true
-* Hash.number(100) === Hash.number(100) // => true
-* ```
-*
-* @stability stable
-* @category hashing
-* @since 2.0.0
-*/
-const number$1 = (n) => {
-	const h = n | 0;
-	if (h === n) return optimize(h);
-	float64.setFloat64(0, n !== n ? NaN : n);
-	return optimize(combine(float64.getInt32(0), float64.getInt32(4)));
-};
-/**
-* Computes a hash value for a string using the djb2 algorithm.
-*
-* **When to use**
-*
-* Use when you need a string field to contribute to a custom structural hash
-* implementation.
-*
-* **Details**
-*
-* This function implements a variation of the djb2 hash algorithm, which is
-* known for its good distribution properties and speed. It processes each
-* character of the string to produce a consistent hash value.
-*
-* **Example** (Hashing strings)
-*
-* ```ts import.meta.vitest
-* import { Hash } from "effect"
-*
-* Hash.string("hello") // => 181380007
-* Hash.string("world") // => 164394279
-* Hash.string("") // => 5381
-* Hash.string("test") === Hash.string("test") // => true
-* ```
-*
-* @stability stable
-* @category hashing
-* @since 2.0.0
-*/
-const string$1 = (str) => {
-	let h = 5381, i = str.length;
-	while (i) h = h * 33 ^ str.charCodeAt(--i);
-	return optimize(h);
-};
-/**
-* Computes a hash value for an object using only the specified keys.
-*
-* **When to use**
-*
-* Use to hash an object by a selected set of property keys.
-*
-* **Details**
-*
-* This function allows you to hash an object by considering only specific keys,
-* which is useful when you want to create a hash based on a subset of an object's
-* properties.
-*
-* **Example** (Hashing selected object keys)
-*
-* ```ts import.meta.vitest
-* import { Hash } from "effect"
-*
-* const person = { name: "John", age: 30, city: "New York" }
-*
-* const hash1 = Hash.structureKeys(person, ["name", "age"])
-* const hash2 = Hash.structureKeys(person, ["name", "city"])
-*
-* hash1 // => -731887653
-* hash2 // => 148523102
-*
-* const person2 = { name: "John", age: 30, city: "Boston" }
-* const hash3 = Hash.structureKeys(person2, ["name", "age"])
-* hash1 === hash3 // => true
-* ```
-*
-* @stability stable
-* @category hashing
-* @since 2.0.0
-*/
-const structureKeys = (o, keys) => {
-	let h = 12289;
-	for (const key of keys) h ^= combine(hash(key), hash(o[key]));
-	return optimize(h);
-};
-/**
-* Computes a structural hash for an object using Effect's object key collection.
-*
-* **When to use**
-*
-* Use to hash an object from all structural keys collected by Effect.
-*
-* **Details**
-*
-* The hash is based on the object's structural keys and their values, including
-* symbol keys and relevant prototype keys for non-plain objects.
-*
-* **Example** (Hashing object structures)
-*
-* ```ts import.meta.vitest
-* import { Hash } from "effect"
-*
-* const obj1 = { name: "John", age: 30 }
-* const obj2 = { name: "Jane", age: 25 }
-* const obj3 = { name: "John", age: 30 }
-*
-* Hash.structure(obj1) // => -731887653
-* Hash.structure(obj2) // => -222100417
-* Hash.structure(obj3) // => -731887653
-* Hash.structure(obj1) === Hash.structure(obj3) // => true
-* ```
-*
-* @stability stable
-* @category hashing
-* @since 2.0.0
-*/
-const structure = (o) => structureKeys(o, getAllObjectKeys(o));
-const unordered = (seed, f) => (iter) => {
-	let h = seed;
-	for (const element of iter) h ^= f(element);
-	return optimize(h);
-};
-/**
-* Computes a hash value for an iterable by hashing all of its elements.
-*
-* **When to use**
-*
-* Use to hash the values yielded by an iterable with Effect hash semantics.
-*
-* **Details**
-*
-* Folds element hashes with {@link combine}, so order and length affect the
-* result.
-*
-* **Gotchas**
-*
-* A hash is not an equality proof. Distinct inputs can still share a hash.
-*
-* **Example** (Hashing arrays)
-*
-* ```ts import.meta.vitest
-* import { Hash } from "effect"
-*
-* const arr1 = [1, 2, 3]
-* const arr2 = [1, 2, 3]
-* const arr3 = [3, 2, 1]
-*
-* Hash.array(arr1) === Hash.array(arr2) // => true
-* Hash.array(arr1) === Hash.array(arr3) // => false
-* ```
-*
-* @see {@link hash} for the general-purpose hash dispatcher
-*
-* @stability stable
-* @category hashing
-* @since 2.0.0
-*/
-const array = (arr) => {
-	let h = 6151;
-	for (const element of arr) h = combine(h, hash(element));
-	return optimize(h);
-};
-const hashIndexed = (arr) => {
-	let h = 6151;
-	for (let i = 0; i < arr.length; i++) h = combine(h, hash(arr[i]));
-	return optimize(h);
-};
-const hashMap = /*#__PURE__*/ unordered(/*#__PURE__*/ string$1("Map"), ([k, v]) => combine(hash(k), hash(v)));
-const setSeed = /*#__PURE__*/ string$1("Set");
-const hashSet = /*#__PURE__*/ unordered(setSeed, (element) => combine(setSeed, hash(element)));
-const randomHashCache = /*#__PURE__*/ new WeakMap();
-const visitedObjects = /*#__PURE__*/ new WeakSet();
-// ../node_modules/.pnpm/effect@4.1.6/node_modules/effect/dist/Equal.js
-/**
-* Defines the unique string identifier for the `Equal` interface.
-*
-* **When to use**
-*
-* Use when you implement custom equality and need the computed property key for
-* the equality method.
-*
-* **Details**
-*
-* This is a pure constant with no allocation or side effects.
-*
-* **Example** (Implementing Equal on a class)
-*
-* ```ts import.meta.vitest
-* import { Equal, Hash } from "effect"
-*
-* class UserId implements Equal.Equal {
-*   constructor(readonly id: string) {}
-*
-*   [Equal.symbol](that: Equal.Equal): boolean {
-*     return that instanceof UserId && this.id === that.id
-*   }
-*
-*   [Hash.symbol](): number {
-*     return Hash.string(this.id)
-*   }
-* }
-*
-* Equal.equals(new UserId("1"), new UserId("1")) // => true
-* Equal.equals(new UserId("1"), new UserId("2")) // => false
-* ```
-*
-* @see {@link Equal} — the interface that uses this symbol
-* @see {@link isEqual} — type guard for `Equal` implementors
-* @stability stable
-* @category symbols
-* @since 2.0.0
-*/
-const symbol = "~effect/Equal";
-function equals$1() {
-	if (arguments.length === 1) return (self) => compareBoth(self, arguments[0]);
-	return compareBoth(arguments[0], arguments[1]);
-}
-function compareBoth(self, that) {
-	if (self == null || that == null) return self === that;
-	const selfType = typeof self;
-	if (selfType !== "object" && selfType !== "function") return self === that || self !== self && that !== that;
-	if (self === that) {
-		if (pathLeft.length > 0 && !hashCache.has(self)) hash(self);
-		return true;
-	}
-	if (selfType !== typeof that || byReferenceInstances.has(self) || byReferenceInstances.has(that)) return false;
-	return compareObjects(self, that);
-}
-function compareObjects(self, that) {
-	const depth = pathLeft.length;
-	const prev = seen.get(self);
-	if (prev === that) return true;
-	let known;
-	if (!depth || prev !== void 0) {
-		known = results.get(self);
-		const cached = known?.get(that);
-		if (cached !== void 0) return cached;
-	}
-	let revisited = false;
-	for (let i = depth; i-- > 0;) {
-		const sameLeft = pathLeft[i] === self;
-		if (sameLeft || pathRight[i] === that) {
-			addBackEdge();
-			if (sameLeft && pathRight[i] === that) return true;
-			revisited = true;
-		}
-	}
-	if (revisited && hash(self) !== hash(that)) return false;
-	const seenBack = backEdges;
-	pathLeft.push(self);
-	pathRight.push(that);
-	let result;
-	try {
-		result = compareStructure(self, that);
-	} finally {
-		pathLeft.pop();
-		pathRight.pop();
-		if (!depth) seen.clear();
-	}
-	if (seenBack !== backEdges) return result && hash(self) === hash(that);
-	if (depth && prev === void 0) {
-		if (result) seen.set(self, that);
-	} else {
-		if (!known) results.set(self, known = /* @__PURE__ */ new WeakMap());
-		known.set(that, result);
-	}
-	return result;
-}
-const pathLeft = [];
-const pathRight = [];
-const seen = /*#__PURE__*/ new Map();
-const results = /*#__PURE__*/ new WeakMap();
-function compareStructure(self, that) {
-	const selfHash = hashCache.get(self);
-	if (selfHash !== void 0 && selfHash !== (hashCache.get(that) ?? selfHash)) return false;
-	const kind = objectKind(self);
-	if (kind === 1 || kind === 2) {
-		if (objectKind(that) !== kind) return false;
-		if (kind === 2) return self.toString() === that.toString();
-		if (hash(self) !== hash(that)) return false;
-		const a = self.getTime();
-		const b = that.getTime();
-		return a === b || a !== a && b !== b;
-	}
-	const bothEquals = isEqual(self);
-	if (bothEquals !== isEqual(that) || typeof self === "function" && !bothEquals) return false;
-	if ((bothEquals || isHash(self) || isHash(that)) && hash(self) !== hash(that)) return false;
-	if (bothEquals) return self[symbol](that);
-	if (kind !== objectKind(that)) return false;
-	if (kind >= 7) {
-		const selfBytes = toBytes(self, kind);
-		const thatBytes = toBytes(that, kind);
-		return selfBytes !== void 0 && thatBytes !== void 0 && compareTypedArrays(selfBytes, thatBytes);
-	} else if (kind === 5) return compareArrays(self, that);
-	else if (kind === 6) return self.byteLength === that.byteLength && compareTypedArrays(self, that);
-	else if (kind === 3) return self.size === that.size && compareHashed(self, that, entryHash, equalEntries);
-	else if (kind === 4) return self.size === that.size && compareHashed(self, that, hash, compareBoth);
-	return compareRecords(self, that);
-}
-function compareArrays(self, that) {
-	if (self.length !== that.length) return false;
-	for (let i = 0; i < self.length; i++) if (!compareBoth(self[i], that[i])) return false;
-	return true;
-}
-function compareTypedArrays(self, that) {
-	if (self.length !== that.length) return false;
-	for (let i = 0; i < self.length; i++) if (self[i] !== that[i]) return false;
-	return true;
-}
-function compareRecords(self, that) {
-	const selfKeys = getAllObjectKeys(self);
-	const thatKeys = getAllObjectKeys(that);
-	const thatIsSet = thatKeys instanceof Set;
-	if ((selfKeys instanceof Set ? selfKeys.size : selfKeys.length) !== (thatIsSet ? thatKeys.size : thatKeys.length)) return false;
-	for (const key of selfKeys) if (!(thatIsSet ? thatKeys.has(key) : Object.hasOwn(that, key)) || !compareBoth(self[key], that[key])) return false;
-	return true;
-}
-function compareHashed(self, that, hashOf, equivalent) {
-	const groups = /* @__PURE__ */ new Map();
-	let remaining = 0;
-	for (const item of that) {
-		const h = hashOf(item);
-		const group = groups.get(h);
-		if (group) group.push(item);
-		else groups.set(h, [item]);
-		remaining++;
-	}
-	outer: for (const item of self) {
-		const group = groups.get(hashOf(item));
-		if (group) {
-			for (let i = 0; i < group.length; i++) if (equivalent(item, group[i])) {
-				group[i] = group[group.length - 1];
-				group.pop();
-				remaining--;
-				continue outer;
-			}
-		}
-		return false;
-	}
-	return remaining === 0;
-}
-const entryHash = (entry) => hash(entry[0]);
-const equalEntries = (self, that) => compareBoth(self[0], that[0]) && compareBoth(self[1], that[1]);
-/**
-* Checks whether a value implements the {@link Equal} interface.
-*
-* **When to use**
-*
-* Use when you need generic utility code to distinguish `Equal` implementors
-* from plain values before calling `[Equal.symbol]` directly.
-*
-* **Details**
-*
-* - Pure function, no side effects.
-* - Returns `true` if and only if `u` has a function keyed by {@link symbol}.
-*   Data that merely carries the key, such as parsed JSON, is not `Equal`.
-* - Acts as a TypeScript type guard, narrowing the input to {@link Equal}.
-*
-* **Example** (Checking Equal values)
-*
-* ```ts import.meta.vitest
-* import { Equal, Hash } from "effect"
-*
-* class Token implements Equal.Equal {
-*   constructor(readonly value: string) {}
-*   [Equal.symbol](that: Equal.Equal): boolean {
-*     return that instanceof Token && this.value === that.value
-*   }
-*   [Hash.symbol](): number {
-*     return Hash.string(this.value)
-*   }
-* }
-*
-* Equal.isEqual(new Token("abc")) // => true
-* Equal.isEqual({ x: 1 }) // => false
-* Equal.isEqual(42) // => false
-* ```
-*
-* @see {@link Equal} — the interface being checked
-* @see {@link symbol} — the property key that signals `Equal` support
-* @stability stable
-* @category guards
-* @since 2.0.0
-*/
-const isEqual = (u) => hasProperty(u, "~effect/Equal") && typeof u["~effect/Equal"] === "function";
-// ../node_modules/.pnpm/effect@4.1.6/node_modules/effect/dist/internal/array.js
-/**
-* @since 2.0.0
-*/
-/** @internal */
-const isArrayNonEmpty$1 = (self) => self.length > 0;
-// ../node_modules/.pnpm/effect@4.1.6/node_modules/effect/dist/Redactable.js
+const hasProperty = /*#__PURE__*/ dual(2, hasProperty$1);
+// ../node_modules/.pnpm/effect@4.1.7/node_modules/effect/dist/Redactable.js
 /**
 * Defines the symbol used to identify objects that implement the {@link Redactable}
 * protocol.
@@ -1475,7 +1449,7 @@ const emptyContext$1 = {
 		return pipeArguments(this, arguments);
 	}
 };
-// ../node_modules/.pnpm/effect@4.1.6/node_modules/effect/dist/Formatter.js
+// ../node_modules/.pnpm/effect@4.1.7/node_modules/effect/dist/Formatter.js
 /**
 * Formats JavaScript values into readable strings.
 *
@@ -1589,7 +1563,7 @@ function format$1(input, options) {
 			if (symbolRedactable in v) output = recur(getRedacted(v), d);
 			else if (Array.isArray(v)) output = !gap || v.length <= 1 ? `[${v.map((x) => recur(x, d)).join(",")}]` : `[\n${ind(d + 1)}${v.map((x) => recur(x, d + 1)).join(",\n" + ind(d + 1))}\n${ind(d)}]`;
 			else if (v instanceof Date) output = formatDate(v);
-			else if (!options?.ignoreToString && hasProperty(v, "toString") && typeof v["toString"] === "function" && v["toString"] !== Object.prototype.toString && v["toString"] !== Array.prototype.toString) {
+			else if (!options?.ignoreToString && hasProperty$1(v, "toString") && typeof v["toString"] === "function" && v["toString"] !== Object.prototype.toString && v["toString"] !== Array.prototype.toString) {
 				const s = safeToString(v);
 				output = v instanceof Error && v.cause !== void 0 ? `${s} (cause: ${recur(v.cause, d)})` : s;
 			} else if (Symbol.iterator in v) output = `${v.constructor.name}(${recur(Array.from(v), d)})`;
@@ -1653,7 +1627,7 @@ function safeGet(input, key) {
 		return "[property access threw]";
 	}
 }
-// ../node_modules/.pnpm/effect@4.1.6/node_modules/effect/dist/Inspectable.js
+// ../node_modules/.pnpm/effect@4.1.7/node_modules/effect/dist/Inspectable.js
 /**
 * Controls how values appear in logs and debugging output.
 *
@@ -1781,7 +1755,7 @@ const BaseProto = {
 		return format$1(this.toJSON());
 	}
 };
-// ../node_modules/.pnpm/effect@4.1.6/node_modules/effect/dist/internal/stackTraceLimit.js
+// ../node_modules/.pnpm/effect@4.1.7/node_modules/effect/dist/internal/stackTraceLimit.js
 /**
 * Check if `Error.stackTraceLimit` is writable.
 * Returns `false` if the property is frozen, non-writable, or `Error` is non-extensible.
@@ -1812,7 +1786,7 @@ const getStackTraceLimit = () => Error.stackTraceLimit;
 const setStackTraceLimit = (value) => {
 	if (canWriteStackTraceLimit) Error.stackTraceLimit = value;
 };
-// ../node_modules/.pnpm/effect@4.1.6/node_modules/effect/dist/Utils.js
+// ../node_modules/.pnpm/effect@4.1.7/node_modules/effect/dist/Utils.js
 /**
 * Yields its wrapped value exactly once, then completes with the value sent
 * back in.
@@ -1894,7 +1868,7 @@ const pickInternalCall = () => {
 };
 /** @internal */
 const internalCall = /*#__PURE__*/ pickInternalCall();
-// ../node_modules/.pnpm/effect@4.1.6/node_modules/effect/dist/internal/core.js
+// ../node_modules/.pnpm/effect@4.1.7/node_modules/effect/dist/internal/core.js
 /** @internal */
 const EffectTypeId = `~effect/Effect`;
 /** @internal */
@@ -1942,23 +1916,16 @@ const EffectProto = {
 	...PipeInspectableProto,
 	[Symbol.iterator]() {
 		return new SingleShotGen(this);
-	},
-	toJSON() {
-		return {
-			_id: "Effect",
-			op: this[identifier],
-			..."~effect/Effect/args" in this ? { args: this[args] } : void 0
-		};
 	}
 };
 /** @internal */
-const isExit = (u) => hasProperty(u, ExitTypeId);
+const isExit = (u) => hasProperty$1(u, ExitTypeId);
 /** @internal */
 const CauseTypeId = "~effect/Cause";
 /** @internal */
 const CauseReasonTypeId = "~effect/Cause/Reason";
 /** @internal */
-const isCause = (self) => hasProperty(self, CauseTypeId);
+const isCause = (self) => hasProperty$1(self, CauseTypeId);
 /** @internal */
 var CauseImpl = class {
 	constructor(failures) {
@@ -1988,38 +1955,33 @@ var CauseImpl = class {
 	}
 };
 const annotationsMap = /*#__PURE__*/ new WeakMap();
+const annotateReasonMap = (reason, annotations, options) => {
+	if (annotations.size === 0) return reason;
+	const overwrite = options?.overwrite === true;
+	const newAnnotations = new Map(reason.annotations);
+	for (const [key, value] of annotations) if (overwrite || !newAnnotations.has(key)) newAnnotations.set(key, value);
+	if (!overwrite && newAnnotations.size === reason.annotations.size) return reason;
+	const self = Object.assign(Object.create(Object.getPrototypeOf(reason)), reason);
+	self.annotations = newAnnotations;
+	return self;
+};
 /** @internal */
 var ReasonBase = class {
-	[CauseReasonTypeId];
-	annotations;
-	_tag;
 	constructor(_tag, annotations, originalError) {
-		this[CauseReasonTypeId] = CauseReasonTypeId;
-		this._tag = _tag;
 		if (annotations !== constEmptyAnnotations && typeof originalError === "object" && originalError !== null && annotations.size > 0) {
 			const prevAnnotations = annotationsMap.get(originalError);
 			if (prevAnnotations) annotations = new Map([...prevAnnotations, ...annotations]);
 			annotationsMap.set(originalError, annotations);
 		}
+		this[CauseReasonTypeId] = CauseReasonTypeId;
 		this.annotations = annotations;
+		this._tag = _tag;
 	}
 	annotate(annotations, options) {
-		if (annotations.mapUnsafe.size === 0) return this;
-		const newAnnotations = new Map(this.annotations);
-		annotations.mapUnsafe.forEach((value, key) => {
-			if (options?.overwrite !== true && newAnnotations.has(key)) return;
-			newAnnotations.set(key, value);
-		});
-		if (options?.overwrite !== true && newAnnotations.size === this.annotations.size) return this;
-		const self = Object.assign(Object.create(Object.getPrototypeOf(this)), this);
-		self.annotations = newAnnotations;
-		return self;
+		return annotateReasonMap(this, annotations.mapUnsafe, options);
 	}
 	pipe() {
 		return pipeArguments(this, arguments);
-	}
-	toString() {
-		return format$1(this);
 	}
 	[NodeInspectSymbol]() {
 		return this.toString();
@@ -2046,7 +2008,8 @@ var Fail = class extends ReasonBase {
 		return isFailReason$1(that) && equals$1(this.error, that.error) && equals$1(this.annotations, that.annotations);
 	}
 	[symbol$1]() {
-		return combine(string$1(this._tag))(combine(hash(this.error))(hash(this.annotations)));
+		const error = hash(this.error);
+		return combine$1(combine$1(hash(this.annotations), error), string$1(this._tag));
 	}
 };
 /** @internal */
@@ -2104,16 +2067,29 @@ var Die = class extends ReasonBase {
 		return isDieReason(that) && equals$1(this.defect, that.defect) && equals$1(this.annotations, that.annotations);
 	}
 	[symbol$1]() {
-		return combine(string$1(this._tag))(combine(hash(this.defect))(hash(this.annotations)));
+		const defect = hash(this.defect);
+		return combine$1(combine$1(hash(this.annotations), defect), string$1(this._tag));
 	}
 };
 /** @internal */
 const causeDie = (defect) => new CauseImpl([new Die(defect)]);
-/** @internal */
-const causeAnnotate = /*#__PURE__*/ dual((args) => isCause(args[0]), (self, annotations, options) => {
-	if (annotations.mapUnsafe.size === 0) return self;
-	return new CauseImpl(self.reasons.map((f) => f.annotate(annotations, options)));
-});
+/**
+* Context.ts imports this module, so it registers `makeUnsafe` here instead.
+*
+* @internal
+*/
+const contextMaker = {};
+/**
+* Data-first `causeAnnotate` taking a plain annotation map, so the fiber
+* runtime does not pull in `Function.dual` or wrap maps in a `Context`.
+* Only reasons with their own `annotate` method receive a `Context`.
+*
+* @internal
+*/
+const causeAnnotateMap = (self, annotations, options, context) => {
+	if (annotations.size === 0) return self;
+	return new CauseImpl(self.reasons.map((f) => f.annotate === ReasonBase.prototype.annotate ? annotateReasonMap(f, annotations, options) : f.annotate(context ?? contextMaker.makeUnsafe(annotations), options)));
+};
 /** @internal */
 const isFailReason$1 = (self) => self._tag === "Fail";
 /** @internal */
@@ -2126,6 +2102,13 @@ function defaultEvaluate(_fiber) {
 /** @internal */
 const makePrimitiveProto = (options) => ({
 	...EffectProto,
+	toJSON() {
+		return {
+			_id: "Effect",
+			op: this[identifier],
+			..."~effect/Effect/args" in this ? { args: this[args] } : void 0
+		};
+	},
 	[identifier]: options.op,
 	[evaluate]: options["~effect/Effect/evaluate"] ?? defaultEvaluate,
 	[contA]: options[contA],
@@ -2145,13 +2128,16 @@ const makePrimitive = (options) => {
 };
 /** @internal */
 const makeExit = (options) => {
+	const opHash = string$1(options.op);
 	const Proto = {
 		[ExitTypeId]: ExitTypeId,
 		_tag: options.op,
 		get [options.prop]() {
 			return this[args];
 		},
-		...makePrimitiveProto(options),
+		...EffectProto,
+		[identifier]: options.op,
+		[evaluate]: options[evaluate],
 		toString() {
 			return `${options.op}(${format$1(this[args])})`;
 		},
@@ -2166,7 +2152,7 @@ const makeExit = (options) => {
 			return isExit(that) && that._tag === this._tag && equals$1(this["~effect/Effect/args"], that["~effect/Effect/args"]);
 		},
 		[symbol$1]() {
-			return combine(string$1(options.op), hash(this[args]));
+			return combine$1(opHash, hash(this[args]));
 		}
 	};
 	const ExitPrimitive = function(value) {
@@ -2187,7 +2173,7 @@ const exitSucceed = /*#__PURE__*/ makeExit({
 	}
 });
 /** @internal */
-const StackTraceKey = { key: "effect/Cause/StackTrace" };
+const StackTraceKey = "effect/Cause/StackTrace";
 /** @internal */
 const InterruptorStackTrace = { key: "effect/Cause/InterruptorStackTrace" };
 /** @internal */
@@ -2198,7 +2184,7 @@ const exitFailCause = /*#__PURE__*/ makeExit({
 		let cause = this[args];
 		let annotated = false;
 		if (fiber.cache.stackFrame) {
-			cause = causeAnnotate(cause, { mapUnsafe: /* @__PURE__ */ new Map([[StackTraceKey.key, fiber.cache.stackFrame]]) });
+			cause = causeAnnotateMap(cause, /* @__PURE__ */ new Map([[StackTraceKey, fiber.cache.stackFrame]]));
 			annotated = true;
 		}
 		let cont = fiber.getCont(contE);
@@ -2273,8 +2259,8 @@ const TaggedError$1 = (tag) => {
 /** @internal */
 const DoneTypeId = "~effect/Cause/Done";
 /** @internal */
-const isDone = (u) => hasProperty(u, DoneTypeId);
-// ../node_modules/.pnpm/effect@4.1.6/node_modules/effect/dist/internal/option.js
+const isDone = (u) => hasProperty$1(u, DoneTypeId);
+// ../node_modules/.pnpm/effect@4.1.7/node_modules/effect/dist/internal/option.js
 /**
 * @since 2.0.0
 */
@@ -2344,7 +2330,7 @@ const SomeImpl = function(value) {
 SomeImpl.prototype = SomeProto;
 /** @internal */
 const some$1 = (value) => new SomeImpl(value);
-// ../node_modules/.pnpm/effect@4.1.6/node_modules/effect/dist/internal/result.js
+// ../node_modules/.pnpm/effect@4.1.7/node_modules/effect/dist/internal/result.js
 const TypeId$14 = "~effect/Result";
 const CommonProto = {
 	[TypeId$14]: {
@@ -2413,7 +2399,7 @@ const SuccessImpl = function(success) {
 	this.success = success;
 };
 SuccessImpl.prototype = SuccessProto;
-// ../node_modules/.pnpm/effect@4.1.6/node_modules/effect/dist/Order.js
+// ../node_modules/.pnpm/effect@4.1.7/node_modules/effect/dist/Order.js
 /**
 * Defines comparison functions for ordered values.
 *
@@ -2596,7 +2582,7 @@ const isLessThanOrEqualTo$1 = (O) => dual(2, (self, that) => O(self, that) !== 1
 * @since 4.0.0
 */
 const isGreaterThanOrEqualTo$1 = (O) => dual(2, (self, that) => O(self, that) !== -1);
-// ../node_modules/.pnpm/effect@4.1.6/node_modules/effect/dist/Option.js
+// ../node_modules/.pnpm/effect@4.1.7/node_modules/effect/dist/Option.js
 /**
 * Creates an `Option` representing the absence of a value.
 *
@@ -2657,53 +2643,7 @@ const none = () => none$1;
 * @since 2.0.0
 */
 const some = some$1;
-// ../node_modules/.pnpm/effect@4.1.6/node_modules/effect/dist/Array.js
-/**
-* Exposes the global array constructor.
-*
-* **When to use**
-*
-* Use to access native JavaScript array constructor methods such as `isArray`
-* or `from` from the Effect module namespace.
-*
-* **Example** (Accessing the Array constructor)
-*
-* ```ts import.meta.vitest
-* import { Array } from "effect"
-*
-* Array.Array === globalThis.Array // => true
-* ```
-*
-* @stability stable
-* @category constructors
-* @since 4.0.0
-*/
-const Array$1 = globalThis.Array;
-/**
-* Adds a single element to the end of an iterable, returning a `NonEmptyArray`.
-*
-* **When to use**
-*
-* Use when you need to guarantee a non-empty result after adding a required
-* trailing value.
-*
-* **Example** (Appending an element)
-*
-* ```ts import.meta.vitest
-* import { Array } from "effect"
-*
-* Array.append([1, 2, 3], 4) // => [1, 2, 3, 4]
-* ```
-*
-* @see {@link prepend} — add to the front
-* @see {@link appendAll} — append multiple elements
-*
-* @stability stable
-* @category combining
-* @since 2.0.0
-*/
-const append = /*#__PURE__*/ dual(2, (self, last) => [...self, last]);
-Array$1.isArray;
+globalThis.Array.isArray;
 /**
 * Checks whether a mutable `Array` is non-empty, narrowing the type to
 * `NonEmptyArray`.
@@ -2806,7 +2746,7 @@ const empty$1 = () => [];
 * @since 2.0.0
 */
 const map$2 = /*#__PURE__*/ dual(2, (self, f) => self.map(f));
-// ../node_modules/.pnpm/effect@4.1.6/node_modules/effect/dist/BigDecimal.js
+// ../node_modules/.pnpm/effect@4.1.7/node_modules/effect/dist/BigDecimal.js
 /**
 * Decimal numbers and arithmetic for cases where JavaScript `number` rounding
 * is not precise enough. A `BigDecimal` stores digits as a `bigint` plus a
@@ -3097,141 +3037,60 @@ const toExponential = (n) => {
 * @since 2.0.0
 */
 const isZero = (n) => n.value === bigint0$1;
-// ../node_modules/.pnpm/effect@4.1.6/node_modules/effect/dist/Effectable.js
+// ../node_modules/.pnpm/effect@4.1.7/node_modules/effect/dist/internal/fiberCachedKeys.js
 /**
-* Create a low-level `Effect` prototype.
-*
-* **When to use**
-*
-* Use when you need to create a custom Effect-like value without extending a
-* class, by providing a label and an evaluate function that receives the
-* current fiber.
-*
-* **Details**
-*
-* When the effect is evaluated, it calls `evaluate` with the current fiber.
-*
-* @see {@link Class} for a class-based approach to defining custom Effect values
-* @see {@link Mixin} for wrapping an existing class constructor
-*
-* @stability stable
-* @category prototypes
-* @since 4.0.0
+* Reading cached services by key lets bundlers drop unused service constructors.
 */
-const Prototype = (options) => makePrimitiveProto({
-	op: options.label,
-	[evaluate]: options.evaluate
-});
-// ../node_modules/.pnpm/effect@4.1.6/node_modules/effect/dist/Context.js
+/** @internal */
+const SchedulerKey = "effect/Scheduler";
+/** @internal */
+const MaxOpsBeforeYieldKey = "effect/Scheduler/MaxOpsBeforeYield";
+/** @internal */
+const PreventSchedulerYieldKey = "effect/Scheduler/PreventSchedulerYield";
+/** @internal */
+const TracerKey = "effect/Tracer";
+/** @internal */
+const ParentSpanKey = "effect/Tracer/ParentSpan";
+/** @internal */
+const TracerEnabledKey = "effect/References/TracerEnabled";
+/** @internal */
+const CurrentStackFrameKey = "effect/References/CurrentStackFrame";
+/** @internal */
+const CurrentLogLevelKey = "effect/References/CurrentLogLevel";
+/** @internal */
+const MinimumLogLevelKey = "effect/References/MinimumLogLevel";
+/** @internal */
+const FiberRuntimeMetricsKey = "effect/Metric/FiberRuntimeMetrics";
 /**
-* Runtime type identifier attached to `Context` service keys and used by
-* `isKey` to recognize them.
+* Pre-register runtime keys so cache invalidation survives tree-shaking of
+* their service constructors. `fiberCached: true` registers additional keys.
 *
-* @stability stable
-* @category type IDs
-* @since 4.0.0
+* @internal
 */
-const ServiceTypeId = "~effect/Context/Service";
-/**
-* Creates a `Context` service key.
-*
-* **When to use**
-*
-* Use when you need to define a context service key for a dependency that must
-* be provided by the surrounding context.
-*
-* **Details**
-*
-* Call `Context.Service("Key")` for a function-style key, or use the two-stage
-* form `Context.Service<Self, Shape>()("Key")` for class-style service
-* declarations. The returned key can be yielded as an Effect and passed to
-* `Context.make`, `Context.add`, and the Context getter functions.
-*
-* **Gotchas**
-*
-* The string key is the runtime identity of the service. Reusing the same key
-* string for unrelated services makes them occupy the same slot in a
-* `Context`.
-*
-* **Example** (Creating service keys)
-*
-* ```ts import.meta.vitest
-* import { Context } from "effect"
-*
-* // Create a simple service
-* const Database = Context.Service<{
-*   query: (sql: string) => string
-* }>("Database")
-*
-* // Create a service class
-* class Config extends Context.Service<Config, {
-*   port: number
-* }>()("Config") {}
-*
-* // Use the services to create contexts
-* const db = Context.make(Database, {
-*   query: (sql) => `Result: ${sql}`
-* })
-* const config = Context.make(Config, { port: 8080 })
-* Context.get(db, Database).query("SELECT 1") // => "Result: SELECT 1"
-* Context.get(config, Config).port // => 8080
-* ```
-*
-* @see {@link Reference} for service keys with default values
-*
-* @stability stable
-* @category services
-* @since 4.0.0
-*/
-const Service = function() {
-	function KeyClass() {}
-	const self = KeyClass;
-	Object.setPrototypeOf(self, ServiceProto);
-	const init = (key, options) => {
-		self.key = key;
-		if (options?.defaultValue) {
-			self[ReferenceTypeId] = ReferenceTypeId;
-			self.defaultValue = options.defaultValue;
-		}
-		if (options?.make) self.make = options.make;
-		if (options?.fiberCached) cacheKeys.add(key);
-		return self;
-	};
-	return arguments.length > 0 ? init(arguments[0], arguments[1]) : init;
-};
-const ServiceProto = {
-	[ServiceTypeId]: ServiceTypeId,
-	.../*#__PURE__*/ Prototype({
-		label: "Service",
-		evaluate(fiber) {
-			return exitSucceed(get(fiber.context, this));
-		}
-	}),
-	toJSON() {
-		return {
-			_id: "Service",
-			key: this.key
-		};
-	},
-	of(self) {
-		return self;
-	},
-	context(self) {
-		return make$8(this, self);
-	},
-	use(f) {
-		return withFiber((fiber) => f(get(fiber.context, this)));
-	},
-	useSync(f) {
-		return withFiber((fiber) => exitSucceed(f(get(fiber.context, this))));
-	}
-};
-const cacheKeys = /*#__PURE__*/ new Set();
-const ReferenceTypeId = "~effect/Context/Reference";
+const fiberCachedKeys = /*#__PURE__*/ new Set([
+	SchedulerKey,
+	TracerKey,
+	TracerEnabledKey,
+	ParentSpanKey,
+	CurrentLogLevelKey,
+	MinimumLogLevelKey,
+	CurrentStackFrameKey,
+	FiberRuntimeMetricsKey,
+	MaxOpsBeforeYieldKey,
+	PreventSchedulerYieldKey
+]);
 const TypeId$12 = "~effect/Context";
 const FlattenAfterBaseHits = 8;
-const makeImpl = (cacheRoot, base, overlay, depth, maxDepth) => {
+const makeFlat = (cacheRoot, base, maxDepth) => {
 	const self = Object.create(Proto$5);
+	self.cacheRoot = cacheRoot ?? self;
+	self.base = base;
+	self.depth = 0;
+	self.maxDepth = maxDepth;
+	return self;
+};
+const makeOverlay = (cacheRoot, base, overlay, depth, maxDepth) => {
+	const self = Object.create(OverlayProto);
 	self.cacheRoot = cacheRoot ?? self;
 	self.base = base;
 	self.overlay = overlay;
@@ -3256,13 +3115,18 @@ const flatten = (self) => {
 const notFound = /*#__PURE__*/ Symbol();
 const lookup = (self, key) => {
 	const impl = self;
-	for (let overlay = impl.overlay; overlay; overlay = overlay.parent) if (overlay.key === key) return overlay.value;
+	if (impl.overlay !== void 0) return overlayLookup(impl, key);
 	const value = impl.base.get(key);
-	if (value === void 0 && !impl.base.has(key)) return notFound;
-	if (impl.overlay && ++impl.baseHits >= impl.base.size && impl.baseHits >= FlattenAfterBaseHits) {
-		impl.base = flatten(impl);
-		impl.overlay = void 0;
-		impl.depth = 0;
+	return value === void 0 && !impl.base.has(key) ? notFound : value;
+};
+const overlayLookup = (self, key) => {
+	for (let overlay = self.overlay; overlay; overlay = overlay.parent) if (overlay.key === key) return overlay.value;
+	const value = self.base.get(key);
+	if (value === void 0 && !self.base.has(key)) return notFound;
+	if (++self.baseHits >= self.base.size && self.baseHits >= FlattenAfterBaseHits) {
+		self.base = self.mapUnsafe;
+		self.overlay = void 0;
+		self.depth = 0;
 	}
 	return value;
 };
@@ -3315,18 +3179,19 @@ const lookup = (self, key) => {
 */
 const makeUnsafe$2 = (mapUnsafe, options) => {
 	const maxDepth = options?.maxDepth;
-	return makeImpl(void 0, mapUnsafe, void 0, 0, Number.isInteger(maxDepth) && maxDepth >= 0 ? maxDepth : 8);
+	return makeFlat(void 0, mapUnsafe, Number.isInteger(maxDepth) && maxDepth >= 0 ? maxDepth : 8);
 };
+contextMaker.makeUnsafe = (mapUnsafe) => makeFlat(void 0, mapUnsafe, 8);
 const Proto$5 = {
 	get mapUnsafe() {
-		return flatten(this);
+		return this.base;
 	},
 	...PipeInspectableProto,
-	[TypeId$12]: { _Services: (_) => _ },
+	[TypeId$12]: { _Services: identity },
 	toJSON() {
 		return {
 			_id: "Context",
-			services: Array.from(this.mapUnsafe).map(([key, value]) => ({
+			services: Array.from(this.mapUnsafe, ([key, value]) => ({
 				key,
 				value
 			}))
@@ -3344,6 +3209,13 @@ const Proto$5 = {
 		return number$1(this.mapUnsafe.size);
 	}
 };
+const OverlayProto = /*#__PURE__*/ Object.create(Proto$5, { mapUnsafe: {
+	get() {
+		return flatten(this);
+	},
+	enumerable: true,
+	configurable: true
+} });
 /** @internal */
 const hasSameCache = (self, that) => self.cacheRoot === that.cacheRoot;
 /**
@@ -3378,28 +3250,7 @@ const hasSameCache = (self, that) => self.cacheRoot === that.cacheRoot;
 * @category guards
 * @since 2.0.0
 */
-const isContext = (u) => hasProperty(u, TypeId$12);
-/**
-* Checks whether the provided argument is a `Reference`.
-*
-* **Example** (Checking for references)
-*
-* ```ts import.meta.vitest
-* import { Context } from "effect"
-*
-* const LoggerRef = Context.Reference("Logger", {
-*   defaultValue: () => ({ log: (_msg: string) => {} })
-* })
-*
-* Context.isReference(LoggerRef) // => true
-* Context.isReference(Context.Service("Key")) // => false
-* ```
-*
-* @stability stable
-* @category guards
-* @since 3.11.0
-*/
-const isReference = (u) => !!u[ReferenceTypeId];
+const isContext = (u) => hasProperty$1(u, TypeId$12);
 /**
 * Returns an empty `Context`.
 *
@@ -3417,64 +3268,6 @@ const isReference = (u) => !!u[ReferenceTypeId];
 const empty = () => emptyContext;
 const emptyContext = /*#__PURE__*/ makeUnsafe$2(/*#__PURE__*/ new Map());
 /**
-* Creates a new `Context` with a single service associated to the key.
-*
-* **Example** (Creating a context with one service)
-*
-* ```ts import.meta.vitest
-* import { Context } from "effect"
-*
-* const Port = Context.Service<{ PORT: number }>("Port")
-*
-* const context = Context.make(Port, { PORT: 8080 })
-*
-* Context.get(context, Port).PORT // => 8080
-* ```
-*
-* @stability stable
-* @category constructors
-* @since 2.0.0
-*/
-const make$8 = (key, service) => makeUnsafe$2(/* @__PURE__ */ new Map([[key.key, service]]));
-/**
-* Adds a service to a given `Context`.
-*
-* **When to use**
-*
-* Use when you need to store a known service value in a `Context`.
-*
-* **Details**
-*
-* If the context already contains the same service key, the new service
-* replaces the previous one.
-*
-* **Example** (Adding a service to a context)
-*
-* ```ts import.meta.vitest
-* import { Context, pipe } from "effect"
-*
-* const Port = Context.Service<{ PORT: number }>("Port")
-* const Timeout = Context.Service<{ TIMEOUT: number }>("Timeout")
-*
-* const someContext = Context.make(Port, { PORT: 8080 })
-*
-* const context = pipe(
-*   someContext,
-*   Context.add(Timeout, { TIMEOUT: 5000 })
-* )
-*
-* const values = [Context.get(context, Port).PORT, Context.get(context, Timeout).TIMEOUT]
-* values // => [8080, 5000]
-* ```
-*
-* @see {@link addOrOmit} for adding or removing a service from an `Option`
-*
-* @stability stable
-* @category combining
-* @since 2.0.0
-*/
-const add = /*#__PURE__*/ dual(3, (self, key, service) => addUnsafe(self, key.key, service));
-/**
 * Adds a service by key to a given `Context` using a string key.
 *
 * @stability stable
@@ -3483,14 +3276,14 @@ const add = /*#__PURE__*/ dual(3, (self, key, service) => addUnsafe(self, key.ke
 */
 const addUnsafe = (self, key, service) => {
 	const impl = self;
-	const cacheRoot = cacheKeys.has(key) ? void 0 : impl.cacheRoot;
+	const cacheRoot = fiberCachedKeys.has(key) ? void 0 : impl.cacheRoot;
 	if (impl.depth >= impl.maxDepth) {
 		const map = new Map(impl._flat ?? impl.base);
 		if (!impl._flat) applyOverlays(map, impl.overlay);
 		map.set(key, service);
-		return makeImpl(cacheRoot, map, void 0, 0, impl.maxDepth);
+		return makeFlat(cacheRoot, map, impl.maxDepth);
 	}
-	return makeImpl(cacheRoot, impl.base, {
+	return makeOverlay(cacheRoot, impl.base, {
 		key,
 		value: service,
 		parent: impl.overlay
@@ -3501,108 +3294,21 @@ const getOrUndefinedUnsafe = (self, key) => {
 	const value = lookup(self, key);
 	return value === notFound ? void 0 : value;
 };
-/**
-* Gets a service from the context that corresponds to the given key.
-*
-* **When to use**
-*
-* Use when you need type-checked access to a service already included in the
-* context type.
-*
-* **Example** (Getting a service from a context)
-*
-* ```ts import.meta.vitest
-* import { Context, pipe } from "effect"
-*
-* const Port = Context.Service<{ PORT: number }>("Port")
-* const Timeout = Context.Service<{ TIMEOUT: number }>("Timeout")
-*
-* const context = pipe(
-*   Context.make(Port, { PORT: 8080 }),
-*   Context.add(Timeout, { TIMEOUT: 5000 })
-* )
-*
-* Context.get(context, Timeout).TIMEOUT // => 5000
-* ```
-*
-* @see {@link getOption} for optional service access
-* @see {@link getOrElse} for fallback values
-*
-* @stability stable
-* @category getters
-* @since 2.0.0
-*/
-const get = /* @__PURE__ */ dual(2, (self, service) => {
-	const value = lookup(self, service.key);
-	if (value === notFound) {
-		if (isReference(service)) return getDefaultValue(service);
-		throw serviceNotFoundError(service);
-	}
-	return value;
-});
 const defaultValueCacheKey = "~effect/Context/defaultValue";
 const getDefaultValue = (ref) => {
 	if (defaultValueCacheKey in ref) return ref[defaultValueCacheKey];
 	return ref[defaultValueCacheKey] = ref.defaultValue();
 };
-const serviceNotFoundError = (service) => {
-	const error = /* @__PURE__ */ new Error(`Service not found${service.key ? `: ${String(service.key)}` : ""}`);
-	if (error.stack) {
-		const lines = error.stack.split("\n");
-		lines.splice(1, 3);
-		error.stack = lines.join("\n");
-	}
-	return error;
-};
 /**
-* Creates a context key with a default value.
+* Reads a reference, falling back to its cached default.
 *
-* **When to use**
-*
-* Use when you need to define a context key with a lazily computed default
-* value.
-*
-* **Details**
-*
-* `Context.Reference` allows you to create a key that can hold a value. You
-* can provide a default value for the service, which will automatically be used
-* when the context is accessed, or override it with a custom implementation
-* when needed. The default value is computed lazily and cached on the
-* reference.
-*
-* **Example** (Creating references with default values)
-*
-* ```ts import.meta.vitest
-* import { Context } from "effect"
-*
-* // Create a reference with a default value
-* const messages: Array<string> = []
-* const LoggerRef = Context.Reference("Logger", {
-*   defaultValue: () => ({ log: (msg: string) => messages.push(`Default: ${msg}`) })
-* })
-*
-* // The reference provides the default value when accessed from an empty context
-* const context = Context.empty()
-* const logger = Context.get(context, LoggerRef)
-*
-* // You can also override the default value
-* const customContext = Context.make(LoggerRef, {
-*   log: (msg: string) => messages.push(`Custom: ${msg}`)
-* })
-* const customLogger = Context.get(customContext, LoggerRef)
-* logger.log("default")
-* customLogger.log("message")
-* messages // => ["Default: default", "Custom: message"]
-* ```
-*
-* @see {@link Service} for required services without default values
-*
-* @stability stable
-* @category services
-* @since 3.11.0
+* @internal
 */
-const Reference = Service;
-// ../node_modules/.pnpm/effect@4.1.6/node_modules/effect/dist/Duration.js
+const getReferenceUnsafe = (self, ref) => {
+	const value = lookup(self, ref.key);
+	return value === notFound ? getDefaultValue(ref) : value;
+};
+// ../node_modules/.pnpm/effect@4.1.7/node_modules/effect/dist/Duration.js
 const TypeId$11 = "~effect/Duration";
 const bigint0 = /*#__PURE__*/ BigInt(0);
 const bigint1 = /*#__PURE__*/ BigInt(1);
@@ -4015,40 +3721,15 @@ const Equivalence$3 = (self, that) => matchPair(self, that, {
 * @since 2.0.0
 */
 const equals = /*#__PURE__*/ dual(2, (self, that) => Equivalence$3(self, that));
-// ../node_modules/.pnpm/effect@4.1.6/node_modules/effect/dist/Scheduler.js
+// ../node_modules/.pnpm/effect@4.1.7/node_modules/effect/dist/Scheduler.js
+let defaultScheduler;
 /**
-* Controls how runnable Effect fiber tasks are dispatched.
+* The scheduler of fibers whose context provides none. `Scheduler` resolves to
+* the same instance, so a fiber and `Context.get` agree on the scheduler in use.
 *
-* A scheduler decides how tasks are queued, when queued tasks run, and when a
-* fiber should pause so other work can continue. This module includes the
-* scheduler service reference, the default `MixedScheduler`, dispatcher types
-* for queued tasks, and references for tuning or disabling automatic scheduler
-* yields.
-*
-* @stability stable
-* @since 2.0.0
+* @internal
 */
-/**
-* Context reference for the scheduler used by the Effect runtime.
-*
-* **When to use**
-*
-* Use when you need to replace scheduling behavior globally in tests or runtime
-* setup, such as forcing deterministic task dispatch.
-*
-* **Details**
-*
-* The default value creates a `MixedScheduler`. Provide this service to
-* customize execution mode, task dispatching, or yield behavior.
-*
-* @stability stable
-* @category services
-* @since 2.0.0
-*/
-const Scheduler = /*#__PURE__*/ Reference("effect/Scheduler", {
-	fiberCached: true,
-	defaultValue: () => new MixedScheduler()
-});
+const getDefaultScheduler = () => defaultScheduler ??= new MixedScheduler();
 const setMicrotask = (f) => {
 	let cancelled = false;
 	Promise.resolve().then(() => {
@@ -4201,57 +3882,6 @@ var MixedSchedulerDispatcher = class {
 	}
 };
 /**
-* Context reference that controls the maximum number of operations a fiber
-* can perform before yielding control back to the scheduler.
-*
-* **When to use**
-*
-* Use to tune scheduler fairness for CPU-bound fibers by changing the scheduler
-* operation budget that triggers a yield.
-*
-* **Details**
-*
-* The default value is `2048` operations, which balances performance and
-* fairness by helping prevent long-running fibers from monopolizing the
-* execution thread.
-*
-* @see {@link PreventSchedulerYield} for bypassing scheduler yield checks entirely rather than tuning the operation budget
-*
-* @stability stable
-* @category services
-* @since 4.0.0
-*/
-const MaxOpsBeforeYield = /*#__PURE__*/ Reference("effect/Scheduler/MaxOpsBeforeYield", {
-	fiberCached: true,
-	defaultValue: () => 2048
-});
-/**
-* Context reference that controls whether the runtime should bypass scheduler
-* yield checks. When set to `true`, the fiber run loop won't call
-* `Scheduler.shouldYield`.
-*
-* **When to use**
-*
-* Use to bypass scheduler yield checks for controlled runtime workloads where
-* cooperative yielding should be disabled.
-*
-* **Gotchas**
-*
-* Setting this reference to `true` can let long-running fibers monopolize the
-* JavaScript thread.
-*
-* @see {@link MaxOpsBeforeYield} for tuning yield frequency without disabling yield checks
-* @see {@link Scheduler} for providing custom scheduler yield behavior
-*
-* @stability stable
-* @category services
-* @since 4.0.0
-*/
-const PreventSchedulerYield = /*#__PURE__*/ Reference("effect/Scheduler/PreventSchedulerYield", {
-	fiberCached: true,
-	defaultValue: () => false
-});
-/**
 * Creates a tagged error class with a `_tag` discriminator.
 *
 * **When to use**
@@ -4298,72 +3928,7 @@ const PreventSchedulerYield = /*#__PURE__*/ Reference("effect/Scheduler/PreventS
 * @since 2.0.0
 */
 const TaggedError = TaggedError$1;
-const hexCodes = /*#__PURE__*/ (/* @__PURE__ */ new Uint8Array(256)).fill(255);
-for (let i = 0; i < 16; i++) {
-	hexCodes[/*#__PURE__*/ "0123456789abcdef".charCodeAt(i)] = i;
-	hexCodes[/*#__PURE__*/ "0123456789ABCDEF".charCodeAt(i)] = i;
-}
-// ../node_modules/.pnpm/effect@4.1.6/node_modules/effect/dist/Tracer.js
-/**
-* Defines the string key for the parent-span context service.
-*
-* **When to use**
-*
-* Use when you need the raw context key for parent span lookup in lower-level
-* tracing code.
-*
-* **Example** (Reading the parent span key)
-*
-* ```ts import.meta.vitest
-* import { Tracer } from "effect"
-*
-* // The key used to identify parent spans in the context
-* Tracer.ParentSpanKey // => "effect/Tracer/ParentSpan"
-* ```
-*
-* @stability stable
-* @category constants
-* @since 4.0.0
-*/
-const ParentSpanKey = "effect/Tracer/ParentSpan";
-/**
-* Defines the string key for the active tracer context reference.
-*
-* **When to use**
-*
-* Use when you need the raw context key for active tracer lookup in lower-level
-* tracing code.
-*
-* @stability stable
-* @category constants
-* @since 4.0.0
-*/
-const TracerKey = "effect/Tracer";
-// ../node_modules/.pnpm/effect@4.1.6/node_modules/effect/dist/internal/metric.js
-/** @internal */
-const FiberRuntimeMetricsKey = "effect/Metric/FiberRuntimeMetrics";
-// ../node_modules/.pnpm/effect@4.1.6/node_modules/effect/dist/internal/references.js
-/** @internal */
-const CurrentStackFrame = /*#__PURE__*/ Reference("effect/References/CurrentStackFrame", {
-	fiberCached: true,
-	defaultValue: constUndefined
-});
-/** @internal */
-const TracerEnabled = /*#__PURE__*/ Reference("effect/References/TracerEnabled", {
-	fiberCached: true,
-	defaultValue: constTrue
-});
-/** @internal */
-const CurrentLogLevel = /*#__PURE__*/ Reference("effect/References/CurrentLogLevel", {
-	fiberCached: true,
-	defaultValue: () => "Info"
-});
-/** @internal */
-const MinimumLogLevel = /*#__PURE__*/ Reference("effect/References/MinimumLogLevel", {
-	fiberCached: true,
-	defaultValue: () => "Info"
-});
-// ../node_modules/.pnpm/effect@4.1.6/node_modules/effect/dist/internal/effect.js
+// ../node_modules/.pnpm/effect@4.1.7/node_modules/effect/dist/internal/effect.js
 /** @internal */
 var Interrupt = class extends ReasonBase {
 	constructor(fiberId, annotations = constEmptyAnnotations) {
@@ -4420,7 +3985,7 @@ const fiberVariance = {
 	_A: identity,
 	_E: identity
 };
-const fiberIdStore = { id: 0 };
+let nextFiberId = 0;
 const AsyncResource = /*#__PURE__*/ (() => {
 	try {
 		return globalThis.process?.getBuiltinModule?.("node:async_hooks")?.AsyncResource;
@@ -4435,7 +4000,7 @@ const getCurrentFiber = () => globalThis[currentFiberTypeId];
 var FiberImpl = class {
 	constructor(context, interruptible = true) {
 		this.setContext(context);
-		this.id = ++fiberIdStore.id;
+		this.id = ++nextFiberId;
 		this.currentOpCount = 0;
 		this.interruptible = interruptible;
 		this._stack = [];
@@ -4458,15 +4023,14 @@ var FiberImpl = class {
 		return this._dispatcher ??= this.cache.scheduler.makeDispatcher();
 	}
 	getRef(ref) {
-		return get(this.context, ref);
+		return getReferenceUnsafe(this.context, ref);
 	}
 	addObserver(cb) {
 		if (this._exit) {
 			cb(this._exit);
 			return constVoid;
 		}
-		if (this._observers === void 0) this._observers = [cb];
-		else this._observers.push(cb);
+		(this._observers ??= []).push(cb);
 		return () => this.removeObserver(cb);
 	}
 	removeObserver(cb) {
@@ -4477,8 +4041,8 @@ var FiberImpl = class {
 	interruptUnsafe(fiberId, annotations) {
 		if (this._exit) return;
 		let cause = causeInterrupt(fiberId);
-		if (this.cache.stackFrame) cause = causeAnnotate(cause, make$8(StackTraceKey, this.cache.stackFrame));
-		if (annotations) cause = causeAnnotate(cause, annotations);
+		if (this.cache.stackFrame) cause = causeAnnotateMap(cause, /* @__PURE__ */ new Map([[StackTraceKey, this.cache.stackFrame]]));
+		if (annotations) cause = causeAnnotateMap(cause, annotations.mapUnsafe);
 		this._interruptedCause = this._interruptedCause ? causeAddInterrupts(this._interruptedCause, cause) : cause;
 		if (this.interruptible) {
 			if (this._running) this._deferredInterrupt = true;
@@ -4508,10 +4072,10 @@ var FiberImpl = class {
 			this._asyncContext = captureAsyncContext();
 			return;
 		}
-		const interruptChildren = fiberMiddleware.interruptChildren && fiberMiddleware.interruptChildren(this);
+		const interruptChildren = fiberMiddleware.interruptChildren && fiberMiddleware.interruptChildren(this, exit);
 		if (interruptChildren !== void 0) {
 			this.interruptible = false;
-			return this.evaluate(flatMap$1(interruptChildren, () => exit));
+			return this.evaluate(interruptChildren);
 		}
 		this._exit = exit;
 		this.cache.runtimeMetrics?.recordFiberEnd(this.context, this._exit);
@@ -4573,7 +4137,7 @@ var FiberImpl = class {
 					return Yield;
 				}
 			} catch (error) {
-				if (!hasProperty(current, "~effect/Effect/evaluate")) return exitDie(`Fiber.runLoop: Not a valid effect: ${String(current)}`);
+				if (!hasProperty$1(current, "~effect/Effect/evaluate")) return exitDie(`Fiber.runLoop: Not a valid effect: ${String(current)}`);
 				current = exitDie(error);
 			}
 		} finally {
@@ -4641,19 +4205,20 @@ var FiberImpl = class {
 	}
 };
 const makeFiberContextCache = (context) => {
-	const currentTracer = getOrUndefinedUnsafe(context, TracerKey);
+	const get = (key) => getOrUndefinedUnsafe(context, key);
+	const currentTracer = get(TracerKey);
 	return {
-		scheduler: get(context, Scheduler),
+		scheduler: get("effect/Scheduler") ?? getDefaultScheduler(),
 		tracer: currentTracer,
-		tracerContext: currentTracer ? currentTracer["context"] : void 0,
-		tracerEnabled: get(context, TracerEnabled),
-		span: getOrUndefinedUnsafe(context, ParentSpanKey),
-		logLevel: get(context, CurrentLogLevel),
-		minimumLogLevel: get(context, MinimumLogLevel),
-		stackFrame: get(context, CurrentStackFrame),
-		runtimeMetrics: getOrUndefinedUnsafe(context, FiberRuntimeMetricsKey),
-		maxOpsBeforeYield: get(context, MaxOpsBeforeYield),
-		preventYield: get(context, PreventSchedulerYield)
+		tracerContext: currentTracer?.["context"],
+		tracerEnabled: get("effect/References/TracerEnabled") ?? true,
+		span: get(ParentSpanKey),
+		logLevel: get("effect/References/CurrentLogLevel") ?? "Info",
+		minimumLogLevel: get("effect/References/MinimumLogLevel") ?? "Info",
+		stackFrame: get(CurrentStackFrameKey),
+		runtimeMetrics: get(FiberRuntimeMetricsKey),
+		maxOpsBeforeYield: get("effect/Scheduler/MaxOpsBeforeYield") ?? 2048,
+		preventYield: get("effect/Scheduler/PreventSchedulerYield") ?? false
 	};
 };
 const deferredInterruptCont = {
@@ -5110,22 +4675,25 @@ const forkUnsafe = (parent, effect, immediate = false, daemon = false, uninterru
 	}
 	return child;
 };
-/** @internal */
-const runForkWith = (context) => (effect, options) => {
-	const fiber = new FiberImpl(options?.scheduler ? add(context, Scheduler, options.scheduler) : context, options?.uninterruptible !== true);
+const runFiber = (context, effect, options) => {
+	const fiber = new FiberImpl(context, options?.uninterruptible !== true);
 	fiber.evaluate(effect);
-	if (fiber._exit) return fiber;
-	if (options?.signal) {
-		if (options.signal.aborted) fiber.interruptUnsafe();
-		else {
-			const abort = () => fiber.interruptUnsafe();
-			options.signal.addEventListener("abort", abort, { once: true });
-			fiber.addObserver(() => options.signal.removeEventListener("abort", abort));
+	if (!fiber._exit) {
+		const signal = options?.signal;
+		if (signal) {
+			if (signal.aborted) fiber.interruptUnsafe();
+			else {
+				const abort = () => fiber.interruptUnsafe();
+				signal.addEventListener("abort", abort, { once: true });
+				fiber.addObserver(() => signal.removeEventListener("abort", abort));
+			}
 		}
+		options?.onFiberStart?.(fiber);
 	}
-	if (options?.onFiberStart) options.onFiberStart(fiber);
 	return fiber;
 };
+/** @internal */
+const runForkWith = (context) => (effect, options) => runFiber(options?.scheduler ? addUnsafe(context, SchedulerKey, options.scheduler) : context, effect, options);
 /** @internal */
 const runSyncExitWith = (context) => {
 	const runFork = runForkWith(context);
@@ -5164,7 +4732,7 @@ const colors = {
 	bgBrightRed: "101"
 };
 colors.gray, colors.blue, colors.green, colors.yellow, colors.red, colors.bgBrightRed, colors.black;
-// ../node_modules/.pnpm/effect@4.1.6/node_modules/effect/dist/Cause.js
+// ../node_modules/.pnpm/effect@4.1.7/node_modules/effect/dist/Cause.js
 /**
 * Narrows a `Reason` to `Fail`.
 *
@@ -5191,30 +4759,6 @@ colors.gray, colors.blue, colors.green, colors.yellow, colors.red, colors.bgBrig
 * @since 4.0.0
 */
 const isFailReason = isFailReason$1;
-/**
-* Creates a `Cause` containing a single `Die` reason with the
-* given defect.
-*
-* **When to use**
-*
-* Use to construct a cause from an untyped defect or unexpected thrown value.
-*
-* **Example** (Creating a die cause)
-*
-* ```ts import.meta.vitest
-* import { Cause } from "effect"
-*
-* Cause.die("Unexpected") // => Cause.fromReasons([Cause.makeDieReason("Unexpected")])
-* ```
-*
-* @see {@link fail} — for typed errors
-* @see {@link interrupt} — for fiber interruptions
-*
-* @stability stable
-* @category constructors
-* @since 2.0.0
-*/
-const die$1 = causeDie;
 /**
 * Transforms the typed error values inside a `Cause` using the
 * provided function. Only `Fail` reasons are affected; `Die` and `Interrupt`
@@ -5249,7 +4793,7 @@ const die$1 = causeDie;
 * @since 2.0.0
 */
 const map = causeMap;
-// ../node_modules/.pnpm/effect@4.1.6/node_modules/effect/dist/Exit.js
+// ../node_modules/.pnpm/effect@4.1.7/node_modules/effect/dist/Exit.js
 /**
 * Creates a successful Exit containing the given value.
 *
@@ -5367,7 +4911,7 @@ const void_ = exitVoid;
 * @since 2.0.0
 */
 const isSuccess = exitIsSuccess;
-// ../node_modules/.pnpm/effect@4.1.6/node_modules/effect/dist/internal/dateTime.js
+// ../node_modules/.pnpm/effect@4.1.7/node_modules/effect/dist/internal/dateTime.js
 /** @internal */
 const TypeId$10 = "~effect/DateTime";
 /** @internal */
@@ -6061,7 +5605,7 @@ codes[/*#__PURE__*/ "=".charCodeAt(0)] = 0;
 ({ ...PipeInspectableProto });
 BaseProto.toString, BaseProto[NodeInspectSymbol];
 ({ ...PipeInspectableProto });
-// ../node_modules/.pnpm/effect@4.1.6/node_modules/effect/dist/internal/schema/annotations.js
+// ../node_modules/.pnpm/effect@4.1.7/node_modules/effect/dist/internal/schema/annotations.js
 /** @internal */
 function resolve$1(ast) {
 	return ast.checks ? ast.checks[ast.checks.length - 1].annotations : ast.annotations;
@@ -6078,7 +5622,7 @@ const getExpected = /*#__PURE__*/ memoize((ast) => {
 	if (typeof identifier === "string") return identifier;
 	return ast.getExpected(getExpected);
 });
-// ../node_modules/.pnpm/effect@4.1.6/node_modules/effect/dist/internal/schema/parser.js
+// ../node_modules/.pnpm/effect@4.1.7/node_modules/effect/dist/internal/schema/parser.js
 /** @internal */
 const missing = /*#__PURE__*/ Symbol.for("effect/schema/parser/missing");
 /** @internal */
@@ -6093,7 +5637,7 @@ const isSameExit = (result) => result[missing] === true;
 const toOption = (value) => value === missing ? none() : some(value);
 /** @internal */
 const fromOptionExit = (option) => option._tag === "None" ? missingExit : succeed(option.value);
-// ../node_modules/.pnpm/effect@4.1.6/node_modules/effect/dist/SchemaIssue.js
+// ../node_modules/.pnpm/effect@4.1.7/node_modules/effect/dist/SchemaIssue.js
 /**
 * Describes problems found while decoding, encoding, or checking data with
 * schemas.
@@ -6586,7 +6130,7 @@ function findMessage(issue) {
 	const message = (issue._tag === "Filter" ? issue.filter.annotations : "annotations" in issue ? issue.annotations : issue.ast.annotations)?.[issue._tag === "MissingKey" ? "messageMissingKey" : issue._tag === "UnexpectedKey" ? "messageUnexpectedKey" : "message"];
 	if (typeof message === "string") return message;
 }
-// ../node_modules/.pnpm/effect@4.1.6/node_modules/effect/dist/internal/schema/cause.js
+// ../node_modules/.pnpm/effect@4.1.7/node_modules/effect/dist/internal/schema/cause.js
 /** @internal */
 function getSchemaIssue(cause) {
 	let issue;
@@ -6602,7 +6146,7 @@ function getSchemaIssueOrThrow(cause, message) {
 	if (issue === void 0) throw new Error(message, { cause });
 	return issue;
 }
-// ../node_modules/.pnpm/effect@4.1.6/node_modules/effect/dist/SchemaGetter.js
+// ../node_modules/.pnpm/effect@4.1.7/node_modules/effect/dist/SchemaGetter.js
 const makeGetter = (fields) => Object.assign(Object.create(Prototype$1), fields);
 const passthrough_$1 = /*#__PURE__*/ makeGetter({ _tag: "Passthrough" });
 function passthrough$1() {
@@ -6683,7 +6227,7 @@ function transform$1(f) {
 function Number$3() {
 	return transform$1(globalThis.Number);
 }
-// ../node_modules/.pnpm/effect@4.1.6/node_modules/effect/dist/SchemaTransformation.js
+// ../node_modules/.pnpm/effect@4.1.7/node_modules/effect/dist/SchemaTransformation.js
 /**
 * Constructs schema middleware from its decode and encode functions.
 *
@@ -6835,7 +6379,7 @@ function passthrough() {
 * @since 4.0.0
 */
 const numberFromString = /*#__PURE__*/ new Transformation(/*#__PURE__*/ Number$3(), /*#__PURE__*/ transform$1((n) => Object.is(n, -0) ? "-0" : globalThis.String(n)));
-// ../node_modules/.pnpm/effect@4.1.6/node_modules/effect/dist/SchemaAST.js
+// ../node_modules/.pnpm/effect@4.1.7/node_modules/effect/dist/SchemaAST.js
 /**
 * Represents Effect schemas as runtime trees.
 *
@@ -6991,6 +6535,13 @@ var ASTNodeImpl = class {
 		return `<${this._tag}>`;
 	}
 };
+function flipChecks(ast) {
+	return ast.checks === ast.encodingChecks ? ast : copy(ast, {
+		checks: ast.encodingChecks,
+		encodingChecks: ast.checks,
+		encoding: void 0
+	});
+}
 /**
 * Constructs a {@link Declaration}.
 *
@@ -7028,17 +6579,22 @@ const Declaration = class extends ASTNodeImpl {
 			}
 		};
 	}
-	_rebuild(recur, checks, encodingChecks, run, encodingRun) {
-		const tps = mapOrSame(this.typeParameters, recur);
-		return tps === this.typeParameters && checks === this.checks && encodingChecks === this.encodingChecks && run === this.run && encodingRun === this.encodingRun ? this : new Declaration(tps, run, this.annotations, checks, void 0, this.context, encodingChecks, encodingRun);
-	}
 	/** @internal */
 	recur(recur) {
-		return this._rebuild(recur, this.checks, this.encodingChecks, this.run, this.encodingRun);
+		const typeParameters = mapOrSame(this.typeParameters, recur);
+		return typeParameters === this.typeParameters ? this : copy(this, {
+			typeParameters,
+			encoding: void 0
+		});
 	}
 	/** @internal */
 	flip(recur) {
-		return this._rebuild(recur, this.encodingChecks, this.checks, this.encodingRun ?? this.run, this.run);
+		const out = flipChecks(this.recur(recur));
+		return this.run === this.encodingRun ? out : copy(out, {
+			run: this.encodingRun ?? this.run,
+			encodingRun: this.run,
+			encoding: void 0
+		});
 	}
 	/** @internal */
 	getExpected() {
@@ -7335,18 +6891,15 @@ const Arrays = class extends ASTNodeImpl {
 			}
 		};
 	}
-	_rebuild(recur, checks, encodingChecks) {
-		const elements = mapOrSame(this.elements, recur);
-		const rest = mapOrSame(this.rest, recur);
-		return elements === this.elements && rest === this.rest && checks === this.checks && encodingChecks === this.encodingChecks ? this : new Arrays(this.isMutable, elements, rest, this.annotations, checks, void 0, this.context, encodingChecks);
-	}
 	/** @internal */
 	recur(recur) {
-		return this._rebuild(recur, this.checks, this.encodingChecks);
+		const elements = mapOrSame(this.elements, recur);
+		const rest = mapOrSame(this.rest, recur);
+		return elements === this.elements && rest === this.rest ? this : new Arrays(this.isMutable, elements, rest, this.annotations, this.checks, void 0, this.context, this.encodingChecks);
 	}
 	/** @internal */
 	flip(recur) {
-		return this._rebuild(recur, this.encodingChecks, this.checks);
+		return flipChecks(this.recur(recur));
 	}
 	/** @internal */
 	getExpected() {
@@ -7658,7 +7211,8 @@ const Objects = class extends ASTNodeImpl {
 			return succeed(out);
 		};
 	}
-	_rebuild(recur, recurParameter, checks, encodingChecks) {
+	/** @internal */
+	recur(recur, recurParameter = recur) {
 		const props = mapOrSame(this.propertySignatures, (ps) => {
 			const t = recur(ps.type);
 			return t === ps.type ? ps : new PropertySignature(ps.name, t);
@@ -7668,15 +7222,15 @@ const Objects = class extends ASTNodeImpl {
 			const t = recur(is.type);
 			return p === is.parameter && t === is.type ? is : new IndexSignature(p, t);
 		});
-		return props === this.propertySignatures && indexes === this.indexSignatures && checks === this.checks && encodingChecks === this.encodingChecks ? this : new Objects(props, indexes, this.annotations, checks, void 0, this.context, encodingChecks);
+		return props === this.propertySignatures && indexes === this.indexSignatures ? this : copy(this, {
+			propertySignatures: props,
+			indexSignatures: indexes,
+			encoding: void 0
+		});
 	}
 	/** @internal */
 	flip(recur) {
-		return this._rebuild(recur, recur, this.encodingChecks, this.checks);
-	}
-	/** @internal */
-	recur(recur, recurParameter = recur) {
-		return this._rebuild(recur, recurParameter, this.checks, this.encodingChecks);
+		return flipChecks(this.recur(recur));
 	}
 	/** @internal */
 	getExpected() {
@@ -7987,17 +7541,17 @@ const Union$1 = class extends ASTNodeImpl {
 			return parseUnionCandidates(ast, parser, candidates, input, options);
 		};
 	}
-	_rebuild(recur, checks, encodingChecks) {
-		const types = mapOrSame(this.types, recur);
-		return types === this.types && checks === this.checks && encodingChecks === this.encodingChecks ? this : new Union$1(types, this.options, this.annotations, checks, void 0, this.context, encodingChecks);
-	}
 	/** @internal */
 	recur(recur) {
-		return this._rebuild(recur, this.checks, this.encodingChecks);
+		const types = mapOrSame(this.types, recur);
+		return types === this.types ? this : copy(this, {
+			types,
+			encoding: void 0
+		});
 	}
 	/** @internal */
 	flip(recur) {
-		return this._rebuild(recur, this.encodingChecks, this.checks);
+		return flipChecks(this.recur(recur));
 	}
 	/** @internal */
 	matchPart(s, options) {
@@ -8098,6 +7652,10 @@ function formatIsMutable(isMutable) {
 }
 function formatIsOptional(isOptional) {
 	return isOptional ? "?" : "";
+}
+function memoizeThunk(thunk) {
+	let ast;
+	return () => ast ??= thunk();
 }
 /**
 * Constructs a {@link Filter}.
@@ -8240,8 +7798,11 @@ function isPattern(regExp, annotations) {
 }
 const bodyOwners = /*#__PURE__*/ new WeakMap();
 function copy(ast, changes) {
-	const out = Object.assign(Object.create(Object.getPrototypeOf(ast)), ast, changes);
-	if (Reflect.ownKeys(changes).every((key) => key === "context" || key === "encoding")) bodyOwners.set(out, getContextOwner(ast));
+	return Object.assign(Object.create(Object.getPrototypeOf(ast)), ast, changes);
+}
+function copyBody(ast, changes) {
+	const out = copy(ast, changes);
+	bodyOwners.set(out, getContextOwner(ast));
 	return out;
 }
 /** @internal */
@@ -8249,20 +7810,20 @@ function getContextOwner(ast) {
 	const existing = bodyOwners.get(ast);
 	if (existing !== void 0) return existing;
 	if (ast.encoding === void 0) return ast;
-	const owner = Object.assign(Object.create(Object.getPrototypeOf(ast)), ast, { encoding: void 0 });
+	const owner = copy(ast, { encoding: void 0 });
 	bodyOwners.set(ast, owner);
 	return owner;
 }
 /** @internal */
 function replaceEncoding(ast, encoding) {
-	return ast.encoding === encoding ? ast : copy(ast, { encoding });
+	return ast.encoding === encoding ? ast : copyBody(ast, { encoding });
 }
 /** @internal */
 function replaceContext(ast, context) {
 	if (ast.context === context) return ast;
 	const owner = getContextOwner(ast);
 	if (owner.context === context && owner.encoding === ast.encoding) return owner;
-	return copy(ast, { context });
+	return copyBody(ast, { context });
 }
 /** @internal */
 function getLastEncoding(ast) {
@@ -8270,10 +7831,7 @@ function getLastEncoding(ast) {
 }
 /** @internal */
 function annotate(ast, annotations) {
-	if (ast.checks) {
-		const last = ast.checks[ast.checks.length - 1];
-		return replaceChecks(ast, append(ast.checks.slice(0, -1), last.annotate(annotations)));
-	}
+	if (ast.checks) return replaceChecks(ast, mapLast(ast.checks, (check) => check.annotate(annotations)));
 	return copy(ast, { annotations: {
 		...ast.annotations,
 		...annotations
@@ -8294,11 +7852,16 @@ function mapLink(link, f) {
 	const to = f(link.to);
 	return to === link.to ? link : new Link(to, link.transformation);
 }
+function mapLast(items, f) {
+	const last = items[items.length - 1];
+	const out = f(last);
+	if (last === out) return items;
+	const copy = [...items];
+	copy[copy.length - 1] = out;
+	return copy;
+}
 function updateLastLink(encoding, f) {
-	const links = encoding;
-	const last = links[links.length - 1];
-	const out = mapLink(last, f);
-	return out === last ? encoding : append(encoding.slice(0, encoding.length - 1), out);
+	return mapLast(encoding, (link) => mapLink(link, f));
 }
 /** @internal */
 function applyToSelfOrLastLinkEncodingIdempotent(f, options) {
@@ -8329,12 +7892,15 @@ function mapOrSame(as, f) {
 	}
 	return out ?? as;
 }
+function updateContext(ast, optional = isOptional(ast), mutable = isMutable(ast), constructorDefault = ast.context?.constructorDefault, annotations = ast.context?.annotations) {
+	return replaceContext(ast, new Context(optional, mutable, constructorDefault, annotations));
+}
 /** @internal */
 function annotateKey(ast, annotations) {
-	return replaceContext(ast, ast.context ? new Context(ast.context.isOptional, ast.context.isMutable, ast.context.constructorDefault, {
+	return updateContext(ast, void 0, void 0, void 0, ast.context ? {
 		...ast.context.annotations,
 		...annotations
-	}) : new Context(false, false, void 0, annotations));
+	} : annotations);
 }
 /**
 * Attaches a `Transformation` to the `to` AST, making it decode from the
@@ -8374,6 +7940,10 @@ function decodeTo$1(from, to, transformation) {
 function isOptional(ast) {
 	return ast.context?.isOptional ?? false;
 }
+/** @internal */
+function isMutable(ast) {
+	return ast.context?.isMutable ?? false;
+}
 function isStructuralCheck(check) {
 	return check.annotations?.["~structural"] === true || check._tag === "FilterGroup" && check.checks.every(isStructuralCheck);
 }
@@ -8385,16 +7955,42 @@ function extractStructuralChecks(checks) {
 	const out = checks.flatMap(extract);
 	return isArrayNonEmpty(out) ? out : void 0;
 }
-function canPreserveEncodingChecks(ast) {
-	let preserve = true;
+function everyNode(root, predicate, proven) {
+	const nodes = /* @__PURE__ */ new Set([root]);
+	for (const ast of nodes) {
+		if (proven?.has(ast)) continue;
+		if (!predicate(ast)) return false;
+		if (!isSuspend(ast) && "recur" in ast) ast.recur(visit);
+	}
+	if (proven) for (const ast of nodes) proven.add(ast);
+	return true;
 	function visit(child) {
-		preserve = preserve && !child.encoding && !isSuspend(child);
-		if (preserve && "recur" in child) child.recur(visit);
+		nodes.add(child);
 		return child;
 	}
-	if ("recur" in ast) ast.recur(visit);
-	return preserve;
 }
+const preservesShape = /*#__PURE__*/ new WeakSet();
+function projectChecks(ast, checks) {
+	const structural = isArrays(ast) || isObjects(ast) || isDeclaration(ast) && ast.typeParameters.length > 0;
+	if (structural && checks.every(isStructuralCheck) || everyNode(ast, (node) => !node.encoding && !isSuspend(node), preservesShape)) return checks;
+	if (structural) return extractStructuralChecks(checks);
+}
+function hasDirectionalParser(ast) {
+	return isDeclaration(ast) && ast.encodingRun !== void 0 && ast.encodingRun !== ast.run;
+}
+function canReuse(root, edge) {
+	function same(ast) {
+		if (isSuspend(ast)) return ast.thunk === edge;
+		return !hasDirectionalParser(ast) && !("encodingChecks" in ast && ast.checks && projectChecks(ast, ast.checks) !== ast.checks);
+	}
+	return everyNode(root, same);
+}
+const types = /*#__PURE__*/ new WeakMap();
+const reversed = /*#__PURE__*/ new WeakMap();
+const encoded = /*#__PURE__*/ new WeakSet();
+const reprojected = /*#__PURE__*/ new WeakSet();
+const flippedFrom = /*#__PURE__*/ new WeakMap();
+const flippedThunks = /*#__PURE__*/ new WeakMap();
 /**
 * Strips all encoding transformations from an AST, returning the decoded
 * (type-level) representation.
@@ -8421,19 +8017,43 @@ function canPreserveEncodingChecks(ast) {
 * @category transforming
 * @since 4.0.0
 */
-const toType = /*#__PURE__*/ memoizeIdempotent((ast) => {
+const toType = (ast) => flippedFrom.has(ast) ? toFlippedType(ast) : stripEncoding(ast);
+const toFlippedType = /*#__PURE__*/ memoize((ast) => {
+	const source = flippedFrom.get(ast);
+	if (source && encoded.has(source)) return source;
+	const out = stripEncoding(ast);
+	if (source) encoded.add(out);
+	return out;
+});
+function stripEncoding(ast) {
+	const cached = types.get(ast);
+	if (cached) return cached;
+	const source = flippedFrom.get(ast);
+	const wasProjected = source && types.get(source) === source;
+	const out = source && reversed.get(source) || projectType(ast);
+	if (wasProjected) reversed.set(source, out);
+	types.set(ast, out);
+	if (out !== ast) types.set(out, out);
+	return out;
+}
+function projectOwner(ast, project) {
 	const owner = getContextOwner(ast);
 	if (owner !== ast) {
-		const type = toType(owner);
-		return type === owner && ast.encoding === void 0 ? ast : replaceContext(type, ast.context);
+		const out = project(owner);
+		return out === owner && !ast.encoding ? ast : replaceContext(out, ast.context);
 	}
-	const type = "recur" in ast ? ast.recur(toType) : ast;
+}
+function projectType(ast) {
+	const owned = projectOwner(ast, stripEncoding);
+	if (owned) return owned;
+	if (isSuspend(ast)) return flippedThunks.get(ast.thunk)?.project(ast) ?? ast.recur(stripEncoding);
+	const type = "recur" in ast ? ast.recur(stripEncoding) : ast;
 	if ("encodingChecks" in type && type.encodingChecks) return copy(type, {
 		encodingChecks: void 0,
-		checks: combineChecks(canPreserveEncodingChecks(ast) ? type.encodingChecks : isArrays(type) || isObjects(type) || isDeclaration(type) && type.typeParameters.length > 0 ? extractStructuralChecks(type.encodingChecks) : void 0, type.checks)
+		checks: combineChecks(projectChecks(ast, type.encodingChecks), type.checks)
 	});
-	return type;
-});
+	return type === ast && hasDirectionalParser(type) && flippedFrom.has(ast) ? copy(type, {}) : type;
+}
 /**
 * Returns the encoded (wire-format) AST by flipping and then stripping
 * encodings.
@@ -8461,18 +8081,16 @@ const toType = /*#__PURE__*/ memoizeIdempotent((ast) => {
 * @category transforming
 * @since 4.0.0
 */
-const toEncoded = /*#__PURE__*/ memoizeIdempotent((ast) => {
-	return toType(flip(ast));
-});
+const toEncoded = (ast) => toType(flip(ast));
 function flipEncoding(ast, encoding) {
-	const links = encoding;
-	const len = links.length;
-	const last = links[len - 1];
-	const ls = [new Link(flip(replaceEncoding(ast, void 0)), links[0].transformation.flip())];
-	for (let i = 1; i < len; i++) ls.unshift(new Link(flip(links[i - 1].to), links[i].transformation.flip()));
-	const to = flip(last.to);
-	if (to.encoding) return replaceEncoding(to, [...to.encoding, ...ls]);
-	else return replaceEncoding(to, ls);
+	let from = replaceEncoding(ast, void 0);
+	const reversed = encoding.map((link) => {
+		const out = new Link(flip(from), link.transformation.flip());
+		from = link.to;
+		return out;
+	}).reverse();
+	const to = flip(from);
+	return replaceEncoding(to, to.encoding ? [...to.encoding, ...reversed] : reversed);
 }
 /**
 * Swaps the decode and encode directions of an AST's {@link Encoding} chain.
@@ -8493,19 +8111,47 @@ function flipEncoding(ast, encoding) {
 * @since 4.0.0
 */
 const flip = /*#__PURE__*/ memoize((ast) => {
-	if (ast.encoding) return flipEncoding(ast, ast.encoding);
-	const owner = getContextOwner(ast);
-	if (owner !== ast) {
-		const flipped = flip(owner);
-		return flipped === owner ? ast : replaceContext(flipped, ast.context);
-	}
-	return "flip" in ast ? ast.flip(flip) : "recur" in ast ? ast.recur(flip) : ast;
+	const out = flipAST(ast);
+	if (out !== ast) flippedFrom.set(out, ast);
+	return out;
 });
+function flipAST(ast) {
+	if (ast.encoding) return flipEncoding(ast, ast.encoding);
+	const owned = projectOwner(ast, flip);
+	if (owned) return owned;
+	if (isSuspend(ast)) {
+		const previous = flippedThunks.get(ast.thunk);
+		if (previous) return copy(ast, { thunk: previous.source.thunk });
+		const flipped = ast.recur(flip);
+		flippedThunks.set(flipped.thunk, {
+			source: ast,
+			project(node) {
+				const thunk = memoizeThunk(() => reverseBody(ast.thunk(), thunk));
+				return copy(node, { thunk });
+			}
+		});
+		return flipped;
+	}
+	return "flip" in ast ? ast.flip(flip) : ast;
+}
+function reverseBody(body, edge) {
+	if (types.get(body) !== body) return stripEncoding(flip(body));
+	const existing = reversed.get(body);
+	if (existing) return existing;
+	if (canReuse(body, edge)) {
+		reversed.set(body, body);
+		return body;
+	}
+	const out = stripEncoding(flip(body));
+	if (reprojected.has(body) && !reversed.has(out)) reversed.set(out, body);
+	reprojected.add(out);
+	return out;
+}
 function fromConst(ast, value) {
-	const succeed$7 = value === 0 ? sameExit : succeed(value);
+	const succeed$6 = value === 0 ? sameExit : succeed(value);
 	return (input, options) => {
 		if (input === missing) return missingExit;
-		if (input === value) return succeed$7;
+		if (input === value) return succeed$6;
 		return fail$1(new InvalidType(ast, input, options));
 	};
 }
@@ -8566,7 +8212,7 @@ function getConstructorDescriptor(ast) {
 	const getDescriptor = ast.annotations?.[CONSTRUCTOR_ANNOTATION_KEY];
 	return isFunction(getDescriptor) ? getDescriptor(ast.typeParameters) : void 0;
 }
-// ../node_modules/.pnpm/effect@4.1.6/node_modules/effect/dist/internal/schema/interpreter.js
+// ../node_modules/.pnpm/effect@4.1.7/node_modules/effect/dist/internal/schema/interpreter.js
 const flatMapTransformation = (result, current, f) => isSameExit(result) ? f(current) : flatMapEager(result, f);
 function compileTransformation(transformation) {
 	const apply = compileTransformationUnsafe(transformation);
@@ -8714,9 +8360,6 @@ function compile(ast, compile, compileField, base, specialize) {
 		});
 	};
 }
-// ../node_modules/.pnpm/effect@4.1.6/node_modules/effect/dist/internal/schema/compilerRegistry.js
-/** @internal */
-const invalid = /*#__PURE__*/ Symbol();
 const cache = /*#__PURE__*/ new WeakMap();
 const decodeChild = (ast) => resolve(ast).parser;
 const makeChild = (ast) => resolve(ast).makeEffect;
@@ -8744,7 +8387,7 @@ function resolve(ast) {
 	cache.set(ast, entry);
 	return entry;
 }
-// ../node_modules/.pnpm/effect@4.1.6/node_modules/effect/dist/SchemaParser.js
+// ../node_modules/.pnpm/effect@4.1.7/node_modules/effect/dist/SchemaParser.js
 /**
 * Runs schemas against real values.
 *
@@ -8778,13 +8421,8 @@ function resolve(ast) {
 */
 function makeEffect(schema) {
 	const ast = schema.ast;
-	let parser;
-	return (input, options) => {
-		return (parser ??= runWithCompiler(constructorCompiler, toType(ast)))(input, options?.disableChecks ? options?.parseOptions ? {
-			...options.parseOptions,
-			disableChecks: true
-		} : { disableChecks: true } : options?.parseOptions);
-	};
+	let entry;
+	return (input, options) => constructEffect(entry ??= resolve(toType(ast)), input, constructorParseOptions(options));
 }
 /**
 * Creates a synchronous maker that returns `Option.some` with the constructed
@@ -8807,12 +8445,7 @@ function makeEffect(schema) {
 */
 function makeOption(schema) {
 	const parser = makeEffect(schema);
-	return (input, options) => {
-		const exit = runSyncExit(parser(input, options));
-		if (isSuccess(exit)) return some(exit.value);
-		getSchemaIssueOrThrow(exit.cause, "Option adapter can only return none for schema issues");
-		return none();
-	};
+	return (input, options) => exitToOption(runSyncExit(parser(input, options)));
 }
 /**
 * Creates a synchronous maker for the schema's decoded type side.
@@ -8866,13 +8499,14 @@ function make$2(schema) {
 * @since 4.0.0
 */
 function decodeUnknownEffect$1(schema, options) {
-	const parser = run(schema.ast);
-	return options === void 0 ? parser : (input, overrideOptions) => parser(input, mergeParseOptions(options, overrideOptions));
+	return withParseOptions(run(schema.ast), options);
 }
-const mergeParseOptions = (options, overrideOptions) => overrideOptions ? {
-	...options,
-	...overrideOptions
-} : options;
+function withParseOptions(parse, options) {
+	return options === void 0 ? parse : (input, overrides) => parse(input, overrides ? {
+		...options,
+		...overrides
+	} : options);
+}
 const getValue = (value) => {
 	if (value === missing) return fail$1(new InvalidValue());
 	return succeed$1(value);
@@ -8889,11 +8523,13 @@ function parserResult(result, input) {
 function runWithCompiler(compiler, ast) {
 	let parser;
 	return (input, options) => {
-		const result = (parser ??= compiler(ast))(input, options ?? defaultParseOptions);
-		if (isSameExit(result)) return succeed$1(input);
-		if (!effectIsExit(result)) return flatMapEager(result, getValue);
-		return result["~effect/Effect/args"] === missing ? getValue(missing) : result;
+		return parserResult((parser ??= compiler(ast))(input, options ?? defaultParseOptions), input);
 	};
+}
+function exitToOption(exit) {
+	if (isSuccess(exit)) return some(exit.value);
+	getSchemaIssueOrThrow(exit.cause, "Option adapter can only return none for schema issues");
+	return none();
 }
 function runSync(effect, message) {
 	const exit = runSyncExit(effect);
@@ -8902,33 +8538,24 @@ function runSync(effect, message) {
 	throw new Error("Schema validation failed", { cause: issue });
 }
 const constructorDefectMessage = "Constructor adapter can only throw schema issues";
-function throwConstructorDefect(error) {
-	throw new Error(constructorDefectMessage, { cause: die$1(error) });
-}
 function makeConstructorSync(ast) {
 	let entry;
 	return (input, options) => constructSync(entry ??= resolve(ast), input, options);
 }
-function constructSync(entry, input, options) {
-	const parseOptions = options?.disableChecks ? options.parseOptions ? {
+function constructorParseOptions(options) {
+	return options?.disableChecks ? {
 		...options.parseOptions,
 		disableChecks: true
-	} : { disableChecks: true } : options?.parseOptions ?? defaultParseOptions;
-	const make = entry.make;
-	if (make !== void 0 && input !== missing) {
-		let output;
-		try {
-			output = make(input, parseOptions);
-		} catch (error) {
-			throwConstructorDefect(error);
-		}
-		if (output !== invalid && output !== missing) return output;
-	}
-	return runSync(parserResult(entry.makeEffect(input, parseOptions), input), constructorDefectMessage);
+	} : options?.parseOptions ?? defaultParseOptions;
+}
+function constructEffect(entry, input, options) {
+	return parserResult(entry.makeEffect(input, options), input);
+}
+function constructSync(entry, input, options) {
+	return runSync(constructEffect(entry, input, constructorParseOptions(options)), constructorDefectMessage);
 }
 const normalCompiler = (ast) => resolve(ast).parser;
-const constructorCompiler = (ast) => resolve(ast).makeEffect;
-// ../node_modules/.pnpm/effect@4.1.6/node_modules/effect/dist/internal/schema/make.js
+// ../node_modules/.pnpm/effect@4.1.7/node_modules/effect/dist/internal/schema/make.js
 /** @internal */
 const TypeId$2 = "~effect/Schema/Schema";
 const RebuildOptions = /*#__PURE__*/ Symbol();
@@ -8984,7 +8611,7 @@ function make$1(ast, options) {
 	self.ast = ast;
 	return self;
 }
-// ../node_modules/.pnpm/effect@4.1.6/node_modules/effect/dist/Struct.js
+// ../node_modules/.pnpm/effect@4.1.7/node_modules/effect/dist/Struct.js
 /**
 * Wraps a plain function as a {@link Lambda} value so it can be used with
 * {@link map}, {@link mapPick}, and {@link mapOmit}.
@@ -9023,7 +8650,7 @@ function make$1(ast, options) {
 * @since 4.0.0
 */
 const lambda = (f) => f;
-// ../node_modules/.pnpm/effect@4.1.6/node_modules/effect/dist/internal/schemaError.js
+// ../node_modules/.pnpm/effect@4.1.7/node_modules/effect/dist/internal/schemaError.js
 const SchemaErrorTypeId = "~effect/Schema/SchemaError";
 function isSchemaError$1(u) {
 	return hasProperty(u, "~effect/Schema/SchemaError") && u["~effect/Schema/SchemaError"] === "~effect/Schema/SchemaError";
@@ -9036,7 +8663,7 @@ function isSchemaError$1(u) {
 ({ ...BaseProto });
 ({ ...BaseProto });
 ({ ...BaseProto });
-// ../node_modules/.pnpm/effect@4.1.6/node_modules/effect/dist/Schema.js
+// ../node_modules/.pnpm/effect@4.1.7/node_modules/effect/dist/Schema.js
 /**
 * Creates a schema for a **parametric** type (a generic container such as
 * `Array<A>`, `Option<A>`, etc.) by accepting a list of type-parameter schemas
