@@ -19,7 +19,7 @@
   "dependencies": {
     "@ark/json-schema": "^0.0.14",
     "@ata-project/keywords": "^0.3.3",
-    "@cfworker/json-schema": "^4.1.6",
+    "@cfworker/json-schema": "^4.1.7",
     "@earendil-works/pi-schema": "^1.7.0",
     "@mionjs/run-types": "^0.20.0",
     "@paseri/compiler": "jsr:^0.7.7",
