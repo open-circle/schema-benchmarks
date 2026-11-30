@@ -2,7 +2,7 @@
 
 /** Installed library versions, read from the built benchmark configs. */
 export const libraryVersions = {
-  "@cfworker/json-schema": "4.1.6",
+  "@cfworker/json-schema": "4.1.7",
   "@earendil-works/pi-schema": "1.7.0",
   "@mionjs/run-types": "0.20.0",
   "@paseri/compiler": "0.7.7",
