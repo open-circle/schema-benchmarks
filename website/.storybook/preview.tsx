@@ -101,12 +101,6 @@ export default definePreview({
 
   parameters: {
     layout: "centered",
-    options: {
-      storySort: {
-        order: ["Theme", "Components", "Features"],
-        method: "alphabetical",
-      },
-    },
     tanstack: {
       router: {
         context: { queryClient } satisfies RouterContext,
@@ -117,7 +111,6 @@ export default definePreview({
   globalTypes: {
     dir: {
       description: "The text direction of the page",
-      defaultValue: "ltr",
       toolbar: {
         icon: "paragraph",
         items: [
@@ -129,7 +122,6 @@ export default definePreview({
     },
     theme: {
       description: "The theme of the page",
-      defaultValue: themeSchema.fallback,
       toolbar: {
         icon: "circlehollow",
         items: themeSchema.options.map((option) => ({
@@ -141,7 +133,6 @@ export default definePreview({
     },
     style: {
       description: "The style of the page",
-      defaultValue: styleSchema.fallback,
       toolbar: {
         icon: "paintbrush",
         items: styleSchema.options.map((option) => ({

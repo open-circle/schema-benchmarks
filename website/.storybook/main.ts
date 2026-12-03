@@ -13,4 +13,5 @@ export default defineMain({
     config.plugins?.push(prismjs({ languages: "all" }));
     return config;
   },
+  storySorts: [{ order: ["Theme", "Components", "Features"], method: "alphabetical" }],
 });
