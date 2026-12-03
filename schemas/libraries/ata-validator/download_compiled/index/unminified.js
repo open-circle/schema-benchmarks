@@ -20,7 +20,7 @@ var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__ge
 	value: mod,
 	enumerable: true
 }) : target, mod));
-// ../node_modules/.pnpm/@ata-project+keywords@0.3.3_ata-validator@1.66.0_yaml@2.9.1_/node_modules/@ata-project/keywords/index.js
+// ../node_modules/.pnpm/@ata-project+keywords@0.3.3_ata-validator@1.66.1_yaml@2.9.1_/node_modules/@ata-project/keywords/index.js
 var require_keywords$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	const CONSTRUCTORS = {
 		Object,
@@ -535,27 +535,21 @@ var require_keywords$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		enumerable: false
 	});
 }));
-// ../node_modules/.pnpm/ata-validator@1.66.0_yaml@2.9.1/node_modules/ata-validator/lib/native-load.browser.js
-var require_native_load_browser = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	module.exports = function loadNative() {
-		return null;
-	};
-}));
-// ../node_modules/.pnpm/ata-validator@1.66.0_yaml@2.9.1/node_modules/ata-validator/lib/env.js
+// ../node_modules/.pnpm/ata-validator@1.66.1_yaml@2.9.1/node_modules/ata-validator/lib/env.js
 var require_env = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	function env(name) {
 		return typeof process !== "undefined" && process.env ? process.env[name] : void 0;
 	}
 	module.exports = { env };
 }));
-// ../node_modules/.pnpm/ata-validator@1.66.0_yaml@2.9.1/node_modules/ata-validator/lib/compile-fn.js
+// ../node_modules/.pnpm/ata-validator@1.66.1_yaml@2.9.1/node_modules/ata-validator/lib/compile-fn.js
 var require_compile_fn = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	function compileFunction(...args) {
 		return new Function(...args);
 	}
 	module.exports = { compileFunction };
 }));
-// ../node_modules/.pnpm/ata-validator@1.66.0_yaml@2.9.1/node_modules/ata-validator/lib/keywords.js
+// ../node_modules/.pnpm/ata-validator@1.66.1_yaml@2.9.1/node_modules/ata-validator/lib/keywords.js
 var require_keywords = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	const RESERVED = /* @__PURE__ */ new Set([
 		"$id",
@@ -692,7 +686,7 @@ var require_keywords = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		schemaUsesDataContext
 	};
 }));
-// ../node_modules/.pnpm/ata-validator@1.66.0_yaml@2.9.1/node_modules/ata-validator/lib/dialect.js
+// ../node_modules/.pnpm/ata-validator@1.66.1_yaml@2.9.1/node_modules/ata-validator/lib/dialect.js
 var require_dialect = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	const V1_DIALECTS = /* @__PURE__ */ new Set([
 		"https://json-schema.org/v1",
@@ -733,7 +727,7 @@ var require_dialect = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		draftCode
 	};
 }));
-// ../node_modules/.pnpm/ata-validator@1.66.0_yaml@2.9.1/node_modules/ata-validator/lib/draft7.js
+// ../node_modules/.pnpm/ata-validator@1.66.1_yaml@2.9.1/node_modules/ata-validator/lib/draft7.js
 var require_draft7 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	const { DRAFT7_SCHEMAS, DRAFT6_SCHEMAS, DRAFT4_SCHEMAS, DRAFT2019_SCHEMAS, draftCode } = require_dialect();
 	function isDraft7(schema) {
@@ -1071,7 +1065,7 @@ var require_draft7 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		stripFormatAssertions
 	};
 }));
-// ../node_modules/.pnpm/ata-validator@1.66.0_yaml@2.9.1/node_modules/ata-validator/lib/metaschemas.js
+// ../node_modules/.pnpm/ata-validator@1.66.1_yaml@2.9.1/node_modules/ata-validator/lib/metaschemas.js
 var require_metaschemas = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = { METASCHEMAS: /* @__PURE__ */ new Map([
 		["https://json-schema.org/draft/2020-12/schema", {
@@ -1978,7 +1972,7 @@ var require_metaschemas = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		}]
 	]) };
 }));
-// ../node_modules/.pnpm/ata-validator@1.66.0_yaml@2.9.1/node_modules/ata-validator/lib/vocabularies.js
+// ../node_modules/.pnpm/ata-validator@1.66.1_yaml@2.9.1/node_modules/ata-validator/lib/vocabularies.js
 var require_vocabularies = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	const CORE_VOCABULARY = "https://json-schema.org/draft/2020-12/vocab/core";
 	let KEYWORDS_BY_VOCABULARY = null;
@@ -2097,7 +2091,7 @@ var require_vocabularies = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		keywordsByVocabulary
 	};
 }));
-// ../node_modules/.pnpm/ata-validator@1.66.0_yaml@2.9.1/node_modules/ata-validator/lib/schema-scan.js
+// ../node_modules/.pnpm/ata-validator@1.66.1_yaml@2.9.1/node_modules/ata-validator/lib/schema-scan.js
 var require_schema_scan = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	const NULLABLE = 1;
 	const REF_SIBLINGS = 2;
@@ -2246,7 +2240,7 @@ var require_schema_scan = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		enumerable: false
 	});
 }));
-// ../node_modules/.pnpm/ata-validator@1.66.0_yaml@2.9.1/node_modules/ata-validator/lib/safe-regex.js
+// ../node_modules/.pnpm/ata-validator@1.66.1_yaml@2.9.1/node_modules/ata-validator/lib/safe-regex.js
 var require_safe_regex = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	function __ataSafeRegex() {
 		const WS = [
@@ -2943,7 +2937,7 @@ var require_safe_regex = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = __ataSafeRegex();
 	module.exports.engineSource = () => __ataSafeRegex.toString();
 }));
-// ../node_modules/.pnpm/ata-validator@1.66.0_yaml@2.9.1/node_modules/ata-validator/lib/defaults.js
+// ../node_modules/.pnpm/ata-validator@1.66.1_yaml@2.9.1/node_modules/ata-validator/lib/defaults.js
 var require_defaults = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	const MAX_DEPTH = 512;
 	function buildDefaultsApplier(schema, keyMatcher) {
@@ -3249,276 +3243,2834 @@ var require_defaults = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		EMBED
 	};
 }));
-// ../node_modules/.pnpm/ata-validator@1.66.0_yaml@2.9.1/node_modules/ata-validator/lib/branch-collapse.js
-var require_branch_collapse = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	const __ATA_SEVERITY = {
-		type: 10,
-		const: 8,
-		enum: 8,
-		required: 5,
-		format: 3,
-		minLength: 3,
-		maxLength: 3,
-		minimum: 3,
-		maximum: 3,
-		pattern: 3,
-		additionalProperties: 2,
-		unevaluatedProperties: 2,
-		unevaluatedItems: 2
-	};
-	function __ataScore(errs) {
-		if (!errs || !errs.length) return 0;
-		const sev = __ataScore.S;
-		let s = 0;
-		for (const e of errs) s += sev[e.keyword] || 4;
-		return errs.length * 100 + s;
-	}
-	__ataScore.S = __ATA_SEVERITY;
-	function __ataMulti(passIdx, total, pp, sp, o) {
-		const multi = {
-			code: "ATA4002",
-			keyword: "oneOf",
-			instancePath: pp || "",
-			path: pp || "",
-			schemaPath: sp,
-			message: "value matched " + passIdx.length + " of " + total + " oneOf variants, expected exactly one",
-			params: { passingSchemas: passIdx }
+// ../node_modules/.pnpm/ata-validator@1.66.1_yaml@2.9.1/node_modules/ata-validator/lib/remove-additional.js
+var require_remove_additional = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+	const { resourceRoots, refTarget, reachGraph, MAX_DEPTH } = require_defaults();
+	function buildRemover(schema, patternOf) {
+		if (typeof schema !== "object" || schema === null) return null;
+		const ctx = {
+			root: schema,
+			memo: /* @__PURE__ */ new Map(),
+			reach: /* @__PURE__ */ new Map(),
+			res: resourceRoots(schema),
+			patternOf,
+			visits: null
 		};
-		if (o !== null) Object.defineProperty(multi, "_o", { value: o });
-		return multi;
-	}
-	function __ataCollapse(kw, br, pp, sp, o, titles) {
-		let passN = 0;
-		for (let i = 0; i < br.length; i++) if (br[i].valid) passN++;
-		const pass = { length: passN };
-		if (kw === "oneOf") {
-			if (pass.length === 1) return null;
-			if (pass.length > 1) {
-				const passIdx = [];
-				for (let i = 0; i < br.length; i++) if (br[i].valid) passIdx.push(i);
-				return __ataCollapse.M(passIdx, br.length, pp, sp, o);
+		const fn = compileNode(schema, ctx);
+		return fn === null ? null : (data) => {
+			try {
+				fn(data, 0);
+			} finally {
+				ctx.visits = null;
 			}
-		} else if (pass.length >= 1) return null;
-		let bi = 0;
-		let bs = Infinity;
-		for (let i = 0; i < br.length; i++) {
-			const s = __ataCollapse.F(br[i].errors);
-			if (s < bs) {
-				bs = s;
-				bi = i;
+		};
+	}
+	function listOf(a) {
+		return Array.isArray(a) ? a : [];
+	}
+	function closed(node) {
+		return node.additionalProperties === false;
+	}
+	function reachesClosed(node, root, memo, _stack, res) {
+		return reachGraph(node, root, memo, res, closed);
+	}
+	function matchesAny(patterns, key) {
+		for (let i = 0; i < patterns.length; i++) if (patterns[i][0].test(key)) return true;
+		return false;
+	}
+	function compileNode(node, ctx) {
+		if (node === null || typeof node !== "object") return null;
+		const memo = ctx.memo;
+		if (memo.has(node)) return memo.get(node);
+		if (reachesClosed(node, ctx.root, ctx.reach, /* @__PURE__ */ new Set(), ctx.res) !== 1) {
+			memo.set(node, null);
+			return null;
+		}
+		let body = null, shared = false;
+		const fn = (data, depth) => {
+			if (depth > MAX_DEPTH || typeof data !== "object" || data === null) return;
+			if (shared) {
+				const visits = ctx.visits || (ctx.visits = /* @__PURE__ */ new Map());
+				let done = visits.get(data);
+				if (done === void 0) visits.set(data, done = /* @__PURE__ */ new Map());
+				const at = done.get(node);
+				if (at !== void 0 && at <= depth) return;
+				done.set(node, depth);
+			}
+			body(data, depth);
+		};
+		fn.share = () => {
+			shared = true;
+		};
+		memo.set(node, fn);
+		const props = node.properties && typeof node.properties === "object" && !Array.isArray(node.properties) ? node.properties : null;
+		const below = [];
+		if (props !== null) for (const key of Object.keys(props)) {
+			const child = compileNode(props[key], ctx);
+			if (child !== null) below.push([key, child]);
+		}
+		const patterns = [];
+		if (node.patternProperties && typeof node.patternProperties === "object" && !Array.isArray(node.patternProperties)) for (const src of Object.keys(node.patternProperties)) patterns.push([ctx.patternOf(src), compileNode(node.patternProperties[src], ctx)]);
+		const shut = closed(node);
+		const allowed = shut && props !== null ? new Set(Object.keys(props)) : null;
+		const extra = shut ? null : compileNode(node.additionalProperties, ctx);
+		const keyed = extra !== null || patterns.some((p) => p[1] !== null);
+		const dependent = [];
+		if (node.dependentSchemas && typeof node.dependentSchemas === "object") for (const key of Object.keys(node.dependentSchemas)) {
+			const t = compileNode(node.dependentSchemas[key], ctx);
+			if (t !== null) dependent.push([key, t]);
+		}
+		const tuple = Array.isArray(node.prefixItems) ? node.prefixItems.map((s) => compileNode(s, ctx)) : [];
+		const each = compileNode(node.items, ctx);
+		const also = [];
+		if (typeof node.$ref === "string") {
+			const t = compileNode(refTarget(ctx.root, ctx.res, node), ctx);
+			if (t !== null) {
+				t.share();
+				also.push(t);
 			}
 		}
-		const best = br[bi];
-		const none = {
-			code: kw === "oneOf" ? "ATA4001" : "ATA4003",
-			keyword: kw,
-			instancePath: pp || "",
-			path: pp || "",
-			schemaPath: sp,
-			message: "value matched 0 of " + br.length + " " + kw + " variants",
-			params: {
-				variants: br.length,
-				closest: bi,
-				closestName: (titles !== void 0 ? titles[bi] : best.title) || "variant " + (bi + 1)
-			},
-			branchErrors: best.errors
+		for (const s of listOf(node.allOf)) {
+			const t = compileNode(s, ctx);
+			if (t !== null) {
+				t.share();
+				also.push(t);
+			}
+		}
+		if (patterns.length === 0 && !keyed && dependent.length === 0 && tuple.length === 0 && each === null && also.length === 0) {
+			body = (data, depth) => {
+				if (Array.isArray(data)) return;
+				if (allowed !== null) {
+					const keys = Object.keys(data);
+					for (let i = 0; i < keys.length; i++) if (!allowed.has(keys[i])) delete data[keys[i]];
+				} else if (shut) for (const k of Object.keys(data)) delete data[k];
+				for (let i = 0; i < below.length; i++) {
+					const key = below[i][0];
+					if (Object.hasOwn(data, key)) below[i][1](data[key], depth + 1);
+				}
+			};
+			return fn;
+		}
+		body = (data, depth) => {
+			if (Array.isArray(data)) for (let i = 0; i < data.length; i++) {
+				const t = i < tuple.length ? tuple[i] : each;
+				if (t !== null && t !== void 0) t(data[i], depth + 1);
+			}
+			else {
+				if (shut) {
+					const keys = Object.keys(data);
+					for (let i = 0; i < keys.length; i++) {
+						const k = keys[i];
+						if (!(allowed !== null && allowed.has(k)) && (patterns.length === 0 || !matchesAny(patterns, k))) delete data[k];
+					}
+				}
+				for (let i = 0; i < below.length; i++) {
+					const key = below[i][0];
+					if (Object.hasOwn(data, key)) below[i][1](data[key], depth + 1);
+				}
+				if (keyed) for (const key of Object.keys(data)) {
+					let matched = false;
+					for (let i = 0; i < patterns.length; i++) if (patterns[i][0].test(key)) {
+						matched = true;
+						if (patterns[i][1] !== null) patterns[i][1](data[key], depth + 1);
+					}
+					if (extra !== null && !matched && !(props !== null && Object.hasOwn(props, key))) extra(data[key], depth + 1);
+				}
+				for (let i = 0; i < dependent.length; i++) if (Object.hasOwn(data, dependent[i][0])) dependent[i][1](data, depth + 1);
+			}
+			for (let i = 0; i < also.length; i++) also[i](data, depth + 1);
 		};
-		if (o !== null) Object.defineProperty(none, "_o", { value: o });
-		return none;
-	}
-	__ataCollapse.M = __ataMulti;
-	__ataCollapse.F = __ataScore;
-	function collapseBranches({ keyword, branchResults, parentPath, parentSchemaPath, ordinal }) {
-		return __ataCollapse(keyword, branchResults, parentPath, parentSchemaPath, ordinal === void 0 ? null : ordinal);
-	}
-	function embedSource() {
-		return "const __ATA_SEVERITY=" + JSON.stringify(__ATA_SEVERITY) + ";const __ataScore=" + __ataScore.toString() + ";__ataScore.S=__ATA_SEVERITY;const __ataMulti=" + __ataMulti.toString() + ";const __ataCollapse=" + __ataCollapse.toString() + ";__ataCollapse.M=__ataMulti;__ataCollapse.F=__ataScore;";
+		return fn;
 	}
 	module.exports = {
-		collapseBranches,
-		scoreBranch: __ataScore,
-		SEVERITY: __ATA_SEVERITY,
-		embedSource,
-		_collapse: __ataCollapse,
-		_multi: __ataMulti
+		buildRemover,
+		reachesClosed
 	};
 }));
-// ../node_modules/.pnpm/ata-validator@1.66.0_yaml@2.9.1/node_modules/ata-validator/lib/unique-items.js
-var require_unique_items = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	function _deq(a, b) {
-		if (a === b) return true;
-		if (a === null || b === null || typeof a !== "object" || typeof b !== "object") return false;
-		var aa = Array.isArray(a);
-		if (aa !== Array.isArray(b)) return false;
-		var i, k, x, y;
-		if (aa) {
-			if (a.length !== b.length) return false;
-			for (i = a.length; i-- !== 0;) if (!_deq(a[i], b[i])) return false;
-			return true;
+// ../node_modules/.pnpm/ata-validator@1.66.1_yaml@2.9.1/node_modules/ata-validator/lib/schema-order.js
+var require_schema_order = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+	const _keyIndexCache = /* @__PURE__ */ new WeakMap();
+	const _rankCache = /* @__PURE__ */ new WeakMap();
+	const _ordinalCache = /* @__PURE__ */ new WeakMap();
+	function keyIndex(node, seg) {
+		let index = _keyIndexCache.get(node);
+		if (index === void 0) {
+			index = /* @__PURE__ */ new Map();
+			const keys = Object.keys(node);
+			for (let i = 0; i < keys.length; i++) index.set(keys[i], i);
+			_keyIndexCache.set(node, index);
 		}
-		var ka = Object.keys(a), kb = Object.keys(b);
-		if (ka.length !== kb.length) return false;
-		for (i = ka.length; i-- !== 0;) {
-			k = ka[i];
-			if (kb[i] !== k && (!Object.prototype.hasOwnProperty.call(b, k) || !Object.prototype.propertyIsEnumerable.call(b, k))) return false;
-			x = a[k];
-			y = b[k];
-			if (x !== y && (x === null || y === null || typeof x !== "object" || typeof y !== "object")) return false;
-		}
-		for (i = ka.length; i-- !== 0;) {
-			k = ka[i];
-			x = a[k];
-			if (x !== null && typeof x === "object" && !_deq(x, b[k])) return false;
-		}
-		return true;
+		const at = index.get(seg);
+		return at === void 0 ? -1 : at;
 	}
-	function _uqh(x) {
-		if (x === null) return 1;
-		var t = typeof x, h, i;
-		if (t === "boolean") return x ? 2 : 3;
-		if (t === "number") {
-			if (x === 0) return 4;
-			h = x | 0;
-			if (h === x) return Math.imul(h, 2654435761) ^ 5;
-			var f = _uqh.f || (_uqh.f = /* @__PURE__ */ new Float64Array(1)), w = _uqh.w || (_uqh.w = new Uint32Array(f.buffer));
-			f[0] = x;
-			return Math.imul(w[0] ^ Math.imul(w[1], 2654435761), 2246822507) ^ 5;
-		}
-		if (t === "string") {
-			h = 2166136261 ^ x.length;
-			for (i = 0; i < x.length; i++) h = Math.imul(h ^ x.charCodeAt(i), 16777619);
-			return h;
-		}
-		if (t !== "object") return 6;
-		if (Array.isArray(x)) {
-			h = 625341585 ^ x.length;
-			for (i = 0; i < x.length; i++) h = Math.imul(h ^ _uqh(x[i]), 16777619);
-			return h;
-		}
-		var ks = Object.keys(x);
-		h = 1821285621 ^ ks.length;
-		for (i = 0; i < ks.length; i++) h = h + Math.imul(_uqh(ks[i]) ^ Math.imul(_uqh(x[ks[i]]), 1540483477), 668265261) | 0;
-		return h;
+	function unescapePointerSegment(seg) {
+		return seg.indexOf("~") < 0 ? seg : seg.replace(/~1/g, "/").replace(/~0/g, "~");
 	}
-	function _uq(a) {
-		var n = a.length, i, k;
-		if (n < 2) return true;
-		if (n <= 12) {
-			for (i = 1; i < n; i++) for (k = 0; k < i; k++) if (_deq(a[i], a[k])) return false;
-			return true;
+	function escapePointerSegment(seg) {
+		return seg.indexOf("~") < 0 && seg.indexOf("/") < 0 ? seg : seg.replace(/~/g, "~0").replace(/\//g, "~1");
+	}
+	function rankFor(rootSchema, schemaPath) {
+		if (!schemaPath || typeof schemaPath !== "string" || !schemaPath.startsWith("#")) return null;
+		if (rootSchema === null || typeof rootSchema !== "object") return null;
+		let byPath = _rankCache.get(rootSchema);
+		if (byPath === void 0) {
+			byPath = /* @__PURE__ */ new Map();
+			_rankCache.set(rootSchema, byPath);
 		}
-		var prim = true;
-		for (i = 0; i < n; i++) {
-			var x = a[i];
-			if (x !== null && typeof x === "object") {
-				prim = false;
-				break;
+		const hit = byPath.get(schemaPath);
+		if (hit !== void 0) return hit;
+		const rank = computeRank(rootSchema, schemaPath);
+		byPath.set(schemaPath, rank);
+		return rank;
+	}
+	const _documents = /* @__PURE__ */ new WeakMap();
+	const CONFLICT = /* @__PURE__ */ new Map();
+	function registerDocuments(rootSchema, map) {
+		if (rootSchema === null || typeof rootSchema !== "object" || !map || map.size === 0) return;
+		const had = _documents.get(rootSchema);
+		if (had === CONFLICT) return;
+		if (had === void 0) {
+			_documents.set(rootSchema, new Map(map));
+			_rankCache.delete(rootSchema);
+			return;
+		}
+		let added = false;
+		for (const [id, doc] of map) {
+			const cur = had.get(id);
+			if (cur === void 0) {
+				had.set(id, doc);
+				added = true;
+			} else if (cur !== doc) {
+				_documents.set(rootSchema, CONFLICT);
+				_rankCache.delete(rootSchema);
+				return;
 			}
 		}
-		if (prim) {
-			var s = /* @__PURE__ */ new Set();
-			for (i = 0; i < n; i++) {
-				if (s.has(a[i])) return false;
-				s.add(a[i]);
-			}
-			return true;
+		if (added) _rankCache.delete(rootSchema);
+	}
+	function withoutEmptyFragment(uri) {
+		return uri.endsWith("#") ? uri.slice(0, -1) : uri;
+	}
+	function resolveUri(ref, base) {
+		try {
+			return base ? new URL(ref, base).href : new URL(ref).href;
+		} catch {
+			return null;
 		}
-		var m = /* @__PURE__ */ new Map();
-		for (i = 0; i < n; i++) {
-			var hh = _uqh(a[i]), b = m.get(hh);
-			if (b === void 0) m.set(hh, i);
-			else if (typeof b === "number") {
-				if (_deq(a[b], a[i])) return false;
-				m.set(hh, [b, i]);
+	}
+	function computeRank(rootSchema, schemaPath) {
+		const rank = [];
+		let node = rootSchema;
+		let start = 1;
+		let hops = 0;
+		const docs = _documents.get(rootSchema);
+		let doc = rootSchema;
+		const follow = docs !== void 0 && docs !== CONFLICT;
+		let base = follow && typeof rootSchema.$id === "string" ? resolveUri(rootSchema.$id, null) : null;
+		while (start <= schemaPath.length) {
+			let end = schemaPath.indexOf("/", start);
+			if (end < 0) end = schemaPath.length;
+			if (end === start) {
+				start = end + 1;
+				continue;
+			}
+			const seg = unescapePointerSegment(schemaPath.slice(start, end));
+			if (node == null || typeof node !== "object") break;
+			if (follow && node !== doc && !Array.isArray(node) && typeof node.$id === "string" && node.$id[0] !== "#") base = resolveUri(node.$id, base);
+			if (Array.isArray(node)) {
+				const idx = Number(seg);
+				if (!Number.isInteger(idx) || idx < 0 || idx >= node.length) break;
+				rank.push(idx);
+				node = node[idx];
 			} else {
-				for (k = 0; k < b.length; k++) if (_deq(a[b[k]], a[i])) return false;
-				b.push(i);
-			}
-		}
-		return true;
-	}
-	var _uqpI = 0;
-	function _uqp(a) {
-		var n = a.length, i, k;
-		if (n < 2) return -1;
-		if (n <= 12) {
-			for (i = 0; i < n - 1; i++) for (k = i + 1; k < n; k++) if (_deq(a[i], a[k])) {
-				_uqpI = i;
-				return k;
-			}
-			return -1;
-		}
-		var prim = true;
-		for (i = 0; i < n; i++) {
-			var x = a[i];
-			if (x !== null && typeof x === "object") {
-				prim = false;
-				break;
-			}
-		}
-		var bi = -1, bj = -1, m = /* @__PURE__ */ new Map();
-		if (prim) for (i = 0; i < n; i++) {
-			var p = m.get(a[i]);
-			if (p === void 0) m.set(a[i], i);
-			else if (p >= 0) {
-				if (bi < 0 || p < bi) {
-					bi = p;
-					bj = i;
-				}
-				m.set(a[i], -1);
-			}
-		}
-		else {
-			var paired = null;
-			for (i = 0; i < n; i++) {
-				var hh = _uqh(a[i]), b = m.get(hh), r = -1;
-				if (b === void 0) {
-					m.set(hh, i);
-					continue;
-				}
-				if (typeof b === "number") {
-					if (_deq(a[b], a[i])) r = b;
-					else m.set(hh, [b, i]);
-				} else {
-					for (k = 0; k < b.length; k++) if (_deq(a[b[k]], a[i])) {
-						r = b[k];
-						break;
-					}
-					if (r < 0) b.push(i);
-				}
-				if (r >= 0) {
-					if (paired === null) paired = /* @__PURE__ */ new Set();
-					if (!paired.has(r)) {
-						paired.add(r);
-						if (bi < 0 || r < bi) {
-							bi = r;
-							bj = i;
+				const idx = keyIndex(node, seg);
+				if (idx < 0) {
+					let target = hops < 64 ? localTarget(doc, node) : null;
+					if (target === null && hops < 64 && follow) {
+						const remote = remoteTarget(docs, base, node);
+						if (remote !== null) {
+							target = remote.node;
+							doc = remote.doc;
+							base = remote.base;
 						}
 					}
+					if (target === null) break;
+					hops++;
+					rank.push(keyIndex(node, "$ref"));
+					node = target;
+					continue;
+				}
+				rank.push(idx);
+				node = node[seg];
+			}
+			start = end + 1;
+		}
+		return rank;
+	}
+	function remoteTarget(docs, base, node) {
+		const ref = node.$ref;
+		if (typeof ref !== "string" || ref.charCodeAt(0) === 35) return null;
+		const abs = resolveUri(ref, base) || ref;
+		const hash = abs.indexOf("#");
+		const uri = hash < 0 ? abs : abs.slice(0, hash);
+		let target = docs.get(uri);
+		if (target === void 0) target = docs.get(uri + "#");
+		if (target === void 0) {
+			for (const [id, s] of docs) if (withoutEmptyFragment(resolveUri(id, null) || "") === uri) {
+				target = s;
+				break;
+			}
+		}
+		if (target === null || typeof target !== "object") return null;
+		const at = ref.indexOf("#");
+		const frag = at < 0 ? "" : ref.slice(at + 1);
+		if (frag === "") return {
+			node: target,
+			doc: target,
+			base: uri
+		};
+		if (frag.charCodeAt(0) !== 47) return null;
+		const t = localTarget(target, { $ref: "#" + frag });
+		return t === null ? null : {
+			node: t,
+			doc: target,
+			base: uri
+		};
+	}
+	function localTarget(rootSchema, node) {
+		const ref = node.$ref;
+		if (typeof ref !== "string" || ref.charCodeAt(0) !== 35) return null;
+		if (ref.length > 1 && ref.charCodeAt(1) !== 47) return null;
+		let t = rootSchema;
+		let start = 2;
+		while (start <= ref.length && ref.length > 1) {
+			let end = ref.indexOf("/", start);
+			if (end < 0) end = ref.length;
+			let seg = ref.slice(start, end);
+			if (seg.indexOf("%") >= 0) try {
+				seg = decodeURIComponent(seg);
+			} catch {
+				return null;
+			}
+			seg = unescapePointerSegment(seg);
+			if (t === null || typeof t !== "object") return null;
+			if (!Object.prototype.hasOwnProperty.call(t, seg)) {
+				const alias = seg === "definitions" ? "$defs" : seg === "$defs" ? "definitions" : null;
+				if (alias === null || !Object.prototype.hasOwnProperty.call(t, alias)) return null;
+				seg = alias;
+			}
+			t = t[seg];
+			start = end + 1;
+		}
+		return t !== null && typeof t === "object" && t !== node ? t : null;
+	}
+	function ordinals(rootSchema) {
+		let map = _ordinalCache.get(rootSchema);
+		if (map !== void 0) return map;
+		map = /* @__PURE__ */ new Map();
+		const seen = /* @__PURE__ */ new Set();
+		let next = 0;
+		const walk = (node, pointer) => {
+			map.set(pointer, next++);
+			if (node === null || typeof node !== "object") return;
+			if (seen.has(node)) return;
+			seen.add(node);
+			if (Array.isArray(node)) for (let i = 0; i < node.length; i++) walk(node[i], pointer + "/" + i);
+			else for (const key of Object.keys(node)) walk(node[key], pointer + "/" + escapePointerSegment(key));
+		};
+		walk(rootSchema, "#");
+		_ordinalCache.set(rootSchema, map);
+		return map;
+	}
+	function ordinalFor(rootSchema, schemaPath) {
+		if (!schemaPath || typeof schemaPath !== "string" || schemaPath.charCodeAt(0) !== 35) return null;
+		if (rootSchema === null || typeof rootSchema !== "object") return null;
+		const map = ordinals(rootSchema);
+		const hit = map.get(schemaPath);
+		if (hit !== void 0) return hit;
+		let misses = _missCache.get(rootSchema);
+		if (misses === void 0) {
+			misses = /* @__PURE__ */ new Map();
+			_missCache.set(rootSchema, misses);
+		}
+		const known = misses.get(schemaPath);
+		if (known !== void 0) return known;
+		let p = schemaPath;
+		let found = 0;
+		while (true) {
+			const cut = p.lastIndexOf("/");
+			if (cut < 0) break;
+			p = p.slice(0, cut);
+			const o = map.get(p);
+			if (o !== void 0) {
+				const r = map.get(p + "/$ref");
+				found = r !== void 0 ? r : o;
+				break;
+			}
+		}
+		if (misses.size < MISS_CACHE_LIMIT) misses.set(schemaPath, found);
+		return found;
+	}
+	const _missCache = /* @__PURE__ */ new WeakMap();
+	const MISS_CACHE_LIMIT = 4096;
+	module.exports = {
+		rankFor,
+		ordinalFor,
+		unescapePointerSegment,
+		registerDocuments
+	};
+}));
+// ../node_modules/.pnpm/ata-validator@1.66.1_yaml@2.9.1/node_modules/ata-validator/lib/error-codes.js
+var require_error_codes = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+	const CODES = Object.freeze({
+		ATA1001: {
+			keyword: "type",
+			category: "type",
+			headline: "value has wrong type"
+		},
+		ATA1002: {
+			keyword: "type",
+			category: "type",
+			headline: "value is not an object"
+		},
+		ATA2001: {
+			keyword: "minLength",
+			category: "constraint",
+			headline: "string shorter than minLength"
+		},
+		ATA2002: {
+			keyword: "maxLength",
+			category: "constraint",
+			headline: "string longer than maxLength"
+		},
+		ATA2003: {
+			keyword: "minimum",
+			category: "constraint",
+			headline: "number below minimum"
+		},
+		ATA2004: {
+			keyword: "maximum",
+			category: "constraint",
+			headline: "number above maximum"
+		},
+		ATA2005: {
+			keyword: "exclusiveMinimum",
+			category: "constraint",
+			headline: "number not above exclusiveMinimum"
+		},
+		ATA2006: {
+			keyword: "exclusiveMaximum",
+			category: "constraint",
+			headline: "number not below exclusiveMaximum"
+		},
+		ATA2007: {
+			keyword: "multipleOf",
+			category: "constraint",
+			headline: "number not a multiple of expected divisor"
+		},
+		ATA2008: {
+			keyword: "minItems",
+			category: "constraint",
+			headline: "array shorter than minItems"
+		},
+		ATA2009: {
+			keyword: "maxItems",
+			category: "constraint",
+			headline: "array longer than maxItems"
+		},
+		ATA2010: {
+			keyword: "minProperties",
+			category: "constraint",
+			headline: "object has fewer than minProperties"
+		},
+		ATA2011: {
+			keyword: "maxProperties",
+			category: "constraint",
+			headline: "object has more than maxProperties"
+		},
+		ATA2012: {
+			keyword: "uniqueItems",
+			category: "constraint",
+			headline: "array has duplicate items"
+		},
+		ATA2013: {
+			keyword: "pattern",
+			category: "constraint",
+			headline: "string does not match pattern"
+		},
+		...Object.fromEntries([
+			"email",
+			"date",
+			"date-time",
+			"time",
+			"uri",
+			"uri-reference",
+			"ipv4",
+			"ipv6",
+			"uuid",
+			"hostname"
+		].map((format, i) => [`ATA30${String(i + 1).padStart(2, "0")}`, {
+			keyword: "format",
+			format,
+			category: "format",
+			headline: `value does not match format "${format}"`
+		}])),
+		ATA3099: {
+			keyword: "format",
+			category: "format",
+			headline: "value does not match user-defined format"
+		},
+		ATA4001: {
+			keyword: "oneOf",
+			category: "composition",
+			headline: "value matched 0 of N oneOf variants"
+		},
+		ATA4002: {
+			keyword: "oneOf",
+			category: "composition",
+			headline: "value matched more than one oneOf variant"
+		},
+		ATA4003: {
+			keyword: "anyOf",
+			category: "composition",
+			headline: "value matched none of the anyOf variants"
+		},
+		ATA4004: {
+			keyword: "allOf",
+			category: "composition",
+			headline: "value failed one or more allOf branches"
+		},
+		ATA4005: {
+			keyword: "not",
+			category: "composition",
+			headline: "value matched a forbidden schema"
+		},
+		ATA4006: {
+			keyword: "if",
+			category: "composition",
+			headline: "value violated then/else branch"
+		},
+		ATA5001: {
+			keyword: "$ref",
+			category: "ref",
+			headline: "$ref could not be resolved"
+		},
+		ATA5002: {
+			keyword: "$ref",
+			category: "ref",
+			headline: "recursive $ref cycle detected at validate time"
+		},
+		ATA6001: {
+			keyword: "enum",
+			category: "enum",
+			headline: "value is not one of the allowed enum values"
+		},
+		ATA6002: {
+			keyword: "const",
+			category: "enum",
+			headline: "value does not equal const"
+		},
+		ATA7001: {
+			keyword: "required",
+			category: "shape",
+			headline: "object missing required property"
+		},
+		ATA7002: {
+			keyword: "additionalProperties",
+			category: "shape",
+			headline: "object has property not allowed by schema"
+		},
+		ATA7003: {
+			keyword: "unevaluatedProperties",
+			category: "shape",
+			headline: "object has unevaluated property"
+		},
+		ATA7004: {
+			keyword: "unevaluatedItems",
+			category: "shape",
+			headline: "array has unevaluated items"
+		},
+		ATA7005: {
+			keyword: "dependentRequired",
+			category: "shape",
+			headline: "dependentRequired property missing"
+		},
+		ATA7006: {
+			keyword: "propertyNames",
+			category: "shape",
+			headline: "property name violates schema"
+		},
+		ATA7007: {
+			keyword: "contains",
+			category: "shape",
+			headline: "array does not contain a matching item"
+		},
+		ATA9000: {
+			keyword: "__abort_early__",
+			category: "system",
+			headline: "validation failed (abortEarly)"
+		},
+		ATA9001: {
+			keyword: "__parse__",
+			category: "system",
+			headline: "input is not valid JSON"
+		},
+		ATA9002: {
+			keyword: "__compile__",
+			category: "system",
+			headline: "schema failed to compile"
+		}
+	});
+	const BY_KEYWORD = /* @__PURE__ */ new Map();
+	const BY_FORMAT = /* @__PURE__ */ new Map();
+	for (const c of Object.keys(CODES).sort()) {
+		const meta = CODES[c];
+		if (!BY_KEYWORD.has(meta.keyword)) BY_KEYWORD.set(meta.keyword, c);
+		if (meta.keyword === "format" && meta.format && !BY_FORMAT.has(meta.format)) BY_FORMAT.set(meta.format, c);
+	}
+	function codeFor(keyword, format) {
+		if (keyword === "format" && format) {
+			const hit = BY_FORMAT.get(format);
+			return hit === void 0 ? "ATA3099" : hit;
+		}
+		const hit = BY_KEYWORD.get(keyword);
+		return hit === void 0 ? null : hit;
+	}
+	module.exports = {
+		CODES,
+		codeFor
+	};
+}));
+// ../node_modules/.pnpm/ata-validator@1.66.1_yaml@2.9.1/node_modules/ata-validator/lib/native-slot.js
+var require_native_slot = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+	module.exports = {
+		fromNative: null,
+		word: null
+	};
+}));
+// ../node_modules/.pnpm/ata-validator@1.66.1_yaml@2.9.1/node_modules/ata-validator/lib/levenshtein.js
+var require_levenshtein = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+	let scratchA = /* @__PURE__ */ new Int32Array(64);
+	let scratchB = /* @__PURE__ */ new Int32Array(64);
+	let scratchC = /* @__PURE__ */ new Int32Array(64);
+	function levenshtein(a, b, maxDistance) {
+		if (a === b) return 0;
+		const n = a.length;
+		const m = b.length;
+		const max = maxDistance == null || maxDistance > n + m ? n + m : maxDistance;
+		if (Math.abs(n - m) > max) return Infinity;
+		if (n === 0) return m;
+		if (m === 0) return n;
+		const big = max + 1;
+		if (scratchA.length < m + 2) {
+			scratchA = new Int32Array(m + 2);
+			scratchB = new Int32Array(m + 2);
+			scratchC = new Int32Array(m + 2);
+		}
+		let prev2 = scratchC;
+		let prev = scratchA;
+		let curr = scratchB;
+		for (let j = 0; j <= m; j++) prev[j] = j <= max ? j : big;
+		for (let i = 1; i <= n; i++) {
+			const lo = i - max > 1 ? i - max : 1;
+			const hi = i + max < m ? i + max : m;
+			curr[lo - 1] = lo === 1 ? i : big;
+			let rowMin = curr[lo - 1];
+			const ca = a.charCodeAt(i - 1);
+			const pa = i > 1 ? a.charCodeAt(i - 2) : -1;
+			for (let j = lo; j <= hi; j++) {
+				const cb = b.charCodeAt(j - 1);
+				let v = prev[j - 1] + (ca === cb ? 0 : 1);
+				const del = curr[j - 1] + 1;
+				if (del < v) v = del;
+				const ins = prev[j] + 1;
+				if (ins < v) v = ins;
+				if (j > 1 && ca !== cb && ca === b.charCodeAt(j - 2) && pa === cb) {
+					const swap = prev2[j - 2] + 1;
+					if (swap < v) v = swap;
+				}
+				if (v > big) v = big;
+				curr[j] = v;
+				if (v < rowMin) rowMin = v;
+			}
+			if (hi < m) curr[hi + 1] = big;
+			if (rowMin > max) return Infinity;
+			const t = prev2;
+			prev2 = prev;
+			prev = curr;
+			curr = t;
+		}
+		return prev[m] > max ? Infinity : prev[m];
+	}
+	module.exports = { levenshtein };
+}));
+// ../node_modules/.pnpm/ata-validator@1.66.1_yaml@2.9.1/node_modules/ata-validator/lib/pointer.js
+var require_pointer = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+	/**
+	* Resolve a JSON pointer against a document, for the diagnostic paths that run
+	* once per error on a rejected payload.
+	*
+	* Segments are read straight out of the pointer string: no leading-slash
+	* regex, no parts array, and no unescape pass on the segments that carry no
+	* `~`. A pointer that leaves the document returns rather than throwing,
+	* because a diagnostic must not fail where validation succeeded.
+	*
+	* `missing` separates the two ways a pointer yields nothing: a key that is
+	* absent from a container that exists resolves to undefined, while a pointer
+	* that walks through a null or a primitive returns `missing`. Callers that
+	* format the value need that apart, since the first is a value worth printing
+	* and the second is a path that was never in the document.
+	*
+	* @param {*} data the document the pointer is read against
+	* @param {string} pointer an RFC 6901 pointer, '' for the document itself
+	* @param {*} [missing] returned when the walk leaves the document
+	* @returns {*} the value at the pointer, `missing` if the walk broke
+	*/
+	function resolvePointer(data, pointer, missing) {
+		if (!pointer) return data;
+		const len = pointer.length;
+		let cur = data;
+		let i = pointer.charCodeAt(0) === 47 ? 1 : 0;
+		for (;;) {
+			let j = pointer.indexOf("/", i);
+			if (j === -1) j = len;
+			let seg = pointer.slice(i, j);
+			if (seg.indexOf("~") !== -1) seg = seg.replace(/~1/g, "/").replace(/~0/g, "~");
+			if (cur == null) return missing;
+			cur = cur[seg];
+			if (j === len) break;
+			i = j + 1;
+		}
+		return cur;
+	}
+	module.exports = {
+		resolvePointer,
+		UNRESOLVED: Symbol("ata.pointer.unresolved")
+	};
+}));
+// ../node_modules/.pnpm/ata-validator@1.66.1_yaml@2.9.1/node_modules/ata-validator/lib/suggestions.js
+var require_suggestions = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+	const { levenshtein } = require_levenshtein();
+	const { resolvePointer: walk, UNRESOLVED } = require_pointer();
+	const FORMAT_HINTS = {
+		email: (val) => {
+			if (typeof val !== "string") return null;
+			if (!val.includes("@")) return "missing '@' and domain part";
+			if (val.split("@").length > 2) return "multiple '@' characters";
+			const [, dom] = val.split("@");
+			if (!dom || !dom.includes(".")) return "domain part missing dot";
+			return null;
+		},
+		date: (val) => {
+			if (typeof val !== "string") return null;
+			const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(val);
+			if (!m) return "expected YYYY-MM-DD layout";
+			const mo = +m[2];
+			if (mo < 1 || mo > 12) return "month must be 01-12";
+			const d = +m[3];
+			if (d < 1 || d > 31) return "day must be 01-31";
+			return null;
+		},
+		uuid: (val) => {
+			if (typeof val !== "string") return null;
+			if (!/^[0-9a-fA-F-]+$/.test(val)) return "expected hex digits and dashes";
+			return "expected 8-4-4-4-12 hex layout";
+		},
+		ipv4: (val) => typeof val === "string" ? "expected four 0-255 octets separated by dots" : null
+	};
+	function typoBudget(name) {
+		const n = name.length;
+		return n < 3 ? 0 : n < 5 ? 1 : 2;
+	}
+	function nearest(target, candidates) {
+		const budget = typoBudget(target);
+		let best = null;
+		let bestDist = budget + 1;
+		let tied = false;
+		for (const c of candidates) {
+			if (typeof c !== "string") continue;
+			const d = levenshtein(target, c, budget);
+			if (d === 0 || d > budget) continue;
+			if (d < bestDist) {
+				best = c;
+				bestDist = d;
+				tied = false;
+			} else if (d === bestDist) tied = true;
+		}
+		return tied ? null : best;
+	}
+	function suggestEnumTypo(received, enumValues) {
+		if (typeof received !== "string") return null;
+		if (!Array.isArray(enumValues) || enumValues.length === 0 || enumValues.length > 30) return null;
+		const best = nearest(received, enumValues);
+		return best === null ? null : {
+			text: `did you mean \`${best}\`?`,
+			kind: "typo"
+		};
+	}
+	const MAX_TYPO_CANDIDATES = 64;
+	function suggestRequiredTypo(missing, presentKeys) {
+		if (!missing || !Array.isArray(presentKeys)) return null;
+		if (presentKeys.length > MAX_TYPO_CANDIDATES) return null;
+		const best = nearest(missing, presentKeys);
+		return best === null ? null : {
+			text: `did you mean \`${missing}\` instead of \`${best}\`?`,
+			kind: "similar-key"
+		};
+	}
+	function suggestFormat(format, raw) {
+		const fn = FORMAT_HINTS[format];
+		if (!fn) return null;
+		const text = fn(raw);
+		return text ? {
+			text,
+			kind: "format"
+		} : null;
+	}
+	function suggestCoercion(expectedType, raw) {
+		if (typeof raw !== "string") return null;
+		if (expectedType === "integer" && /^-?\d+$/.test(raw)) return {
+			text: "value would coerce; enable `coerceTypes` or pass an integer",
+			kind: "coercion"
+		};
+		if (expectedType === "number" && /^-?\d+(\.\d+)?$/.test(raw)) return {
+			text: "value would coerce; enable `coerceTypes` or pass a number",
+			kind: "coercion"
+		};
+		if (expectedType === "boolean" && (raw === "true" || raw === "false")) return {
+			text: "value would coerce; enable `coerceTypes` or pass a boolean",
+			kind: "coercion"
+		};
+		return null;
+	}
+	/**
+	* Apply suggestion sources in priority order. Returns the first hit, or null.
+	* @param err Enriched ValidationError (with `received`, `params`, `keyword`)
+	* @param data The full input data (for required-typo)
+	* @param at The value at `err.path`, already resolved by the caller, or
+	*   UNRESOLVED when the caller has none to offer
+	*/
+	function suggestFor(err, data, at = UNRESOLVED) {
+		const raw = at !== UNRESOLVED ? at : parseReceived(err.received);
+		if (err.keyword === "enum") return suggestEnumTypo(raw, err.params && err.params.allowedValues);
+		if (err.keyword === "required") {
+			const missing = err.params && err.params.missingProperty;
+			const path = err.path || "";
+			let parentPath = path;
+			if (parentPath.endsWith("/" + missing)) parentPath = parentPath.slice(0, -missing.length - 1);
+			const parent = parentPath === path && at !== UNRESOLVED ? at : walk(data, parentPath);
+			if (parent && typeof parent === "object") return suggestRequiredTypo(missing, Object.keys(parent));
+			return null;
+		}
+		if (err.keyword === "format") return suggestFormat(err.params && err.params.format, raw);
+		if (err.keyword === "type") return suggestCoercion(err.params && err.params.type, raw);
+		return null;
+	}
+	function parseReceived(r) {
+		if (typeof r !== "string") return r;
+		if (r.startsWith("\"") && r.endsWith("\"")) try {
+			return JSON.parse(r);
+		} catch {
+			return r;
+		}
+		return r;
+	}
+	module.exports = {
+		suggestFor,
+		suggestEnumTypo,
+		suggestRequiredTypo,
+		suggestFormat,
+		suggestCoercion
+	};
+}));
+// ../node_modules/.pnpm/ata-validator@1.66.1_yaml@2.9.1/node_modules/ata-validator/lib/enrich-error.js
+var require_enrich_error = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+	const { CODES, codeFor } = require_error_codes();
+	const fromNative = (ordinal, format) => {
+		const f = require_native_slot().fromNative;
+		return f === null ? null : f(ordinal, format);
+	};
+	const { suggestFor } = require_suggestions();
+	const { resolvePointer } = require_pointer();
+	const MISSING = Symbol("ata.received.missing");
+	const DOC_BASE = "https://ata-validator.com/e/";
+	function jsonSizeWithin(v, budget) {
+		if (budget < 0) return -1;
+		if (v === null) return 4;
+		const t = typeof v;
+		if (t === "number") return Number.isFinite(v) ? String(v).length : 4;
+		if (t === "boolean") return v ? 4 : 5;
+		if (t === "string") return v.length + 2 > budget ? -1 : v.length + 2;
+		if (t !== "object") return -1;
+		if (typeof v.toJSON === "function") return 2;
+		if (Array.isArray(v)) {
+			let n = 2;
+			for (let i = 0; i < v.length; i++) {
+				n += i === 0 ? 0 : 1;
+				if (n > budget) return -1;
+				const c = jsonSizeWithin(v[i], budget - n);
+				if (c < 0) return -1;
+				n += c;
+				if (n > budget) return -1;
+			}
+			return n;
+		}
+		const proto = Object.getPrototypeOf(v);
+		if (proto !== Object.prototype && proto !== null) return -1;
+		let n = 2;
+		let first = true;
+		for (const k in v) {
+			const val = v[k];
+			if (val === void 0 || typeof val === "function" || typeof val === "symbol") continue;
+			n += k.length + 3 + (first ? 0 : 1);
+			if (n > budget) return -1;
+			first = false;
+			const c = jsonSizeWithin(val, budget - n);
+			if (c < 0) return -1;
+			n += c;
+			if (n > budget) return -1;
+		}
+		return n;
+	}
+	function reprValue(v) {
+		if (v === void 0) return "undefined";
+		if (v === null) return "null";
+		const t = typeof v;
+		if (t === "string") {
+			const s = JSON.stringify(v);
+			return s.length > 60 ? s.slice(0, 57) + "...\"" : s;
+		}
+		if (t === "number" || t === "boolean") return String(v);
+		if (Array.isArray(v)) return `[array, ${v.length} items]`;
+		if (t === "object") {
+			const known = _wide !== null ? _wide.get(v) : void 0;
+			if (known !== void 0) return known;
+			let n;
+			try {
+				n = Object.keys(v).length;
+			} catch {
+				return "[object, unserializable]";
+			}
+			if (n <= 12 && jsonSizeWithin(v, 60) >= 0) try {
+				const s = JSON.stringify(v);
+				if (s !== void 0 && s.length <= 60) return s;
+			} catch {
+				return "[object, unserializable]";
+			}
+			const r = `[object, ${n} ${n === 1 ? "key" : "keys"}]`;
+			if (n > WIDE) {
+				if (_wide === null) {
+					_wide = /* @__PURE__ */ new Map();
+					queueMicrotask(() => {
+						_wide = null;
+					});
+				}
+				_wide.set(v, r);
+			}
+			return r;
+		}
+		return `[${t}]`;
+	}
+	const WIDE = 64;
+	let _wide = null;
+	function expectedFor(err) {
+		switch (err.keyword) {
+			case "type": return err.params && err.params.type ? String(err.params.type) : void 0;
+			case "minLength": return err.params && err.params.limit != null ? `string with ≥${err.params.limit} chars` : void 0;
+			case "maxLength": return err.params && err.params.limit != null ? `string with ≤${err.params.limit} chars` : void 0;
+			case "minimum": return err.params && err.params.limit != null ? `≥${err.params.limit}` : void 0;
+			case "maximum": return err.params && err.params.limit != null ? `≤${err.params.limit}` : void 0;
+			case "format": return err.params && err.params.format ? `format '${err.params.format}'` : void 0;
+			case "pattern": return err.params && err.params.pattern ? `string matching /${err.params.pattern}/` : void 0;
+			case "enum": return err.params && err.params.allowedValues ? `one of [${err.params.allowedValues.map(reprValue).join(", ")}]` : void 0;
+			case "const": return err.params && "allowedValue" in err.params ? reprValue(err.params.allowedValue) : void 0;
+			case "required": return err.params && err.params.missingProperty ? `property '${err.params.missingProperty}'` : void 0;
+			default: return;
+		}
+	}
+	function resolveAt(err, data) {
+		if (!data && data !== 0 && data !== false) return MISSING;
+		const p = err.instancePath || err.path || "";
+		if (!p) return data;
+		return resolvePointer(data, p, MISSING);
+	}
+	/**
+	* Enrich a raw codegen error with code/path/expected/received/docUrl.
+	* Pure: returns a new object. Source frames and suggestions are added by
+	* other helpers later in the pipeline.
+	*/
+	function detailFor(err, out, at) {
+		const p = err.params || {};
+		switch (err.keyword) {
+			case "type": return `expected ${p.type}, found ${(at === void 0 || at === MISSING ? null : typeNameOfValue(at)) || typeNameOf(out.received)}`;
+			case "required": return `missing required property "${p.missingProperty}"`;
+			case "additionalProperties": return `unknown property "${p.additionalProperty}"`;
+			case "unevaluatedProperties": return `unevaluated property "${p.unevaluatedProperty}"`;
+			case "enum": return out.expected ? `expected ${out.expected}, found ${out.received}` : void 0;
+			case "const": return out.expected ? `expected ${out.expected}, found ${out.received}` : void 0;
+			case "format": return `not a valid ${p.format}: ${out.received}`;
+			case "minimum":
+			case "maximum":
+			case "exclusiveMinimum":
+			case "exclusiveMaximum": return `expected ${out.expected}, found ${out.received}`;
+			case "minLength":
+			case "maxLength": return `expected ${out.expected}, found ${out.received}`;
+			default: return out.expected ? `expected ${out.expected}, found ${out.received}` : void 0;
+		}
+	}
+	function typeNameOfValue(v) {
+		if (v === null) return "null";
+		switch (typeof v) {
+			case "boolean": return "boolean";
+			case "string": return "string";
+			case "number": return Number.isFinite(v) ? "number" : "value";
+			case "object": return Array.isArray(v) ? "array" : typeof v.toJSON === "function" ? null : "object";
+			default: return "value";
+		}
+	}
+	function typeNameOf(received) {
+		if (received === void 0) return "nothing";
+		if (received === "null") return "null";
+		if (received === "true" || received === "false") return "boolean";
+		if (received.startsWith("\"")) return "string";
+		if (received.startsWith("[array")) return "array";
+		if (received.startsWith("{") || received.startsWith("[object")) return "object";
+		if (/^-?\d/.test(received)) return "number";
+		return "value";
+	}
+	const RANK = {
+		required: 0,
+		additionalProperties: 0,
+		unevaluatedProperties: 0,
+		unevaluatedItems: 0,
+		dependentRequired: 0,
+		propertyNames: 0,
+		type: 1,
+		oneOf: 3,
+		anyOf: 3,
+		allOf: 3,
+		not: 3
+	};
+	function rankFor(keyword) {
+		const r = RANK[keyword];
+		return r === void 0 ? 2 : r;
+	}
+	function enrich(rawErr, opts) {
+		const data = opts && opts.data;
+		const positions = opts && opts.positions;
+		let st = rawErr._t;
+		if (st === void 0 || st.code === void 0) {
+			const format = rawErr.params && rawErr.params.format;
+			const fromAddon = typeof rawErr.code === "number" ? fromNative(rawErr.code, format) : null;
+			const keyword = rawErr.keyword || fromAddon && fromAddon.keyword;
+			const dependent = keyword === "required" && typeof rawErr.schemaPath === "string" && rawErr.schemaPath.endsWith("/dependentRequired");
+			const code = fromAddon && fromAddon.code || typeof rawErr.code === "string" && rawErr.code || dependent && "ATA7005" || codeFor(keyword, format) || "ATA9001";
+			const meta = CODES[code];
+			const fixed = {
+				code,
+				message: rawErr.message || meta && meta.headline || "validation failed",
+				keyword,
+				path: rawErr.instancePath != null ? rawErr.instancePath : rawErr.path || "",
+				expected: expectedFor(rawErr),
+				docUrl: DOC_BASE + code,
+				rank: rankFor(keyword)
+			};
+			if (st !== void 0 && !fromAddon) Object.assign(st, fixed);
+			st = fixed;
+		}
+		const path = st.path;
+		const at = data !== void 0 ? resolveAt(rawErr, data) : MISSING;
+		const out = {
+			code: st.code,
+			message: st.message,
+			keyword: st.keyword,
+			path,
+			expected: st.expected,
+			received: at === MISSING ? void 0 : reprValue(at),
+			schemaPath: rawErr.schemaPath,
+			docUrl: st.docUrl,
+			instancePath: path,
+			dataPath: path,
+			params: rawErr.params,
+			parentSchema: rawErr.parentSchema
+		};
+		if ("data" in rawErr) out.data = rawErr.data;
+		if ("schema" in rawErr) out.schema = rawErr.schema;
+		if (rawErr.branchErrors) out.branchErrors = rawErr.branchErrors.map((b) => b !== null && typeof b === "object" && b.rank !== void 0 && b.docUrl !== void 0 && b._o === void 0 ? b : enrich(b, data !== void 0 ? { data } : null));
+		const named = rawErr.params && (rawErr.params.additionalProperty || rawErr.params.unevaluatedProperty) || null;
+		if (positions && positions[path]) {
+			const p = positions[path];
+			out.dataFrame = {
+				byteOffset: p.byteOffset,
+				length: p.length,
+				line: p.line,
+				col: p.col,
+				text: p.text
+			};
+			if (p.textCol !== void 0) out.dataFrame.textCol = p.textCol;
+		} else if (!positions && opts && opts.lazyPositions) defineLazyFrames(out, path, named, opts.lazyPositions);
+		if (opts && opts.schemaPositions && rawErr.schemaPath) {
+			const sp = rawErr.schemaPath;
+			const ptr = sp.startsWith("#") ? sp.slice(1) : sp;
+			const hit = opts.schemaPositions[ptr] || opts.schemaPositions[ptr + "#key"];
+			if (hit) out.schemaSource = {
+				file: opts.schemaFile,
+				line: hit.line,
+				col: hit.col,
+				text: hit.text
+			};
+		}
+		const sugg = suggestFor(out, data, at === MISSING ? void 0 : at);
+		if (sugg) out.suggestion = sugg;
+		const detail = detailFor(rawErr, out, at);
+		if (detail !== void 0) out.detail = detail;
+		out.rank = st.rank;
+		if (opts && opts.positions) {
+			const own = opts.positions[path];
+			const src = (named ? opts.positions[(path === "" ? "" : path) + "/" + named] : null) || own;
+			if (src) {
+				out.anchor = {
+					line: src.line,
+					col: src.col,
+					length: src.length
+				};
+				if (src.keyOffset !== void 0) {
+					out.anchor.keyLine = src.keyLine;
+					out.anchor.keyCol = src.keyCol;
+					out.anchor.keyLength = src.keyLength;
 				}
 			}
 		}
-		if (bi < 0) return -1;
-		_uqpI = bi;
-		return bj;
+		return out;
 	}
-	function allDistinct(a) {
-		return _uq(a);
-	}
-	function duplicatePair(a) {
-		var j = _uqp(a);
-		return j < 0 ? null : [_uqpI, j];
+	function defineLazyFrames(out, path, named, lazy) {
+		let done = false;
+		let frames = null;
+		const resolve = () => {
+			if (done) return frames;
+			done = true;
+			const positions = lazy();
+			const own = positions ? positions[path] : null;
+			const dataFrame = own ? {
+				byteOffset: own.byteOffset,
+				length: own.length,
+				line: own.line,
+				col: own.col,
+				text: own.text
+			} : void 0;
+			if (dataFrame !== void 0 && own.textCol !== void 0) dataFrame.textCol = own.textCol;
+			const src = (positions && named ? positions[(path === "" ? "" : path) + "/" + named] : null) || own;
+			let anchor;
+			if (src) {
+				anchor = {
+					line: src.line,
+					col: src.col,
+					length: src.length
+				};
+				if (src.keyOffset !== void 0) {
+					anchor.keyLine = src.keyLine;
+					anchor.keyCol = src.keyCol;
+					anchor.keyLength = src.keyLength;
+				}
+			}
+			frames = {
+				dataFrame,
+				anchor
+			};
+			if (dataFrame !== void 0) Object.defineProperty(out, "dataFrame", {
+				value: dataFrame,
+				enumerable: true,
+				configurable: true,
+				writable: true
+			});
+			else delete out.dataFrame;
+			if (anchor !== void 0) Object.defineProperty(out, "anchor", {
+				value: anchor,
+				enumerable: true,
+				configurable: true,
+				writable: true
+			});
+			else delete out.anchor;
+			return frames;
+		};
+		const settable = (name) => (v) => Object.defineProperty(out, name, {
+			value: v,
+			enumerable: true,
+			configurable: true,
+			writable: true
+		});
+		Object.defineProperty(out, "dataFrame", {
+			get() {
+				return resolve().dataFrame;
+			},
+			set: settable("dataFrame"),
+			enumerable: true,
+			configurable: true
+		});
+		Object.defineProperty(out, "anchor", {
+			get() {
+				return resolve().anchor;
+			},
+			set: settable("anchor"),
+			enumerable: true,
+			configurable: true
+		});
 	}
 	module.exports = {
-		allDistinct,
-		duplicatePair,
-		_deq,
-		_uqh,
-		_uq,
-		_uqp
+		enrich,
+		reprValue,
+		expectedFor,
+		detailFor,
+		rankFor,
+		MISSING,
+		DOC_BASE
 	};
 }));
-// ../node_modules/.pnpm/ata-validator@1.66.0_yaml@2.9.1/node_modules/ata-validator/lib/idna.browser.js
+// ../node_modules/.pnpm/ata-validator@1.66.1_yaml@2.9.1/node_modules/ata-validator/lib/correlate.js
+var require_correlate = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+	const { levenshtein } = require_levenshtein();
+	const MAX_DISTANCE = 2;
+	/**
+	* Pair a `required` error naming a missing property with an
+	* `additionalProperties` error naming an extra property, when the two names
+	* are close enough to be one typo and nothing else in the same container is
+	* equally close.
+	*
+	* The tie checks are the point. `suggestRequiredTypo` in lib/suggestions.js
+	* takes the first key within distance 2 and does not check for ties, which is
+	* fine for a hint appended to an error that stands on its own. It is not fine
+	* as a reason to present two errors as one problem: an ambiguous pairing would
+	* tell the reader a confident story about the wrong key.
+	*
+	* Nothing is deleted. The result is a symmetric index map that callers may use
+	* to group; every error stays in the array.
+	*
+	* @param {Array} errors enriched or raw validation errors
+	* @returns {Map<number, number>|null} symmetric index pairs, null when there are none
+	*/
+	function correlateTypos(errors) {
+		if (!Array.isArray(errors) || errors.length < 2) return null;
+		let sawMissing = false;
+		let sawExtra = false;
+		for (let i = 0; i < errors.length; i++) {
+			const e = errors[i];
+			if (!e) continue;
+			if (e.keyword === "required") sawMissing = true;
+			else if (e.keyword === "additionalProperties") sawExtra = true;
+			if (sawMissing && sawExtra) break;
+		}
+		if (!sawMissing || !sawExtra) return null;
+		const out = /* @__PURE__ */ new Map();
+		const byContainer = /* @__PURE__ */ new Map();
+		for (let i = 0; i < errors.length; i++) {
+			const e = errors[i];
+			if (!e || !e.params) continue;
+			const missing = e.keyword === "required" ? e.params.missingProperty : void 0;
+			const additional = e.keyword === "additionalProperties" ? e.params.additionalProperty : void 0;
+			if (typeof missing !== "string" && typeof additional !== "string") continue;
+			const key = e.instancePath != null ? e.instancePath : e.path || "";
+			let bucket = byContainer.get(key);
+			if (!bucket) {
+				bucket = {
+					missing: [],
+					extra: []
+				};
+				byContainer.set(key, bucket);
+			}
+			if (typeof missing === "string") bucket.missing.push({
+				index: i,
+				name: missing
+			});
+			else bucket.extra.push({
+				index: i,
+				name: additional
+			});
+		}
+		for (const bucket of byContainer.values()) {
+			if (bucket.missing.length === 0 || bucket.extra.length === 0) continue;
+			const dist = [];
+			for (let m = 0; m < bucket.missing.length; m++) {
+				dist.push([]);
+				for (let x = 0; x < bucket.extra.length; x++) {
+					const d = levenshtein(bucket.missing[m].name, bucket.extra[x].name, MAX_DISTANCE);
+					dist[m].push(d);
+				}
+			}
+			for (let m = 0; m < bucket.missing.length; m++) {
+				let bestX = -1;
+				let bestD = Infinity;
+				let tied = false;
+				for (let x = 0; x < bucket.extra.length; x++) {
+					const d = dist[m][x];
+					if (d < bestD) {
+						bestD = d;
+						bestX = x;
+						tied = false;
+					} else if (d === bestD && d !== Infinity) tied = true;
+				}
+				if (bestX === -1 || tied) continue;
+				if (!(bestD > 0 && bestD <= MAX_DISTANCE)) continue;
+				let backM = -1;
+				let backD = Infinity;
+				let backTied = false;
+				for (let m2 = 0; m2 < bucket.missing.length; m2++) {
+					const d = dist[m2][bestX];
+					if (d < backD) {
+						backD = d;
+						backM = m2;
+						backTied = false;
+					} else if (d === backD && d !== Infinity) backTied = true;
+				}
+				if (backTied || backM !== m) continue;
+				out.set(bucket.missing[m].index, bucket.extra[bestX].index);
+				out.set(bucket.extra[bestX].index, bucket.missing[m].index);
+			}
+		}
+		return out.size === 0 ? null : out;
+	}
+	module.exports = { correlateTypos };
+}));
+// ../node_modules/.pnpm/ata-validator@1.66.1_yaml@2.9.1/node_modules/ata-validator/lib/rejections.js
+var require_rejections = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+	const { ordinalFor: schemaOrdinal, rankFor: schemaRank } = require_schema_order();
+	var LazyRejection = class {
+		#build;
+		#data;
+		#errors = null;
+		#buildRaw;
+		constructor(build, data, buildRaw) {
+			this.valid = false;
+			this.#build = build;
+			this.#data = data;
+			this.#buildRaw = buildRaw;
+		}
+		get errors() {
+			if (this.#errors === null) this.#errors = this.#build(this.#data);
+			return this.#errors;
+		}
+		get _build() {
+			return this.#build;
+		}
+		toJSON() {
+			return {
+				valid: false,
+				errors: this.errors
+			};
+		}
+		_ataRaw() {
+			return this.#buildRaw ? this.#buildRaw(this.#data) : this.errors;
+		}
+	};
+	Object.defineProperty(LazyRejection.prototype, "errors", { enumerable: true });
+	let _enrichFn = null;
+	function _enrichLazy(e, opts) {
+		if (_enrichFn === null) _enrichFn = require_enrich_error().enrich;
+		return _enrichFn(e, opts);
+	}
+	var RichRejection = class {
+		#result;
+		#data;
+		#rawInput;
+		#self;
+		#root;
+		#enrich;
+		#cached = null;
+		constructor(result, data, rawInput, self, root, enrich) {
+			this.valid = false;
+			this.#result = result;
+			this.#data = data;
+			this.#rawInput = rawInput;
+			this.#self = self;
+			this.#root = root;
+			this.#enrich = enrich;
+		}
+		get errors() {
+			if (this.#cached === null) this.#cached = presentErrors(this.#result.errors || [], this.#data, this.#rawInput, this.#self, this.#root, this.#enrich);
+			return this.#cached;
+		}
+		toJSON() {
+			return {
+				valid: false,
+				errors: this.errors
+			};
+		}
+		_ataRaw() {
+			let raw = this.#result.errors || [];
+			if (needsOrdering(raw)) raw = sortErrorsBySchemaOrder(this.#root, raw);
+			return raw;
+		}
+	};
+	let _positionsFor = null;
+	function _setPositionsFor(fn) {
+		_positionsFor = fn;
+	}
+	function presentErrors(raw, data, rawInput, self, root, enrich) {
+		if (needsOrdering(raw)) raw = sortErrorsBySchemaOrder(root, raw);
+		const lazyPositions = enrich && raw.length && rawInput != null ? _positionsFor(self, rawInput, raw) : null;
+		const opts = enrich && raw.length ? {
+			data,
+			positions: null,
+			lazyPositions,
+			schemaPositions: self._schemaPositions,
+			schemaFile: self._source ? self._source.path : void 0
+		} : null;
+		const cached = opts ? raw.map((e) => enrich(e, opts)) : raw.map(stripOrdinal);
+		if (enrich && cached.length > 1) attachRelated(cached);
+		return cached;
+	}
+	Object.defineProperty(RichRejection.prototype, "errors", { enumerable: true });
+	const COLLAPSE_CODES = /* @__PURE__ */ new Set([
+		"ATA4001",
+		"ATA4002",
+		"ATA4003"
+	]);
+	function stripOrdinal(e) {
+		if (e === null || typeof e !== "object") return e;
+		if (e._s === true && e.code === void 0 && e.docUrl === void 0 && e.branchErrors === void 0) return {
+			keyword: e.keyword,
+			instancePath: e.instancePath,
+			schemaPath: e.schemaPath,
+			params: e.params,
+			message: e.message
+		};
+		if (e.path !== void 0 && e.docUrl === void 0 && COLLAPSE_CODES.has(e.code) && !("parentSchema" in e)) {
+			const out = {
+				code: e.code,
+				keyword: e.keyword,
+				instancePath: e.instancePath,
+				path: e.path,
+				schemaPath: e.schemaPath,
+				message: e.message,
+				params: e.params
+			};
+			if ("branchErrors" in e) out.branchErrors = Array.isArray(e.branchErrors) ? e.branchErrors.map(stripOrdinal) : e.branchErrors;
+			return out;
+		}
+		if (e._o === void 0 && e.docUrl === void 0 && (e.code === void 0 || COLLAPSE_CODES.has(e.code)) && !e.branchErrors) return e._s === true ? { ...e } : e;
+		const out = {};
+		for (const k in e) {
+			if (k === "_o" || k === "docUrl") continue;
+			if (k === "code" && !COLLAPSE_CODES.has(e.code)) continue;
+			out[k] = k === "branchErrors" && Array.isArray(e[k]) ? e[k].map(stripOrdinal) : e[k];
+		}
+		return out;
+	}
+	function needsOrdering(raw) {
+		if (raw.length > 1) return true;
+		const e = raw[0];
+		return raw.length === 1 && e !== null && typeof e === "object" && Array.isArray(e.branchErrors) && needsOrdering(e.branchErrors);
+	}
+	function sortBranchErrors(rootSchema, errors) {
+		let out = null;
+		for (let i = 0; i < errors.length; i++) {
+			const e = errors[i];
+			const b = e !== null && typeof e === "object" ? e.branchErrors : void 0;
+			if (!Array.isArray(b) || b.length === 0) continue;
+			const sb = sortErrorsBySchemaOrder(rootSchema, b);
+			if (sb === b) continue;
+			if (out === null) out = errors.slice();
+			out[i] = Object.assign({}, e, { branchErrors: sb });
+		}
+		return out === null ? errors : out;
+	}
+	function sortErrorsBySchemaOrder(rootSchema, errors) {
+		errors = sortBranchErrors(rootSchema, errors);
+		const n = errors.length;
+		const keys = new Array(n);
+		let sorted = true;
+		let prev = -1;
+		let prevPath = null;
+		for (let i = 0; i < n; i++) {
+			const e = errors[i];
+			let o = typeof e._o === "number" ? e._o : schemaOrdinal(rootSchema, e.schemaPath);
+			if (o === null) o = prev < 0 ? 0 : prev;
+			keys[i] = o;
+			if (o < prev || o === prev && sorted && e.schemaPath !== prevPath && tieOrder(rootSchema, prevPath, e.schemaPath) > 0) sorted = false;
+			prev = o;
+			prevPath = e.schemaPath;
+		}
+		if (sorted) return errors;
+		if (n > 32) {
+			const idx = new Array(n);
+			for (let i = 0; i < n; i++) idx[i] = i;
+			idx.sort((a, b) => keys[a] - keys[b] || (keys[a] === keys[b] && errors[a].schemaPath !== errors[b].schemaPath ? tieOrder(rootSchema, errors[a].schemaPath, errors[b].schemaPath) : 0) || a - b);
+			const res = new Array(n);
+			for (let i = 0; i < n; i++) res[i] = errors[idx[i]];
+			return res;
+		}
+		const out = errors.slice();
+		for (let i = 1; i < n; i++) {
+			const k = keys[i];
+			const e = out[i];
+			let j = i - 1;
+			while (j >= 0 && (keys[j] > k || keys[j] === k && tieOrder(rootSchema, out[j].schemaPath, e.schemaPath) > 0)) {
+				keys[j + 1] = keys[j];
+				out[j + 1] = out[j];
+				j--;
+			}
+			keys[j + 1] = k;
+			out[j + 1] = e;
+		}
+		return out;
+	}
+	function tieOrder(rootSchema, a, b) {
+		if (a === b) return 0;
+		const ra = schemaRank(rootSchema, a), rb = schemaRank(rootSchema, b);
+		if (ra === null || rb === null) return 0;
+		const m = Math.min(ra.length, rb.length);
+		for (let k = 0; k < m; k++) if (ra[k] !== rb[k]) return ra[k] - rb[k];
+		return ra.length - rb.length;
+	}
+	let _correlateTypos = null;
+	function attachRelated(errors) {
+		if (_correlateTypos === null) _correlateTypos = require_correlate().correlateTypos;
+		const pairs = _correlateTypos(errors);
+		if (pairs === null) return errors;
+		for (const [from, to] of pairs) {
+			const e = errors[from];
+			if (!e) continue;
+			if (e.related) {
+				if (!e.related.includes(to)) e.related.push(to);
+			} else e.related = [to];
+		}
+		return errors;
+	}
+	module.exports = {
+		LazyRejection,
+		RichRejection,
+		presentErrors,
+		needsOrdering,
+		_enrichLazy,
+		attachRelated,
+		sortErrorsBySchemaOrder,
+		stripOrdinal,
+		_setPositionsFor
+	};
+}));
+// ../node_modules/.pnpm/ata-validator@1.66.1_yaml@2.9.1/node_modules/ata-validator/lib/diagnostic-source.js
+var require_diagnostic_source = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+	const KEY = Symbol.for("ata.diagnosticSource");
+	const DESCRIPTOR = {
+		value: null,
+		enumerable: false,
+		configurable: true,
+		writable: true
+	};
+	function setDiagnosticSource(errors, payload) {
+		if (!Array.isArray(errors) || !payload || !Object.isExtensible(errors)) return errors;
+		const prev = errors[KEY];
+		let value = payload;
+		if (prev) {
+			value = Object.assign({}, prev);
+			for (const k of Object.keys(payload)) if (payload[k] !== void 0) value[k] = payload[k];
+		}
+		try {
+			DESCRIPTOR.value = value;
+			Object.defineProperty(errors, KEY, DESCRIPTOR);
+			DESCRIPTOR.value = null;
+		} catch {}
+		return errors;
+	}
+	function getDiagnosticSource(errors) {
+		return Array.isArray(errors) && errors[KEY] || null;
+	}
+	module.exports = {
+		setDiagnosticSource,
+		getDiagnosticSource
+	};
+}));
+// ../node_modules/.pnpm/ata-validator@1.66.1_yaml@2.9.1/node_modules/ata-validator/lib/json-rejections.js
+var require_json_rejections = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+	const { needsOrdering, sortErrorsBySchemaOrder, attachRelated, _setPositionsFor } = require_rejections();
+	const { setDiagnosticSource: attachDiagnosticSource } = require_diagnostic_source();
+	var LazyJsonRejection = class {
+		#result;
+		#jsonStr;
+		#self;
+		#enrich;
+		#cached = null;
+		#parsed;
+		constructor(result, jsonStr, self, enrich, parsed) {
+			this.valid = false;
+			this.#result = result;
+			this.#jsonStr = jsonStr;
+			this.#self = self;
+			this.#enrich = enrich;
+			this.#parsed = parsed;
+		}
+		get errors() {
+			if (this.#cached !== null) return this.#cached;
+			const self = this.#self;
+			const enrich = this.#enrich;
+			const jsonStr = this.#jsonStr;
+			const raw = this.#result.errors || [];
+			if (!raw.length) {
+				this.#cached = raw;
+				return raw;
+			}
+			let parsedData = this.#parsed;
+			if (parsedData === void 0) {
+				try {
+					parsedData = JSON.parse(jsonStr);
+				} catch {
+					parsedData = void 0;
+				}
+				if (parsedData !== void 0 && self._preprocess) self._preprocess(parsedData);
+			}
+			if (!raw[0] || !("received" in raw[0])) {
+				const ordered = needsOrdering(raw) ? sortErrorsBySchemaOrder(self._schemaObj, raw) : raw;
+				const lazyPositions = lazyPositionsFor(self, jsonStr, ordered);
+				const enrichOpts = {
+					data: parsedData,
+					positions: null,
+					lazyPositions,
+					schemaPositions: self._schemaPositions,
+					schemaFile: self._source ? self._source.path : void 0
+				};
+				const enriched = ordered.map((e) => enrich(e, enrichOpts));
+				if (enriched.length > 1) attachRelated(enriched);
+				attachDiagnosticSource(enriched, {
+					data: parsedData,
+					text: jsonStr,
+					get positions() {
+						return lazyPositions();
+					},
+					schema: self._schemaObj,
+					mutatesInput: self._mutatesInput === true
+				});
+				this.#cached = enriched;
+				return enriched;
+			}
+			if (raw.some((e) => e && !e.dataFrame)) {
+				const positions = self._pos().targeted(jsonStr, wantedPointersFor(raw.filter((e) => e && !e.dataFrame)));
+				if (positions) {
+					for (const e of raw) if (e && !e.dataFrame) {
+						const p = positions[e.path != null ? e.path : e.instancePath || ""];
+						if (p) {
+							e.dataFrame = {
+								byteOffset: p.byteOffset,
+								length: p.length,
+								line: p.line,
+								col: p.col,
+								text: p.text
+							};
+							if (p.textCol !== void 0) e.dataFrame.textCol = p.textCol;
+						}
+					}
+					self._posCache.reset();
+				}
+			}
+			if (raw.length > 1) attachRelated(raw);
+			attachDiagnosticSource(raw, {
+				data: parsedData,
+				text: jsonStr,
+				schema: self._schemaObj,
+				mutatesInput: self._mutatesInput === true
+			});
+			this.#cached = raw;
+			return raw;
+		}
+		toJSON() {
+			return {
+				valid: false,
+				errors: this.errors
+			};
+		}
+	};
+	Object.defineProperty(LazyJsonRejection.prototype, "errors", { enumerable: true });
+	function lazyPositionsFor(self, text, errors) {
+		let done = false;
+		let positions = null;
+		return () => {
+			if (done) return positions;
+			done = true;
+			positions = self._pos().targeted(text, wantedPointersFor(errors));
+			if (positions) self._posCache.reset();
+			return positions;
+		};
+	}
+	function wantedPointersFor(errors) {
+		const wanted = /* @__PURE__ */ new Set();
+		for (const e of errors) {
+			if (!e) continue;
+			const path = e.path != null ? e.path : e.instancePath || "";
+			wanted.add(path);
+			if (e.instancePath != null && e.instancePath !== path) wanted.add(e.instancePath);
+			const params = e.params;
+			const named = params && (params.additionalProperty || params.unevaluatedProperty);
+			if (typeof named === "string") {
+				wanted.add(path + "/" + named);
+				if (named.indexOf("~") !== -1 || named.indexOf("/") !== -1) wanted.add(path + "/" + named.replace(/~/g, "~0").replace(/\//g, "~1"));
+			}
+		}
+		return wanted;
+	}
+	_setPositionsFor(lazyPositionsFor);
+	module.exports = { LazyJsonRejection };
+}));
+// ../node_modules/.pnpm/ata-validator@1.66.1_yaml@2.9.1/node_modules/ata-validator/lib/strict-check.js
+var require_strict_check = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+	const { METASCHEMAS } = require_metaschemas();
+	const { levenshtein } = require_levenshtein();
+	const ATA_KEYWORDS = [
+		"nullable",
+		"errorMessage",
+		"propertyDependencies",
+		"discriminator"
+	];
+	let SPEC_KEYWORDS = null;
+	function specKeywords() {
+		if (SPEC_KEYWORDS === null) {
+			SPEC_KEYWORDS = new Set(ATA_KEYWORDS);
+			for (const doc of METASCHEMAS.values()) if (doc && doc.properties) for (const k of Object.keys(doc.properties)) SPEC_KEYWORDS.add(k);
+		}
+		return SPEC_KEYWORDS;
+	}
+	const KEYWORD_TYPES = new Map(Object.entries({
+		minLength: ["string"],
+		maxLength: ["string"],
+		pattern: ["string"],
+		minimum: ["number"],
+		maximum: ["number"],
+		exclusiveMinimum: ["number"],
+		exclusiveMaximum: ["number"],
+		multipleOf: ["number"],
+		items: ["array"],
+		prefixItems: ["array"],
+		additionalItems: ["array"],
+		minItems: ["array"],
+		maxItems: ["array"],
+		uniqueItems: ["array"],
+		contains: ["array"],
+		minContains: ["array"],
+		maxContains: ["array"],
+		unevaluatedItems: ["array"],
+		properties: ["object"],
+		patternProperties: ["object"],
+		additionalProperties: ["object"],
+		required: ["object"],
+		minProperties: ["object"],
+		maxProperties: ["object"],
+		propertyNames: ["object"],
+		dependentRequired: ["object"],
+		dependentSchemas: ["object"],
+		unevaluatedProperties: ["object"]
+	}));
+	function typeAllows(declared, wanted) {
+		const list = Array.isArray(declared) ? declared : [declared];
+		for (const t of list) {
+			if (t === wanted) return true;
+			if (wanted === "number" && t === "integer") return true;
+		}
+		return false;
+	}
+	const SCHEMA_MAPS = /* @__PURE__ */ new Set([
+		"properties",
+		"patternProperties",
+		"$defs",
+		"definitions",
+		"dependentSchemas"
+	]);
+	const SCHEMA_LISTS = /* @__PURE__ */ new Set([
+		"allOf",
+		"anyOf",
+		"oneOf",
+		"prefixItems"
+	]);
+	const SCHEMA_SINGLE = /* @__PURE__ */ new Set([
+		"items",
+		"additionalItems",
+		"additionalProperties",
+		"unevaluatedProperties",
+		"unevaluatedItems",
+		"contains",
+		"propertyNames",
+		"not",
+		"if",
+		"then",
+		"else",
+		"contentSchema"
+	]);
+	const DATA_VALUED = /* @__PURE__ */ new Set([
+		"enum",
+		"const",
+		"default",
+		"examples",
+		"required",
+		"type",
+		"$vocabulary"
+	]);
+	function nearest(word, known) {
+		let best = null;
+		let bestD = Infinity;
+		for (const k of known) {
+			const d = levenshtein(word, k);
+			if (d < bestD) {
+				bestD = d;
+				best = k;
+			}
+		}
+		return bestD > 0 && bestD <= 2 && best !== null ? best : null;
+	}
+	function resolveLocalPointer(root, ref) {
+		let node = root;
+		for (const raw of ref.slice(2).split("/")) {
+			const token = raw.replace(/~1/g, "/").replace(/~0/g, "~");
+			if (node === null || typeof node !== "object") return false;
+			if (Array.isArray(node)) {
+				if (!/^\d+$/.test(token) || Number(token) >= node.length) return false;
+				node = node[Number(token)];
+			} else {
+				if (!Object.prototype.hasOwnProperty.call(node, token)) return false;
+				node = node[token];
+			}
+		}
+		return node !== void 0;
+	}
+	/**
+	* Walks a schema and reports the authoring mistakes the validator would
+	* otherwise ignore. Returns an array of { path, message }, empty when clean.
+	*
+	* `userKeywords` are names registered through the `keywords` option, and
+	* `x-` prefixed names pass without comment: they are the conventional
+	* extension namespace and rejecting them would flag real documents.
+	*/
+	function checkSchemaStrict(root, options) {
+		const known = specKeywords();
+		const user = options && options.userKeywords ? options.userKeywords : null;
+		const problems = [];
+		const seen = /* @__PURE__ */ new Set();
+		function isKnown(key) {
+			if (known.has(key)) return true;
+			if (user && (Array.isArray(user) ? user.includes(key) : Object.prototype.hasOwnProperty.call(user, key))) return true;
+			if (key.startsWith("x-")) return true;
+			return false;
+		}
+		function walkSchema(node, path) {
+			if (node === null || typeof node !== "object" || Array.isArray(node)) return;
+			if (seen.has(node)) return;
+			seen.add(node);
+			for (const key of Object.keys(node)) {
+				const value = node[key];
+				const at = path + "/" + key;
+				if (!isKnown(key)) {
+					const hint = nearest(key, known);
+					problems.push({
+						path: at,
+						message: hint ? `unknown keyword "${key}" (did you mean "${hint}"?)` : `unknown keyword "${key}"`
+					});
+					continue;
+				}
+				if (key === "$ref" && typeof value === "string" && value.startsWith("#/") && !resolveLocalPointer(root, value)) {
+					problems.push({
+						path: at,
+						message: `$ref "${value}" does not resolve in this document`
+					});
+					continue;
+				}
+				if (typeof node.type === "string" || Array.isArray(node.type)) {
+					const acts = KEYWORD_TYPES.get(key);
+					if (acts && !acts.some((t) => typeAllows(node.type, t))) {
+						problems.push({
+							path: at,
+							message: `"${key}" has no effect here: it applies to ${acts.join("/")} and this node's type is ${JSON.stringify(node.type)}`
+						});
+						continue;
+					}
+				}
+				if (key === "required" && Array.isArray(value) && node.properties && typeof node.properties === "object" && node.additionalProperties === false && !node.patternProperties) {
+					for (const name of value) if (typeof name === "string" && !Object.prototype.hasOwnProperty.call(node.properties, name)) problems.push({
+						path: at,
+						message: `required property "${name}" is not defined in properties and additionalProperties is false, so nothing can satisfy this schema`
+					});
+				}
+				if (DATA_VALUED.has(key)) continue;
+				if (SCHEMA_MAPS.has(key)) {
+					if (value !== null && typeof value === "object" && !Array.isArray(value)) for (const name of Object.keys(value)) walkSchema(value[name], at + "/" + name.replace(/~/g, "~0").replace(/\//g, "~1"));
+				} else if (SCHEMA_LISTS.has(key)) {
+					if (Array.isArray(value)) for (let i = 0; i < value.length; i++) walkSchema(value[i], at + "/" + i);
+				} else if (SCHEMA_SINGLE.has(key)) {
+					if (Array.isArray(value)) for (let i = 0; i < value.length; i++) walkSchema(value[i], at + "/" + i);
+					else walkSchema(value, at);
+				} else if (key === "dependencies") {
+					if (value !== null && typeof value === "object" && !Array.isArray(value)) {
+						for (const name of Object.keys(value)) if (!Array.isArray(value[name])) walkSchema(value[name], at + "/" + name);
+					}
+				}
+			}
+		}
+		walkSchema(root, "#");
+		return problems;
+	}
+	module.exports = { checkSchemaStrict };
+}));
+// ../node_modules/.pnpm/ata-validator@1.66.1_yaml@2.9.1/node_modules/ata-validator/lib/source-positions.js
+var require_source_positions = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+	/**
+	* Build a map of JSON pointer → { line, col, text } by scanning JSON text.
+	*
+	* Approach: use JSON.parse for correctness, then do one structural scan
+	* tracking bracket depth and key positions. This avoids hand-rolling a
+	* full JSON parser while delivering keyword-level positions sufficient
+	* for source frames.
+	*
+	* Limitations (acceptable for source frames):
+	*  - Duplicate keys: last wins.
+	*  - Whitespace inside string values does not affect tracking (strings
+	*    are skipped over wholesale).
+	*  - Comments / trailing commas: JSON only, no JSON5.
+	*/
+	function escapePtr(s) {
+		return s.replace(/~/g, "~0").replace(/\//g, "~1");
+	}
+	function buildPositionMap(text) {
+		const map = Object.create(null);
+		const lines = text.split("\n");
+		const lineStart = new Array(lines.length + 1);
+		lineStart[0] = 0;
+		for (let i = 0; i < lines.length; i++) lineStart[i + 1] = lineStart[i] + lines[i].length + 1;
+		function offsetToLineCol(off) {
+			let lo = 0, hi = lineStart.length - 1;
+			while (lo < hi) {
+				const mid = lo + hi + 1 >> 1;
+				if (lineStart[mid] <= off) lo = mid;
+				else hi = mid - 1;
+			}
+			return {
+				line: lo + 1,
+				col: off - lineStart[lo] + 1,
+				text: lines[lo] || ""
+			};
+		}
+		let i = 0;
+		const n = text.length;
+		function skipWs() {
+			while (i < n) {
+				const ch = text.charCodeAt(i);
+				if (ch === 32 || ch === 9 || ch === 10 || ch === 13) i++;
+				else break;
+			}
+		}
+		function readString() {
+			const start = i;
+			i++;
+			while (i < n) {
+				const ch = text.charCodeAt(i);
+				if (ch === 92) {
+					i += 2;
+					continue;
+				}
+				if (ch === 34) {
+					i++;
+					return JSON.parse(text.slice(start, i));
+				}
+				i++;
+			}
+			throw new Error("unterminated string at offset " + start);
+		}
+		function skipValue() {
+			skipWs();
+			if (i >= n) return;
+			const ch = text.charCodeAt(i);
+			if (ch === 34) {
+				readString();
+				return;
+			}
+			if (ch === 123 || ch === 91) {
+				const open = ch;
+				const close = open === 123 ? 125 : 93;
+				let depth = 1;
+				i++;
+				while (i < n && depth > 0) {
+					const c = text.charCodeAt(i);
+					if (c === 34) {
+						readString();
+						continue;
+					}
+					if (c === open) depth++;
+					else if (c === close) depth--;
+					i++;
+				}
+				return;
+			}
+			while (i < n) {
+				const c = text.charCodeAt(i);
+				if (c === 44 || c === 125 || c === 93 || c === 32 || c === 9 || c === 10 || c === 13) return;
+				i++;
+			}
+		}
+		function pointerOf(path) {
+			if (path.length === 0) return "";
+			return "/" + path.map(escapePtr).join("/");
+		}
+		function walk(path) {
+			skipWs();
+			if (i >= n) return;
+			const pos = offsetToLineCol(i);
+			map[pointerOf(path)] = pos;
+			const ch = text.charCodeAt(i);
+			if (ch === 123) {
+				i++;
+				while (true) {
+					skipWs();
+					if (text.charCodeAt(i) === 125) {
+						i++;
+						return;
+					}
+					if (text.charCodeAt(i) === 44) {
+						i++;
+						continue;
+					}
+					skipWs();
+					const keyStart = i;
+					const key = readString();
+					const keyPos = offsetToLineCol(keyStart);
+					skipWs();
+					if (text.charCodeAt(i) !== 58) throw new Error("expected \":\" at offset " + i);
+					i++;
+					const childPath = path.concat([key]);
+					map[pointerOf(childPath) + "#key"] = keyPos;
+					walk(childPath);
+				}
+			} else if (ch === 91) {
+				i++;
+				let idx = 0;
+				while (true) {
+					skipWs();
+					if (text.charCodeAt(i) === 93) {
+						i++;
+						return;
+					}
+					if (text.charCodeAt(i) === 44) {
+						i++;
+						continue;
+					}
+					walk(path.concat([String(idx)]));
+					idx++;
+				}
+			} else skipValue();
+		}
+		if (text.charCodeAt(0) === 65279) i = 1;
+		walk([]);
+		return map;
+	}
+	module.exports = {
+		buildPositionMap,
+		escapePtr
+	};
+}));
+// ../node_modules/.pnpm/ata-validator@1.66.1_yaml@2.9.1/node_modules/ata-validator/lib/data-positions.js
+var require_data_positions = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+	/**
+	* Build pointer → { byteOffset, length, line, col, text } from a JSON
+	* input buffer. Called only when validation fails AND richErrors is on
+	* AND abortEarly is off. Zero cost on the valid path.
+	*/
+	function buildDataPositionMap(input) {
+		const text = typeof Buffer !== "undefined" && Buffer.isBuffer(input) ? input.toString("utf8") : String(input);
+		const map = Object.create(null);
+		const n = text.length;
+		const ptrs = [];
+		const starts = [];
+		const lens = [];
+		const keyStarts = [];
+		const keyLens = [];
+		let i = 0;
+		function skipWs() {
+			while (i < n) {
+				const ch = text.charCodeAt(i);
+				if (ch === 32 || ch === 9 || ch === 10 || ch === 13) i++;
+				else break;
+			}
+		}
+		function readString(decode) {
+			const start = i;
+			let simple = text.charCodeAt(i) === 34;
+			i++;
+			let closed = false;
+			while (i < n) {
+				const ch = text.charCodeAt(i);
+				if (ch === 92) {
+					simple = false;
+					i += 2;
+					continue;
+				}
+				if (ch === 34) {
+					i++;
+					closed = true;
+					break;
+				}
+				if (ch < 32) simple = false;
+				i++;
+			}
+			if (!closed) throw new Error("unterminated string at offset " + start);
+			if (simple) return decode ? text.slice(start + 1, i - 1) : null;
+			const decoded = JSON.parse(text.slice(start, i));
+			return decode ? decoded : null;
+		}
+		function walk(ptr, keyStart, keyLen) {
+			skipWs();
+			if (i >= n) return;
+			const start = i;
+			const ch = text.charCodeAt(i);
+			if (ch === 123) {
+				i++;
+				while (true) {
+					skipWs();
+					if (i >= n) break;
+					if (text.charCodeAt(i) === 125) {
+						i++;
+						break;
+					}
+					if (text.charCodeAt(i) === 44) {
+						i++;
+						continue;
+					}
+					skipWs();
+					const memberKeyStart = i;
+					const key = readString(true);
+					const memberKeyLen = i - memberKeyStart;
+					skipWs();
+					if (text.charCodeAt(i) !== 58) throw new Error("expected \":\" at offset " + i);
+					i++;
+					const seg = key.indexOf("~") === -1 && key.indexOf("/") === -1 ? key : key.replace(/~/g, "~0").replace(/\//g, "~1");
+					walk(ptr + "/" + seg, memberKeyStart, memberKeyLen);
+				}
+			} else if (ch === 91) {
+				i++;
+				let idx = 0;
+				while (true) {
+					skipWs();
+					if (i >= n) break;
+					if (text.charCodeAt(i) === 93) {
+						i++;
+						break;
+					}
+					if (text.charCodeAt(i) === 44) {
+						i++;
+						continue;
+					}
+					const before = i;
+					walk(ptr + "/" + idx, -1, 0);
+					if (i === before) break;
+					idx++;
+				}
+			} else if (ch === 34) readString(false);
+			else while (i < n) {
+				const c = text.charCodeAt(i);
+				if (c === 44 || c === 125 || c === 93 || c === 32 || c === 9 || c === 10 || c === 13) break;
+				i++;
+			}
+			ptrs.push(ptr);
+			starts.push(start);
+			lens.push(i - start);
+			keyStarts.push(keyStart);
+			keyLens.push(keyLen);
+		}
+		if (text.charCodeAt(0) === 65279) i = 1;
+		walk("", -1, 0);
+		if (ptrs.length === 0) return map;
+		const lines = text.split("\n");
+		const lineStart = new Array(lines.length + 1);
+		lineStart[0] = 0;
+		for (let k = 0; k < lines.length; k++) lineStart[k + 1] = lineStart[k] + lines[k].length + 1;
+		function lineOf(off) {
+			let lo = 0, hi = lineStart.length - 1;
+			while (lo < hi) {
+				const mid = lo + hi + 1 >> 1;
+				if (lineStart[mid] <= off) lo = mid;
+				else hi = mid - 1;
+			}
+			return lo;
+		}
+		for (let k = 0; k < ptrs.length; k++) {
+			const off = starts[k];
+			const line = lineOf(off);
+			const entry = {
+				byteOffset: off,
+				length: lens[k],
+				line: line + 1,
+				col: off - lineStart[line] + 1,
+				text: lines[line] || ""
+			};
+			if (entry.text.length > 200) {
+				let s = entry.col > 61 ? entry.col - 61 : 0;
+				if (s + 200 > entry.text.length) s = entry.text.length - 200;
+				entry.text = entry.text.slice(s, s + 200);
+				entry.textCol = entry.col - s;
+			}
+			if (keyStarts[k] >= 0) {
+				const keyLine = lineOf(keyStarts[k]);
+				entry.keyOffset = keyStarts[k];
+				entry.keyLength = keyLens[k];
+				entry.keyLine = keyLine + 1;
+				entry.keyCol = keyStarts[k] - lineStart[keyLine] + 1;
+			}
+			map[ptrs[k]] = entry;
+		}
+		return map;
+	}
+	/**
+	* The same map, for a known set of pointers.
+	*
+	* A rejection names two or three pointers and nothing reads any other entry, so
+	* recording one per node in the document is nearly all waste: on a 149 KB config
+	* the full map was 1330 microseconds of a 2457 microsecond error read. Here a
+	* subtree that cannot contain a wanted pointer is scanned to its end and never
+	* walked, and the walk stops once every wanted pointer has been recorded.
+	* Measured against the full map: 11.5x on pointers near the start of the
+	* document, and 3.7x in the worst case for the technique, a single pointer at
+	* the very end.
+	*
+	* Deliberately a second function rather than an option on the first. That one is
+	* embedded verbatim into standalone modules via Function.prototype.toString, and
+	* adding per-node checks to it cost 8% on the full-map path for callers that want
+	* every entry. The price is two walks of the same grammar, which
+	* `tests/test_targeted_positions.js` holds to identical output.
+	*
+	* Entries are identical to the full map's for every pointer in `wanted`. A
+	* pointer absent from the document is absent here too, exactly as it would be.
+	*/
+	function buildTargetedPositionMap(input, wanted) {
+		const text = typeof Buffer !== "undefined" && Buffer.isBuffer(input) ? input.toString("utf8") : String(input);
+		const map = Object.create(null);
+		const n = text.length;
+		const interest = /* @__PURE__ */ new Set([""]);
+		for (const w of wanted) {
+			let at = 0;
+			for (;;) {
+				const next = w.indexOf("/", at + 1);
+				if (next === -1) break;
+				interest.add(w.slice(0, next));
+				at = next;
+			}
+			interest.add(w);
+		}
+		let remaining = wanted.size;
+		const ptrs = [];
+		const starts = [];
+		const lens = [];
+		const keyStarts = [];
+		const keyLens = [];
+		let i = 0;
+		function skipWs() {
+			while (i < n) {
+				const ch = text.charCodeAt(i);
+				if (ch === 32 || ch === 9 || ch === 10 || ch === 13) i++;
+				else break;
+			}
+		}
+		function readString(decode) {
+			const start = i;
+			let simple = text.charCodeAt(i) === 34;
+			i++;
+			let closed = false;
+			while (i < n) {
+				const ch = text.charCodeAt(i);
+				if (ch === 92) {
+					simple = false;
+					i += 2;
+					continue;
+				}
+				if (ch === 34) {
+					i++;
+					closed = true;
+					break;
+				}
+				if (ch < 32) simple = false;
+				i++;
+			}
+			if (!closed) throw new Error("unterminated string at offset " + start);
+			if (simple) return decode ? text.slice(start + 1, i - 1) : null;
+			const decoded = JSON.parse(text.slice(start, i));
+			return decode ? decoded : null;
+		}
+		function skipValue() {
+			skipWs();
+			if (i >= n) return;
+			const ch = text.charCodeAt(i);
+			if (ch === 34) {
+				readString(false);
+				return;
+			}
+			if (ch === 123 || ch === 91) {
+				let depth = 0;
+				while (i < n) {
+					const c = text.charCodeAt(i);
+					if (c === 34) {
+						readString(false);
+						continue;
+					}
+					if (c === 123 || c === 91) {
+						depth++;
+						i++;
+						continue;
+					}
+					if (c === 125 || c === 93) {
+						depth--;
+						i++;
+						if (depth <= 0) return;
+						continue;
+					}
+					i++;
+				}
+				return;
+			}
+			while (i < n) {
+				const c = text.charCodeAt(i);
+				if (c === 44 || c === 125 || c === 93 || c === 32 || c === 9 || c === 10 || c === 13) break;
+				i++;
+			}
+		}
+		function walk(ptr, keyStart, keyLen) {
+			skipWs();
+			if (i >= n) return;
+			const start = i;
+			const isWanted = wanted.has(ptr);
+			if (!interest.has(ptr)) {
+				skipValue();
+				if (isWanted) {
+					ptrs.push(ptr);
+					starts.push(start);
+					lens.push(i - start);
+					keyStarts.push(keyStart);
+					keyLens.push(keyLen);
+					remaining--;
+				}
+				return;
+			}
+			const ch = text.charCodeAt(i);
+			if (ch === 123) {
+				i++;
+				for (;;) {
+					skipWs();
+					if (i >= n) break;
+					if (text.charCodeAt(i) === 125) {
+						i++;
+						break;
+					}
+					if (text.charCodeAt(i) === 44) {
+						i++;
+						continue;
+					}
+					skipWs();
+					const memberKeyStart = i;
+					const key = readString(true);
+					const memberKeyLen = i - memberKeyStart;
+					skipWs();
+					if (text.charCodeAt(i) !== 58) throw new Error("expected \":\" at offset " + i);
+					i++;
+					const seg = key.indexOf("~") === -1 && key.indexOf("/") === -1 ? key : key.replace(/~/g, "~0").replace(/\//g, "~1");
+					walk(ptr + "/" + seg, memberKeyStart, memberKeyLen);
+					if (remaining === 0) return;
+				}
+			} else if (ch === 91) {
+				i++;
+				let idx = 0;
+				for (;;) {
+					skipWs();
+					if (i >= n) break;
+					if (text.charCodeAt(i) === 93) {
+						i++;
+						break;
+					}
+					if (text.charCodeAt(i) === 44) {
+						i++;
+						continue;
+					}
+					const before = i;
+					walk(ptr + "/" + idx, -1, 0);
+					if (remaining === 0) return;
+					if (i === before) break;
+					idx++;
+				}
+			} else if (ch === 34) readString(false);
+			else while (i < n) {
+				const c = text.charCodeAt(i);
+				if (c === 44 || c === 125 || c === 93 || c === 32 || c === 9 || c === 10 || c === 13) break;
+				i++;
+			}
+			if (isWanted) {
+				ptrs.push(ptr);
+				starts.push(start);
+				lens.push(i - start);
+				keyStarts.push(keyStart);
+				keyLens.push(keyLen);
+				remaining--;
+			}
+		}
+		if (text.charCodeAt(0) === 65279) i = 1;
+		walk("", -1, 0);
+		if (ptrs.length === 0) return map;
+		const lines = text.split("\n");
+		const lineStart = new Array(lines.length + 1);
+		lineStart[0] = 0;
+		for (let k = 0; k < lines.length; k++) lineStart[k + 1] = lineStart[k] + lines[k].length + 1;
+		function lineOf(off) {
+			let lo = 0, hi = lineStart.length - 1;
+			while (lo < hi) {
+				const mid = lo + hi + 1 >> 1;
+				if (lineStart[mid] <= off) lo = mid;
+				else hi = mid - 1;
+			}
+			return lo;
+		}
+		for (let k = 0; k < ptrs.length; k++) {
+			const off = starts[k];
+			const line = lineOf(off);
+			const entry = {
+				byteOffset: off,
+				length: lens[k],
+				line: line + 1,
+				col: off - lineStart[line] + 1,
+				text: lines[line] || ""
+			};
+			if (entry.text.length > 200) {
+				let s = entry.col > 61 ? entry.col - 61 : 0;
+				if (s + 200 > entry.text.length) s = entry.text.length - 200;
+				entry.text = entry.text.slice(s, s + 200);
+				entry.textCol = entry.col - s;
+			}
+			if (keyStarts[k] >= 0) {
+				const keyLine = lineOf(keyStarts[k]);
+				entry.keyOffset = keyStarts[k];
+				entry.keyLength = keyLens[k];
+				entry.keyLine = keyLine + 1;
+				entry.keyCol = keyStarts[k] - lineStart[keyLine] + 1;
+			}
+			map[ptrs[k]] = entry;
+		}
+		return map;
+	}
+	module.exports = {
+		buildDataPositionMap,
+		buildTargetedPositionMap
+	};
+}));
+// ../node_modules/.pnpm/ata-validator@1.66.1_yaml@2.9.1/node_modules/ata-validator/lib/data-position-cache.js
+var require_data_position_cache = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+	const { buildDataPositionMap, buildTargetedPositionMap } = require_data_positions();
+	/**
+	* Memoize the position map for the duration of a single validate() call.
+	* Caller passes the original buffer/string. Identity-keyed: same reference
+	* == same map. No global state, caller holds the cache instance.
+	*/
+	function createCache(nativeTargeted) {
+		const _nativeTargeted = typeof nativeTargeted === "function" ? nativeTargeted : null;
+		const wm = /* @__PURE__ */ new WeakMap();
+		const sm = /* @__PURE__ */ new Map();
+		const cache = {
+			/**
+			* The entries for a known set of pointers, which is what a rejection needs:
+			* recording one per node in the document was the dominant cost of reading an
+			* error's frame.
+			*
+			* The caller derives `wanted` from the errors, and a derivation that misses a
+			* pointer must not cost a frame, so the result answers any pointer outside
+			* the set by building the full map once and reading from that. A wrong
+			* derivation is then slow rather than silently short of frames, which is the
+			* only acceptable direction for this trade: a missing caret is the failure
+			* nobody reports.
+			*/
+			targeted(input, wanted) {
+				if (input == null) return null;
+				if (!wanted || wanted.size === 0) return null;
+				const already = typeof input === "string" ? sm.get(input) : Buffer.isBuffer(input) ? wm.get(input) : void 0;
+				if (already) return already;
+				let filtered = _nativeTargeted === null ? null : _nativeTargeted(input, wanted);
+				if (filtered === null) try {
+					filtered = buildTargetedPositionMap(input, wanted);
+				} catch {
+					return null;
+				}
+				let full;
+				const fallback = (key) => {
+					if (wanted.has(key)) return void 0;
+					if (full === void 0) full = cache.get(input) || null;
+					return full ? full[key] : void 0;
+				};
+				return new Proxy(filtered, {
+					get(target, key) {
+						if (typeof key !== "string") return target[key];
+						if (key in target) return target[key];
+						return fallback(key);
+					},
+					has(target, key) {
+						if (typeof key !== "string") return key in target;
+						return key in target || fallback(key) !== void 0;
+					}
+				});
+			},
+			get(input) {
+				if (input == null) return null;
+				if (typeof input === "string") {
+					if (sm.has(input)) return sm.get(input);
+					try {
+						const m = buildDataPositionMap(input);
+						sm.set(input, m);
+						return m;
+					} catch {
+						return null;
+					}
+				}
+				if (Buffer.isBuffer(input)) {
+					if (wm.has(input)) return wm.get(input);
+					try {
+						const m = buildDataPositionMap(input);
+						wm.set(input, m);
+						return m;
+					} catch {
+						return null;
+					}
+				}
+				return null;
+			},
+			reset() {
+				sm.clear();
+			}
+		};
+		return cache;
+	}
+	module.exports = { createCache };
+}));
+// ../node_modules/.pnpm/ata-validator@1.66.1_yaml@2.9.1/node_modules/ata-validator/lib/error-messages.js
+var require_error_messages = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+	function resolveOwner(rootSchema, schemaPath) {
+		if (!schemaPath || typeof schemaPath !== "string" || schemaPath[0] !== "#") return void 0;
+		const stripped = schemaPath.slice(1);
+		if (!stripped || stripped === "/") return rootSchema;
+		const parts = stripped.split("/").filter(Boolean).map((s) => s.replace(/~1/g, "/").replace(/~0/g, "~"));
+		let target = rootSchema;
+		for (let i = 0; i < parts.length - 1; i++) {
+			if (target == null || typeof target !== "object") return void 0;
+			target = target[parts[i]];
+		}
+		return target;
+	}
+	function pickMessage(em, err) {
+		if (em == null) return void 0;
+		if (typeof em === "string") return em;
+		if (typeof em !== "object") return void 0;
+		const kw = err.keyword;
+		if (kw === "required") {
+			const r = em.required;
+			if (typeof r === "string") return r;
+			if (r && typeof r === "object") {
+				const prop = err.params && err.params.missingProperty;
+				if (prop != null && typeof r[prop] === "string") return r[prop];
+			}
+		}
+		if (kw != null && typeof em[kw] === "string") return em[kw];
+		if (typeof em._ === "string") return em._;
+	}
+	function schemaHasErrorMessages(schemaStr) {
+		return typeof schemaStr === "string" && schemaStr.indexOf("\"errorMessage\"") !== -1;
+	}
+	function applyErrorMessages(errors, rootSchema) {
+		if (!errors || !errors.length) return errors;
+		let changed = false;
+		const out = new Array(errors.length);
+		for (let i = 0; i < errors.length; i++) {
+			const err = errors[i];
+			out[i] = err;
+			if (!err || typeof err.schemaPath !== "string") continue;
+			const owner = resolveOwner(rootSchema, err.schemaPath);
+			if (!owner || typeof owner !== "object") continue;
+			const msg = pickMessage(owner.errorMessage, err);
+			if (msg == null) continue;
+			out[i] = Object.assign({}, err, { message: msg });
+			changed = true;
+		}
+		return changed ? out : errors;
+	}
+	module.exports = {
+		schemaHasErrorMessages,
+		applyErrorMessages,
+		resolveOwner,
+		pickMessage
+	};
+}));
+// ../node_modules/.pnpm/ata-validator@1.66.1_yaml@2.9.1/node_modules/ata-validator/lib/refine.js
+var require_refine = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+	const REFINE = Symbol.for("ata.t.refine");
+	function getRefinements(schema) {
+		if (!schema || typeof schema !== "object") return null;
+		const r = schema[REFINE];
+		return Array.isArray(r) && r.length ? r : null;
+	}
+	function attach(schema, check, opts) {
+		if (typeof check !== "function") throw new TypeError("t.refine(schema, check, opts?) — check must be a function");
+		const prev = schema && Array.isArray(schema[REFINE]) ? schema[REFINE] : [];
+		const o = opts || {};
+		const entry = {
+			check,
+			message: o.message,
+			path: o.path || ""
+		};
+		return Object.assign({}, schema, { [REFINE]: prev.concat(entry) });
+	}
+	function issue(entry, message) {
+		return {
+			keyword: "refine",
+			instancePath: entry.path || "",
+			path: entry.path || "",
+			schemaPath: "",
+			params: {},
+			message: message != null ? message : entry.message || "value failed refinement"
+		};
+	}
+	async function runRefinements(refinements, data) {
+		const issues = [];
+		await Promise.all(refinements.map(async (entry) => {
+			let passed;
+			try {
+				passed = await entry.check(data);
+			} catch (e) {
+				issues.push(issue(entry, entry.message || e && e.message || "refinement threw"));
+				return;
+			}
+			if (!passed) issues.push(issue(entry));
+		}));
+		return issues;
+	}
+	module.exports = {
+		REFINE,
+		getRefinements,
+		attach,
+		runRefinements
+	};
+}));
+// ../node_modules/.pnpm/ata-validator@1.66.1_yaml@2.9.1/node_modules/ata-validator/lib/version.js
+var require_version = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+	module.exports = "1.66.1";
+}));
+// ../node_modules/.pnpm/ata-validator@1.66.1_yaml@2.9.1/node_modules/ata-validator/lib/standard-schema.js
+var require_standard_schema = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+	const _pathBuckets = /* @__PURE__ */ new Map();
+	const PATH_LENGTHS_MAX = 256;
+	const EMPTY_PATH = Object.freeze([]);
+	function parsePointerPath(path) {
+		if (!path) return EMPTY_PATH;
+		const n = path.length;
+		let bucket = _pathBuckets.get(n);
+		if (bucket !== void 0) {
+			for (let i = 0; i < bucket.length; i += 2) if (bucket[i] === path) return bucket[i + 1];
+		} else {
+			if (_pathBuckets.size >= PATH_LENGTHS_MAX) _pathBuckets.clear();
+			bucket = [];
+			_pathBuckets.set(n, bucket);
+		}
+		const segs = Object.freeze(parsePointerPathUncached(path));
+		if (bucket.length < 64) bucket.push(path, segs);
+		return segs;
+	}
+	function parsePointerPathUncached(path) {
+		const out = [];
+		const n = path.length;
+		let start = 1;
+		for (let i = 1; i <= n; i++) {
+			if (i !== n && path.charCodeAt(i) !== 47) continue;
+			if (i > start) {
+				let seg = path.slice(start, i);
+				if (seg.indexOf("~") >= 0) seg = seg.replace(/~1/g, "/").replace(/~0/g, "~");
+				const c0 = seg.charCodeAt(0);
+				let numeric = c0 >= 48 && c0 <= 57 && (seg.length === 1 || c0 !== 48);
+				if (numeric) for (let k = 1; k < seg.length; k++) {
+					const c = seg.charCodeAt(k);
+					if (c < 48 || c > 57) {
+						numeric = false;
+						break;
+					}
+				}
+				out.push({ key: numeric ? Number(seg) : seg });
+			}
+			start = i + 1;
+		}
+		return out;
+	}
+	function standardJsonSchema(getSchema) {
+		const convert = (options) => {
+			const target = options && options.target;
+			const schema = getSchema();
+			if (schema === true) return {};
+			if (schema === false) return { not: {} };
+			const declared = typeof schema.$schema === "string" ? schema.$schema : "";
+			const dialect = declared === "" || declared.includes("draft/2020-12/schema") ? "draft-2020-12" : declared.includes("draft-07/schema") ? "draft-07" : declared;
+			if (target !== dialect) throw new TypeError(`ata-validator cannot provide a ${dialect} schema as ${String(target)}; it does not convert between dialects`);
+			return JSON.parse(JSON.stringify(schema));
+		};
+		return Object.freeze({
+			input: convert,
+			output: convert
+		});
+	}
+	function standardSchemaFor(self, getSchema, validate) {
+		return Object.freeze({
+			version: 1,
+			vendor: "ata-validator",
+			jsonSchema: standardJsonSchema(() => getSchema(self)),
+			validate(value) {
+				const result = validate(self, value);
+				if (result.valid) return { value };
+				const raw = typeof result._ataRaw === "function" ? result._ataRaw() : result.errors;
+				const issues = new Array(raw.length);
+				for (let i = 0; i < raw.length; i++) {
+					const err = raw[i];
+					const path = err.instancePath != null ? err.instancePath : err.path || "";
+					let message = err.message;
+					if (!message) {
+						const word = require_native_slot().word;
+						message = word === null ? "validation failed" : word(err);
+					}
+					issues[i] = {
+						message,
+						path: parsePointerPath(path)
+					};
+				}
+				return { issues };
+			}
+		});
+	}
+	function installStandard(target, getSchema, validate) {
+		Object.defineProperty(target, "~standard", {
+			configurable: true,
+			enumerable: false,
+			get() {
+				const std = standardSchemaFor(this, getSchema, validate);
+				Object.defineProperty(this, "~standard", {
+					value: std,
+					writable: false,
+					enumerable: false,
+					configurable: false
+				});
+				return std;
+			}
+		});
+	}
+	module.exports = {
+		parsePointerPath,
+		standardJsonSchema,
+		standardSchemaFor,
+		installStandard
+	};
+}));
+// ../node_modules/.pnpm/ata-validator@1.66.1_yaml@2.9.1/node_modules/ata-validator/lib/shape-classifier.js
+var require_shape_classifier = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+	const PRIMITIVE_TYPES = /* @__PURE__ */ new Set([
+		"string",
+		"number",
+		"integer",
+		"boolean"
+	]);
+	const META_KEYS = /* @__PURE__ */ new Set([
+		"$schema",
+		"$id",
+		"$comment",
+		"title",
+		"description",
+		"default",
+		"examples",
+		"deprecated",
+		"readOnly",
+		"writeOnly"
+	]);
+	const TIER0_OBJECT_ALLOWED = /* @__PURE__ */ new Set([
+		"type",
+		"properties",
+		"required",
+		"additionalProperties",
+		...META_KEYS
+	]);
+	const TIER0_PRIMITIVE_ALLOWED = /* @__PURE__ */ new Set([
+		"type",
+		"enum",
+		"const",
+		"minLength",
+		"maxLength",
+		"minimum",
+		"maximum",
+		"exclusiveMinimum",
+		"exclusiveMaximum",
+		"multipleOf",
+		"format",
+		...META_KEYS
+	]);
+	const MAX_TIER0_PROPS = 10;
+	const MAX_TIER0_ENUM = 256;
+	function isPrimitiveType(t) {
+		return typeof t === "string" && PRIMITIVE_TYPES.has(t);
+	}
+	function isPrimitiveEnumValue(v) {
+		const t = typeof v;
+		return v === null || t === "string" || t === "number" || t === "boolean";
+	}
+	const TIER0_UNTYPED_ALLOWED = /* @__PURE__ */ new Set([
+		"enum",
+		"const",
+		...META_KEYS
+	]);
+	function isTier0Primitive(schema) {
+		if (typeof schema !== "object" || schema === null || Array.isArray(schema)) return false;
+		if (!isPrimitiveType(schema.type)) {
+			if (schema.type !== void 0 || schema.enum === void 0 && schema.const === void 0) return false;
+			for (const k of Object.keys(schema)) if (!TIER0_UNTYPED_ALLOWED.has(k)) return false;
+		}
+		for (const k of Object.keys(schema)) if (!TIER0_PRIMITIVE_ALLOWED.has(k)) return false;
+		if (schema.enum !== void 0) {
+			if (!Array.isArray(schema.enum)) return false;
+			if (schema.enum.length === 0 || schema.enum.length > MAX_TIER0_ENUM) return false;
+			for (const v of schema.enum) if (!isPrimitiveEnumValue(v)) return false;
+		}
+		if (schema.const !== void 0 && !isPrimitiveEnumValue(schema.const)) return false;
+		if (schema.format !== void 0 && (schema.type !== "string" || typeof schema.format !== "string")) return false;
+		return true;
+	}
+	function isTier0Object(schema) {
+		if (schema.type !== "object") return false;
+		for (const k of Object.keys(schema)) if (!TIER0_OBJECT_ALLOWED.has(k)) return false;
+		const ap = schema.additionalProperties;
+		if (ap !== void 0 && ap !== true && ap !== false) return false;
+		if (schema.required !== void 0) {
+			if (!Array.isArray(schema.required)) return false;
+			for (const r of schema.required) if (typeof r !== "string") return false;
+		}
+		const props = schema.properties;
+		if (schema.required !== void 0) {
+			for (const r of schema.required) if (props === void 0 || props === null || typeof props !== "object" || !Object.prototype.hasOwnProperty.call(props, r)) return false;
+		}
+		if (props === void 0) return true;
+		if (typeof props !== "object" || props === null || Array.isArray(props)) return false;
+		const keys = Object.keys(props);
+		if (keys.length > MAX_TIER0_PROPS) return false;
+		for (const k of keys) if (!isTier0Primitive(props[k])) return false;
+		return true;
+	}
+	function classify(schema) {
+		if (typeof schema !== "object" || schema === null || Array.isArray(schema)) return {
+			tier: 2,
+			plan: null
+		};
+		if (isTier0Primitive(schema)) return {
+			tier: 0,
+			plan: null
+		};
+		if (isTier0Object(schema)) return {
+			tier: 0,
+			plan: null
+		};
+		return {
+			tier: 2,
+			plan: null
+		};
+	}
+	module.exports = {
+		classify,
+		MAX_TIER0_PROPS,
+		MAX_TIER0_ENUM,
+		PRIMITIVE_TYPES
+	};
+}));
+// ../node_modules/.pnpm/ata-validator@1.66.1_yaml@2.9.1/node_modules/ata-validator/lib/idna.browser.js
 var require_idna_browser = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	function __ataIdna() {
 		const real = globalThis[Symbol.for("ata-validator.idna")];
@@ -3529,7 +6081,7 @@ var require_idna_browser = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	}
 	module.exports = { __ataIdna };
 }));
-// ../node_modules/.pnpm/ata-validator@1.66.0_yaml@2.9.1/node_modules/ata-validator/lib/uri-core.js
+// ../node_modules/.pnpm/ata-validator@1.66.1_yaml@2.9.1/node_modules/ata-validator/lib/uri-core.js
 var require_uri_core = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	function __ataUri(ip6) {
 		const C = /* @__PURE__ */ new Uint8Array(128);
@@ -3746,7 +6298,7 @@ var require_uri_core = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	}
 	module.exports = { __ataUri };
 }));
-// ../node_modules/.pnpm/ata-validator@1.66.0_yaml@2.9.1/node_modules/ata-validator/lib/formats.js
+// ../node_modules/.pnpm/ata-validator@1.66.1_yaml@2.9.1/node_modules/ata-validator/lib/formats.js
 var require_formats = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	function isDigit(c) {
 		return c >= 48 && c <= 57;
@@ -4163,8 +6715,14 @@ var require_formats = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 			"idn-hostname": idnHostname
 		});
 	}
+	function formatFor(f, userFormats, v1) {
+		const own = Object.prototype.hasOwnProperty;
+		const table = formatChecks();
+		return typeof f !== "string" ? null : userFormats && own.call(userFormats, f) && typeof userFormats[f] === "function" ? userFormats[f] : v1 && f === "time" ? (s) => time(s) && s[6] !== "6" : own.call(table, f) && typeof table[f] === "function" ? table[f] : null;
+	}
 	module.exports = {
 		formatChecks,
+		formatFor,
 		IPV4,
 		DURATION_RE,
 		IPV6_FULL,
@@ -4194,7 +6752,2204 @@ var require_formats = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		URI_TEMPLATE_EXPR
 	};
 }));
-// ../node_modules/.pnpm/ata-validator@1.66.0_yaml@2.9.1/node_modules/ata-validator/lib/interpreter-core.js
+// ../node_modules/.pnpm/ata-validator@1.66.1_yaml@2.9.1/node_modules/ata-validator/lib/tier0.js
+var require_tier0 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+	const TYPE_MASK = {
+		string: 1,
+		number: 2,
+		integer: 4,
+		boolean: 8
+	};
+	const T_STRING = TYPE_MASK.string;
+	const T_NUMBER = TYPE_MASK.number;
+	const T_INTEGER = TYPE_MASK.integer;
+	const T_BOOLEAN = TYPE_MASK.boolean;
+	function codePointLength(s) {
+		const len = s.length;
+		for (let i = 0; i < len; i++) if (s.charCodeAt(i) >= 55296 && s.charCodeAt(i) <= 56319) {
+			let n = 0;
+			for (const _ of s) n++;
+			return n;
+		}
+		return len;
+	}
+	const F_MIN = 1;
+	const F_MAX = 2;
+	const F_EXCL_MIN = 4;
+	const F_EXCL_MAX = 8;
+	const F_MULT = 16;
+	const PROTO_NAMES = /* @__PURE__ */ new Set([...Object.getOwnPropertyNames(Object.prototype), "__proto__"]);
+	const _hop = Object.prototype.hasOwnProperty;
+	const _PN = typeof Bun === "undefined" && {}.__proto__ === Object.prototype;
+	let formatFor = null;
+	function primConstraint(key, propSchema, userFormats, v1) {
+		const t = propSchema.type;
+		const hasEnum = Array.isArray(propSchema.enum);
+		const hasConst = propSchema.const !== void 0;
+		let numFlags = 0;
+		if (typeof propSchema.minimum === "number") numFlags |= F_MIN;
+		if (typeof propSchema.maximum === "number") numFlags |= F_MAX;
+		if (typeof propSchema.exclusiveMinimum === "number") numFlags |= F_EXCL_MIN;
+		if (typeof propSchema.exclusiveMaximum === "number") numFlags |= F_EXCL_MAX;
+		if (typeof propSchema.multipleOf === "number") numFlags |= F_MULT;
+		return {
+			key,
+			protoName: PROTO_NAMES.has(key),
+			typeMask: TYPE_MASK[t] | 0,
+			numFlags,
+			hasEnum,
+			hasConst,
+			enumSet: hasEnum ? new Set(propSchema.enum) : null,
+			constVal: hasConst ? propSchema.const : void 0,
+			minLen: typeof propSchema.minLength === "number" ? propSchema.minLength : null,
+			maxLen: typeof propSchema.maxLength === "number" ? propSchema.maxLength : null,
+			min: typeof propSchema.minimum === "number" ? propSchema.minimum : 0,
+			max: typeof propSchema.maximum === "number" ? propSchema.maximum : 0,
+			exclMin: typeof propSchema.exclusiveMinimum === "number" ? propSchema.exclusiveMinimum : 0,
+			exclMax: typeof propSchema.exclusiveMaximum === "number" ? propSchema.exclusiveMaximum : 0,
+			multipleOf: typeof propSchema.multipleOf === "number" ? propSchema.multipleOf : 0,
+			formatFn: propSchema.type === "string" && propSchema.format !== void 0 ? (formatFor || (formatFor = require_formats().formatFor))(propSchema.format, userFormats, v1) : null
+		};
+	}
+	function buildTier0Plan(schema, userFormats, v1) {
+		if (schema.type !== "object") return {
+			isPrimitive: true,
+			constraints: [primConstraint("__root__", schema, userFormats, v1)],
+			requiredMask: 0,
+			additionalAllowed: true,
+			knownKeys: null
+		};
+		const props = schema.properties || {};
+		const keys = Object.keys(props);
+		const required = schema.required ? new Set(schema.required) : null;
+		const constraints = new Array(keys.length);
+		const knownKeys = /* @__PURE__ */ new Set();
+		let requiredMask = 0;
+		for (let i = 0; i < keys.length; i++) {
+			const k = keys[i];
+			constraints[i] = primConstraint(k, props[k], userFormats, v1);
+			knownKeys.add(k);
+			if (required && required.has(k)) requiredMask |= 1 << i;
+		}
+		return {
+			isPrimitive: false,
+			constraints,
+			requiredMask,
+			additionalAllowed: schema.additionalProperties !== false,
+			knownKeys
+		};
+	}
+	function _multipleOk(v, m) {
+		if (m === 0) return false;
+		const q = v / m;
+		return Number.isInteger(q) || Math.abs(q - Math.round(q)) < 1e-9;
+	}
+	function checkPrimitive(c, v) {
+		const m = c.typeMask;
+		if (m === T_STRING) {
+			if (typeof v !== "string") return false;
+			const minLen = c.minLen;
+			const maxLen = c.maxLen;
+			if (minLen !== null) {
+				const l = v.length;
+				if (l < minLen) return false;
+				if (l < minLen * 2 && codePointLength(v) < minLen) return false;
+			}
+			if (maxLen !== null) {
+				if (v.length > maxLen && codePointLength(v) > maxLen) return false;
+			}
+			if (c.formatFn !== null && !c.formatFn(v)) return false;
+		} else if (m === T_INTEGER) {
+			if (typeof v !== "number" || !Number.isInteger(v)) return false;
+			const f = c.numFlags;
+			if (f !== 0) {
+				if (f & F_MIN && v < c.min) return false;
+				if (f & F_MAX && v > c.max) return false;
+				if (f & F_EXCL_MIN && v <= c.exclMin) return false;
+				if (f & F_EXCL_MAX && v >= c.exclMax) return false;
+				if (f & F_MULT && !_multipleOk(v, c.multipleOf)) return false;
+			}
+		} else if (m === T_NUMBER) {
+			if (!Number.isFinite(v)) return false;
+			const f = c.numFlags;
+			if (f !== 0) {
+				if (f & F_MIN && v < c.min) return false;
+				if (f & F_MAX && v > c.max) return false;
+				if (f & F_EXCL_MIN && v <= c.exclMin) return false;
+				if (f & F_EXCL_MAX && v >= c.exclMax) return false;
+				if (f & F_MULT && !_multipleOk(v, c.multipleOf)) return false;
+			}
+		} else if (m === T_BOOLEAN) {
+			if (typeof v !== "boolean") return false;
+		} else if (m !== 0) return false;
+		if (c.hasEnum && !c.enumSet.has(v)) return false;
+		if (c.hasConst && v !== c.constVal) return false;
+		return true;
+	}
+	function makeObjectVerdict(plan) {
+		const P_additionalAllowed = plan.additionalAllowed;
+		const P_constraints = plan.constraints;
+		const P_knownKeys = plan.knownKeys;
+		const P_requiredMask = plan.requiredMask;
+		return function tier0ObjectVerdict(data) {
+			if (typeof data !== "object" || data === null || Array.isArray(data)) return false;
+			const cs = P_constraints;
+			const n = cs.length;
+			const reqMask = P_requiredMask;
+			const plain = (_PN ? data.__proto__ : Object.getPrototypeOf(data)) === Object.prototype;
+			let seenMask = 0;
+			for (let i = 0; i < n; i++) {
+				const c = cs[i];
+				let v = data[c.key];
+				if (v !== void 0 && (c.protoName || !plain) && !_hop.call(data, c.key)) v = void 0;
+				if (v === void 0) {
+					if (reqMask & 1 << i) return false;
+					continue;
+				}
+				seenMask |= 1 << i;
+				const m = c.typeMask;
+				if (m === T_STRING) {
+					if (typeof v !== "string") return false;
+					const minLen = c.minLen;
+					const maxLen = c.maxLen;
+					if (minLen !== null) {
+						const l = v.length;
+						if (l < minLen) return false;
+						if (l < minLen * 2 && codePointLength(v) < minLen) return false;
+					}
+					if (maxLen !== null) {
+						if (v.length > maxLen && codePointLength(v) > maxLen) return false;
+					}
+					if (c.formatFn !== null && !c.formatFn(v)) return false;
+				} else if (m === T_INTEGER) {
+					if (typeof v !== "number" || !Number.isInteger(v)) return false;
+					const f = c.numFlags;
+					if (f !== 0) {
+						if (f & F_MIN && v < c.min) return false;
+						if (f & F_MAX && v > c.max) return false;
+						if (f & F_EXCL_MIN && v <= c.exclMin) return false;
+						if (f & F_EXCL_MAX && v >= c.exclMax) return false;
+						if (f & F_MULT && !_multipleOk(v, c.multipleOf)) return false;
+					}
+				} else if (m === T_NUMBER) {
+					if (!Number.isFinite(v)) return false;
+					const f = c.numFlags;
+					if (f !== 0) {
+						if (f & F_MIN && v < c.min) return false;
+						if (f & F_MAX && v > c.max) return false;
+						if (f & F_EXCL_MIN && v <= c.exclMin) return false;
+						if (f & F_EXCL_MAX && v >= c.exclMax) return false;
+						if (f & F_MULT && !_multipleOk(v, c.multipleOf)) return false;
+					}
+				} else if (m === T_BOOLEAN) {
+					if (typeof v !== "boolean") return false;
+				} else if (m !== 0) return false;
+				if (c.hasEnum && !c.enumSet.has(v)) return false;
+				if (c.hasConst && v !== c.constVal) return false;
+			}
+			if ((seenMask & reqMask) !== reqMask) return false;
+			if (!P_additionalAllowed) {
+				const known = P_knownKeys;
+				for (const k in data) {
+					if (!Object.prototype.hasOwnProperty.call(data, k)) continue;
+					if (!known.has(k)) return false;
+				}
+			}
+			return true;
+		};
+	}
+	function tier0ValidateObject(plan, data) {
+		let f = plan._objectVerdict;
+		if (f === void 0) f = plan._objectVerdict = makeObjectVerdict(plan);
+		return f(data);
+	}
+	function tier0Verdict(plan) {
+		if (plan.isPrimitive) {
+			const c = plan.constraints[0];
+			return (data) => checkPrimitive(c, data);
+		}
+		let f = plan._objectVerdict;
+		if (f === void 0) f = plan._objectVerdict = makeObjectVerdict(plan);
+		return f;
+	}
+	function tier0Validate(plan, data) {
+		if (plan.isPrimitive) return checkPrimitive(plan.constraints[0], data);
+		return tier0ValidateObject(plan, data);
+	}
+	module.exports = {
+		buildTier0Plan,
+		tier0Validate,
+		tier0Verdict,
+		tier0ValidateObject,
+		checkPrimitive,
+		TYPE_MASK
+	};
+}));
+// ../node_modules/.pnpm/ata-validator@1.66.1_yaml@2.9.1/node_modules/ata-validator/lib/validator-core.js
+var require_validator_core = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+	let _nativeMod;
+	function getNative() {
+		if (_nativeMod === void 0) _nativeMod = _I.host.native();
+		return _nativeMod;
+	}
+	const { env } = require_env();
+	const { compileFunction } = require_compile_fn();
+	const { normalizeKeywords, schemaUsesKeywords } = require_keywords();
+	let _aotEntry = false;
+	function _markAotHost() {
+		_aotEntry = true;
+	}
+	function aotHost() {
+		if (_aotEntry) return true;
+		if (env("ATA_ENGINE") === "interpreter") return true;
+		const b = typeof Bun !== "undefined" ? Bun : void 0;
+		return !!(b && b.isAOT === true);
+	}
+	let _codegen = null;
+	let compileToJS;
+	let compileToJSCodegen;
+	let compileToJSCodegenWithErrors;
+	let compileToJSCombined;
+	function _registerCodegen(engine) {
+		_codegen = engine;
+		({compileToJS, compileToJSCodegen, compileToJSCodegenWithErrors, compileToJSCombined} = engine.jsCompiler);
+	}
+	let _loadCodegen = () => _codegen;
+	let _aotLoader = null;
+	let _tiering = null;
+	function _registerTiering(t) {
+		_tiering = t;
+	}
+	let _onBuilt = null;
+	function _registerBuiltHook(f) {
+		_onBuilt = f;
+	}
+	function _registerAot(load) {
+		_aotLoader = load;
+	}
+	function _pf(o) {
+		if (o.patternFallback === void 0 || o.patternFallback === "platform") return null;
+		if (!_I.pf) throw new TypeError("patternFallback needs import 'ata-validator/pattern-fallback'");
+		return _I.pf();
+	}
+	const _draft7 = () => require_draft7();
+	const _vocabularies = () => require_vocabularies();
+	const { needsNormalization, scan: scanSchema, UNFAITHFUL } = require_schema_scan();
+	const { isV1Dialect, draftCode } = require_dialect();
+	let _defaults = null;
+	function buildDefaultsApplier(schema, keyPattern) {
+		if (_defaults === null) _defaults = require_defaults();
+		return _defaults.buildDefaultsApplier(schema, keyPattern);
+	}
+	const _hasOwn = Object.prototype.hasOwnProperty;
+	function buildCoercer(schema, arrayMode) {
+		if (typeof schema !== "object" || schema === null) return null;
+		const node = buildNodeCoercer(schema, /* @__PURE__ */ new Set(), arrayMode === true);
+		if (node === null) return null;
+		return (data) => {
+			if (typeof data === "object" && data !== null) node(data);
+		};
+	}
+	function coercionFor(schema, seen) {
+		if (!schema || typeof schema !== "object") return null;
+		const scalar = schema.type && !Array.isArray(schema.type) ? buildSingleCoercion(schema.type) : null;
+		const inner = buildNodeCoercer(schema, seen);
+		return scalar || inner ? {
+			scalar,
+			inner
+		} : null;
+	}
+	function buildNodeCoercer(schema, seen, arrayMode) {
+		if (seen.has(schema)) return null;
+		seen.add(schema);
+		const steps = [];
+		if (schema.properties) for (const [key, prop] of Object.entries(schema.properties)) {
+			if (key === "__proto__") continue;
+			const wrap = arrayMode === true && prop && prop.type === "array";
+			const c = coercionFor(prop, seen);
+			if (!c && !wrap) continue;
+			const { scalar, inner } = c || {};
+			steps.push((o) => {
+				if (!_hasOwn.call(o, key)) return;
+				if (wrap && o[key] !== void 0 && !Array.isArray(o[key])) o[key] = [o[key]];
+				if (scalar) {
+					const v = scalar(o[key]);
+					if (v !== void 0) o[key] = v;
+				}
+				if (inner) {
+					const x = o[key];
+					if (typeof x === "object" && x !== null) inner(x);
+				}
+			});
+		}
+		if (schema.items && typeof schema.items === "object" && !Array.isArray(schema.items)) {
+			const c = coercionFor(schema.items, seen);
+			if (c) {
+				const { scalar, inner } = c;
+				steps.push((o) => {
+					if (!Array.isArray(o)) return;
+					for (let i = 0; i < o.length; i++) {
+						if (scalar) {
+							const v = scalar(o[i]);
+							if (v !== void 0) o[i] = v;
+						}
+						if (inner) {
+							const x = o[i];
+							if (typeof x === "object" && x !== null) inner(x);
+						}
+					}
+				});
+			}
+		}
+		seen.delete(schema);
+		if (steps.length === 0) return null;
+		if (steps.length === 1) return steps[0];
+		return (o) => {
+			for (let i = 0; i < steps.length; i++) steps[i](o);
+		};
+	}
+	function buildSingleCoercion(targetType) {
+		switch (targetType) {
+			case "number": return (v) => {
+				if (typeof v === "string") {
+					const n = Number(v);
+					if (v !== "" && !isNaN(n)) return n;
+				}
+				if (typeof v === "boolean") return v ? 1 : 0;
+			};
+			case "integer": return (v) => {
+				if (typeof v === "string") {
+					const n = Number(v);
+					if (v !== "" && Number.isInteger(n)) return n;
+				}
+				if (typeof v === "boolean") return v ? 1 : 0;
+			};
+			case "string": return (v) => {
+				if (typeof v === "number" || typeof v === "boolean") return String(v);
+			};
+			case "boolean": return (v) => {
+				if (v === "true" || v === "1") return true;
+				if (v === "false" || v === "0") return false;
+			};
+			default: return null;
+		}
+	}
+	const _removalPattern = (src) => (_interpMod || (_interpMod = _I.host.interpreter()))._compilePattern(src);
+	function buildRemover(schema, patternOf) {
+		return require_remove_additional().buildRemover(schema, patternOf);
+	}
+	let _codegenAvailable = null;
+	function _closurePass(schema, options, defaults, removes, keyPattern) {
+		const applyDefaults = defaults ? buildDefaultsApplier(schema, keyPattern) : null;
+		const applyCoerce = options.coerceTypes ? buildCoercer(schema, options.coerceTypes === "array") : null;
+		const mutators = [
+			removes ? buildRemover(schema, keyPattern || _removalPattern) : null,
+			applyCoerce,
+			applyDefaults
+		].filter(Boolean);
+		return mutators.length === 0 ? null : mutators.length === 1 ? mutators[0] : (data) => {
+			for (let i = 0; i < mutators.length; i++) mutators[i](data);
+		};
+	}
+	function codegenAvailable() {
+		if (_loadCodegen() === null) return false;
+		if (_codegenAvailable === null) try {
+			_codegenAvailable = compileFunction("return 1")() === 1;
+		} catch {
+			_codegenAvailable = false;
+		}
+		return _codegenAvailable;
+	}
+	const CACHE_ENTRIES = 128;
+	const CACHE_KEY_CHARS = 16777216;
+	const _compileCache = /* @__PURE__ */ new Map();
+	function _boundedSet(map, key, entry) {
+		if (!map.has(key)) map._chars = (map._chars || 0) + key.length;
+		map.set(key, entry);
+		while (map.size > CACHE_ENTRIES || map._chars > CACHE_KEY_CHARS && map.size > 1) {
+			const oldest = map.keys().next().value;
+			map.delete(oldest);
+			map._chars -= oldest.length;
+		}
+	}
+	function _compileCacheSet(key, entry) {
+		_boundedSet(_compileCache, key, entry);
+	}
+	const _preprocessCache = /* @__PURE__ */ new Map();
+	const _identityCache = /* @__PURE__ */ new WeakMap();
+	const SIMDJSON_PADDING = 64;
+	const VALID_RESULT = Object.freeze({
+		valid: true,
+		errors: Object.freeze([])
+	});
+	const HYBRID_TIER_CALLS = 64;
+	function _sharedError(e) {
+		Object.defineProperty(e, "_s", { value: true });
+		return Object.freeze(e);
+	}
+	const ABORT_EARLY_RESULT = Object.freeze({
+		valid: false,
+		errors: Object.freeze([_sharedError({
+			code: "ATA9000",
+			message: "validation failed",
+			keyword: "__abort_early__",
+			path: ""
+		})])
+	});
+	const SIMDJSON_THRESHOLD = 8192;
+	function resolveSchemaByPath(rootSchema, schemaPath) {
+		if (!schemaPath || typeof schemaPath !== "string" || !schemaPath.startsWith("#")) return;
+		const stripped = schemaPath.slice(1);
+		if (!stripped || stripped === "/") return rootSchema;
+		const parts = stripped.split("/").filter(Boolean).map((s) => s.replace(/~1/g, "/").replace(/~0/g, "~"));
+		let target = rootSchema;
+		for (let i = 0; i < parts.length - 1; i++) {
+			if (target == null || typeof target !== "object") return void 0;
+			target = target[parts[i]];
+		}
+		return target;
+	}
+	let LazyRejection;
+	let RichRejection;
+	let LazyJsonRejection;
+	let _enrichLazy;
+	let presentErrors;
+	let needsOrdering;
+	let sortErrorsBySchemaOrder;
+	let stripOrdinal;
+	function _loadRejections() {
+		({LazyRejection, RichRejection, _enrichLazy, presentErrors, needsOrdering, sortErrorsBySchemaOrder, stripOrdinal} = require_rejections());
+	}
+	function _loadJsonRejections() {
+		if (LazyJsonRejection === void 0) ({LazyJsonRejection} = require_json_rejections());
+	}
+	function _jsonSyntaxRejection(e) {
+		return {
+			valid: false,
+			errors: [{
+				keyword: "__parse__",
+				instancePath: "",
+				schemaPath: "",
+				params: {},
+				message: "invalid JSON: " + e.message
+			}]
+		};
+	}
+	function createPaddedBuffer(jsonStr) {
+		if (typeof Buffer === "undefined") throw new Error("createPaddedBuffer requires Node.js Buffer");
+		if (typeof jsonStr !== "string" && !(jsonStr instanceof Uint8Array)) throw new TypeError("createPaddedBuffer expects a string or a Uint8Array (Buffer) of JSON text");
+		const jsonBuf = Buffer.from(jsonStr);
+		const padded = Buffer.allocUnsafe(jsonBuf.length + SIMDJSON_PADDING);
+		jsonBuf.copy(padded);
+		padded.fill(0, jsonBuf.length);
+		return {
+			buffer: padded,
+			length: jsonBuf.length
+		};
+	}
+	function _deepCloneWithSymbols(v) {
+		if (v === null || typeof v !== "object") return v;
+		if (Array.isArray(v)) {
+			const a = new Array(v.length);
+			for (let i = 0; i < v.length; i++) a[i] = _deepCloneWithSymbols(v[i]);
+			return a;
+		}
+		const proto = Object.getPrototypeOf(v);
+		if (proto !== Object.prototype && proto !== null) return v;
+		const out = {};
+		const keys = Object.keys(v);
+		for (let i = 0; i < keys.length; i++) {
+			const k = keys[i];
+			if (k === "__proto__") Object.defineProperty(out, k, {
+				value: _deepCloneWithSymbols(v[k]),
+				writable: true,
+				enumerable: true,
+				configurable: true
+			});
+			else out[k] = _deepCloneWithSymbols(v[k]);
+		}
+		const syms = Object.getOwnPropertySymbols(v);
+		for (let i = 0; i < syms.length; i++) out[syms[i]] = v[syms[i]];
+		return out;
+	}
+	const _normalized = /* @__PURE__ */ new WeakMap();
+	function _normalizeCallerSchema(s, inheritDraft7) {
+		if (s === null || typeof s !== "object") return _normalizeCallerSchemaUncached(s, inheritDraft7);
+		const slot = inheritDraft7 || 0;
+		let byDraft = _normalized.get(s);
+		if (byDraft !== void 0 && byDraft[slot] !== void 0) return byDraft[slot];
+		const out = _normalizeCallerSchemaUncached(s, inheritDraft7);
+		if (out !== s) {
+			if (byDraft === void 0) {
+				byDraft = [
+					void 0,
+					void 0,
+					void 0,
+					void 0
+				];
+				_normalized.set(s, byDraft);
+			}
+			byDraft[slot] = out;
+		}
+		return out;
+	}
+	function _normalizeCallerSchemaUncached(s, inheritDraft7) {
+		const declared = s && typeof s === "object" ? s.$schema : void 0;
+		const code = declared !== void 0 ? draftCode(declared) : inheritDraft7 || 0;
+		const needsDraft7 = code === 1 || code === 2 || code === 4;
+		const draft4 = code === 4;
+		const draft6 = code === 2 || draft4;
+		const draft2019 = code === 3;
+		if (!draft6 && !draft2019 && !needsNormalization(s, needsDraft7)) return s;
+		const copy = _deepCloneWithSymbols(s);
+		const { normalizeDraft7, normalizeDraft2019, normalizeNullable, normalizeExclusiveBounds } = _draft7();
+		if (needsDraft7) normalizeDraft7(copy, true, draft6, draft4);
+		if (draft2019) normalizeDraft2019(copy, true);
+		normalizeNullable(copy);
+		normalizeExclusiveBounds(copy);
+		return _jsonEqual(s, copy) ? s : copy;
+	}
+	function _jsonEqual(a, b) {
+		if (a === b) return true;
+		if (typeof a === "number" && typeof b === "number") return a !== a && b !== b;
+		if (a === null || b === null || typeof a !== "object" || typeof b !== "object") return false;
+		const arr = Array.isArray(a);
+		if (arr !== Array.isArray(b)) return false;
+		if (arr) {
+			if (a.length !== b.length) return false;
+			for (let i = 0; i < a.length; i++) if (!_jsonEqual(a[i], b[i])) return false;
+			return true;
+		}
+		const ka = _jsonKeys(a), kb = _jsonKeys(b);
+		if (ka.length !== kb.length) return false;
+		for (let i = 0; i < ka.length; i++) {
+			if (ka[i] !== kb[i]) return false;
+			if (!_jsonEqual(a[ka[i]], b[kb[i]])) return false;
+		}
+		return true;
+	}
+	function _jsonKeys(o) {
+		const keys = Object.keys(o);
+		let out = null;
+		for (let i = 0; i < keys.length; i++) {
+			const v = o[keys[i]];
+			const t = typeof v;
+			if (v === void 0 || t === "function" || t === "symbol") {
+				if (out === null) out = keys.slice(0, i);
+			} else if (out !== null) out.push(keys[i]);
+		}
+		return out === null ? keys : out;
+	}
+	function declaredId(original, normalized) {
+		const n = normalized && typeof normalized === "object" ? normalized.$id : void 0;
+		if (typeof n === "string" && n !== "" && (n[0] !== "#" || n === "#")) return n;
+		const o = original && typeof original === "object" ? original.$id : void 0;
+		if (typeof o === "string" && o !== "" && o[0] !== "#") return o;
+	}
+	const _schemaMapCache = /* @__PURE__ */ new WeakMap();
+	function buildSchemaMap(schemas, inheritDraft7) {
+		if (!schemas) return null;
+		const byDraft = _schemaMapCache.get(schemas);
+		if (byDraft) {
+			const hit = byDraft[inheritDraft7 || 0];
+			if (hit) return hit;
+		}
+		const map = _buildSchemaMap(schemas, inheritDraft7);
+		const slot = byDraft || [
+			null,
+			null,
+			null,
+			null
+		];
+		slot[inheritDraft7 || 0] = map;
+		if (!byDraft) _schemaMapCache.set(schemas, slot);
+		return map;
+	}
+	function _buildSchemaMap(schemas, inheritDraft7) {
+		const map = /* @__PURE__ */ new Map();
+		if (Array.isArray(schemas)) for (const s of schemas) {
+			const normalized = _normalizeCallerSchema(s, inheritDraft7);
+			const id = declaredId(s, normalized);
+			if (!id) throw new Error("Schema in schemas option must have $id");
+			map.set(id, normalized);
+		}
+		else for (const [key, s] of Object.entries(schemas)) {
+			const normalized = _normalizeCallerSchema(s, inheritDraft7);
+			map.set(key, normalized);
+			const id = declaredId(s, normalized);
+			if (id && id !== key) map.set(id, normalized);
+		}
+		return map;
+	}
+	function _applyVocabularies(schemaObj, original, schemaMap) {
+		if (!schemaObj || typeof schemaObj !== "object") return schemaObj;
+		const declared = schemaObj.$schema;
+		if (typeof declared !== "string") return schemaObj;
+		const meta = schemaMap.get(declared);
+		if (!meta || typeof meta !== "object" || !meta.$vocabulary || typeof meta.$vocabulary !== "object") return schemaObj;
+		const { enabledKeywords, stripDisabledKeywords } = _vocabularies();
+		const enabled = enabledKeywords(meta);
+		if (!enabled) return schemaObj;
+		return stripDisabledKeywords(schemaObj === original ? _deepCloneWithSymbols(schemaObj) : schemaObj, enabled);
+	}
+	const _docDefaults = /* @__PURE__ */ new WeakMap();
+	let _oddKeys = 0;
+	function compileCacheKey(schemaStr, schemaMap, schemaObj) {
+		let key = schemaStr;
+		let odd = unfaithful(schemaObj, schemaStr);
+		if (schemaMap && schemaMap.size > 0) {
+			const parts = [];
+			for (const [id, s] of schemaMap) {
+				const text = JSON.stringify(s);
+				odd = odd || unfaithful(s, text);
+				parts.push(id + "=" + text);
+			}
+			parts.sort();
+			key = schemaStr + "\0" + parts.join("\0");
+		}
+		return odd ? key + "" + ++_oddKeys : key;
+	}
+	const unfaithful = (v, text) => v !== null && typeof v === "object" && text.includes("null") && /(?:^|[:,[])null(?=[,\]}]|$)/.test(text) && (scanSchema(v) & UNFAITHFUL) !== 0;
+	function uriOf(ref, from) {
+		try {
+			return new URL(ref, from || "ata://root").href;
+		} catch {
+			return null;
+		}
+	}
+	function resolveRefForPreprocess(ref, schemaMap, from) {
+		if (!schemaMap || schemaMap.size === 0 || typeof ref !== "string") return null;
+		const hashIdx = ref.indexOf("#");
+		const baseId = hashIdx >= 0 ? ref.slice(0, hashIdx) : ref;
+		const fragment = hashIdx >= 0 ? ref.slice(hashIdx + 1) : "";
+		if (!baseId) return null;
+		let at = uriOf(baseId, from);
+		let base = schemaMap.get(at);
+		if (!base) {
+			base = schemaMap.get(baseId);
+			at = uriOf(baseId);
+		}
+		if (!base) return null;
+		if (!fragment) return {
+			node: base,
+			at
+		};
+		let target = base;
+		for (const part of fragment.split("/")) {
+			if (part === "") continue;
+			if (target == null || typeof target !== "object") return null;
+			target = target[part.replace(/~1/g, "/").replace(/~0/g, "~")];
+		}
+		return target == null ? null : {
+			node: target,
+			at
+		};
+	}
+	function resolveSchemaForPreprocess(schema, schemaMap) {
+		if (!schema || typeof schema !== "object" || !schemaMap || schemaMap.size === 0) return schema;
+		let s = schema;
+		let from = typeof schema.$id === "string" ? uriOf(schema.$id.split("#")[0]) : void 0;
+		if (s.$ref && !s.properties) {
+			const r = resolveRefForPreprocess(s.$ref, schemaMap, from);
+			if (r && r.node && typeof r.node === "object") {
+				s = r.node;
+				from = r.at;
+			}
+		}
+		if (!s.properties) return s;
+		let cloned = null;
+		for (const key of Object.keys(s.properties)) {
+			const p = s.properties[key];
+			if (p && typeof p === "object" && p.$ref && !p.type) {
+				const r = resolveRefForPreprocess(p.$ref, schemaMap, from);
+				const t = r && r.node;
+				if (t && typeof t === "object") {
+					if (!cloned) {
+						cloned = { ...s };
+						cloned.properties = { ...s.properties };
+					}
+					Object.defineProperty(cloned.properties, key, {
+						value: t,
+						writable: true,
+						enumerable: true,
+						configurable: true
+					});
+				}
+			}
+		}
+		return cloned || s;
+	}
+	const NOT_FLAT = /"\$(?:id|anchor|dynamicAnchor|recursiveAnchor)"/;
+	function _flatOf(self, schemaObj) {
+		return self._schemaMap.size === 0 && !!self._schemaStr && Object.hasOwn(self, "_schemaObj") && schemaObj === self._schemaObj && !NOT_FLAT.test(self._schemaStr);
+	}
+	function _interpArgs(self, schemaObj) {
+		const options = self._options;
+		return {
+			flat: _flatOf(self, schemaObj),
+			schemaMap: self._schemaMap.size > 0 ? self._schemaMap : null,
+			formats: self._userFormats,
+			v1: isV1Dialect(schemaObj),
+			keywords: self._keywords,
+			patternHook: self._patternHook,
+			coerce: self._interpretOnly ? options._coerceInWalk : void 0,
+			discriminator: self._interpretOnly && options._discriminator === true,
+			numberFormats: self._interpretOnly ? options._numberFormats : void 0
+		};
+	}
+	function _materializeSchema(self) {
+		const raw = self._rawSchema;
+		const options = self._options;
+		let schemaObj = _normalizeCallerSchema(raw);
+		if (typeof options.baseURI === "string" && options.baseURI !== "" && schemaObj && typeof schemaObj === "object" && !Array.isArray(schemaObj) && typeof schemaObj.$id !== "string") schemaObj = {
+			...schemaObj,
+			$id: options.baseURI
+		};
+		const isCallers = self._rawIsCallers && schemaObj === raw;
+		if (options.assertFormat === false && JSON.stringify(schemaObj).includes("\"format\"")) schemaObj = _draft7().stripFormatAssertions(_deepCloneWithSymbols(schemaObj));
+		let usesKeywords = self._keywords !== null && schemaUsesKeywords(schemaObj, self._keywords);
+		if (!usesKeywords && self._keywords !== null && self._schemaMap && self._schemaMap.size > 0) {
+			for (const ext of self._schemaMap.values()) if (schemaUsesKeywords(ext, self._keywords)) {
+				usesKeywords = true;
+				break;
+			}
+		}
+		Object.defineProperty(self, "_schemaObj", {
+			value: schemaObj,
+			writable: true,
+			configurable: true,
+			enumerable: true
+		});
+		Object.defineProperty(self, "_usesKeywords", {
+			value: usesKeywords,
+			writable: true,
+			configurable: true,
+			enumerable: true
+		});
+		Object.defineProperty(self, "_schemaIsCallers", {
+			value: isCallers && schemaObj === raw,
+			writable: true,
+			configurable: true,
+			enumerable: true
+		});
+		return schemaObj;
+	}
+	var Validator = class Validator {
+		constructor(schema, opts) {
+			const options = opts || {};
+			if (!opts && typeof schema === "object" && schema !== null) {
+				const hit = _identityCache.get(schema);
+				if (hit) return hit;
+			}
+			const raw = typeof schema === "string" ? JSON.parse(schema) : schema;
+			const rootIsDraft7 = raw && typeof raw === "object" ? draftCode(raw.$schema) : 0;
+			const shared = buildSchemaMap(options.schemas, rootIsDraft7);
+			const schemaMap = shared || /* @__PURE__ */ new Map();
+			this._schemaMapShared = shared !== null;
+			this._vocabulariesApplied = false;
+			this._keywords = normalizeKeywords(options.keywords);
+			this._schemaStr = null;
+			this._rawSchema = raw;
+			this._rawIsCallers = typeof schema !== "string";
+			this._options = options;
+			this._noOpts = !opts;
+			if (options.engine !== void 0 && options.engine !== "auto" && options.engine !== "interpreter") throw new TypeError("engine must be 'auto' or 'interpreter', got " + JSON.stringify(options.engine));
+			this._interpretOnly = options.engine === "interpreter" || options.engine === void 0 && aotHost();
+			this._initialized = false;
+			this._nativeReady = false;
+			this._compiled = null;
+			this._fastSlot = -1;
+			this._jsFn = null;
+			this._engine = void 0;
+			this._preprocess = null;
+			this._applyDefaults = null;
+			this._schemaMap = schemaMap;
+			const pf = _pf(options);
+			if (pf !== null) pf.attach(this, raw);
+			this._userFormats = options.formats || null;
+			this._verbose = !!options.verbose;
+			if (options.strictSchema === true || options.strictSchema === "log") {
+				const { checkSchemaStrict } = require_strict_check();
+				const problems = checkSchemaStrict(typeof schema === "string" ? JSON.parse(schema) : schema, { userKeywords: options.keywords || null });
+				if (problems.length > 0) {
+					const text = problems.map((x) => `strict mode: ${x.message} at ${x.path}`).join("\n");
+					if (options.strictSchema === true) throw new Error(text);
+					const logger = options.logger;
+					if (logger !== false) (logger && typeof logger.warn === "function" ? logger.warn.bind(logger) : console.warn)(text);
+				}
+			}
+			this._richErrors = options && options.richErrors === false ? false : true;
+			this._onePass = void 0;
+			this._tierOnePass = void 0;
+			this._skipNativeFast = false;
+			this._scanner = void 0;
+			this._lastParsed = void 0;
+			this._twin = void 0;
+			this._coldCalls = void 0;
+			this._posCache = void 0;
+			this._source = options && options.source && typeof options.source === "object" ? {
+				path: String(options.source.path || ""),
+				content: String(options.source.content || "")
+			} : null;
+			if (this._source) {
+				const { buildPositionMap } = require_source_positions();
+				this._schemaPositions = buildPositionMap(this._source.content);
+			} else this._schemaPositions = null;
+			this._posCache = null;
+			this._lastRawInput = null;
+			this._lastParsed = void 0;
+			this._scanner = void 0;
+			this._verdictTail = null;
+			this._validateTail = null;
+			this._entryExt = null;
+			if (_tiering !== null) _tiering.built(this);
+			if (_onBuilt !== null) _onBuilt(this);
+		}
+		_needsPreprocess() {
+			const o = this._options;
+			if (o.coerceTypes || o.removeAdditional) return true;
+			if (o.useDefaults === false) return false;
+			if (!this._schemaStr) this._schemaStr = JSON.stringify(this._schemaObj);
+			if (this._schemaStr.includes("\"default\"")) return true;
+			for (const s of this._schemaMap.values()) {
+				let h = _docDefaults.get(s);
+				if (h === void 0) _docDefaults.set(s, h = JSON.stringify(s).includes("\"default\""));
+				if (h) return resolveSchemaForPreprocess(this._schemaObj, this._schemaMap) !== this._schemaObj;
+			}
+			return false;
+		}
+		_pos() {
+			return this._posCache || (this._posCache = require_data_position_cache().createCache(_loadCodegen() !== null && _codegen.nativePositions ? _codegen.nativePositions() : null));
+		}
+		_ensureVocabularies() {
+			if (this._vocabulariesApplied) return;
+			this._vocabulariesApplied = true;
+			const stripped = _applyVocabularies(this._schemaObj, this._schemaIsCallers ? this._schemaObj : null, this._schemaMap);
+			if (stripped !== this._schemaObj) {
+				this._schemaObj = stripped;
+				this._schemaStr = null;
+			}
+		}
+		_ensureCompiled() {
+			if (this._initialized) return;
+			try {
+				this._compile();
+			} catch (e) {
+				this._initialized = false;
+				throw e;
+			}
+		}
+		_compile() {
+			if (LazyRejection === void 0) _loadRejections();
+			this._ensureVocabularies();
+			this._initialized = true;
+			const schemaObj = this._schemaObj;
+			const options = this._options;
+			if (!this._schemaStr) this._schemaStr = JSON.stringify(schemaObj);
+			if (this._schemaStr.includes("json-schema.org/") && /"\$(?:ref|dynamicRef|recursiveRef)":"[^"]*json-schema\.org\//.test(this._schemaStr)) {
+				const { METASCHEMAS } = require_metaschemas();
+				this._ownSchemaMap();
+				for (const [id, meta] of METASCHEMAS) {
+					const bare = id.replace(/#$/, "");
+					for (const key of [
+						id,
+						bare,
+						bare + "#",
+						bare.replace(/^https:/, "http:"),
+						bare.replace(/^http:/, "https:")
+					]) if (!this._schemaMap.has(key)) this._schemaMap.set(key, meta);
+				}
+			}
+			if (this._schemaMap && this._schemaMap.size > 0) require_schema_order().registerDocuments(this._schemaObj, this._schemaMap);
+			const sm = this._schemaMap.size > 0 ? this._schemaMap : null;
+			const mapKey = _codegen !== null && _codegen.keyFor !== void 0 && _codegen.keyFor(this) || compileCacheKey(this._schemaStr, this._schemaMap, this._schemaObj) + "\0" + (_codegen && _codegen.jsCompiler && typeof _codegen.jsCompiler.targetEngine === "function" ? _codegen.jsCompiler.targetEngine() : "v8");
+			this._v1Dynamic = isV1Dialect(schemaObj) && /"\$dynamic(?:Ref|Anchor)"|"format":"time"/.test(mapKey);
+			var _forceNapi = this._interpretOnly || this._v1Dynamic || env("ATA_FORCE_NAPI");
+			const cached = this._userFormats || this._usesKeywords || _forceNapi ? null : _compileCache.get(mapKey);
+			let jsFn, jsCombinedFn, jsErrFn, _isCodegen = false;
+			if (_forceNapi || !codegenAvailable()) {
+				jsFn = null;
+				jsCombinedFn = null;
+				jsErrFn = null;
+			} else if (cached && cached.jsFn !== void 0) {
+				jsFn = cached.jsFn;
+				jsCombinedFn = cached.combined;
+				jsErrFn = cached.errFn;
+				_isCodegen = !!cached.isCodegen;
+				this._engine = _isCodegen ? "codegen" : jsFn ? "closure" : null;
+			} else {
+				const uf = this._userFormats;
+				const kw = this._keywords ? { keywords: this._keywords } : void 0;
+				const _cgFn = this._usesKeywords && Object.keys(this._keywords).some((k) => this._keywords[k].dataContext) ? null : compileToJSCodegen(schemaObj, sm, uf, kw);
+				jsFn = _cgFn || (this._usesKeywords ? null : compileToJS(schemaObj, null, sm));
+				jsCombinedFn = void 0;
+				jsErrFn = void 0;
+				_isCodegen = !!_cgFn;
+				this._engine = _cgFn ? "codegen" : jsFn ? "closure" : null;
+				if (!uf && !this._keywords) _compileCacheSet(mapKey, {
+					jsFn,
+					combined: void 0,
+					errFn: void 0,
+					isCodegen: _isCodegen,
+					full: false
+				});
+			}
+			this._jsFn = jsFn;
+			if (this._engine === void 0) this._engine = null;
+			const preprocessSchema = resolveSchemaForPreprocess(schemaObj, this._schemaMap);
+			let preprocess = null;
+			const mayHaveDefaults = preprocessSchema !== schemaObj || this._schemaStr.includes("\"default\"");
+			const removes = !!options.removeAdditional && (preprocessSchema !== schemaObj || this._schemaStr.includes("\"additionalProperties\":false"));
+			if (!this._interpretOnly && _loadCodegen() !== null) {
+				const ppKey = !this._userFormats && !this._usesKeywords ? mapKey + "\0" + String(options.coerceTypes) + "|" + (options.useDefaults !== false) + "|" + String(options.removeAdditional) : null;
+				const hit = ppKey !== null ? _preprocessCache.get(ppKey) : void 0;
+				if (hit !== void 0) preprocess = hit;
+				else {
+					const ppOpts = mayHaveDefaults || options.useDefaults === false ? options : {
+						...options,
+						useDefaults: false
+					};
+					preprocess = _codegen.buildPreprocess(preprocessSchema, removes || !options.removeAdditional ? ppOpts : {
+						...ppOpts,
+						removeAdditional: false
+					}) || null;
+					if (ppKey !== null && preprocess !== null) _boundedSet(_preprocessCache, ppKey, preprocess);
+				}
+			}
+			if (!preprocess) preprocess = _closurePass(preprocessSchema, options, options.useDefaults !== false && mayHaveDefaults, removes, this._patternHook && this._patternHook.key);
+			this._applyDefaults = preprocess;
+			this._mutatesInput = !!(preprocess || options.coerceTypes || options.removeAdditional);
+			this._preprocess = preprocess;
+			let fusedRemove = null;
+			if (preprocess && options.removeAdditional && !options.coerceTypes && !_forceNapi && !this._userFormats && !this._usesKeywords && !this._schemaStr.includes("\"default\"")) try {
+				fusedRemove = compileToJSCodegen(schemaObj, this._schemaMap.size > 0 ? this._schemaMap : null, null, { removeAdditional: true });
+			} catch {
+				fusedRemove = null;
+			}
+			const useSimdjsonForLarge = !(schemaObj && (schemaObj.items || schemaObj.prefixItems || schemaObj.contains || schemaObj.properties && Object.values(schemaObj.properties).some((p) => p && (p.items || p.prefixItems || p.contains))));
+			const _upgradeCacheEntry = () => {
+				if (this._userFormats) return;
+				const entry = _compileCache.get(mapKey);
+				if (entry && entry.jsFn === jsFn) {
+					if (jsCombinedFn !== void 0) entry.combined = jsCombinedFn;
+					if (jsErrFn !== void 0) entry.errFn = jsErrFn;
+					if (jsCombinedFn !== void 0 && jsErrFn !== void 0) entry.full = true;
+				}
+			};
+			const _buildCombined = () => {
+				if (jsCombinedFn !== void 0) return;
+				jsCombinedFn = this._usesKeywords ? null : compileToJSCombined(schemaObj, VALID_RESULT, sm, this._userFormats, { runtimeShape: true }) || null;
+				_upgradeCacheEntry();
+			};
+			const _buildErr = () => {
+				if (jsErrFn !== void 0) return;
+				jsErrFn = this._usesKeywords ? null : compileToJSCodegenWithErrors(schemaObj, sm, this._userFormats, { runtimeShape: true }) || null;
+				_upgradeCacheEntry();
+			};
+			let _rejectBase = null, _rejectPresented = null, _rejectPlain = false, _oneShotRich = null, _richBuilder = null, _oneShotPlain = false, _isCleanShape = null, _onePassOf = null, _isCombined = null, _preVerdict = null, _rawVerdict = null;
+			if (jsFn) {
+				const _cg = {
+					jsFn,
+					_isCodegen,
+					preprocess,
+					fusedRemove,
+					options,
+					schemaObj,
+					useSimdjsonForLarge,
+					_buildCombined,
+					_buildErr,
+					combined: () => jsCombinedFn,
+					err: () => jsErrFn,
+					rejectBase: null,
+					richBuilder: null,
+					oneShotPlain: false,
+					isCleanShape: null,
+					isCombined: null,
+					onePassOf: null,
+					preVerdict: null,
+					rawVerdict: null,
+					buildRich: this._richErrors && !this._schemaPositions && !this._usesKeywords ? () => compileToJSCombined(schemaObj, VALID_RESULT, sm, this._userFormats, {
+						runtimeShape: true,
+						rich: true
+					}) || null : null,
+					oneShotRich: null
+				};
+				_codegen.installPaths.call(this, _cg);
+				_rejectBase = _cg.rejectBase;
+				_oneShotRich = _cg.oneShotRich;
+				_richBuilder = _cg.richBuilder;
+				_oneShotPlain = _cg.oneShotPlain;
+				_isCleanShape = _cg.isCleanShape;
+				_onePassOf = _cg.onePassOf;
+				_preVerdict = _cg.preVerdict;
+				_rawVerdict = _cg.rawVerdict;
+				_isCombined = _cg.isCombined;
+			} else {
+				const iargs = _interpArgs(this, schemaObj);
+				const interp = _tiering !== null && _tiering.adopt(this, schemaObj, iargs) || (_interpMod || (_interpMod = _I.host.interpreter())).createInterpreter(schemaObj, iargs);
+				this._engine = "interpreter";
+				if (_codegen === null && _tiering !== null && !_forceNapi) _tiering.watch(this, interp);
+				const once = interp.dataContext === true;
+				const t0 = !preprocess && !once && !this._usesKeywords ? _tier0Verdict(this) : null;
+				if (!preprocess && !once) this._fastVerdict = t0 !== null ? t0 : (d) => interp.isValid(d);
+				if (preprocess && !once) _preVerdict = (d) => {
+					preprocess(d);
+					return interp.isValid(d);
+				};
+				const run = options.abortEarly ? preprocess ? (data) => {
+					preprocess(data);
+					return interp.isValid(data) ? VALID_RESULT : ABORT_EARLY_RESULT;
+				} : (data) => interp.isValid(data) ? VALID_RESULT : ABORT_EARLY_RESULT : preprocess ? (data) => {
+					preprocess(data);
+					return interp.validate(data);
+				} : (data) => interp.validate(data);
+				this.validate = this._verbose ? _verboseWrap(run, schemaObj) : run;
+				if (!options.abortEarly && !this._verbose && !once) _rejectBase = (data) => interp.validate(data);
+				_bindVerdict(this, this._fastVerdict ? this._fastVerdict : _preVerdict !== null && !options.abortEarly ? _preVerdict : (data) => run(data).valid);
+				const runText = options.abortEarly || once ? run : preprocess ? (data) => {
+					preprocess(data);
+					return interp.isValid(data) ? VALID_RESULT : interp.validate(data);
+				} : (data) => interp.isValid(data) ? VALID_RESULT : interp.validate(data);
+				this.validateJSON = (jsonStr) => {
+					let data;
+					try {
+						data = JSON.parse(jsonStr);
+					} catch (e) {
+						if (!(e instanceof SyntaxError)) throw e;
+						return _jsonSyntaxRejection(e);
+					}
+					this._lastParsed = data;
+					return runText(data);
+				};
+				this.isValidJSON = (jsonStr) => {
+					let data;
+					try {
+						data = JSON.parse(jsonStr);
+					} catch (e) {
+						if (!(e instanceof SyntaxError)) throw e;
+						return false;
+					}
+					return this.isValidObject(data);
+				};
+			}
+			if (this.validate) {
+				const inner = this.validate;
+				const enrich = this._richErrors ? _enrichLazy : null;
+				const root = this._schemaObj;
+				const self = this;
+				const present = (result, data) => {
+					if (result && result.valid === false && result !== ABORT_EARLY_RESULT) {
+						const rawInput = enrich ? self._lastRawInput : null;
+						if (rawInput != null) _loadJsonRejections();
+						return new RichRejection(result, data, rawInput, self, root, enrich);
+					}
+					return result;
+				};
+				this.validate = (data) => present(inner(data), data);
+				const rejectBase = _rejectBase;
+				_rejectPresented = rejectBase ? (data) => present(rejectBase(data), data) : null;
+				_rejectPlain = !!rejectBase;
+				if (this._richErrors && this.validateJSON) {
+					const innerJson = this.validateJSON;
+					this.validateJSON = (jsonStr) => {
+						this._lastRawInput = jsonStr;
+						this._lastParsed = void 0;
+						let result, parsed;
+						try {
+							result = innerJson(jsonStr);
+						} finally {
+							this._lastRawInput = null;
+							parsed = this._lastParsed;
+							this._lastParsed = void 0;
+						}
+						if (result && result.valid === false) {
+							_loadJsonRejections();
+							return new LazyJsonRejection(result, jsonStr, this, enrich, parsed);
+						}
+						return result;
+					};
+				} else if (this.validateJSON) {
+					const innerJson = this.validateJSON;
+					this.validateJSON = (jsonStr) => {
+						this._lastParsed = void 0;
+						const result = innerJson(jsonStr);
+						const parsed = this._lastParsed;
+						this._lastParsed = void 0;
+						if (!(result && result.valid === false && parsed !== void 0)) return result;
+						return present(result, parsed);
+					};
+				}
+			}
+			if (this.validate) {
+				const _bare = this.validate;
+				this.validate = fusedRemove ? (data) => {
+					if (fusedRemove(data)) return {
+						valid: true,
+						data,
+						errors: VALID_RESULT.errors
+					};
+					const r = _bare(data);
+					return r.valid === true && r.data === void 0 ? {
+						valid: true,
+						data,
+						errors: r.errors
+					} : r;
+				} : (data) => {
+					const r = _bare(data);
+					return r.valid === true && r.data === void 0 ? {
+						valid: true,
+						data,
+						errors: r.errors
+					} : r;
+				};
+			}
+			if ((this._schemaStr || (this._schemaObj ? JSON.stringify(this._schemaObj) : "")).indexOf("\"errorMessage\"") !== -1) {
+				const emLib = require_error_messages();
+				const root = this._schemaObj;
+				const wrap = (inner) => (arg) => {
+					const result = inner(arg);
+					if (result && result.valid === false && result.errors && result.errors.length && result !== ABORT_EARLY_RESULT) {
+						const overridden = emLib.applyErrorMessages(result.errors, root);
+						if (overridden !== result.errors) return {
+							valid: false,
+							errors: overridden
+						};
+					}
+					return result;
+				};
+				if (this.validate) this.validate = wrap(this.validate);
+				if (_rejectPresented) _rejectPresented = wrap(_rejectPresented);
+				_rejectPlain = false;
+				if (this.validateJSON) this.validateJSON = wrap(this.validateJSON);
+				if (this.validateAndParse) {
+					const innerVP = this.validateAndParse;
+					this.validateAndParse = (arg) => {
+						const result = innerVP(arg);
+						if (result && result.valid === false && result.errors && result.errors.length) {
+							const overridden = emLib.applyErrorMessages(result.errors, root);
+							if (overridden !== result.errors) return {
+								valid: false,
+								value: result.value,
+								errors: overridden
+							};
+						}
+						return result;
+					};
+				}
+			}
+			const _vx = this._validateTail !== null ? this._validateTail() : null;
+			let _vxApplied = false;
+			const _verdict0 = preprocess ? _preVerdict : this._fastVerdict;
+			if (_verdict0 && !options.abortEarly && this.validate) {
+				const _full = _vx === null && !fusedRemove && _rejectPresented ? _rejectPresented : this.validate;
+				const _fast = _vx ? _fuseTail(_verdict0, _vx.check) : _verdict0;
+				const _extra = _vx ? _vx.errors : null;
+				_vxApplied = true;
+				const EMPTY_ERRORS = Object.freeze([]);
+				const _verdictFallback = [{
+					keyword: "validation",
+					instancePath: "",
+					schemaPath: "#",
+					params: {},
+					message: "schema validation failed"
+				}];
+				const _withExtra = (own, data) => {
+					const more = _extra === null ? null : _extra(data);
+					if (more && more.length) return own ? own.concat(more) : more;
+					return own || _verdictFallback;
+				};
+				const _plain = _vx === null && !fusedRemove && _rejectPlain ? _plainBuilders(_rejectBase, this._richErrors ? _enrichLazy : null, this._schemaObj, this, _verdictFallback) : null;
+				const _buildErrors = _plain !== null ? _plain.errors : (data) => {
+					const r = _full(data);
+					return _withExtra(r && r.valid === false && r.errors && r.errors.length ? r.errors : null, data);
+				};
+				const _buildRawErrors = _plain !== null ? _plain.raw : (data) => {
+					const r = _full(data);
+					let raw = null;
+					if (r && r.valid === false) {
+						raw = typeof r._ataRaw === "function" ? r._ataRaw() : r.errors;
+						if (!raw || !raw.length) raw = null;
+					}
+					return _withExtra(raw, data);
+				};
+				let _errorsNow = _buildErrors;
+				let _onePass = null;
+				let _richLater = _plain !== null && _oneShotRich !== null && _richBuilder !== null && !_extra ? 1 : 0;
+				const _switchOnePass = () => {
+					if (_richLater === 0) return _onePass;
+					_richLater = 0;
+					{
+						const combRich = _oneShotRich();
+						if (combRich) {
+							const clean = !this._richErrors && _isCleanShape !== null && _isCleanShape(combRich);
+							_errorsNow = _richBuilder(combRich, this._schemaObj, (raw, d) => presentErrors(raw, d, null, this, this._schemaObj, this._richErrors ? _enrichLazy : null), _verdictFallback, _oneShotPlain, clean);
+							_errorsOf.final = !_oneShotPlain;
+							const onePass = !this._richErrors && _onePassOf !== null && _isCombined !== null && _isCombined(combRich) ? _onePassOf(EMPTY_ERRORS, _plainValidate) : null;
+							if (onePass) {
+								_onePass = onePass;
+								self.validate = onePass;
+								self._onePass = onePass;
+							}
+						}
+					}
+					return _onePass;
+				};
+				if (_richLater !== 0) this._tierOnePass = _switchOnePass;
+				const _errorsOf = (data) => {
+					if (_richLater !== 0 && ++_richLater > 2) _switchOnePass();
+					return _errorsNow(data);
+				};
+				_errorsOf.final = false;
+				const _plainValidate = (data) => {
+					if (_fast(data)) return {
+						valid: true,
+						data,
+						errors: EMPTY_ERRORS
+					};
+					return new LazyRejection(_errorsOf, data, _buildRawErrors);
+				};
+				const self = this;
+				const _gv = preprocess ? _rawVerdict : _fast === this._fastVerdict ? _fast : null;
+				const _factory = _vx === null && _gv !== null && typeof _gv._resultFactory === "function" ? _gv._resultFactory : null;
+				if (_factory !== null) {
+					let calls = 0;
+					this.validate = (data) => {
+						if (++calls === HYBRID_TIER_CALLS && _onePass === null) {
+							const gen = _factory(LazyRejection, _errorsOf, _buildRawErrors, EMPTY_ERRORS);
+							if (gen) self.validate = preprocess ? (data) => {
+								preprocess(data);
+								return gen(data);
+							} : gen;
+						}
+						return _plainValidate(data);
+					};
+				} else this.validate = _plainValidate;
+			}
+			if (_vx && !_vxApplied && this.validate) {
+				const inner = this.validate;
+				const { check, errors } = _vx;
+				this.validate = (data) => {
+					const r = inner(data);
+					if (r.valid && check(data)) return r;
+					return new ExtendedRejection(r, data, errors);
+				};
+			}
+			if (this._jsFn && !this._preprocess) _codegen.installScanner.call(this, schemaObj, options);
+			if (_vx) {
+				this._entryExt = _jsonEntryWrappers(this, _vx);
+				for (const name of [
+					"validateJSON",
+					"isValidJSON",
+					"validateAndParse"
+				]) if (Object.prototype.hasOwnProperty.call(this, name) && typeof this[name] === "function") _bindEntry(this, name, this[name]);
+			}
+			_rememberInstance(this);
+		}
+		engine() {
+			this._ensureCompiled();
+			return this._engine || "interpreter";
+		}
+		_ensureNative() {
+			if (this._nativeReady) return;
+			this._nativeReady = true;
+			_I.host.attach(this, getNative());
+		}
+		_installBufferApis(name) {
+			this._ensureCompiled();
+			_I.host.installBufferApis(this, name, getNative(), _I.kv);
+		}
+		addSchema(schema) {
+			if (this._initialized || this._jsFn) throw new Error("Cannot add schema after compilation: call addSchema() before validate(), isValidObject(), validateJSON() or isValidJSON() (a schema object compiled before: pass options, even {}, for a new validator)");
+			const root = this._schemaObj;
+			const rootIsDraft7 = root && typeof root === "object" ? draftCode(root.$schema) : 0;
+			const normalized = schema && typeof schema === "object" && schema.$id ? _normalizeCallerSchema(schema, rootIsDraft7) : null;
+			const id = declaredId(schema, normalized);
+			if (id === void 0) throw new Error("Schema must have $id");
+			this._ownSchemaMap();
+			this._schemaMap.set(id, normalized);
+			if (this._twin !== void 0) this._twin = void 0;
+		}
+		_ownSchemaMap() {
+			if (!this._schemaMapShared) return;
+			this._schemaMap = new Map(this._schemaMap);
+			this._schemaMapShared = false;
+		}
+		_ensureCodegen() {
+			if (this._jsFn) return;
+			if (this._needsPreprocess() || this._usesKeywords) {
+				this._ensureCompiled();
+				return;
+			}
+			this._ensureVocabularies();
+			if (this._interpretOnly || env("ATA_FORCE_NAPI") || _loadCodegen() === null || !codegenAvailable()) return;
+			_codegen.compileVerdict.call(this);
+		}
+		static fromStandalone(mod, schema, opts) {
+			const host = _aotHost("standalone");
+			if (host === null) throw new TypeError("Validator.fromStandalone is not part of ata-validator/lite, like the bundle methods it loads for. Import it from ata-validator, or import a module from `ata build` directly.");
+			return host.fromStandalone(mod, schema, opts, Validator, _pf, draftCode, buildSchemaMap, _normalizeCallerSchema, resolveSchemaForPreprocess, _closurePass, compileToJSCodegenWithErrors, VALID_RESULT);
+		}
+	};
+	function validate(schema, data) {
+		if (schema instanceof Validator) return schema.validate(data);
+		return new Validator(typeof schema === "string" ? JSON.parse(schema) : schema).validate(data);
+	}
+	async function validateAsync(schemaOrValidator, data) {
+		const refineLib = require_refine();
+		let validator, schema;
+		if (schemaOrValidator instanceof Validator) {
+			validator = schemaOrValidator;
+			schema = validator._schemaObj;
+		} else {
+			schema = schemaOrValidator;
+			validator = new Validator(schema);
+		}
+		const structural = validator.validate(data);
+		if (!structural.valid) return structural;
+		const refinements = refineLib.getRefinements(schema);
+		if (!refinements) return structural;
+		const issues = await refineLib.runRefinements(refinements, structural.data !== void 0 ? structural.data : data);
+		if (issues.length) return {
+			valid: false,
+			errors: issues
+		};
+		return structural;
+	}
+	async function parseAsync(schemaOrValidator, data) {
+		const result = await validateAsync(schemaOrValidator, data);
+		if (result.valid) return result.data !== void 0 ? result.data : data;
+		const err = /* @__PURE__ */ new Error("ata: async validation failed");
+		err.errors = result.errors;
+		throw err;
+	}
+	function version() {
+		const native = getNative();
+		if (native) return native.version();
+		try {
+			return require_version();
+		} catch {
+			return "unknown";
+		}
+	}
+	function _aotHost(part) {
+		if (_loadCodegen() !== null) return _codegen[part]();
+		if (_aotLoader !== null) return _aotLoader();
+		if (_tiering !== null) return _tiering.aotStub();
+		return null;
+	}
+	function _aot() {
+		const host = _aotHost("aot");
+		if (host === null) throw new TypeError("The ahead-of-time bundle methods are not part of ata-validator/lite. Import them from ata-validator.");
+		return host;
+	}
+	Validator.bundle = function(schemas, opts) {
+		return _aot().bundle(Validator, schemas, opts);
+	};
+	Validator.bundleStandalone = function(schemas, opts) {
+		return _aot().bundleStandalone(Validator, schemas, opts);
+	};
+	Validator.bundleCompact = function(schemas, opts) {
+		return _aot().bundleCompact(Validator, schemas, opts);
+	};
+	Validator.loadBundle = function(mods, schemas, opts) {
+		return _aot().loadBundle(Validator, mods, schemas, opts);
+	};
+	function parseJSON(input) {
+		const native = getNative();
+		if (native && typeof native.parseJSON === "function") return native.parseJSON(input);
+		return JSON.parse(typeof input === "string" ? input : String(input));
+	}
+	const _compileFnCache = /* @__PURE__ */ new WeakMap();
+	function compile(schema, opts) {
+		if (!opts && typeof schema === "object" && schema !== null) {
+			const hit = _compileFnCache.get(schema);
+			if (hit) return hit;
+		}
+		const v = new Validator(schema, opts);
+		v._ensureCompiled();
+		const fn = v.validate;
+		if (!opts && typeof schema === "object" && schema !== null) _compileFnCache.set(schema, fn);
+		return fn;
+	}
+	Object.defineProperty(Validator.prototype, "~standard", {
+		configurable: true,
+		enumerable: false,
+		get() {
+			const std = require_standard_schema().standardSchemaFor(this, (self) => self._rawSchema, (self, value) => self.validate(value));
+			Object.defineProperty(this, "~standard", {
+				value: std,
+				writable: false,
+				enumerable: false,
+				configurable: false
+			});
+			return std;
+		}
+	});
+	const _VERDICT_DISAGREES = Object.freeze({
+		valid: false,
+		errors: Object.freeze([_sharedError({
+			keyword: "validation",
+			instancePath: "",
+			schemaPath: "#",
+			params: Object.freeze({}),
+			message: "schema validation failed"
+		})])
+	});
+	function _plainBuilders(reject, enrich, root, self, fallback) {
+		const rawOf = (data) => {
+			const r = reject(data);
+			const errors = r && r.errors;
+			return errors && errors.length ? errors : fallback;
+		};
+		return {
+			errors: (data) => presentErrors(rawOf(data), data, null, self, root, enrich),
+			raw: (data) => {
+				const raw = rawOf(data);
+				return (needsOrdering(raw) ? sortErrorsBySchemaOrder(root, raw) : raw).map(stripOrdinal);
+			}
+		};
+	}
+	function _verboseWrap(inner, root) {
+		const { resolvePointer } = require_pointer();
+		return (data) => {
+			const result = inner(data);
+			if (result && !result.valid && result.errors) return {
+				valid: false,
+				errors: result.errors.map((err) => {
+					if (!err || err.parentSchema !== void 0) return err;
+					const parentSchema = resolveSchemaByPath(root, err.schemaPath);
+					const sp = typeof err.schemaPath === "string" ? err.schemaPath : "";
+					const last = sp.slice(sp.lastIndexOf("/") + 1).replace(/~1/g, "/").replace(/~0/g, "~");
+					const keywordSchema = parentSchema !== null && typeof parentSchema === "object" && last ? parentSchema[last] : void 0;
+					return {
+						...err,
+						parentSchema,
+						schema: keywordSchema,
+						data: resolvePointer(data, err.instancePath, void 0)
+					};
+				})
+			};
+			return result;
+		};
+	}
+	function _mustReject(r) {
+		return r && r.valid === false ? r : _VERDICT_DISAGREES;
+	}
+	function _bindVerdict(self, fn) {
+		const resolve = self._verdictTail;
+		if (resolve !== null && typeof fn === "function") {
+			const tail = resolve();
+			if (typeof tail === "function") fn = _fuseTail(fn, tail);
+		}
+		self.isValidObject = fn;
+	}
+	function _bindEntry(self, name, fn) {
+		const ext = self._entryExt;
+		self[name] = ext !== null && ext[name] ? ext[name](fn) : fn;
+	}
+	function _jsonEntryWrappers(self, { check, errors }) {
+		const parse = (text) => {
+			const data = JSON.parse(typeof text === "string" ? text : new TextDecoder().decode(text));
+			const pre = self._preprocess;
+			if (pre !== null && pre !== void 0) pre(data);
+			return data;
+		};
+		return {
+			validateJSON: (inner) => (text) => {
+				const res = inner(text);
+				if (!res.valid) return res;
+				let data;
+				try {
+					data = parse(text);
+				} catch {
+					return res;
+				}
+				if (check(data)) return res;
+				const e = errors(data);
+				return e && e.length ? {
+					valid: false,
+					errors: e
+				} : {
+					valid: false,
+					errors: [_EXT_FALLBACK]
+				};
+			},
+			isValidJSON: (inner) => (text) => {
+				if (!inner(text)) return false;
+				let data;
+				try {
+					data = parse(text);
+				} catch {
+					return true;
+				}
+				return check(data);
+			},
+			validateAndParse: (inner) => (text) => {
+				const res = inner(text);
+				if (!res.valid) return res;
+				if (check(res.value)) return res;
+				const e = errors(res.value);
+				return {
+					valid: false,
+					value: res.value,
+					errors: e && e.length ? e : [_EXT_FALLBACK]
+				};
+			}
+		};
+	}
+	const _EXT_FALLBACK = _sharedError({
+		keyword: "validation",
+		instancePath: "",
+		schemaPath: "#",
+		params: {},
+		message: "schema validation failed"
+	});
+	function _fuseTail(fn, tail) {
+		return (typeof fn._withTail === "function" ? fn._withTail(tail) : null) || ((d) => fn(d) && tail(d));
+	}
+	var ExtendedRejection = class {
+		#inner;
+		#data;
+		#collect;
+		#errors = null;
+		constructor(inner, data, collect) {
+			this.valid = false;
+			this.#inner = inner;
+			this.#data = data;
+			this.#collect = collect;
+		}
+		get errors() {
+			if (this.#errors === null) {
+				const inner = this.#inner;
+				const more = this.#collect(this.#data) || [];
+				const all = inner.valid ? more : inner.errors.concat(more);
+				this.#errors = all.length ? all : [_EXT_FALLBACK];
+			}
+			return this.#errors;
+		}
+		toJSON() {
+			return {
+				valid: false,
+				errors: this.errors
+			};
+		}
+		_ataRaw() {
+			const inner = this.#inner;
+			const more = this.#collect(this.#data) || [];
+			const raw = inner.valid ? more : (typeof inner._ataRaw === "function" ? inner._ataRaw() : inner.errors).concat(more);
+			return raw.length ? raw : [_EXT_FALLBACK];
+		}
+	};
+	Object.defineProperty(ExtendedRejection.prototype, "errors", { enumerable: true });
+	Validator.prototype._verdictTail = null;
+	Validator.prototype._validateTail = null;
+	Validator.prototype._entryExt = null;
+	function _rememberInstance(self) {
+		if (!self._noOpts || self._verdictTail !== null || self._validateTail !== null) return;
+		const raw = self._rawSchema;
+		if (raw && typeof raw === "object" && !_identityCache.has(raw)) _identityCache.set(raw, self);
+		const obj = self._schemaObj;
+		if (obj !== raw && obj && typeof obj === "object" && !_identityCache.has(obj)) _identityCache.set(obj, self);
+	}
+	function _leaveIdentityCache(self) {
+		self._noOpts = false;
+		if (!self._initialized && self._jsFn === null) return;
+		const raw = self._rawSchema;
+		if (raw && typeof raw === "object" && _identityCache.get(raw) === self) _identityCache.delete(raw);
+		if (Object.prototype.hasOwnProperty.call(self, "_schemaObj")) {
+			const obj = self._schemaObj;
+			if (obj && typeof obj === "object" && _identityCache.get(obj) === self) _identityCache.delete(obj);
+		}
+	}
+	Validator.prototype._extendValidate = function(resolve) {
+		if (typeof resolve !== "function") throw new TypeError("_extendValidate expects a function");
+		if (this._initialized) throw new Error("_extendValidate must be called before the validator compiles");
+		_leaveIdentityCache(this);
+		const prev = this._validateTail;
+		this._validateTail = prev === null ? resolve : () => {
+			const a = prev(), b = resolve();
+			if (!a) return b;
+			if (!b) return a;
+			return {
+				check: (d) => a.check(d) && b.check(d),
+				errors: (d) => {
+					const x = a.errors(d), y = b.errors(d);
+					if (!x) return y;
+					if (!y) return x;
+					return x.concat(y);
+				}
+			};
+		};
+		return this;
+	};
+	Validator.prototype.parse = function(data) {
+		let fn = this._parseFn;
+		if (fn === void 0) {
+			fn = _buildParse(this);
+			if (!fn._untilCodegen) Object.defineProperty(this, "_parseFn", {
+				value: fn,
+				writable: true,
+				configurable: true,
+				enumerable: false
+			});
+		}
+		return fn(data);
+	};
+	function _buildParse(self) {
+		const decline = (why, instead = "Use validate() with removeAdditional instead.") => () => {
+			throw new TypeError(`parse() is not available for this validator: ${why}. ${instead}`);
+		};
+		const o = self._options;
+		if (o.coerceTypes) return decline("coerceTypes rewrites the input before it is checked");
+		if (o.removeAdditional === "all") return decline("removeAdditional: 'all' decides the kept keys at check time");
+		if (self._usesKeywords) return decline("custom keywords are in use, and what they accept is not known to the copy");
+		const extended = self._verdictTail !== null || self._validateTail !== null;
+		if (_codegen === null && _tiering !== null) {
+			const later = decline("in the browser build the code generator loads on demand", "Import 'ata-validator/codegen' once at startup to have it from the first call.");
+			later._untilCodegen = true;
+			return later;
+		}
+		if (_loadCodegen() === null) return decline("this entry has no code generator to build the copy with", "Use validate(); a valid result carries the input as it is.");
+		return _codegen.buildParse(self, decline, extended);
+	}
+	Validator.prototype._extendChecks = function(resolve) {
+		if (typeof resolve !== "function") throw new TypeError("_extendChecks expects a function");
+		this._extendValidate(resolve);
+		return this._extendVerdict(() => {
+			const x = resolve();
+			return x ? x.check : null;
+		});
+	};
+	Object.defineProperty(Validator.prototype, "_externalChecks", {
+		configurable: true,
+		get() {
+			if (this._validateTail !== null && this._validateTail()) return true;
+			if (this._verdictTail !== null && typeof this._verdictTail() === "function") return true;
+			return false;
+		}
+	});
+	Validator.prototype._extendVerdict = function(resolve) {
+		if (typeof resolve !== "function") throw new TypeError("_extendVerdict expects a function");
+		_leaveIdentityCache(this);
+		const prev = this._verdictTail;
+		this._verdictTail = prev === null ? resolve : () => {
+			const a = prev(), b = resolve();
+			if (typeof a !== "function") return b;
+			if (typeof b !== "function") return a;
+			return (d) => a(d) && b(d);
+		};
+		if (Object.prototype.hasOwnProperty.call(this, "isValidObject")) _bindVerdict(this, this.isValidObject);
+		return this;
+	};
+	function _defineLazyMethod(name, maker) {
+		Object.defineProperty(Validator.prototype, name, {
+			configurable: true,
+			get() {
+				const fn = maker(this);
+				Object.defineProperty(this, name, {
+					value: fn,
+					writable: true,
+					configurable: true,
+					enumerable: true
+				});
+				return fn;
+			},
+			set(fn) {
+				Object.defineProperty(this, name, {
+					value: fn,
+					writable: true,
+					configurable: true,
+					enumerable: true
+				});
+			}
+		});
+	}
+	for (const [name, pick] of [
+		["_schemaObj", (self) => _materializeSchema(self)],
+		["_usesKeywords", (self) => {
+			_materializeSchema(self);
+			return self._usesKeywords;
+		}],
+		["_schemaIsCallers", (self) => {
+			_materializeSchema(self);
+			return self._schemaIsCallers;
+		}]
+	]) Object.defineProperty(Validator.prototype, name, {
+		configurable: true,
+		get() {
+			return pick(this);
+		},
+		set(v) {
+			Object.defineProperty(this, name, {
+				value: v,
+				writable: true,
+				configurable: true,
+				enumerable: true
+			});
+		}
+	});
+	function _ticks(self) {
+		return _codegen === null && _tiering !== null && !self._interpretOnly && !env("ATA_FORCE_NAPI");
+	}
+	let _interpMod = null;
+	let _classifierMod = null;
+	let _tier0Mod = null;
+	function _tier0Verdict(self) {
+		if ((_classifierMod || (_classifierMod = require_shape_classifier())).classify(self._schemaObj).tier !== 0) return null;
+		const { buildTier0Plan, tier0Verdict } = _tier0Mod || (_tier0Mod = require_tier0());
+		const verdict = tier0Verdict(buildTier0Plan(self._schemaObj, self._userFormats, isV1Dialect(self._schemaObj)));
+		if (!_ticks(self)) return verdict;
+		const tick = _tiering.counter(self);
+		return (d) => {
+			tick();
+			return verdict(d);
+		};
+	}
+	Validator.prototype._coldTwin = function() {
+		if (this._interpretOnly) return null;
+		const cg = _loadCodegen();
+		return cg === null || cg.coldTwin === void 0 || this._interpretOnly || !codegenAvailable() ? null : cg.coldTwin(this, Validator);
+	};
+	_defineLazyMethod("validate", (self) => (data) => {
+		const t = self._coldTwin();
+		if (t !== null) return t.validate(data);
+		self._ensureCompiled();
+		return self.validate(data);
+	});
+	_defineLazyMethod("isValidObject", (self) => {
+		let bound = false;
+		return (data) => {
+			if (!bound) {
+				const t = self._coldTwin();
+				if (t !== null) return t.isValidObject(data);
+			}
+			if (bound) return self.isValidObject(data);
+			return firstCall(data);
+		};
+		function firstCall(data) {
+			if (self._needsPreprocess() || self._usesKeywords) {
+				self._ensureCompiled();
+				bound = true;
+				return self.isValidObject(data);
+			}
+			const _t0 = _tier0Verdict(self);
+			if (_t0 !== null) {
+				let _n = 0;
+				_bindVerdict(self, _ticks(self) ? _t0 : (d) => {
+					const r = _t0(d);
+					if (++_n === 2) {
+						const before = self.isValidObject;
+						try {
+							self._ensureCodegen();
+						} catch {}
+						if (self.isValidObject === before) _bindVerdict(self, _t0);
+					}
+					return r;
+				});
+			} else {
+				try {
+					self._ensureCodegen();
+				} catch {}
+				if (!self._jsFn) self._ensureCompiled();
+			}
+			bound = true;
+			return self.isValidObject(data);
+		}
+	});
+	_defineLazyMethod("validateJSON", (self) => (jsonStr) => {
+		const t = self._coldTwin();
+		if (t !== null) return t.validateJSON(jsonStr);
+		self._ensureCompiled();
+		return self.validateJSON(jsonStr);
+	});
+	_defineLazyMethod("isValidJSON", (self) => (jsonStr) => {
+		const t = self._coldTwin();
+		if (t !== null) return t.isValidJSON(jsonStr);
+		self._ensureCompiled();
+		return self.isValidJSON(jsonStr);
+	});
+	_defineLazyMethod("validateAndParse", (self) => (jsonStr) => {
+		let value;
+		try {
+			value = JSON.parse(typeof jsonStr === "string" ? jsonStr : new TextDecoder().decode(jsonStr));
+		} catch (e) {
+			return {
+				valid: false,
+				value: void 0,
+				errors: [{
+					code: "ATA9001",
+					message: "invalid JSON: " + e.message,
+					keyword: "__parse__",
+					instancePath: "",
+					schemaPath: "",
+					params: {}
+				}]
+			};
+		}
+		const r = self.validate(value);
+		return {
+			valid: r.valid,
+			value,
+			errors: r.errors
+		};
+	});
+	for (const name of [
+		"isValid",
+		"isValidPrepadded",
+		"isValidParallel",
+		"isValidNDJSON",
+		"countValid",
+		"batchIsValid"
+	]) _defineLazyMethod(name, (self) => (...args) => {
+		self._installBufferApis(name);
+		return self[name](...args);
+	});
+	module.exports = {
+		Validator,
+		compile,
+		validate,
+		validateAsync,
+		parseAsync,
+		version,
+		createPaddedBuffer,
+		SIMDJSON_PADDING,
+		parseJSON
+	};
+	Object.defineProperty(module.exports, "_registerCodegen", {
+		value: _registerCodegen,
+		enumerable: false
+	});
+	Object.defineProperty(module.exports, "_setCodegenLoader", {
+		value: (load) => {
+			_loadCodegen = load;
+		},
+		enumerable: false
+	});
+	Object.defineProperty(module.exports, "_registerTiering", {
+		value: _registerTiering,
+		enumerable: false
+	});
+	Object.defineProperty(module.exports, "_registerBuiltHook", {
+		value: _registerBuiltHook,
+		enumerable: false
+	});
+	Object.defineProperty(module.exports, "_markAotHost", {
+		value: _markAotHost,
+		enumerable: false
+	});
+	Object.defineProperty(module.exports, "_codegenRegistered", {
+		value: () => _codegen !== null,
+		enumerable: false
+	});
+	Object.defineProperty(module.exports, "_tiering", {
+		get: () => _tiering,
+		enumerable: false
+	});
+	Object.defineProperty(module.exports, "_registerAot", {
+		value: _registerAot,
+		enumerable: false
+	});
+	const _I = {
+		host: null,
+		_interpArgs,
+		NOT_FLAT,
+		_normalizeCallerSchemaUncached,
+		resolveSchemaForPreprocess,
+		buildCoercer,
+		buildRemover,
+		_removalPattern,
+		_jsonSyntaxRejection,
+		ABORT_EARLY_RESULT,
+		HYBRID_TIER_CALLS,
+		SIMDJSON_THRESHOLD,
+		VALID_RESULT,
+		_bindEntry,
+		_bindVerdict,
+		_compileCache,
+		_compileCacheSet,
+		_mustReject,
+		_rememberInstance,
+		_verboseWrap,
+		compileCacheKey,
+		getNative,
+		isV1Dialect,
+		resolveSchemaByPath
+	};
+	Object.defineProperty(module.exports, "_internals", {
+		value: _I,
+		enumerable: false
+	});
+}));
+// ../node_modules/.pnpm/ata-validator@1.66.1_yaml@2.9.1/node_modules/ata-validator/lib/branch-collapse.js
+var require_branch_collapse = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+	const __ATA_SEVERITY = {
+		type: 10,
+		const: 8,
+		enum: 8,
+		required: 5,
+		format: 3,
+		minLength: 3,
+		maxLength: 3,
+		minimum: 3,
+		maximum: 3,
+		pattern: 3,
+		additionalProperties: 2,
+		unevaluatedProperties: 2,
+		unevaluatedItems: 2
+	};
+	function __ataScore(errs) {
+		if (!errs || !errs.length) return 0;
+		const sev = __ataScore.S;
+		let s = 0;
+		for (const e of errs) s += sev[e.keyword] || 4;
+		return errs.length * 100 + s;
+	}
+	__ataScore.S = __ATA_SEVERITY;
+	function __ataMulti(passIdx, total, pp, sp, o) {
+		const multi = {
+			code: "ATA4002",
+			keyword: "oneOf",
+			instancePath: pp || "",
+			path: pp || "",
+			schemaPath: sp,
+			message: "value matched " + passIdx.length + " of " + total + " oneOf variants, expected exactly one",
+			params: { passingSchemas: passIdx }
+		};
+		if (o !== null) Object.defineProperty(multi, "_o", { value: o });
+		return multi;
+	}
+	function __ataCollapse(kw, br, pp, sp, o, titles) {
+		let passN = 0;
+		for (let i = 0; i < br.length; i++) if (br[i].valid) passN++;
+		const pass = { length: passN };
+		if (kw === "oneOf") {
+			if (pass.length === 1) return null;
+			if (pass.length > 1) {
+				const passIdx = [];
+				for (let i = 0; i < br.length; i++) if (br[i].valid) passIdx.push(i);
+				return __ataCollapse.M(passIdx, br.length, pp, sp, o);
+			}
+		} else if (pass.length >= 1) return null;
+		let bi = 0;
+		let bs = Infinity;
+		for (let i = 0; i < br.length; i++) {
+			const s = __ataCollapse.F(br[i].errors);
+			if (s < bs) {
+				bs = s;
+				bi = i;
+			}
+		}
+		const best = br[bi];
+		const none = {
+			code: kw === "oneOf" ? "ATA4001" : "ATA4003",
+			keyword: kw,
+			instancePath: pp || "",
+			path: pp || "",
+			schemaPath: sp,
+			message: "value matched 0 of " + br.length + " " + kw + " variants",
+			params: {
+				variants: br.length,
+				closest: bi,
+				closestName: (titles !== void 0 ? titles[bi] : best.title) || "variant " + (bi + 1)
+			},
+			branchErrors: best.errors
+		};
+		if (o !== null) Object.defineProperty(none, "_o", { value: o });
+		return none;
+	}
+	__ataCollapse.M = __ataMulti;
+	__ataCollapse.F = __ataScore;
+	function collapseBranches({ keyword, branchResults, parentPath, parentSchemaPath, ordinal }) {
+		return __ataCollapse(keyword, branchResults, parentPath, parentSchemaPath, ordinal === void 0 ? null : ordinal);
+	}
+	function embedSource() {
+		return "const __ATA_SEVERITY=" + JSON.stringify(__ATA_SEVERITY) + ";const __ataScore=" + __ataScore.toString() + ";__ataScore.S=__ATA_SEVERITY;const __ataMulti=" + __ataMulti.toString() + ";const __ataCollapse=" + __ataCollapse.toString() + ";__ataCollapse.M=__ataMulti;__ataCollapse.F=__ataScore;";
+	}
+	module.exports = {
+		collapseBranches,
+		scoreBranch: __ataScore,
+		SEVERITY: __ATA_SEVERITY,
+		embedSource,
+		_collapse: __ataCollapse,
+		_multi: __ataMulti
+	};
+}));
+// ../node_modules/.pnpm/ata-validator@1.66.1_yaml@2.9.1/node_modules/ata-validator/lib/unique-items.js
+var require_unique_items = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+	function _deq(a, b) {
+		if (a === b) return true;
+		if (a === null || b === null || typeof a !== "object" || typeof b !== "object") return false;
+		var aa = Array.isArray(a);
+		if (aa !== Array.isArray(b)) return false;
+		var i, k, x, y;
+		if (aa) {
+			if (a.length !== b.length) return false;
+			for (i = a.length; i-- !== 0;) if (!_deq(a[i], b[i])) return false;
+			return true;
+		}
+		var ka = Object.keys(a), kb = Object.keys(b);
+		if (ka.length !== kb.length) return false;
+		for (i = ka.length; i-- !== 0;) {
+			k = ka[i];
+			if (kb[i] !== k && (!Object.prototype.hasOwnProperty.call(b, k) || !Object.prototype.propertyIsEnumerable.call(b, k))) return false;
+			x = a[k];
+			y = b[k];
+			if (x !== y && (x === null || y === null || typeof x !== "object" || typeof y !== "object")) return false;
+		}
+		for (i = ka.length; i-- !== 0;) {
+			k = ka[i];
+			x = a[k];
+			if (x !== null && typeof x === "object" && !_deq(x, b[k])) return false;
+		}
+		return true;
+	}
+	function _uqh(x) {
+		if (x === null) return 1;
+		var t = typeof x, h, i;
+		if (t === "boolean") return x ? 2 : 3;
+		if (t === "number") {
+			if (x === 0) return 4;
+			h = x | 0;
+			if (h === x) return Math.imul(h, 2654435761) ^ 5;
+			var f = _uqh.f || (_uqh.f = /* @__PURE__ */ new Float64Array(1)), w = _uqh.w || (_uqh.w = new Uint32Array(f.buffer));
+			f[0] = x;
+			return Math.imul(w[0] ^ Math.imul(w[1], 2654435761), 2246822507) ^ 5;
+		}
+		if (t === "string") {
+			h = 2166136261 ^ x.length;
+			for (i = 0; i < x.length; i++) h = Math.imul(h ^ x.charCodeAt(i), 16777619);
+			return h;
+		}
+		if (t !== "object") return 6;
+		if (Array.isArray(x)) {
+			h = 625341585 ^ x.length;
+			for (i = 0; i < x.length; i++) h = Math.imul(h ^ _uqh(x[i]), 16777619);
+			return h;
+		}
+		var ks = Object.keys(x);
+		h = 1821285621 ^ ks.length;
+		for (i = 0; i < ks.length; i++) h = h + Math.imul(_uqh(ks[i]) ^ Math.imul(_uqh(x[ks[i]]), 1540483477), 668265261) | 0;
+		return h;
+	}
+	function _uq(a) {
+		var n = a.length, i, k;
+		if (n < 2) return true;
+		if (n <= 12) {
+			for (i = 1; i < n; i++) for (k = 0; k < i; k++) if (_deq(a[i], a[k])) return false;
+			return true;
+		}
+		var prim = true;
+		for (i = 0; i < n; i++) {
+			var x = a[i];
+			if (x !== null && typeof x === "object") {
+				prim = false;
+				break;
+			}
+		}
+		if (prim) {
+			var s = /* @__PURE__ */ new Set();
+			for (i = 0; i < n; i++) {
+				if (s.has(a[i])) return false;
+				s.add(a[i]);
+			}
+			return true;
+		}
+		var m = /* @__PURE__ */ new Map();
+		for (i = 0; i < n; i++) {
+			var hh = _uqh(a[i]), b = m.get(hh);
+			if (b === void 0) m.set(hh, i);
+			else if (typeof b === "number") {
+				if (_deq(a[b], a[i])) return false;
+				m.set(hh, [b, i]);
+			} else {
+				for (k = 0; k < b.length; k++) if (_deq(a[b[k]], a[i])) return false;
+				b.push(i);
+			}
+		}
+		return true;
+	}
+	var _uqpI = 0;
+	function _uqp(a) {
+		var n = a.length, i, k;
+		if (n < 2) return -1;
+		if (n <= 12) {
+			for (i = 0; i < n - 1; i++) for (k = i + 1; k < n; k++) if (_deq(a[i], a[k])) {
+				_uqpI = i;
+				return k;
+			}
+			return -1;
+		}
+		var prim = true;
+		for (i = 0; i < n; i++) {
+			var x = a[i];
+			if (x !== null && typeof x === "object") {
+				prim = false;
+				break;
+			}
+		}
+		var bi = -1, bj = -1, m = /* @__PURE__ */ new Map();
+		if (prim) for (i = 0; i < n; i++) {
+			var p = m.get(a[i]);
+			if (p === void 0) m.set(a[i], i);
+			else if (p >= 0) {
+				if (bi < 0 || p < bi) {
+					bi = p;
+					bj = i;
+				}
+				m.set(a[i], -1);
+			}
+		}
+		else {
+			var paired = null;
+			for (i = 0; i < n; i++) {
+				var hh = _uqh(a[i]), b = m.get(hh), r = -1;
+				if (b === void 0) {
+					m.set(hh, i);
+					continue;
+				}
+				if (typeof b === "number") {
+					if (_deq(a[b], a[i])) r = b;
+					else m.set(hh, [b, i]);
+				} else {
+					for (k = 0; k < b.length; k++) if (_deq(a[b[k]], a[i])) {
+						r = b[k];
+						break;
+					}
+					if (r < 0) b.push(i);
+				}
+				if (r >= 0) {
+					if (paired === null) paired = /* @__PURE__ */ new Set();
+					if (!paired.has(r)) {
+						paired.add(r);
+						if (bi < 0 || r < bi) {
+							bi = r;
+							bj = i;
+						}
+					}
+				}
+			}
+		}
+		if (bi < 0) return -1;
+		_uqpI = bi;
+		return bj;
+	}
+	function allDistinct(a) {
+		return _uq(a);
+	}
+	function duplicatePair(a) {
+		var j = _uqp(a);
+		return j < 0 ? null : [_uqpI, j];
+	}
+	module.exports = {
+		allDistinct,
+		duplicatePair,
+		_deq,
+		_uqh,
+		_uq,
+		_uqp
+	};
+}));
+// ../node_modules/.pnpm/ata-validator@1.66.1_yaml@2.9.1/node_modules/ata-validator/lib/interpreter-core.js
 var require_interpreter_core = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	let _safeRe = null;
 	const compileSafe = (src) => (_safeRe || (_safeRe = require_safe_regex())).compileSafe(src);
@@ -4360,7 +9115,10 @@ var require_interpreter_core = /* @__PURE__ */ __commonJSMin(((exports, module) 
 		return node;
 	}
 	function resolveRef(ref, fromBase, state) {
-		const [uri, fragment] = splitFragment(resolveUri(fromBase, ref));
+		const abs = resolveUri(fromBase, ref);
+		const hash = abs.indexOf("#");
+		const uri = hash < 0 ? abs : abs.slice(0, hash);
+		const [rawUri, fragment] = splitFragment(ref);
 		let resource = state.resources.get(uri);
 		let resourceBase = uri;
 		if (resource === void 0 && (uri === FALLBACK_BASE || uri === "")) {
@@ -4368,26 +9126,14 @@ var require_interpreter_core = /* @__PURE__ */ __commonJSMin(((exports, module) 
 			resourceBase = state.rootBase;
 		}
 		if (resource === void 0) {
-			const [rawUri, rawFragment] = splitFragment(ref);
-			if (state.resources.has(rawUri)) {
-				resource = state.resources.get(rawUri);
-				resourceBase = rawUri;
-				if (rawFragment === "") return {
-					node: resource,
-					base: resourceBase
-				};
-				if (rawFragment.startsWith("/")) return {
-					node: walkPointer(resource, rawFragment),
-					base: resourceBase
-				};
-				const anchored = state.anchors.get(resourceBase);
-				return {
-					node: anchored ? anchored.get(rawFragment) : void 0,
-					base: resourceBase
-				};
-			}
-			return {
+			if (!state.resources.has(rawUri)) return {
 				node: void 0,
+				base: resourceBase
+			};
+			resource = state.resources.get(rawUri);
+			resourceBase = rawUri;
+			if (fragment.startsWith("/")) return {
+				node: walkPointer(resource, fragment),
 				base: resourceBase
 			};
 		}
@@ -4409,6 +9155,9 @@ var require_interpreter_core = /* @__PURE__ */ __commonJSMin(((exports, module) 
 		};
 	}
 	const { allDistinct, duplicatePair, _deq } = require_unique_items();
+	function dynamicRefUri(ref, v1) {
+		return v1 && ref !== "" && ref.indexOf("#") === -1 ? "#" + ref : ref;
+	}
 	function enumMember(P, data) {
 		if (data === null || typeof data !== "object") return P.enumPrims.has(data);
 		const objs = P.enumObjs;
@@ -4666,7 +9415,7 @@ var require_interpreter_core = /* @__PURE__ */ __commonJSMin(((exports, module) 
 		}
 		return S;
 	}
-	let formatTable = null;
+	let formatFor = null;
 	var Plan = class {
 		constructor(schema) {
 			this.schema = schema;
@@ -4681,7 +9430,7 @@ var require_interpreter_core = /* @__PURE__ */ __commonJSMin(((exports, module) 
 				this.refRes0 = null;
 				this.dynCache = null;
 				this.ref = typeof S.$ref === "string" ? S.$ref : null;
-				this.dynamicRef = typeof S.$dynamicRef === "string" ? S.$dynamicRef : null;
+				this.dynamicRef = typeof S.$dynamicRef === "string" ? dynamicRefUri(S.$dynamicRef, !interp.bookending) : null;
 				this.tracked = this.ref !== null || this.dynamicRef !== null;
 			}
 			this.typeMask = 0;
@@ -4717,14 +9466,7 @@ var require_interpreter_core = /* @__PURE__ */ __commonJSMin(((exports, module) 
 			this.patternSource = S.pattern;
 			this.format = S.format;
 			this.formatFn = null;
-			if (S.format !== void 0) {
-				const own = Object.prototype.hasOwnProperty;
-				const uf = interp.userFormats;
-				const f = S.format;
-				const table = formatTable || (formatTable = require_formats().formatChecks());
-				const fc = uf && typeof f === "string" && own.call(uf, f) && typeof uf[f] === "function" ? uf[f] : typeof f === "string" && own.call(table, f) && typeof table[f] === "function" ? table[f] : null;
-				this.formatFn = fc;
-			}
+			if (S.format !== void 0) this.formatFn = (formatFor || (formatFor = require_formats().formatFor))(S.format, interp.userFormats, !interp.bookending);
 			this.hasString = this.minLength !== void 0 || this.maxLength !== void 0 || this.pattern !== null || this.formatFn !== null;
 			const nf = interp.numberFormats;
 			this.numFormatFn = S.format !== void 0 && nf !== null && typeof nf[S.format] === "function" ? nf[S.format] : null;
@@ -5245,7 +9987,7 @@ var require_interpreter_core = /* @__PURE__ */ __commonJSMin(((exports, module) 
 			let r = cache.get(base);
 			if (r === void 0) {
 				const { node, base: refBase } = resolveRef(P.dynamicRef, base, this.state);
-				const [, fragment] = splitFragment(resolveUri(base, P.dynamicRef));
+				const fragment = splitFragment(P.dynamicRef)[1];
 				r = {
 					node,
 					base: refBase,
@@ -5402,7 +10144,7 @@ var require_interpreter_core = /* @__PURE__ */ __commonJSMin(((exports, module) 
 				}
 			}
 			if (P.dynamicRef !== null) {
-				const ref = P.dynamicRef;
+				const ref = P.schema.$dynamicRef;
 				const initial = this.resolveDynamicRefCached(P, base);
 				let node = initial.node;
 				let refBase = initial.base;
@@ -5940,6 +10682,10 @@ var require_interpreter_core = /* @__PURE__ */ __commonJSMin(((exports, module) 
 		return new Interpreter(schema, options);
 	}
 	module.exports = { createInterpreter };
+	Object.defineProperty(module.exports, "_dynamicRefUri", {
+		value: dynamicRefUri,
+		enumerable: false
+	});
 	Object.defineProperty(module.exports, "_plainLinear", {
 		value: plainLinear,
 		enumerable: false
@@ -5984,7 +10730,7 @@ var require_interpreter_core = /* @__PURE__ */ __commonJSMin(((exports, module) 
 		enumerable: false
 	});
 }));
-// ../node_modules/.pnpm/ata-validator@1.66.0_yaml@2.9.1/node_modules/ata-validator/lib/interpreter.browser.js
+// ../node_modules/.pnpm/ata-validator@1.66.1_yaml@2.9.1/node_modules/ata-validator/lib/interpreter.browser.js
 var require_interpreter_browser = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	const core = require_interpreter_core();
 	core._setPlanCompiler(null, true);
@@ -5995,7 +10741,7 @@ var require_interpreter_browser = /* @__PURE__ */ __commonJSMin(((exports, modul
 		if (t && typeof t.unref === "function") t.unref();
 	};
 	function load() {
-		import("./plan-compiler-B4l1kGpl.js").then((m) => /* @__PURE__ */ __toESM(m.default, 1)).then((m) => {
+		import("./plan-compiler-qdHwYrCD.js").then((m) => /* @__PURE__ */ __toESM(m.default, 1)).then((m) => {
 			const mod = m && m.install ? m : m.default;
 			core._setPlanCompiler(() => mod.install);
 		}, () => core._setPlanCompiler(null));
@@ -6010,4785 +10756,7 @@ var require_interpreter_browser = /* @__PURE__ */ __commonJSMin(((exports, modul
 	};
 	module.exports = core;
 }));
-// ../node_modules/.pnpm/ata-validator@1.66.0_yaml@2.9.1/node_modules/ata-validator/lib/remove-additional.js
-var require_remove_additional = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	const { resourceRoots, refTarget, reachGraph, MAX_DEPTH } = require_defaults();
-	function buildRemover(schema, patternOf) {
-		if (typeof schema !== "object" || schema === null) return null;
-		const ctx = {
-			root: schema,
-			memo: /* @__PURE__ */ new Map(),
-			reach: /* @__PURE__ */ new Map(),
-			res: resourceRoots(schema),
-			patternOf,
-			visits: null
-		};
-		const fn = compileNode(schema, ctx);
-		return fn === null ? null : (data) => {
-			try {
-				fn(data, 0);
-			} finally {
-				ctx.visits = null;
-			}
-		};
-	}
-	function listOf(a) {
-		return Array.isArray(a) ? a : [];
-	}
-	function closed(node) {
-		return node.additionalProperties === false;
-	}
-	function reachesClosed(node, root, memo, _stack, res) {
-		return reachGraph(node, root, memo, res, closed);
-	}
-	function matchesAny(patterns, key) {
-		for (let i = 0; i < patterns.length; i++) if (patterns[i][0].test(key)) return true;
-		return false;
-	}
-	function compileNode(node, ctx) {
-		if (node === null || typeof node !== "object") return null;
-		const memo = ctx.memo;
-		if (memo.has(node)) return memo.get(node);
-		if (reachesClosed(node, ctx.root, ctx.reach, /* @__PURE__ */ new Set(), ctx.res) !== 1) {
-			memo.set(node, null);
-			return null;
-		}
-		let body = null, shared = false;
-		const fn = (data, depth) => {
-			if (depth > MAX_DEPTH || typeof data !== "object" || data === null) return;
-			if (shared) {
-				const visits = ctx.visits || (ctx.visits = /* @__PURE__ */ new Map());
-				let done = visits.get(data);
-				if (done === void 0) visits.set(data, done = /* @__PURE__ */ new Map());
-				const at = done.get(node);
-				if (at !== void 0 && at <= depth) return;
-				done.set(node, depth);
-			}
-			body(data, depth);
-		};
-		fn.share = () => {
-			shared = true;
-		};
-		memo.set(node, fn);
-		const props = node.properties && typeof node.properties === "object" && !Array.isArray(node.properties) ? node.properties : null;
-		const below = [];
-		if (props !== null) for (const key of Object.keys(props)) {
-			const child = compileNode(props[key], ctx);
-			if (child !== null) below.push([key, child]);
-		}
-		const patterns = [];
-		if (node.patternProperties && typeof node.patternProperties === "object" && !Array.isArray(node.patternProperties)) for (const src of Object.keys(node.patternProperties)) patterns.push([ctx.patternOf(src), compileNode(node.patternProperties[src], ctx)]);
-		const shut = closed(node);
-		const allowed = shut && props !== null ? new Set(Object.keys(props)) : null;
-		const extra = shut ? null : compileNode(node.additionalProperties, ctx);
-		const keyed = extra !== null || patterns.some((p) => p[1] !== null);
-		const dependent = [];
-		if (node.dependentSchemas && typeof node.dependentSchemas === "object") for (const key of Object.keys(node.dependentSchemas)) {
-			const t = compileNode(node.dependentSchemas[key], ctx);
-			if (t !== null) dependent.push([key, t]);
-		}
-		const tuple = Array.isArray(node.prefixItems) ? node.prefixItems.map((s) => compileNode(s, ctx)) : [];
-		const each = compileNode(node.items, ctx);
-		const also = [];
-		if (typeof node.$ref === "string") {
-			const t = compileNode(refTarget(ctx.root, ctx.res, node), ctx);
-			if (t !== null) {
-				t.share();
-				also.push(t);
-			}
-		}
-		for (const s of listOf(node.allOf)) {
-			const t = compileNode(s, ctx);
-			if (t !== null) {
-				t.share();
-				also.push(t);
-			}
-		}
-		if (patterns.length === 0 && !keyed && dependent.length === 0 && tuple.length === 0 && each === null && also.length === 0) {
-			body = (data, depth) => {
-				if (Array.isArray(data)) return;
-				if (allowed !== null) {
-					const keys = Object.keys(data);
-					for (let i = 0; i < keys.length; i++) if (!allowed.has(keys[i])) delete data[keys[i]];
-				} else if (shut) for (const k of Object.keys(data)) delete data[k];
-				for (let i = 0; i < below.length; i++) {
-					const key = below[i][0];
-					if (Object.hasOwn(data, key)) below[i][1](data[key], depth + 1);
-				}
-			};
-			return fn;
-		}
-		body = (data, depth) => {
-			if (Array.isArray(data)) for (let i = 0; i < data.length; i++) {
-				const t = i < tuple.length ? tuple[i] : each;
-				if (t !== null && t !== void 0) t(data[i], depth + 1);
-			}
-			else {
-				if (shut) {
-					const keys = Object.keys(data);
-					for (let i = 0; i < keys.length; i++) {
-						const k = keys[i];
-						if (!(allowed !== null && allowed.has(k)) && (patterns.length === 0 || !matchesAny(patterns, k))) delete data[k];
-					}
-				}
-				for (let i = 0; i < below.length; i++) {
-					const key = below[i][0];
-					if (Object.hasOwn(data, key)) below[i][1](data[key], depth + 1);
-				}
-				if (keyed) for (const key of Object.keys(data)) {
-					let matched = false;
-					for (let i = 0; i < patterns.length; i++) if (patterns[i][0].test(key)) {
-						matched = true;
-						if (patterns[i][1] !== null) patterns[i][1](data[key], depth + 1);
-					}
-					if (extra !== null && !matched && !(props !== null && Object.hasOwn(props, key))) extra(data[key], depth + 1);
-				}
-				for (let i = 0; i < dependent.length; i++) if (Object.hasOwn(data, dependent[i][0])) dependent[i][1](data, depth + 1);
-			}
-			for (let i = 0; i < also.length; i++) also[i](data, depth + 1);
-		};
-		return fn;
-	}
-	module.exports = {
-		buildRemover,
-		reachesClosed
-	};
-}));
-// ../node_modules/.pnpm/ata-validator@1.66.0_yaml@2.9.1/node_modules/ata-validator/lib/schema-order.js
-var require_schema_order = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	const _keyIndexCache = /* @__PURE__ */ new WeakMap();
-	const _rankCache = /* @__PURE__ */ new WeakMap();
-	const _ordinalCache = /* @__PURE__ */ new WeakMap();
-	function keyIndex(node, seg) {
-		let index = _keyIndexCache.get(node);
-		if (index === void 0) {
-			index = /* @__PURE__ */ new Map();
-			const keys = Object.keys(node);
-			for (let i = 0; i < keys.length; i++) index.set(keys[i], i);
-			_keyIndexCache.set(node, index);
-		}
-		const at = index.get(seg);
-		return at === void 0 ? -1 : at;
-	}
-	function unescapePointerSegment(seg) {
-		return seg.indexOf("~") < 0 ? seg : seg.replace(/~1/g, "/").replace(/~0/g, "~");
-	}
-	function escapePointerSegment(seg) {
-		return seg.indexOf("~") < 0 && seg.indexOf("/") < 0 ? seg : seg.replace(/~/g, "~0").replace(/\//g, "~1");
-	}
-	function rankFor(rootSchema, schemaPath) {
-		if (!schemaPath || typeof schemaPath !== "string" || !schemaPath.startsWith("#")) return null;
-		if (rootSchema === null || typeof rootSchema !== "object") return null;
-		let byPath = _rankCache.get(rootSchema);
-		if (byPath === void 0) {
-			byPath = /* @__PURE__ */ new Map();
-			_rankCache.set(rootSchema, byPath);
-		}
-		const hit = byPath.get(schemaPath);
-		if (hit !== void 0) return hit;
-		const rank = computeRank(rootSchema, schemaPath);
-		byPath.set(schemaPath, rank);
-		return rank;
-	}
-	const _documents = /* @__PURE__ */ new WeakMap();
-	const CONFLICT = /* @__PURE__ */ new Map();
-	function registerDocuments(rootSchema, map) {
-		if (rootSchema === null || typeof rootSchema !== "object" || !map || map.size === 0) return;
-		const had = _documents.get(rootSchema);
-		if (had === CONFLICT) return;
-		if (had === void 0) {
-			_documents.set(rootSchema, new Map(map));
-			_rankCache.delete(rootSchema);
-			return;
-		}
-		let added = false;
-		for (const [id, doc] of map) {
-			const cur = had.get(id);
-			if (cur === void 0) {
-				had.set(id, doc);
-				added = true;
-			} else if (cur !== doc) {
-				_documents.set(rootSchema, CONFLICT);
-				_rankCache.delete(rootSchema);
-				return;
-			}
-		}
-		if (added) _rankCache.delete(rootSchema);
-	}
-	function withoutEmptyFragment(uri) {
-		return uri.endsWith("#") ? uri.slice(0, -1) : uri;
-	}
-	function resolveUri(ref, base) {
-		try {
-			return base ? new URL(ref, base).href : new URL(ref).href;
-		} catch {
-			return null;
-		}
-	}
-	function computeRank(rootSchema, schemaPath) {
-		const rank = [];
-		let node = rootSchema;
-		let start = 1;
-		let hops = 0;
-		const docs = _documents.get(rootSchema);
-		let doc = rootSchema;
-		const follow = docs !== void 0 && docs !== CONFLICT;
-		let base = follow && typeof rootSchema.$id === "string" ? resolveUri(rootSchema.$id, null) : null;
-		while (start <= schemaPath.length) {
-			let end = schemaPath.indexOf("/", start);
-			if (end < 0) end = schemaPath.length;
-			if (end === start) {
-				start = end + 1;
-				continue;
-			}
-			const seg = unescapePointerSegment(schemaPath.slice(start, end));
-			if (node == null || typeof node !== "object") break;
-			if (follow && node !== doc && !Array.isArray(node) && typeof node.$id === "string" && node.$id[0] !== "#") base = resolveUri(node.$id, base);
-			if (Array.isArray(node)) {
-				const idx = Number(seg);
-				if (!Number.isInteger(idx) || idx < 0 || idx >= node.length) break;
-				rank.push(idx);
-				node = node[idx];
-			} else {
-				const idx = keyIndex(node, seg);
-				if (idx < 0) {
-					let target = hops < 64 ? localTarget(doc, node) : null;
-					if (target === null && hops < 64 && follow) {
-						const remote = remoteTarget(docs, base, node);
-						if (remote !== null) {
-							target = remote.node;
-							doc = remote.doc;
-							base = remote.base;
-						}
-					}
-					if (target === null) break;
-					hops++;
-					rank.push(keyIndex(node, "$ref"));
-					node = target;
-					continue;
-				}
-				rank.push(idx);
-				node = node[seg];
-			}
-			start = end + 1;
-		}
-		return rank;
-	}
-	function remoteTarget(docs, base, node) {
-		const ref = node.$ref;
-		if (typeof ref !== "string" || ref.charCodeAt(0) === 35) return null;
-		const abs = resolveUri(ref, base) || ref;
-		const hash = abs.indexOf("#");
-		const uri = hash < 0 ? abs : abs.slice(0, hash);
-		let target = docs.get(uri);
-		if (target === void 0) target = docs.get(uri + "#");
-		if (target === void 0) {
-			for (const [id, s] of docs) if (withoutEmptyFragment(resolveUri(id, null) || "") === uri) {
-				target = s;
-				break;
-			}
-		}
-		if (target === null || typeof target !== "object") return null;
-		const frag = hash < 0 ? "" : abs.slice(hash + 1);
-		if (frag === "") return {
-			node: target,
-			doc: target,
-			base: uri
-		};
-		if (frag.charCodeAt(0) !== 47) return null;
-		const t = localTarget(target, { $ref: "#" + frag });
-		return t === null ? null : {
-			node: t,
-			doc: target,
-			base: uri
-		};
-	}
-	function localTarget(rootSchema, node) {
-		const ref = node.$ref;
-		if (typeof ref !== "string" || ref.charCodeAt(0) !== 35) return null;
-		if (ref.length > 1 && ref.charCodeAt(1) !== 47) return null;
-		let t = rootSchema;
-		let start = 2;
-		while (start <= ref.length && ref.length > 1) {
-			let end = ref.indexOf("/", start);
-			if (end < 0) end = ref.length;
-			let seg = ref.slice(start, end);
-			if (seg.indexOf("%") >= 0) try {
-				seg = decodeURIComponent(seg);
-			} catch {
-				return null;
-			}
-			seg = unescapePointerSegment(seg);
-			if (t === null || typeof t !== "object") return null;
-			if (!Object.prototype.hasOwnProperty.call(t, seg)) {
-				const alias = seg === "definitions" ? "$defs" : seg === "$defs" ? "definitions" : null;
-				if (alias === null || !Object.prototype.hasOwnProperty.call(t, alias)) return null;
-				seg = alias;
-			}
-			t = t[seg];
-			start = end + 1;
-		}
-		return t !== null && typeof t === "object" && t !== node ? t : null;
-	}
-	function ordinals(rootSchema) {
-		let map = _ordinalCache.get(rootSchema);
-		if (map !== void 0) return map;
-		map = /* @__PURE__ */ new Map();
-		const seen = /* @__PURE__ */ new Set();
-		let next = 0;
-		const walk = (node, pointer) => {
-			map.set(pointer, next++);
-			if (node === null || typeof node !== "object") return;
-			if (seen.has(node)) return;
-			seen.add(node);
-			if (Array.isArray(node)) for (let i = 0; i < node.length; i++) walk(node[i], pointer + "/" + i);
-			else for (const key of Object.keys(node)) walk(node[key], pointer + "/" + escapePointerSegment(key));
-		};
-		walk(rootSchema, "#");
-		_ordinalCache.set(rootSchema, map);
-		return map;
-	}
-	function ordinalFor(rootSchema, schemaPath) {
-		if (!schemaPath || typeof schemaPath !== "string" || schemaPath.charCodeAt(0) !== 35) return null;
-		if (rootSchema === null || typeof rootSchema !== "object") return null;
-		const map = ordinals(rootSchema);
-		const hit = map.get(schemaPath);
-		if (hit !== void 0) return hit;
-		let misses = _missCache.get(rootSchema);
-		if (misses === void 0) {
-			misses = /* @__PURE__ */ new Map();
-			_missCache.set(rootSchema, misses);
-		}
-		const known = misses.get(schemaPath);
-		if (known !== void 0) return known;
-		let p = schemaPath;
-		let found = 0;
-		while (true) {
-			const cut = p.lastIndexOf("/");
-			if (cut < 0) break;
-			p = p.slice(0, cut);
-			const o = map.get(p);
-			if (o !== void 0) {
-				const r = map.get(p + "/$ref");
-				found = r !== void 0 ? r : o;
-				break;
-			}
-		}
-		if (misses.size < MISS_CACHE_LIMIT) misses.set(schemaPath, found);
-		return found;
-	}
-	const _missCache = /* @__PURE__ */ new WeakMap();
-	const MISS_CACHE_LIMIT = 4096;
-	module.exports = {
-		rankFor,
-		ordinalFor,
-		unescapePointerSegment,
-		registerDocuments
-	};
-}));
-// ../node_modules/.pnpm/ata-validator@1.66.0_yaml@2.9.1/node_modules/ata-validator/lib/error-codes.js
-var require_error_codes = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	const CODES = Object.freeze({
-		ATA1001: {
-			keyword: "type",
-			category: "type",
-			headline: "value has wrong type"
-		},
-		ATA1002: {
-			keyword: "type",
-			category: "type",
-			headline: "value is not an object"
-		},
-		ATA2001: {
-			keyword: "minLength",
-			category: "constraint",
-			headline: "string shorter than minLength"
-		},
-		ATA2002: {
-			keyword: "maxLength",
-			category: "constraint",
-			headline: "string longer than maxLength"
-		},
-		ATA2003: {
-			keyword: "minimum",
-			category: "constraint",
-			headline: "number below minimum"
-		},
-		ATA2004: {
-			keyword: "maximum",
-			category: "constraint",
-			headline: "number above maximum"
-		},
-		ATA2005: {
-			keyword: "exclusiveMinimum",
-			category: "constraint",
-			headline: "number not above exclusiveMinimum"
-		},
-		ATA2006: {
-			keyword: "exclusiveMaximum",
-			category: "constraint",
-			headline: "number not below exclusiveMaximum"
-		},
-		ATA2007: {
-			keyword: "multipleOf",
-			category: "constraint",
-			headline: "number not a multiple of expected divisor"
-		},
-		ATA2008: {
-			keyword: "minItems",
-			category: "constraint",
-			headline: "array shorter than minItems"
-		},
-		ATA2009: {
-			keyword: "maxItems",
-			category: "constraint",
-			headline: "array longer than maxItems"
-		},
-		ATA2010: {
-			keyword: "minProperties",
-			category: "constraint",
-			headline: "object has fewer than minProperties"
-		},
-		ATA2011: {
-			keyword: "maxProperties",
-			category: "constraint",
-			headline: "object has more than maxProperties"
-		},
-		ATA2012: {
-			keyword: "uniqueItems",
-			category: "constraint",
-			headline: "array has duplicate items"
-		},
-		ATA2013: {
-			keyword: "pattern",
-			category: "constraint",
-			headline: "string does not match pattern"
-		},
-		...Object.fromEntries([
-			"email",
-			"date",
-			"date-time",
-			"time",
-			"uri",
-			"uri-reference",
-			"ipv4",
-			"ipv6",
-			"uuid",
-			"hostname"
-		].map((format, i) => [`ATA30${String(i + 1).padStart(2, "0")}`, {
-			keyword: "format",
-			format,
-			category: "format",
-			headline: `value does not match format "${format}"`
-		}])),
-		ATA3099: {
-			keyword: "format",
-			category: "format",
-			headline: "value does not match user-defined format"
-		},
-		ATA4001: {
-			keyword: "oneOf",
-			category: "composition",
-			headline: "value matched 0 of N oneOf variants"
-		},
-		ATA4002: {
-			keyword: "oneOf",
-			category: "composition",
-			headline: "value matched more than one oneOf variant"
-		},
-		ATA4003: {
-			keyword: "anyOf",
-			category: "composition",
-			headline: "value matched none of the anyOf variants"
-		},
-		ATA4004: {
-			keyword: "allOf",
-			category: "composition",
-			headline: "value failed one or more allOf branches"
-		},
-		ATA4005: {
-			keyword: "not",
-			category: "composition",
-			headline: "value matched a forbidden schema"
-		},
-		ATA4006: {
-			keyword: "if",
-			category: "composition",
-			headline: "value violated then/else branch"
-		},
-		ATA5001: {
-			keyword: "$ref",
-			category: "ref",
-			headline: "$ref could not be resolved"
-		},
-		ATA5002: {
-			keyword: "$ref",
-			category: "ref",
-			headline: "recursive $ref cycle detected at validate time"
-		},
-		ATA6001: {
-			keyword: "enum",
-			category: "enum",
-			headline: "value is not one of the allowed enum values"
-		},
-		ATA6002: {
-			keyword: "const",
-			category: "enum",
-			headline: "value does not equal const"
-		},
-		ATA7001: {
-			keyword: "required",
-			category: "shape",
-			headline: "object missing required property"
-		},
-		ATA7002: {
-			keyword: "additionalProperties",
-			category: "shape",
-			headline: "object has property not allowed by schema"
-		},
-		ATA7003: {
-			keyword: "unevaluatedProperties",
-			category: "shape",
-			headline: "object has unevaluated property"
-		},
-		ATA7004: {
-			keyword: "unevaluatedItems",
-			category: "shape",
-			headline: "array has unevaluated items"
-		},
-		ATA7005: {
-			keyword: "dependentRequired",
-			category: "shape",
-			headline: "dependentRequired property missing"
-		},
-		ATA7006: {
-			keyword: "propertyNames",
-			category: "shape",
-			headline: "property name violates schema"
-		},
-		ATA7007: {
-			keyword: "contains",
-			category: "shape",
-			headline: "array does not contain a matching item"
-		},
-		ATA9000: {
-			keyword: "__abort_early__",
-			category: "system",
-			headline: "validation failed (abortEarly)"
-		},
-		ATA9001: {
-			keyword: "__parse__",
-			category: "system",
-			headline: "input is not valid JSON"
-		},
-		ATA9002: {
-			keyword: "__compile__",
-			category: "system",
-			headline: "schema failed to compile"
-		}
-	});
-	const BY_KEYWORD = /* @__PURE__ */ new Map();
-	const BY_FORMAT = /* @__PURE__ */ new Map();
-	for (const c of Object.keys(CODES).sort()) {
-		const meta = CODES[c];
-		if (!BY_KEYWORD.has(meta.keyword)) BY_KEYWORD.set(meta.keyword, c);
-		if (meta.keyword === "format" && meta.format && !BY_FORMAT.has(meta.format)) BY_FORMAT.set(meta.format, c);
-	}
-	function codeFor(keyword, format) {
-		if (keyword === "format" && format) {
-			const hit = BY_FORMAT.get(format);
-			return hit === void 0 ? "ATA3099" : hit;
-		}
-		const hit = BY_KEYWORD.get(keyword);
-		return hit === void 0 ? null : hit;
-	}
-	module.exports = {
-		CODES,
-		codeFor
-	};
-}));
-// ../node_modules/.pnpm/ata-validator@1.66.0_yaml@2.9.1/node_modules/ata-validator/lib/native.browser.js
-var require_native_browser = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	const message = (err) => err && err.message || "validation failed";
-	message.fromNative = message.nativeTargeted = () => null;
-	message.NATIVE_KEYWORDS = [];
-	module.exports = message;
-}));
-// ../node_modules/.pnpm/ata-validator@1.66.0_yaml@2.9.1/node_modules/ata-validator/lib/levenshtein.js
-var require_levenshtein = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	let scratchA = /* @__PURE__ */ new Int32Array(64);
-	let scratchB = /* @__PURE__ */ new Int32Array(64);
-	let scratchC = /* @__PURE__ */ new Int32Array(64);
-	function levenshtein(a, b, maxDistance) {
-		if (a === b) return 0;
-		const n = a.length;
-		const m = b.length;
-		const max = maxDistance == null || maxDistance > n + m ? n + m : maxDistance;
-		if (Math.abs(n - m) > max) return Infinity;
-		if (n === 0) return m;
-		if (m === 0) return n;
-		const big = max + 1;
-		if (scratchA.length < m + 2) {
-			scratchA = new Int32Array(m + 2);
-			scratchB = new Int32Array(m + 2);
-			scratchC = new Int32Array(m + 2);
-		}
-		let prev2 = scratchC;
-		let prev = scratchA;
-		let curr = scratchB;
-		for (let j = 0; j <= m; j++) prev[j] = j <= max ? j : big;
-		for (let i = 1; i <= n; i++) {
-			const lo = i - max > 1 ? i - max : 1;
-			const hi = i + max < m ? i + max : m;
-			curr[lo - 1] = lo === 1 ? i : big;
-			let rowMin = curr[lo - 1];
-			const ca = a.charCodeAt(i - 1);
-			const pa = i > 1 ? a.charCodeAt(i - 2) : -1;
-			for (let j = lo; j <= hi; j++) {
-				const cb = b.charCodeAt(j - 1);
-				let v = prev[j - 1] + (ca === cb ? 0 : 1);
-				const del = curr[j - 1] + 1;
-				if (del < v) v = del;
-				const ins = prev[j] + 1;
-				if (ins < v) v = ins;
-				if (j > 1 && ca !== cb && ca === b.charCodeAt(j - 2) && pa === cb) {
-					const swap = prev2[j - 2] + 1;
-					if (swap < v) v = swap;
-				}
-				if (v > big) v = big;
-				curr[j] = v;
-				if (v < rowMin) rowMin = v;
-			}
-			if (hi < m) curr[hi + 1] = big;
-			if (rowMin > max) return Infinity;
-			const t = prev2;
-			prev2 = prev;
-			prev = curr;
-			curr = t;
-		}
-		return prev[m] > max ? Infinity : prev[m];
-	}
-	module.exports = { levenshtein };
-}));
-// ../node_modules/.pnpm/ata-validator@1.66.0_yaml@2.9.1/node_modules/ata-validator/lib/pointer.js
-var require_pointer = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	/**
-	* Resolve a JSON pointer against a document, for the diagnostic paths that run
-	* once per error on a rejected payload.
-	*
-	* Segments are read straight out of the pointer string: no leading-slash
-	* regex, no parts array, and no unescape pass on the segments that carry no
-	* `~`. A pointer that leaves the document returns rather than throwing,
-	* because a diagnostic must not fail where validation succeeded.
-	*
-	* `missing` separates the two ways a pointer yields nothing: a key that is
-	* absent from a container that exists resolves to undefined, while a pointer
-	* that walks through a null or a primitive returns `missing`. Callers that
-	* format the value need that apart, since the first is a value worth printing
-	* and the second is a path that was never in the document.
-	*
-	* @param {*} data the document the pointer is read against
-	* @param {string} pointer an RFC 6901 pointer, '' for the document itself
-	* @param {*} [missing] returned when the walk leaves the document
-	* @returns {*} the value at the pointer, `missing` if the walk broke
-	*/
-	function resolvePointer(data, pointer, missing) {
-		if (!pointer) return data;
-		const len = pointer.length;
-		let cur = data;
-		let i = pointer.charCodeAt(0) === 47 ? 1 : 0;
-		for (;;) {
-			let j = pointer.indexOf("/", i);
-			if (j === -1) j = len;
-			let seg = pointer.slice(i, j);
-			if (seg.indexOf("~") !== -1) seg = seg.replace(/~1/g, "/").replace(/~0/g, "~");
-			if (cur == null) return missing;
-			cur = cur[seg];
-			if (j === len) break;
-			i = j + 1;
-		}
-		return cur;
-	}
-	module.exports = {
-		resolvePointer,
-		UNRESOLVED: Symbol("ata.pointer.unresolved")
-	};
-}));
-// ../node_modules/.pnpm/ata-validator@1.66.0_yaml@2.9.1/node_modules/ata-validator/lib/suggestions.js
-var require_suggestions = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	const { levenshtein } = require_levenshtein();
-	const { resolvePointer: walk, UNRESOLVED } = require_pointer();
-	const FORMAT_HINTS = {
-		email: (val) => {
-			if (typeof val !== "string") return null;
-			if (!val.includes("@")) return "missing '@' and domain part";
-			if (val.split("@").length > 2) return "multiple '@' characters";
-			const [, dom] = val.split("@");
-			if (!dom || !dom.includes(".")) return "domain part missing dot";
-			return null;
-		},
-		date: (val) => {
-			if (typeof val !== "string") return null;
-			const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(val);
-			if (!m) return "expected YYYY-MM-DD layout";
-			const mo = +m[2];
-			if (mo < 1 || mo > 12) return "month must be 01-12";
-			const d = +m[3];
-			if (d < 1 || d > 31) return "day must be 01-31";
-			return null;
-		},
-		uuid: (val) => {
-			if (typeof val !== "string") return null;
-			if (!/^[0-9a-fA-F-]+$/.test(val)) return "expected hex digits and dashes";
-			return "expected 8-4-4-4-12 hex layout";
-		},
-		ipv4: (val) => typeof val === "string" ? "expected four 0-255 octets separated by dots" : null
-	};
-	function typoBudget(name) {
-		const n = name.length;
-		return n < 3 ? 0 : n < 5 ? 1 : 2;
-	}
-	function nearest(target, candidates) {
-		const budget = typoBudget(target);
-		let best = null;
-		let bestDist = budget + 1;
-		let tied = false;
-		for (const c of candidates) {
-			if (typeof c !== "string") continue;
-			const d = levenshtein(target, c, budget);
-			if (d === 0 || d > budget) continue;
-			if (d < bestDist) {
-				best = c;
-				bestDist = d;
-				tied = false;
-			} else if (d === bestDist) tied = true;
-		}
-		return tied ? null : best;
-	}
-	function suggestEnumTypo(received, enumValues) {
-		if (typeof received !== "string") return null;
-		if (!Array.isArray(enumValues) || enumValues.length === 0 || enumValues.length > 30) return null;
-		const best = nearest(received, enumValues);
-		return best === null ? null : {
-			text: `did you mean \`${best}\`?`,
-			kind: "typo"
-		};
-	}
-	const MAX_TYPO_CANDIDATES = 64;
-	function suggestRequiredTypo(missing, presentKeys) {
-		if (!missing || !Array.isArray(presentKeys)) return null;
-		if (presentKeys.length > MAX_TYPO_CANDIDATES) return null;
-		const best = nearest(missing, presentKeys);
-		return best === null ? null : {
-			text: `did you mean \`${missing}\` instead of \`${best}\`?`,
-			kind: "similar-key"
-		};
-	}
-	function suggestFormat(format, raw) {
-		const fn = FORMAT_HINTS[format];
-		if (!fn) return null;
-		const text = fn(raw);
-		return text ? {
-			text,
-			kind: "format"
-		} : null;
-	}
-	function suggestCoercion(expectedType, raw) {
-		if (typeof raw !== "string") return null;
-		if (expectedType === "integer" && /^-?\d+$/.test(raw)) return {
-			text: "value would coerce; enable `coerceTypes` or pass an integer",
-			kind: "coercion"
-		};
-		if (expectedType === "number" && /^-?\d+(\.\d+)?$/.test(raw)) return {
-			text: "value would coerce; enable `coerceTypes` or pass a number",
-			kind: "coercion"
-		};
-		if (expectedType === "boolean" && (raw === "true" || raw === "false")) return {
-			text: "value would coerce; enable `coerceTypes` or pass a boolean",
-			kind: "coercion"
-		};
-		return null;
-	}
-	/**
-	* Apply suggestion sources in priority order. Returns the first hit, or null.
-	* @param err Enriched ValidationError (with `received`, `params`, `keyword`)
-	* @param data The full input data (for required-typo)
-	* @param at The value at `err.path`, already resolved by the caller, or
-	*   UNRESOLVED when the caller has none to offer
-	*/
-	function suggestFor(err, data, at = UNRESOLVED) {
-		const raw = at !== UNRESOLVED ? at : parseReceived(err.received);
-		if (err.keyword === "enum") return suggestEnumTypo(raw, err.params && err.params.allowedValues);
-		if (err.keyword === "required") {
-			const missing = err.params && err.params.missingProperty;
-			const path = err.path || "";
-			let parentPath = path;
-			if (parentPath.endsWith("/" + missing)) parentPath = parentPath.slice(0, -missing.length - 1);
-			const parent = parentPath === path && at !== UNRESOLVED ? at : walk(data, parentPath);
-			if (parent && typeof parent === "object") return suggestRequiredTypo(missing, Object.keys(parent));
-			return null;
-		}
-		if (err.keyword === "format") return suggestFormat(err.params && err.params.format, raw);
-		if (err.keyword === "type") return suggestCoercion(err.params && err.params.type, raw);
-		return null;
-	}
-	function parseReceived(r) {
-		if (typeof r !== "string") return r;
-		if (r.startsWith("\"") && r.endsWith("\"")) try {
-			return JSON.parse(r);
-		} catch {
-			return r;
-		}
-		return r;
-	}
-	module.exports = {
-		suggestFor,
-		suggestEnumTypo,
-		suggestRequiredTypo,
-		suggestFormat,
-		suggestCoercion
-	};
-}));
-// ../node_modules/.pnpm/ata-validator@1.66.0_yaml@2.9.1/node_modules/ata-validator/lib/enrich-error.js
-var require_enrich_error = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	const { CODES, codeFor } = require_error_codes();
-	let _fromNative = null;
-	const fromNative = (ordinal, format) => (_fromNative || (_fromNative = require_native_browser().fromNative))(ordinal, format);
-	const { suggestFor } = require_suggestions();
-	const { resolvePointer } = require_pointer();
-	const MISSING = Symbol("ata.received.missing");
-	const DOC_BASE = "https://ata-validator.com/e/";
-	function jsonSizeWithin(v, budget) {
-		if (budget < 0) return -1;
-		if (v === null) return 4;
-		const t = typeof v;
-		if (t === "number") return Number.isFinite(v) ? String(v).length : 4;
-		if (t === "boolean") return v ? 4 : 5;
-		if (t === "string") return v.length + 2 > budget ? -1 : v.length + 2;
-		if (t !== "object") return -1;
-		if (typeof v.toJSON === "function") return 2;
-		if (Array.isArray(v)) {
-			let n = 2;
-			for (let i = 0; i < v.length; i++) {
-				n += i === 0 ? 0 : 1;
-				if (n > budget) return -1;
-				const c = jsonSizeWithin(v[i], budget - n);
-				if (c < 0) return -1;
-				n += c;
-				if (n > budget) return -1;
-			}
-			return n;
-		}
-		const proto = Object.getPrototypeOf(v);
-		if (proto !== Object.prototype && proto !== null) return -1;
-		let n = 2;
-		let first = true;
-		for (const k in v) {
-			const val = v[k];
-			if (val === void 0 || typeof val === "function" || typeof val === "symbol") continue;
-			n += k.length + 3 + (first ? 0 : 1);
-			if (n > budget) return -1;
-			first = false;
-			const c = jsonSizeWithin(val, budget - n);
-			if (c < 0) return -1;
-			n += c;
-			if (n > budget) return -1;
-		}
-		return n;
-	}
-	function reprValue(v) {
-		if (v === void 0) return "undefined";
-		if (v === null) return "null";
-		const t = typeof v;
-		if (t === "string") {
-			const s = JSON.stringify(v);
-			return s.length > 60 ? s.slice(0, 57) + "...\"" : s;
-		}
-		if (t === "number" || t === "boolean") return String(v);
-		if (Array.isArray(v)) return `[array, ${v.length} items]`;
-		if (t === "object") {
-			const known = _wide !== null ? _wide.get(v) : void 0;
-			if (known !== void 0) return known;
-			let n;
-			try {
-				n = Object.keys(v).length;
-			} catch {
-				return "[object, unserializable]";
-			}
-			if (n <= 12 && jsonSizeWithin(v, 60) >= 0) try {
-				const s = JSON.stringify(v);
-				if (s !== void 0 && s.length <= 60) return s;
-			} catch {
-				return "[object, unserializable]";
-			}
-			const r = `[object, ${n} ${n === 1 ? "key" : "keys"}]`;
-			if (n > WIDE) {
-				if (_wide === null) {
-					_wide = /* @__PURE__ */ new Map();
-					queueMicrotask(() => {
-						_wide = null;
-					});
-				}
-				_wide.set(v, r);
-			}
-			return r;
-		}
-		return `[${t}]`;
-	}
-	const WIDE = 64;
-	let _wide = null;
-	function expectedFor(err) {
-		switch (err.keyword) {
-			case "type": return err.params && err.params.type ? String(err.params.type) : void 0;
-			case "minLength": return err.params && err.params.limit != null ? `string with ≥${err.params.limit} chars` : void 0;
-			case "maxLength": return err.params && err.params.limit != null ? `string with ≤${err.params.limit} chars` : void 0;
-			case "minimum": return err.params && err.params.limit != null ? `≥${err.params.limit}` : void 0;
-			case "maximum": return err.params && err.params.limit != null ? `≤${err.params.limit}` : void 0;
-			case "format": return err.params && err.params.format ? `format '${err.params.format}'` : void 0;
-			case "pattern": return err.params && err.params.pattern ? `string matching /${err.params.pattern}/` : void 0;
-			case "enum": return err.params && err.params.allowedValues ? `one of [${err.params.allowedValues.map(reprValue).join(", ")}]` : void 0;
-			case "const": return err.params && "allowedValue" in err.params ? reprValue(err.params.allowedValue) : void 0;
-			case "required": return err.params && err.params.missingProperty ? `property '${err.params.missingProperty}'` : void 0;
-			default: return;
-		}
-	}
-	function resolveAt(err, data) {
-		if (!data && data !== 0 && data !== false) return MISSING;
-		const p = err.instancePath || err.path || "";
-		if (!p) return data;
-		return resolvePointer(data, p, MISSING);
-	}
-	/**
-	* Enrich a raw codegen error with code/path/expected/received/docUrl.
-	* Pure: returns a new object. Source frames and suggestions are added by
-	* other helpers later in the pipeline.
-	*/
-	function detailFor(err, out, at) {
-		const p = err.params || {};
-		switch (err.keyword) {
-			case "type": return `expected ${p.type}, found ${(at === void 0 || at === MISSING ? null : typeNameOfValue(at)) || typeNameOf(out.received)}`;
-			case "required": return `missing required property "${p.missingProperty}"`;
-			case "additionalProperties": return `unknown property "${p.additionalProperty}"`;
-			case "unevaluatedProperties": return `unevaluated property "${p.unevaluatedProperty}"`;
-			case "enum": return out.expected ? `expected ${out.expected}, found ${out.received}` : void 0;
-			case "const": return out.expected ? `expected ${out.expected}, found ${out.received}` : void 0;
-			case "format": return `not a valid ${p.format}: ${out.received}`;
-			case "minimum":
-			case "maximum":
-			case "exclusiveMinimum":
-			case "exclusiveMaximum": return `expected ${out.expected}, found ${out.received}`;
-			case "minLength":
-			case "maxLength": return `expected ${out.expected}, found ${out.received}`;
-			default: return out.expected ? `expected ${out.expected}, found ${out.received}` : void 0;
-		}
-	}
-	function typeNameOfValue(v) {
-		if (v === null) return "null";
-		switch (typeof v) {
-			case "boolean": return "boolean";
-			case "string": return "string";
-			case "number": return Number.isFinite(v) ? "number" : "value";
-			case "object": return Array.isArray(v) ? "array" : typeof v.toJSON === "function" ? null : "object";
-			default: return "value";
-		}
-	}
-	function typeNameOf(received) {
-		if (received === void 0) return "nothing";
-		if (received === "null") return "null";
-		if (received === "true" || received === "false") return "boolean";
-		if (received.startsWith("\"")) return "string";
-		if (received.startsWith("[array")) return "array";
-		if (received.startsWith("{") || received.startsWith("[object")) return "object";
-		if (/^-?\d/.test(received)) return "number";
-		return "value";
-	}
-	const RANK = {
-		required: 0,
-		additionalProperties: 0,
-		unevaluatedProperties: 0,
-		unevaluatedItems: 0,
-		dependentRequired: 0,
-		propertyNames: 0,
-		type: 1,
-		oneOf: 3,
-		anyOf: 3,
-		allOf: 3,
-		not: 3
-	};
-	function rankFor(keyword) {
-		const r = RANK[keyword];
-		return r === void 0 ? 2 : r;
-	}
-	function enrich(rawErr, opts) {
-		const data = opts && opts.data;
-		const positions = opts && opts.positions;
-		let st = rawErr._t;
-		if (st === void 0 || st.code === void 0) {
-			const format = rawErr.params && rawErr.params.format;
-			const fromAddon = typeof rawErr.code === "number" ? fromNative(rawErr.code, format) : null;
-			const keyword = rawErr.keyword || fromAddon && fromAddon.keyword;
-			const dependent = keyword === "required" && typeof rawErr.schemaPath === "string" && rawErr.schemaPath.endsWith("/dependentRequired");
-			const code = fromAddon && fromAddon.code || typeof rawErr.code === "string" && rawErr.code || dependent && "ATA7005" || codeFor(keyword, format) || "ATA9001";
-			const meta = CODES[code];
-			const fixed = {
-				code,
-				message: rawErr.message || meta && meta.headline || "validation failed",
-				keyword,
-				path: rawErr.instancePath != null ? rawErr.instancePath : rawErr.path || "",
-				expected: expectedFor(rawErr),
-				docUrl: DOC_BASE + code,
-				rank: rankFor(keyword)
-			};
-			if (st !== void 0 && !fromAddon) Object.assign(st, fixed);
-			st = fixed;
-		}
-		const path = st.path;
-		const at = data !== void 0 ? resolveAt(rawErr, data) : MISSING;
-		const out = {
-			code: st.code,
-			message: st.message,
-			keyword: st.keyword,
-			path,
-			expected: st.expected,
-			received: at === MISSING ? void 0 : reprValue(at),
-			schemaPath: rawErr.schemaPath,
-			docUrl: st.docUrl,
-			instancePath: path,
-			dataPath: path,
-			params: rawErr.params,
-			parentSchema: rawErr.parentSchema
-		};
-		if ("data" in rawErr) out.data = rawErr.data;
-		if ("schema" in rawErr) out.schema = rawErr.schema;
-		if (rawErr.branchErrors) out.branchErrors = rawErr.branchErrors.map((b) => b !== null && typeof b === "object" && b.rank !== void 0 && b.docUrl !== void 0 && b._o === void 0 ? b : enrich(b, data !== void 0 ? { data } : null));
-		const named = rawErr.params && (rawErr.params.additionalProperty || rawErr.params.unevaluatedProperty) || null;
-		if (positions && positions[path]) {
-			const p = positions[path];
-			out.dataFrame = {
-				byteOffset: p.byteOffset,
-				length: p.length,
-				line: p.line,
-				col: p.col,
-				text: p.text
-			};
-			if (p.textCol !== void 0) out.dataFrame.textCol = p.textCol;
-		} else if (!positions && opts && opts.lazyPositions) defineLazyFrames(out, path, named, opts.lazyPositions);
-		if (opts && opts.schemaPositions && rawErr.schemaPath) {
-			const sp = rawErr.schemaPath;
-			const ptr = sp.startsWith("#") ? sp.slice(1) : sp;
-			const hit = opts.schemaPositions[ptr] || opts.schemaPositions[ptr + "#key"];
-			if (hit) out.schemaSource = {
-				file: opts.schemaFile,
-				line: hit.line,
-				col: hit.col,
-				text: hit.text
-			};
-		}
-		const sugg = suggestFor(out, data, at === MISSING ? void 0 : at);
-		if (sugg) out.suggestion = sugg;
-		const detail = detailFor(rawErr, out, at);
-		if (detail !== void 0) out.detail = detail;
-		out.rank = st.rank;
-		if (opts && opts.positions) {
-			const own = opts.positions[path];
-			const src = (named ? opts.positions[(path === "" ? "" : path) + "/" + named] : null) || own;
-			if (src) {
-				out.anchor = {
-					line: src.line,
-					col: src.col,
-					length: src.length
-				};
-				if (src.keyOffset !== void 0) {
-					out.anchor.keyLine = src.keyLine;
-					out.anchor.keyCol = src.keyCol;
-					out.anchor.keyLength = src.keyLength;
-				}
-			}
-		}
-		return out;
-	}
-	function defineLazyFrames(out, path, named, lazy) {
-		let done = false;
-		let frames = null;
-		const resolve = () => {
-			if (done) return frames;
-			done = true;
-			const positions = lazy();
-			const own = positions ? positions[path] : null;
-			const dataFrame = own ? {
-				byteOffset: own.byteOffset,
-				length: own.length,
-				line: own.line,
-				col: own.col,
-				text: own.text
-			} : void 0;
-			if (dataFrame !== void 0 && own.textCol !== void 0) dataFrame.textCol = own.textCol;
-			const src = (positions && named ? positions[(path === "" ? "" : path) + "/" + named] : null) || own;
-			let anchor;
-			if (src) {
-				anchor = {
-					line: src.line,
-					col: src.col,
-					length: src.length
-				};
-				if (src.keyOffset !== void 0) {
-					anchor.keyLine = src.keyLine;
-					anchor.keyCol = src.keyCol;
-					anchor.keyLength = src.keyLength;
-				}
-			}
-			frames = {
-				dataFrame,
-				anchor
-			};
-			if (dataFrame !== void 0) Object.defineProperty(out, "dataFrame", {
-				value: dataFrame,
-				enumerable: true,
-				configurable: true,
-				writable: true
-			});
-			else delete out.dataFrame;
-			if (anchor !== void 0) Object.defineProperty(out, "anchor", {
-				value: anchor,
-				enumerable: true,
-				configurable: true,
-				writable: true
-			});
-			else delete out.anchor;
-			return frames;
-		};
-		const settable = (name) => (v) => Object.defineProperty(out, name, {
-			value: v,
-			enumerable: true,
-			configurable: true,
-			writable: true
-		});
-		Object.defineProperty(out, "dataFrame", {
-			get() {
-				return resolve().dataFrame;
-			},
-			set: settable("dataFrame"),
-			enumerable: true,
-			configurable: true
-		});
-		Object.defineProperty(out, "anchor", {
-			get() {
-				return resolve().anchor;
-			},
-			set: settable("anchor"),
-			enumerable: true,
-			configurable: true
-		});
-	}
-	module.exports = {
-		enrich,
-		reprValue,
-		expectedFor,
-		detailFor,
-		rankFor,
-		MISSING,
-		DOC_BASE
-	};
-}));
-// ../node_modules/.pnpm/ata-validator@1.66.0_yaml@2.9.1/node_modules/ata-validator/lib/correlate.js
-var require_correlate = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	const { levenshtein } = require_levenshtein();
-	const MAX_DISTANCE = 2;
-	/**
-	* Pair a `required` error naming a missing property with an
-	* `additionalProperties` error naming an extra property, when the two names
-	* are close enough to be one typo and nothing else in the same container is
-	* equally close.
-	*
-	* The tie checks are the point. `suggestRequiredTypo` in lib/suggestions.js
-	* takes the first key within distance 2 and does not check for ties, which is
-	* fine for a hint appended to an error that stands on its own. It is not fine
-	* as a reason to present two errors as one problem: an ambiguous pairing would
-	* tell the reader a confident story about the wrong key.
-	*
-	* Nothing is deleted. The result is a symmetric index map that callers may use
-	* to group; every error stays in the array.
-	*
-	* @param {Array} errors enriched or raw validation errors
-	* @returns {Map<number, number>|null} symmetric index pairs, null when there are none
-	*/
-	function correlateTypos(errors) {
-		if (!Array.isArray(errors) || errors.length < 2) return null;
-		let sawMissing = false;
-		let sawExtra = false;
-		for (let i = 0; i < errors.length; i++) {
-			const e = errors[i];
-			if (!e) continue;
-			if (e.keyword === "required") sawMissing = true;
-			else if (e.keyword === "additionalProperties") sawExtra = true;
-			if (sawMissing && sawExtra) break;
-		}
-		if (!sawMissing || !sawExtra) return null;
-		const out = /* @__PURE__ */ new Map();
-		const byContainer = /* @__PURE__ */ new Map();
-		for (let i = 0; i < errors.length; i++) {
-			const e = errors[i];
-			if (!e || !e.params) continue;
-			const missing = e.keyword === "required" ? e.params.missingProperty : void 0;
-			const additional = e.keyword === "additionalProperties" ? e.params.additionalProperty : void 0;
-			if (typeof missing !== "string" && typeof additional !== "string") continue;
-			const key = e.instancePath != null ? e.instancePath : e.path || "";
-			let bucket = byContainer.get(key);
-			if (!bucket) {
-				bucket = {
-					missing: [],
-					extra: []
-				};
-				byContainer.set(key, bucket);
-			}
-			if (typeof missing === "string") bucket.missing.push({
-				index: i,
-				name: missing
-			});
-			else bucket.extra.push({
-				index: i,
-				name: additional
-			});
-		}
-		for (const bucket of byContainer.values()) {
-			if (bucket.missing.length === 0 || bucket.extra.length === 0) continue;
-			const dist = [];
-			for (let m = 0; m < bucket.missing.length; m++) {
-				dist.push([]);
-				for (let x = 0; x < bucket.extra.length; x++) {
-					const d = levenshtein(bucket.missing[m].name, bucket.extra[x].name, MAX_DISTANCE);
-					dist[m].push(d);
-				}
-			}
-			for (let m = 0; m < bucket.missing.length; m++) {
-				let bestX = -1;
-				let bestD = Infinity;
-				let tied = false;
-				for (let x = 0; x < bucket.extra.length; x++) {
-					const d = dist[m][x];
-					if (d < bestD) {
-						bestD = d;
-						bestX = x;
-						tied = false;
-					} else if (d === bestD && d !== Infinity) tied = true;
-				}
-				if (bestX === -1 || tied) continue;
-				if (!(bestD > 0 && bestD <= MAX_DISTANCE)) continue;
-				let backM = -1;
-				let backD = Infinity;
-				let backTied = false;
-				for (let m2 = 0; m2 < bucket.missing.length; m2++) {
-					const d = dist[m2][bestX];
-					if (d < backD) {
-						backD = d;
-						backM = m2;
-						backTied = false;
-					} else if (d === backD && d !== Infinity) backTied = true;
-				}
-				if (backTied || backM !== m) continue;
-				out.set(bucket.missing[m].index, bucket.extra[bestX].index);
-				out.set(bucket.extra[bestX].index, bucket.missing[m].index);
-			}
-		}
-		return out.size === 0 ? null : out;
-	}
-	module.exports = { correlateTypos };
-}));
-// ../node_modules/.pnpm/ata-validator@1.66.0_yaml@2.9.1/node_modules/ata-validator/lib/rejections.js
-var require_rejections = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	const { ordinalFor: schemaOrdinal, rankFor: schemaRank } = require_schema_order();
-	var LazyRejection = class {
-		#build;
-		#data;
-		#errors = null;
-		#buildRaw;
-		constructor(build, data, buildRaw) {
-			this.valid = false;
-			this.#build = build;
-			this.#data = data;
-			this.#buildRaw = buildRaw;
-		}
-		get errors() {
-			if (this.#errors === null) this.#errors = this.#build(this.#data);
-			return this.#errors;
-		}
-		get _build() {
-			return this.#build;
-		}
-		toJSON() {
-			return {
-				valid: false,
-				errors: this.errors
-			};
-		}
-		_ataRaw() {
-			return this.#buildRaw ? this.#buildRaw(this.#data) : this.errors;
-		}
-	};
-	Object.defineProperty(LazyRejection.prototype, "errors", { enumerable: true });
-	let _enrichFn = null;
-	function _enrichLazy(e, opts) {
-		if (_enrichFn === null) _enrichFn = require_enrich_error().enrich;
-		return _enrichFn(e, opts);
-	}
-	var RichRejection = class {
-		#result;
-		#data;
-		#rawInput;
-		#self;
-		#root;
-		#enrich;
-		#cached = null;
-		constructor(result, data, rawInput, self, root, enrich) {
-			this.valid = false;
-			this.#result = result;
-			this.#data = data;
-			this.#rawInput = rawInput;
-			this.#self = self;
-			this.#root = root;
-			this.#enrich = enrich;
-		}
-		get errors() {
-			if (this.#cached === null) this.#cached = presentErrors(this.#result.errors || [], this.#data, this.#rawInput, this.#self, this.#root, this.#enrich);
-			return this.#cached;
-		}
-		toJSON() {
-			return {
-				valid: false,
-				errors: this.errors
-			};
-		}
-		_ataRaw() {
-			let raw = this.#result.errors || [];
-			if (needsOrdering(raw)) raw = sortErrorsBySchemaOrder(this.#root, raw);
-			return raw;
-		}
-	};
-	let _positionsFor = null;
-	function _setPositionsFor(fn) {
-		_positionsFor = fn;
-	}
-	function presentErrors(raw, data, rawInput, self, root, enrich) {
-		if (needsOrdering(raw)) raw = sortErrorsBySchemaOrder(root, raw);
-		const lazyPositions = enrich && raw.length && rawInput != null ? _positionsFor(self, rawInput, raw) : null;
-		const opts = enrich && raw.length ? {
-			data,
-			positions: null,
-			lazyPositions,
-			schemaPositions: self._schemaPositions,
-			schemaFile: self._source ? self._source.path : void 0
-		} : null;
-		const cached = opts ? raw.map((e) => enrich(e, opts)) : raw.map(stripOrdinal);
-		if (enrich && cached.length > 1) attachRelated(cached);
-		return cached;
-	}
-	Object.defineProperty(RichRejection.prototype, "errors", { enumerable: true });
-	const COLLAPSE_CODES = /* @__PURE__ */ new Set([
-		"ATA4001",
-		"ATA4002",
-		"ATA4003"
-	]);
-	function stripOrdinal(e) {
-		if (e === null || typeof e !== "object") return e;
-		if (e._s === true && e.code === void 0 && e.docUrl === void 0 && e.branchErrors === void 0) return {
-			keyword: e.keyword,
-			instancePath: e.instancePath,
-			schemaPath: e.schemaPath,
-			params: e.params,
-			message: e.message
-		};
-		if (e.path !== void 0 && e.docUrl === void 0 && COLLAPSE_CODES.has(e.code) && !("parentSchema" in e)) {
-			const out = {
-				code: e.code,
-				keyword: e.keyword,
-				instancePath: e.instancePath,
-				path: e.path,
-				schemaPath: e.schemaPath,
-				message: e.message,
-				params: e.params
-			};
-			if ("branchErrors" in e) out.branchErrors = Array.isArray(e.branchErrors) ? e.branchErrors.map(stripOrdinal) : e.branchErrors;
-			return out;
-		}
-		if (e._o === void 0 && e.docUrl === void 0 && (e.code === void 0 || COLLAPSE_CODES.has(e.code)) && !e.branchErrors) return e._s === true ? { ...e } : e;
-		const out = {};
-		for (const k in e) {
-			if (k === "_o" || k === "docUrl") continue;
-			if (k === "code" && !COLLAPSE_CODES.has(e.code)) continue;
-			out[k] = k === "branchErrors" && Array.isArray(e[k]) ? e[k].map(stripOrdinal) : e[k];
-		}
-		return out;
-	}
-	function needsOrdering(raw) {
-		if (raw.length > 1) return true;
-		const e = raw[0];
-		return raw.length === 1 && e !== null && typeof e === "object" && Array.isArray(e.branchErrors) && needsOrdering(e.branchErrors);
-	}
-	function sortBranchErrors(rootSchema, errors) {
-		let out = null;
-		for (let i = 0; i < errors.length; i++) {
-			const e = errors[i];
-			const b = e !== null && typeof e === "object" ? e.branchErrors : void 0;
-			if (!Array.isArray(b) || b.length === 0) continue;
-			const sb = sortErrorsBySchemaOrder(rootSchema, b);
-			if (sb === b) continue;
-			if (out === null) out = errors.slice();
-			out[i] = Object.assign({}, e, { branchErrors: sb });
-		}
-		return out === null ? errors : out;
-	}
-	function sortErrorsBySchemaOrder(rootSchema, errors) {
-		errors = sortBranchErrors(rootSchema, errors);
-		const n = errors.length;
-		const keys = new Array(n);
-		let sorted = true;
-		let prev = -1;
-		let prevPath = null;
-		for (let i = 0; i < n; i++) {
-			const e = errors[i];
-			let o = typeof e._o === "number" ? e._o : schemaOrdinal(rootSchema, e.schemaPath);
-			if (o === null) o = prev < 0 ? 0 : prev;
-			keys[i] = o;
-			if (o < prev || o === prev && sorted && e.schemaPath !== prevPath && tieOrder(rootSchema, prevPath, e.schemaPath) > 0) sorted = false;
-			prev = o;
-			prevPath = e.schemaPath;
-		}
-		if (sorted) return errors;
-		if (n > 32) {
-			const idx = new Array(n);
-			for (let i = 0; i < n; i++) idx[i] = i;
-			idx.sort((a, b) => keys[a] - keys[b] || (keys[a] === keys[b] && errors[a].schemaPath !== errors[b].schemaPath ? tieOrder(rootSchema, errors[a].schemaPath, errors[b].schemaPath) : 0) || a - b);
-			const res = new Array(n);
-			for (let i = 0; i < n; i++) res[i] = errors[idx[i]];
-			return res;
-		}
-		const out = errors.slice();
-		for (let i = 1; i < n; i++) {
-			const k = keys[i];
-			const e = out[i];
-			let j = i - 1;
-			while (j >= 0 && (keys[j] > k || keys[j] === k && tieOrder(rootSchema, out[j].schemaPath, e.schemaPath) > 0)) {
-				keys[j + 1] = keys[j];
-				out[j + 1] = out[j];
-				j--;
-			}
-			keys[j + 1] = k;
-			out[j + 1] = e;
-		}
-		return out;
-	}
-	function tieOrder(rootSchema, a, b) {
-		if (a === b) return 0;
-		const ra = schemaRank(rootSchema, a), rb = schemaRank(rootSchema, b);
-		if (ra === null || rb === null) return 0;
-		const m = Math.min(ra.length, rb.length);
-		for (let k = 0; k < m; k++) if (ra[k] !== rb[k]) return ra[k] - rb[k];
-		return ra.length - rb.length;
-	}
-	let _correlateTypos = null;
-	function attachRelated(errors) {
-		if (_correlateTypos === null) _correlateTypos = require_correlate().correlateTypos;
-		const pairs = _correlateTypos(errors);
-		if (pairs === null) return errors;
-		for (const [from, to] of pairs) {
-			const e = errors[from];
-			if (!e) continue;
-			if (e.related) {
-				if (!e.related.includes(to)) e.related.push(to);
-			} else e.related = [to];
-		}
-		return errors;
-	}
-	module.exports = {
-		LazyRejection,
-		RichRejection,
-		presentErrors,
-		needsOrdering,
-		_enrichLazy,
-		attachRelated,
-		sortErrorsBySchemaOrder,
-		stripOrdinal,
-		_setPositionsFor
-	};
-}));
-// ../node_modules/.pnpm/ata-validator@1.66.0_yaml@2.9.1/node_modules/ata-validator/lib/diagnostic-source.js
-var require_diagnostic_source = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	const KEY = Symbol.for("ata.diagnosticSource");
-	const DESCRIPTOR = {
-		value: null,
-		enumerable: false,
-		configurable: true,
-		writable: true
-	};
-	function setDiagnosticSource(errors, payload) {
-		if (!Array.isArray(errors) || !payload || !Object.isExtensible(errors)) return errors;
-		const prev = errors[KEY];
-		let value = payload;
-		if (prev) {
-			value = Object.assign({}, prev);
-			for (const k of Object.keys(payload)) if (payload[k] !== void 0) value[k] = payload[k];
-		}
-		try {
-			DESCRIPTOR.value = value;
-			Object.defineProperty(errors, KEY, DESCRIPTOR);
-			DESCRIPTOR.value = null;
-		} catch {}
-		return errors;
-	}
-	function getDiagnosticSource(errors) {
-		return Array.isArray(errors) && errors[KEY] || null;
-	}
-	module.exports = {
-		setDiagnosticSource,
-		getDiagnosticSource
-	};
-}));
-// ../node_modules/.pnpm/ata-validator@1.66.0_yaml@2.9.1/node_modules/ata-validator/lib/json-rejections.js
-var require_json_rejections = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	const { needsOrdering, sortErrorsBySchemaOrder, attachRelated, _setPositionsFor } = require_rejections();
-	const { setDiagnosticSource: attachDiagnosticSource } = require_diagnostic_source();
-	var LazyJsonRejection = class {
-		#result;
-		#jsonStr;
-		#self;
-		#enrich;
-		#cached = null;
-		#parsed;
-		constructor(result, jsonStr, self, enrich, parsed) {
-			this.valid = false;
-			this.#result = result;
-			this.#jsonStr = jsonStr;
-			this.#self = self;
-			this.#enrich = enrich;
-			this.#parsed = parsed;
-		}
-		get errors() {
-			if (this.#cached !== null) return this.#cached;
-			const self = this.#self;
-			const enrich = this.#enrich;
-			const jsonStr = this.#jsonStr;
-			const raw = this.#result.errors || [];
-			if (!raw.length) {
-				this.#cached = raw;
-				return raw;
-			}
-			let parsedData = this.#parsed;
-			if (parsedData === void 0) {
-				try {
-					parsedData = JSON.parse(jsonStr);
-				} catch {
-					parsedData = void 0;
-				}
-				if (parsedData !== void 0 && self._preprocess) self._preprocess(parsedData);
-			}
-			if (!raw[0] || !("received" in raw[0])) {
-				const ordered = needsOrdering(raw) ? sortErrorsBySchemaOrder(self._schemaObj, raw) : raw;
-				const lazyPositions = lazyPositionsFor(self, jsonStr, ordered);
-				const enrichOpts = {
-					data: parsedData,
-					positions: null,
-					lazyPositions,
-					schemaPositions: self._schemaPositions,
-					schemaFile: self._source ? self._source.path : void 0
-				};
-				const enriched = ordered.map((e) => enrich(e, enrichOpts));
-				if (enriched.length > 1) attachRelated(enriched);
-				attachDiagnosticSource(enriched, {
-					data: parsedData,
-					text: jsonStr,
-					get positions() {
-						return lazyPositions();
-					},
-					schema: self._schemaObj,
-					mutatesInput: self._mutatesInput === true
-				});
-				this.#cached = enriched;
-				return enriched;
-			}
-			if (raw.some((e) => e && !e.dataFrame)) {
-				const positions = self._pos().targeted(jsonStr, wantedPointersFor(raw.filter((e) => e && !e.dataFrame)));
-				if (positions) {
-					for (const e of raw) if (e && !e.dataFrame) {
-						const p = positions[e.path != null ? e.path : e.instancePath || ""];
-						if (p) {
-							e.dataFrame = {
-								byteOffset: p.byteOffset,
-								length: p.length,
-								line: p.line,
-								col: p.col,
-								text: p.text
-							};
-							if (p.textCol !== void 0) e.dataFrame.textCol = p.textCol;
-						}
-					}
-					self._posCache.reset();
-				}
-			}
-			if (raw.length > 1) attachRelated(raw);
-			attachDiagnosticSource(raw, {
-				data: parsedData,
-				text: jsonStr,
-				schema: self._schemaObj,
-				mutatesInput: self._mutatesInput === true
-			});
-			this.#cached = raw;
-			return raw;
-		}
-		toJSON() {
-			return {
-				valid: false,
-				errors: this.errors
-			};
-		}
-	};
-	Object.defineProperty(LazyJsonRejection.prototype, "errors", { enumerable: true });
-	function lazyPositionsFor(self, text, errors) {
-		let done = false;
-		let positions = null;
-		return () => {
-			if (done) return positions;
-			done = true;
-			positions = self._pos().targeted(text, wantedPointersFor(errors));
-			if (positions) self._posCache.reset();
-			return positions;
-		};
-	}
-	function wantedPointersFor(errors) {
-		const wanted = /* @__PURE__ */ new Set();
-		for (const e of errors) {
-			if (!e) continue;
-			const path = e.path != null ? e.path : e.instancePath || "";
-			wanted.add(path);
-			if (e.instancePath != null && e.instancePath !== path) wanted.add(e.instancePath);
-			const params = e.params;
-			const named = params && (params.additionalProperty || params.unevaluatedProperty);
-			if (typeof named === "string") {
-				wanted.add(path + "/" + named);
-				if (named.indexOf("~") !== -1 || named.indexOf("/") !== -1) wanted.add(path + "/" + named.replace(/~/g, "~0").replace(/\//g, "~1"));
-			}
-		}
-		return wanted;
-	}
-	_setPositionsFor(lazyPositionsFor);
-	module.exports = { LazyJsonRejection };
-}));
-// ../node_modules/.pnpm/ata-validator@1.66.0_yaml@2.9.1/node_modules/ata-validator/lib/strict-check.js
-var require_strict_check = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	const { METASCHEMAS } = require_metaschemas();
-	const { levenshtein } = require_levenshtein();
-	const ATA_KEYWORDS = [
-		"nullable",
-		"errorMessage",
-		"propertyDependencies",
-		"discriminator"
-	];
-	let SPEC_KEYWORDS = null;
-	function specKeywords() {
-		if (SPEC_KEYWORDS === null) {
-			SPEC_KEYWORDS = new Set(ATA_KEYWORDS);
-			for (const doc of METASCHEMAS.values()) if (doc && doc.properties) for (const k of Object.keys(doc.properties)) SPEC_KEYWORDS.add(k);
-		}
-		return SPEC_KEYWORDS;
-	}
-	const KEYWORD_TYPES = new Map(Object.entries({
-		minLength: ["string"],
-		maxLength: ["string"],
-		pattern: ["string"],
-		minimum: ["number"],
-		maximum: ["number"],
-		exclusiveMinimum: ["number"],
-		exclusiveMaximum: ["number"],
-		multipleOf: ["number"],
-		items: ["array"],
-		prefixItems: ["array"],
-		additionalItems: ["array"],
-		minItems: ["array"],
-		maxItems: ["array"],
-		uniqueItems: ["array"],
-		contains: ["array"],
-		minContains: ["array"],
-		maxContains: ["array"],
-		unevaluatedItems: ["array"],
-		properties: ["object"],
-		patternProperties: ["object"],
-		additionalProperties: ["object"],
-		required: ["object"],
-		minProperties: ["object"],
-		maxProperties: ["object"],
-		propertyNames: ["object"],
-		dependentRequired: ["object"],
-		dependentSchemas: ["object"],
-		unevaluatedProperties: ["object"]
-	}));
-	function typeAllows(declared, wanted) {
-		const list = Array.isArray(declared) ? declared : [declared];
-		for (const t of list) {
-			if (t === wanted) return true;
-			if (wanted === "number" && t === "integer") return true;
-		}
-		return false;
-	}
-	const SCHEMA_MAPS = /* @__PURE__ */ new Set([
-		"properties",
-		"patternProperties",
-		"$defs",
-		"definitions",
-		"dependentSchemas"
-	]);
-	const SCHEMA_LISTS = /* @__PURE__ */ new Set([
-		"allOf",
-		"anyOf",
-		"oneOf",
-		"prefixItems"
-	]);
-	const SCHEMA_SINGLE = /* @__PURE__ */ new Set([
-		"items",
-		"additionalItems",
-		"additionalProperties",
-		"unevaluatedProperties",
-		"unevaluatedItems",
-		"contains",
-		"propertyNames",
-		"not",
-		"if",
-		"then",
-		"else",
-		"contentSchema"
-	]);
-	const DATA_VALUED = /* @__PURE__ */ new Set([
-		"enum",
-		"const",
-		"default",
-		"examples",
-		"required",
-		"type",
-		"$vocabulary"
-	]);
-	function nearest(word, known) {
-		let best = null;
-		let bestD = Infinity;
-		for (const k of known) {
-			const d = levenshtein(word, k);
-			if (d < bestD) {
-				bestD = d;
-				best = k;
-			}
-		}
-		return bestD > 0 && bestD <= 2 && best !== null ? best : null;
-	}
-	function resolveLocalPointer(root, ref) {
-		let node = root;
-		for (const raw of ref.slice(2).split("/")) {
-			const token = raw.replace(/~1/g, "/").replace(/~0/g, "~");
-			if (node === null || typeof node !== "object") return false;
-			if (Array.isArray(node)) {
-				if (!/^\d+$/.test(token) || Number(token) >= node.length) return false;
-				node = node[Number(token)];
-			} else {
-				if (!Object.prototype.hasOwnProperty.call(node, token)) return false;
-				node = node[token];
-			}
-		}
-		return node !== void 0;
-	}
-	/**
-	* Walks a schema and reports the authoring mistakes the validator would
-	* otherwise ignore. Returns an array of { path, message }, empty when clean.
-	*
-	* `userKeywords` are names registered through the `keywords` option, and
-	* `x-` prefixed names pass without comment: they are the conventional
-	* extension namespace and rejecting them would flag real documents.
-	*/
-	function checkSchemaStrict(root, options) {
-		const known = specKeywords();
-		const user = options && options.userKeywords ? options.userKeywords : null;
-		const problems = [];
-		const seen = /* @__PURE__ */ new Set();
-		function isKnown(key) {
-			if (known.has(key)) return true;
-			if (user && (Array.isArray(user) ? user.includes(key) : Object.prototype.hasOwnProperty.call(user, key))) return true;
-			if (key.startsWith("x-")) return true;
-			return false;
-		}
-		function walkSchema(node, path) {
-			if (node === null || typeof node !== "object" || Array.isArray(node)) return;
-			if (seen.has(node)) return;
-			seen.add(node);
-			for (const key of Object.keys(node)) {
-				const value = node[key];
-				const at = path + "/" + key;
-				if (!isKnown(key)) {
-					const hint = nearest(key, known);
-					problems.push({
-						path: at,
-						message: hint ? `unknown keyword "${key}" (did you mean "${hint}"?)` : `unknown keyword "${key}"`
-					});
-					continue;
-				}
-				if (key === "$ref" && typeof value === "string" && value.startsWith("#/") && !resolveLocalPointer(root, value)) {
-					problems.push({
-						path: at,
-						message: `$ref "${value}" does not resolve in this document`
-					});
-					continue;
-				}
-				if (typeof node.type === "string" || Array.isArray(node.type)) {
-					const acts = KEYWORD_TYPES.get(key);
-					if (acts && !acts.some((t) => typeAllows(node.type, t))) {
-						problems.push({
-							path: at,
-							message: `"${key}" has no effect here: it applies to ${acts.join("/")} and this node's type is ${JSON.stringify(node.type)}`
-						});
-						continue;
-					}
-				}
-				if (key === "required" && Array.isArray(value) && node.properties && typeof node.properties === "object" && node.additionalProperties === false && !node.patternProperties) {
-					for (const name of value) if (typeof name === "string" && !Object.prototype.hasOwnProperty.call(node.properties, name)) problems.push({
-						path: at,
-						message: `required property "${name}" is not defined in properties and additionalProperties is false, so nothing can satisfy this schema`
-					});
-				}
-				if (DATA_VALUED.has(key)) continue;
-				if (SCHEMA_MAPS.has(key)) {
-					if (value !== null && typeof value === "object" && !Array.isArray(value)) for (const name of Object.keys(value)) walkSchema(value[name], at + "/" + name.replace(/~/g, "~0").replace(/\//g, "~1"));
-				} else if (SCHEMA_LISTS.has(key)) {
-					if (Array.isArray(value)) for (let i = 0; i < value.length; i++) walkSchema(value[i], at + "/" + i);
-				} else if (SCHEMA_SINGLE.has(key)) {
-					if (Array.isArray(value)) for (let i = 0; i < value.length; i++) walkSchema(value[i], at + "/" + i);
-					else walkSchema(value, at);
-				} else if (key === "dependencies") {
-					if (value !== null && typeof value === "object" && !Array.isArray(value)) {
-						for (const name of Object.keys(value)) if (!Array.isArray(value[name])) walkSchema(value[name], at + "/" + name);
-					}
-				}
-			}
-		}
-		walkSchema(root, "#");
-		return problems;
-	}
-	module.exports = { checkSchemaStrict };
-}));
-// ../node_modules/.pnpm/ata-validator@1.66.0_yaml@2.9.1/node_modules/ata-validator/lib/source-positions.js
-var require_source_positions = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	/**
-	* Build a map of JSON pointer → { line, col, text } by scanning JSON text.
-	*
-	* Approach: use JSON.parse for correctness, then do one structural scan
-	* tracking bracket depth and key positions. This avoids hand-rolling a
-	* full JSON parser while delivering keyword-level positions sufficient
-	* for source frames.
-	*
-	* Limitations (acceptable for source frames):
-	*  - Duplicate keys: last wins.
-	*  - Whitespace inside string values does not affect tracking (strings
-	*    are skipped over wholesale).
-	*  - Comments / trailing commas: JSON only, no JSON5.
-	*/
-	function escapePtr(s) {
-		return s.replace(/~/g, "~0").replace(/\//g, "~1");
-	}
-	function buildPositionMap(text) {
-		const map = Object.create(null);
-		const lines = text.split("\n");
-		const lineStart = new Array(lines.length + 1);
-		lineStart[0] = 0;
-		for (let i = 0; i < lines.length; i++) lineStart[i + 1] = lineStart[i] + lines[i].length + 1;
-		function offsetToLineCol(off) {
-			let lo = 0, hi = lineStart.length - 1;
-			while (lo < hi) {
-				const mid = lo + hi + 1 >> 1;
-				if (lineStart[mid] <= off) lo = mid;
-				else hi = mid - 1;
-			}
-			return {
-				line: lo + 1,
-				col: off - lineStart[lo] + 1,
-				text: lines[lo] || ""
-			};
-		}
-		let i = 0;
-		const n = text.length;
-		function skipWs() {
-			while (i < n) {
-				const ch = text.charCodeAt(i);
-				if (ch === 32 || ch === 9 || ch === 10 || ch === 13) i++;
-				else break;
-			}
-		}
-		function readString() {
-			const start = i;
-			i++;
-			while (i < n) {
-				const ch = text.charCodeAt(i);
-				if (ch === 92) {
-					i += 2;
-					continue;
-				}
-				if (ch === 34) {
-					i++;
-					return JSON.parse(text.slice(start, i));
-				}
-				i++;
-			}
-			throw new Error("unterminated string at offset " + start);
-		}
-		function skipValue() {
-			skipWs();
-			if (i >= n) return;
-			const ch = text.charCodeAt(i);
-			if (ch === 34) {
-				readString();
-				return;
-			}
-			if (ch === 123 || ch === 91) {
-				const open = ch;
-				const close = open === 123 ? 125 : 93;
-				let depth = 1;
-				i++;
-				while (i < n && depth > 0) {
-					const c = text.charCodeAt(i);
-					if (c === 34) {
-						readString();
-						continue;
-					}
-					if (c === open) depth++;
-					else if (c === close) depth--;
-					i++;
-				}
-				return;
-			}
-			while (i < n) {
-				const c = text.charCodeAt(i);
-				if (c === 44 || c === 125 || c === 93 || c === 32 || c === 9 || c === 10 || c === 13) return;
-				i++;
-			}
-		}
-		function pointerOf(path) {
-			if (path.length === 0) return "";
-			return "/" + path.map(escapePtr).join("/");
-		}
-		function walk(path) {
-			skipWs();
-			if (i >= n) return;
-			const pos = offsetToLineCol(i);
-			map[pointerOf(path)] = pos;
-			const ch = text.charCodeAt(i);
-			if (ch === 123) {
-				i++;
-				while (true) {
-					skipWs();
-					if (text.charCodeAt(i) === 125) {
-						i++;
-						return;
-					}
-					if (text.charCodeAt(i) === 44) {
-						i++;
-						continue;
-					}
-					skipWs();
-					const keyStart = i;
-					const key = readString();
-					const keyPos = offsetToLineCol(keyStart);
-					skipWs();
-					if (text.charCodeAt(i) !== 58) throw new Error("expected \":\" at offset " + i);
-					i++;
-					const childPath = path.concat([key]);
-					map[pointerOf(childPath) + "#key"] = keyPos;
-					walk(childPath);
-				}
-			} else if (ch === 91) {
-				i++;
-				let idx = 0;
-				while (true) {
-					skipWs();
-					if (text.charCodeAt(i) === 93) {
-						i++;
-						return;
-					}
-					if (text.charCodeAt(i) === 44) {
-						i++;
-						continue;
-					}
-					walk(path.concat([String(idx)]));
-					idx++;
-				}
-			} else skipValue();
-		}
-		if (text.charCodeAt(0) === 65279) i = 1;
-		walk([]);
-		return map;
-	}
-	module.exports = {
-		buildPositionMap,
-		escapePtr
-	};
-}));
-// ../node_modules/.pnpm/ata-validator@1.66.0_yaml@2.9.1/node_modules/ata-validator/lib/data-positions.js
-var require_data_positions = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	/**
-	* Build pointer → { byteOffset, length, line, col, text } from a JSON
-	* input buffer. Called only when validation fails AND richErrors is on
-	* AND abortEarly is off. Zero cost on the valid path.
-	*/
-	function buildDataPositionMap(input) {
-		const text = typeof Buffer !== "undefined" && Buffer.isBuffer(input) ? input.toString("utf8") : String(input);
-		const map = Object.create(null);
-		const n = text.length;
-		const ptrs = [];
-		const starts = [];
-		const lens = [];
-		const keyStarts = [];
-		const keyLens = [];
-		let i = 0;
-		function skipWs() {
-			while (i < n) {
-				const ch = text.charCodeAt(i);
-				if (ch === 32 || ch === 9 || ch === 10 || ch === 13) i++;
-				else break;
-			}
-		}
-		function readString(decode) {
-			const start = i;
-			let simple = text.charCodeAt(i) === 34;
-			i++;
-			let closed = false;
-			while (i < n) {
-				const ch = text.charCodeAt(i);
-				if (ch === 92) {
-					simple = false;
-					i += 2;
-					continue;
-				}
-				if (ch === 34) {
-					i++;
-					closed = true;
-					break;
-				}
-				if (ch < 32) simple = false;
-				i++;
-			}
-			if (!closed) throw new Error("unterminated string at offset " + start);
-			if (simple) return decode ? text.slice(start + 1, i - 1) : null;
-			const decoded = JSON.parse(text.slice(start, i));
-			return decode ? decoded : null;
-		}
-		function walk(ptr, keyStart, keyLen) {
-			skipWs();
-			if (i >= n) return;
-			const start = i;
-			const ch = text.charCodeAt(i);
-			if (ch === 123) {
-				i++;
-				while (true) {
-					skipWs();
-					if (i >= n) break;
-					if (text.charCodeAt(i) === 125) {
-						i++;
-						break;
-					}
-					if (text.charCodeAt(i) === 44) {
-						i++;
-						continue;
-					}
-					skipWs();
-					const memberKeyStart = i;
-					const key = readString(true);
-					const memberKeyLen = i - memberKeyStart;
-					skipWs();
-					if (text.charCodeAt(i) !== 58) throw new Error("expected \":\" at offset " + i);
-					i++;
-					const seg = key.indexOf("~") === -1 && key.indexOf("/") === -1 ? key : key.replace(/~/g, "~0").replace(/\//g, "~1");
-					walk(ptr + "/" + seg, memberKeyStart, memberKeyLen);
-				}
-			} else if (ch === 91) {
-				i++;
-				let idx = 0;
-				while (true) {
-					skipWs();
-					if (i >= n) break;
-					if (text.charCodeAt(i) === 93) {
-						i++;
-						break;
-					}
-					if (text.charCodeAt(i) === 44) {
-						i++;
-						continue;
-					}
-					const before = i;
-					walk(ptr + "/" + idx, -1, 0);
-					if (i === before) break;
-					idx++;
-				}
-			} else if (ch === 34) readString(false);
-			else while (i < n) {
-				const c = text.charCodeAt(i);
-				if (c === 44 || c === 125 || c === 93 || c === 32 || c === 9 || c === 10 || c === 13) break;
-				i++;
-			}
-			ptrs.push(ptr);
-			starts.push(start);
-			lens.push(i - start);
-			keyStarts.push(keyStart);
-			keyLens.push(keyLen);
-		}
-		if (text.charCodeAt(0) === 65279) i = 1;
-		walk("", -1, 0);
-		if (ptrs.length === 0) return map;
-		const lines = text.split("\n");
-		const lineStart = new Array(lines.length + 1);
-		lineStart[0] = 0;
-		for (let k = 0; k < lines.length; k++) lineStart[k + 1] = lineStart[k] + lines[k].length + 1;
-		function lineOf(off) {
-			let lo = 0, hi = lineStart.length - 1;
-			while (lo < hi) {
-				const mid = lo + hi + 1 >> 1;
-				if (lineStart[mid] <= off) lo = mid;
-				else hi = mid - 1;
-			}
-			return lo;
-		}
-		for (let k = 0; k < ptrs.length; k++) {
-			const off = starts[k];
-			const line = lineOf(off);
-			const entry = {
-				byteOffset: off,
-				length: lens[k],
-				line: line + 1,
-				col: off - lineStart[line] + 1,
-				text: lines[line] || ""
-			};
-			if (entry.text.length > 200) {
-				let s = entry.col > 61 ? entry.col - 61 : 0;
-				if (s + 200 > entry.text.length) s = entry.text.length - 200;
-				entry.text = entry.text.slice(s, s + 200);
-				entry.textCol = entry.col - s;
-			}
-			if (keyStarts[k] >= 0) {
-				const keyLine = lineOf(keyStarts[k]);
-				entry.keyOffset = keyStarts[k];
-				entry.keyLength = keyLens[k];
-				entry.keyLine = keyLine + 1;
-				entry.keyCol = keyStarts[k] - lineStart[keyLine] + 1;
-			}
-			map[ptrs[k]] = entry;
-		}
-		return map;
-	}
-	/**
-	* The same map, for a known set of pointers.
-	*
-	* A rejection names two or three pointers and nothing reads any other entry, so
-	* recording one per node in the document is nearly all waste: on a 149 KB config
-	* the full map was 1330 microseconds of a 2457 microsecond error read. Here a
-	* subtree that cannot contain a wanted pointer is scanned to its end and never
-	* walked, and the walk stops once every wanted pointer has been recorded.
-	* Measured against the full map: 11.5x on pointers near the start of the
-	* document, and 3.7x in the worst case for the technique, a single pointer at
-	* the very end.
-	*
-	* Deliberately a second function rather than an option on the first. That one is
-	* embedded verbatim into standalone modules via Function.prototype.toString, and
-	* adding per-node checks to it cost 8% on the full-map path for callers that want
-	* every entry. The price is two walks of the same grammar, which
-	* `tests/test_targeted_positions.js` holds to identical output.
-	*
-	* Entries are identical to the full map's for every pointer in `wanted`. A
-	* pointer absent from the document is absent here too, exactly as it would be.
-	*/
-	function buildTargetedPositionMap(input, wanted) {
-		const text = typeof Buffer !== "undefined" && Buffer.isBuffer(input) ? input.toString("utf8") : String(input);
-		const map = Object.create(null);
-		const n = text.length;
-		const interest = /* @__PURE__ */ new Set([""]);
-		for (const w of wanted) {
-			let at = 0;
-			for (;;) {
-				const next = w.indexOf("/", at + 1);
-				if (next === -1) break;
-				interest.add(w.slice(0, next));
-				at = next;
-			}
-			interest.add(w);
-		}
-		let remaining = wanted.size;
-		const ptrs = [];
-		const starts = [];
-		const lens = [];
-		const keyStarts = [];
-		const keyLens = [];
-		let i = 0;
-		function skipWs() {
-			while (i < n) {
-				const ch = text.charCodeAt(i);
-				if (ch === 32 || ch === 9 || ch === 10 || ch === 13) i++;
-				else break;
-			}
-		}
-		function readString(decode) {
-			const start = i;
-			let simple = text.charCodeAt(i) === 34;
-			i++;
-			let closed = false;
-			while (i < n) {
-				const ch = text.charCodeAt(i);
-				if (ch === 92) {
-					simple = false;
-					i += 2;
-					continue;
-				}
-				if (ch === 34) {
-					i++;
-					closed = true;
-					break;
-				}
-				if (ch < 32) simple = false;
-				i++;
-			}
-			if (!closed) throw new Error("unterminated string at offset " + start);
-			if (simple) return decode ? text.slice(start + 1, i - 1) : null;
-			const decoded = JSON.parse(text.slice(start, i));
-			return decode ? decoded : null;
-		}
-		function skipValue() {
-			skipWs();
-			if (i >= n) return;
-			const ch = text.charCodeAt(i);
-			if (ch === 34) {
-				readString(false);
-				return;
-			}
-			if (ch === 123 || ch === 91) {
-				let depth = 0;
-				while (i < n) {
-					const c = text.charCodeAt(i);
-					if (c === 34) {
-						readString(false);
-						continue;
-					}
-					if (c === 123 || c === 91) {
-						depth++;
-						i++;
-						continue;
-					}
-					if (c === 125 || c === 93) {
-						depth--;
-						i++;
-						if (depth <= 0) return;
-						continue;
-					}
-					i++;
-				}
-				return;
-			}
-			while (i < n) {
-				const c = text.charCodeAt(i);
-				if (c === 44 || c === 125 || c === 93 || c === 32 || c === 9 || c === 10 || c === 13) break;
-				i++;
-			}
-		}
-		function walk(ptr, keyStart, keyLen) {
-			skipWs();
-			if (i >= n) return;
-			const start = i;
-			const isWanted = wanted.has(ptr);
-			if (!interest.has(ptr)) {
-				skipValue();
-				if (isWanted) {
-					ptrs.push(ptr);
-					starts.push(start);
-					lens.push(i - start);
-					keyStarts.push(keyStart);
-					keyLens.push(keyLen);
-					remaining--;
-				}
-				return;
-			}
-			const ch = text.charCodeAt(i);
-			if (ch === 123) {
-				i++;
-				for (;;) {
-					skipWs();
-					if (i >= n) break;
-					if (text.charCodeAt(i) === 125) {
-						i++;
-						break;
-					}
-					if (text.charCodeAt(i) === 44) {
-						i++;
-						continue;
-					}
-					skipWs();
-					const memberKeyStart = i;
-					const key = readString(true);
-					const memberKeyLen = i - memberKeyStart;
-					skipWs();
-					if (text.charCodeAt(i) !== 58) throw new Error("expected \":\" at offset " + i);
-					i++;
-					const seg = key.indexOf("~") === -1 && key.indexOf("/") === -1 ? key : key.replace(/~/g, "~0").replace(/\//g, "~1");
-					walk(ptr + "/" + seg, memberKeyStart, memberKeyLen);
-					if (remaining === 0) return;
-				}
-			} else if (ch === 91) {
-				i++;
-				let idx = 0;
-				for (;;) {
-					skipWs();
-					if (i >= n) break;
-					if (text.charCodeAt(i) === 93) {
-						i++;
-						break;
-					}
-					if (text.charCodeAt(i) === 44) {
-						i++;
-						continue;
-					}
-					const before = i;
-					walk(ptr + "/" + idx, -1, 0);
-					if (remaining === 0) return;
-					if (i === before) break;
-					idx++;
-				}
-			} else if (ch === 34) readString(false);
-			else while (i < n) {
-				const c = text.charCodeAt(i);
-				if (c === 44 || c === 125 || c === 93 || c === 32 || c === 9 || c === 10 || c === 13) break;
-				i++;
-			}
-			if (isWanted) {
-				ptrs.push(ptr);
-				starts.push(start);
-				lens.push(i - start);
-				keyStarts.push(keyStart);
-				keyLens.push(keyLen);
-				remaining--;
-			}
-		}
-		if (text.charCodeAt(0) === 65279) i = 1;
-		walk("", -1, 0);
-		if (ptrs.length === 0) return map;
-		const lines = text.split("\n");
-		const lineStart = new Array(lines.length + 1);
-		lineStart[0] = 0;
-		for (let k = 0; k < lines.length; k++) lineStart[k + 1] = lineStart[k] + lines[k].length + 1;
-		function lineOf(off) {
-			let lo = 0, hi = lineStart.length - 1;
-			while (lo < hi) {
-				const mid = lo + hi + 1 >> 1;
-				if (lineStart[mid] <= off) lo = mid;
-				else hi = mid - 1;
-			}
-			return lo;
-		}
-		for (let k = 0; k < ptrs.length; k++) {
-			const off = starts[k];
-			const line = lineOf(off);
-			const entry = {
-				byteOffset: off,
-				length: lens[k],
-				line: line + 1,
-				col: off - lineStart[line] + 1,
-				text: lines[line] || ""
-			};
-			if (entry.text.length > 200) {
-				let s = entry.col > 61 ? entry.col - 61 : 0;
-				if (s + 200 > entry.text.length) s = entry.text.length - 200;
-				entry.text = entry.text.slice(s, s + 200);
-				entry.textCol = entry.col - s;
-			}
-			if (keyStarts[k] >= 0) {
-				const keyLine = lineOf(keyStarts[k]);
-				entry.keyOffset = keyStarts[k];
-				entry.keyLength = keyLens[k];
-				entry.keyLine = keyLine + 1;
-				entry.keyCol = keyStarts[k] - lineStart[keyLine] + 1;
-			}
-			map[ptrs[k]] = entry;
-		}
-		return map;
-	}
-	module.exports = {
-		buildDataPositionMap,
-		buildTargetedPositionMap
-	};
-}));
-// ../node_modules/.pnpm/ata-validator@1.66.0_yaml@2.9.1/node_modules/ata-validator/lib/data-position-cache.js
-var require_data_position_cache = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	const { buildDataPositionMap, buildTargetedPositionMap } = require_data_positions();
-	/**
-	* Memoize the position map for the duration of a single validate() call.
-	* Caller passes the original buffer/string. Identity-keyed: same reference
-	* == same map. No global state, caller holds the cache instance.
-	*/
-	function createCache(nativeTargeted) {
-		const _nativeTargeted = typeof nativeTargeted === "function" ? nativeTargeted : null;
-		const wm = /* @__PURE__ */ new WeakMap();
-		const sm = /* @__PURE__ */ new Map();
-		const cache = {
-			/**
-			* The entries for a known set of pointers, which is what a rejection needs:
-			* recording one per node in the document was the dominant cost of reading an
-			* error's frame.
-			*
-			* The caller derives `wanted` from the errors, and a derivation that misses a
-			* pointer must not cost a frame, so the result answers any pointer outside
-			* the set by building the full map once and reading from that. A wrong
-			* derivation is then slow rather than silently short of frames, which is the
-			* only acceptable direction for this trade: a missing caret is the failure
-			* nobody reports.
-			*/
-			targeted(input, wanted) {
-				if (input == null) return null;
-				if (!wanted || wanted.size === 0) return null;
-				const already = typeof input === "string" ? sm.get(input) : Buffer.isBuffer(input) ? wm.get(input) : void 0;
-				if (already) return already;
-				let filtered = _nativeTargeted === null ? null : _nativeTargeted(input, wanted);
-				if (filtered === null) try {
-					filtered = buildTargetedPositionMap(input, wanted);
-				} catch {
-					return null;
-				}
-				let full;
-				const fallback = (key) => {
-					if (wanted.has(key)) return void 0;
-					if (full === void 0) full = cache.get(input) || null;
-					return full ? full[key] : void 0;
-				};
-				return new Proxy(filtered, {
-					get(target, key) {
-						if (typeof key !== "string") return target[key];
-						if (key in target) return target[key];
-						return fallback(key);
-					},
-					has(target, key) {
-						if (typeof key !== "string") return key in target;
-						return key in target || fallback(key) !== void 0;
-					}
-				});
-			},
-			get(input) {
-				if (input == null) return null;
-				if (typeof input === "string") {
-					if (sm.has(input)) return sm.get(input);
-					try {
-						const m = buildDataPositionMap(input);
-						sm.set(input, m);
-						return m;
-					} catch {
-						return null;
-					}
-				}
-				if (Buffer.isBuffer(input)) {
-					if (wm.has(input)) return wm.get(input);
-					try {
-						const m = buildDataPositionMap(input);
-						wm.set(input, m);
-						return m;
-					} catch {
-						return null;
-					}
-				}
-				return null;
-			},
-			reset() {
-				sm.clear();
-			}
-		};
-		return cache;
-	}
-	module.exports = { createCache };
-}));
-// ../node_modules/.pnpm/ata-validator@1.66.0_yaml@2.9.1/node_modules/ata-validator/lib/error-messages.js
-var require_error_messages = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	function resolveOwner(rootSchema, schemaPath) {
-		if (!schemaPath || typeof schemaPath !== "string" || schemaPath[0] !== "#") return void 0;
-		const stripped = schemaPath.slice(1);
-		if (!stripped || stripped === "/") return rootSchema;
-		const parts = stripped.split("/").filter(Boolean).map((s) => s.replace(/~1/g, "/").replace(/~0/g, "~"));
-		let target = rootSchema;
-		for (let i = 0; i < parts.length - 1; i++) {
-			if (target == null || typeof target !== "object") return void 0;
-			target = target[parts[i]];
-		}
-		return target;
-	}
-	function pickMessage(em, err) {
-		if (em == null) return void 0;
-		if (typeof em === "string") return em;
-		if (typeof em !== "object") return void 0;
-		const kw = err.keyword;
-		if (kw === "required") {
-			const r = em.required;
-			if (typeof r === "string") return r;
-			if (r && typeof r === "object") {
-				const prop = err.params && err.params.missingProperty;
-				if (prop != null && typeof r[prop] === "string") return r[prop];
-			}
-		}
-		if (kw != null && typeof em[kw] === "string") return em[kw];
-		if (typeof em._ === "string") return em._;
-	}
-	function schemaHasErrorMessages(schemaStr) {
-		return typeof schemaStr === "string" && schemaStr.indexOf("\"errorMessage\"") !== -1;
-	}
-	function applyErrorMessages(errors, rootSchema) {
-		if (!errors || !errors.length) return errors;
-		let changed = false;
-		const out = new Array(errors.length);
-		for (let i = 0; i < errors.length; i++) {
-			const err = errors[i];
-			out[i] = err;
-			if (!err || typeof err.schemaPath !== "string") continue;
-			const owner = resolveOwner(rootSchema, err.schemaPath);
-			if (!owner || typeof owner !== "object") continue;
-			const msg = pickMessage(owner.errorMessage, err);
-			if (msg == null) continue;
-			out[i] = Object.assign({}, err, { message: msg });
-			changed = true;
-		}
-		return changed ? out : errors;
-	}
-	module.exports = {
-		schemaHasErrorMessages,
-		applyErrorMessages,
-		resolveOwner,
-		pickMessage
-	};
-}));
-// ../node_modules/.pnpm/ata-validator@1.66.0_yaml@2.9.1/node_modules/ata-validator/lib/native-attach.browser.js
-var require_native_attach_browser = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	function attachNative() {}
-	attachNative.installFast = function installFast() {};
-	module.exports = attachNative;
-}));
-// ../node_modules/.pnpm/ata-validator@1.66.0_yaml@2.9.1/node_modules/ata-validator/lib/buffer-gate.browser.js
-var require_buffer_gate_browser = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	module.exports = {
-		bufferNeedsSlowPath: () => false,
-		installBufferApis(self, name) {
-			if (typeof Buffer === "undefined") throw new Error(`Native addon required for ${name}(). Use validate(), isValidObject() or validateJSON(), which do not need it.`);
-			throw new Error("The buffer APIs are not available in the browser build. Use validate(), isValidObject() or validateJSON().");
-		}
-	};
-}));
-// ../node_modules/.pnpm/ata-validator@1.66.0_yaml@2.9.1/node_modules/ata-validator/lib/refine.js
-var require_refine = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	const REFINE = Symbol.for("ata.t.refine");
-	function getRefinements(schema) {
-		if (!schema || typeof schema !== "object") return null;
-		const r = schema[REFINE];
-		return Array.isArray(r) && r.length ? r : null;
-	}
-	function attach(schema, check, opts) {
-		if (typeof check !== "function") throw new TypeError("t.refine(schema, check, opts?) — check must be a function");
-		const prev = schema && Array.isArray(schema[REFINE]) ? schema[REFINE] : [];
-		const o = opts || {};
-		const entry = {
-			check,
-			message: o.message,
-			path: o.path || ""
-		};
-		return Object.assign({}, schema, { [REFINE]: prev.concat(entry) });
-	}
-	function issue(entry, message) {
-		return {
-			keyword: "refine",
-			instancePath: entry.path || "",
-			path: entry.path || "",
-			schemaPath: "",
-			params: {},
-			message: message != null ? message : entry.message || "value failed refinement"
-		};
-	}
-	async function runRefinements(refinements, data) {
-		const issues = [];
-		await Promise.all(refinements.map(async (entry) => {
-			let passed;
-			try {
-				passed = await entry.check(data);
-			} catch (e) {
-				issues.push(issue(entry, entry.message || e && e.message || "refinement threw"));
-				return;
-			}
-			if (!passed) issues.push(issue(entry));
-		}));
-		return issues;
-	}
-	module.exports = {
-		REFINE,
-		getRefinements,
-		attach,
-		runRefinements
-	};
-}));
-// ../node_modules/.pnpm/ata-validator@1.66.0_yaml@2.9.1/node_modules/ata-validator/lib/version.js
-var require_version = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	module.exports = "1.66.0";
-}));
-// ../node_modules/.pnpm/ata-validator@1.66.0_yaml@2.9.1/node_modules/ata-validator/lib/standard-schema.js
-var require_standard_schema = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	const _pathBuckets = /* @__PURE__ */ new Map();
-	const PATH_LENGTHS_MAX = 256;
-	const EMPTY_PATH = Object.freeze([]);
-	function parsePointerPath(path) {
-		if (!path) return EMPTY_PATH;
-		const n = path.length;
-		let bucket = _pathBuckets.get(n);
-		if (bucket !== void 0) {
-			for (let i = 0; i < bucket.length; i += 2) if (bucket[i] === path) return bucket[i + 1];
-		} else {
-			if (_pathBuckets.size >= PATH_LENGTHS_MAX) _pathBuckets.clear();
-			bucket = [];
-			_pathBuckets.set(n, bucket);
-		}
-		const segs = Object.freeze(parsePointerPathUncached(path));
-		if (bucket.length < 64) bucket.push(path, segs);
-		return segs;
-	}
-	function parsePointerPathUncached(path) {
-		const out = [];
-		const n = path.length;
-		let start = 1;
-		for (let i = 1; i <= n; i++) {
-			if (i !== n && path.charCodeAt(i) !== 47) continue;
-			if (i > start) {
-				let seg = path.slice(start, i);
-				if (seg.indexOf("~") >= 0) seg = seg.replace(/~1/g, "/").replace(/~0/g, "~");
-				const c0 = seg.charCodeAt(0);
-				let numeric = c0 >= 48 && c0 <= 57 && (seg.length === 1 || c0 !== 48);
-				if (numeric) for (let k = 1; k < seg.length; k++) {
-					const c = seg.charCodeAt(k);
-					if (c < 48 || c > 57) {
-						numeric = false;
-						break;
-					}
-				}
-				out.push({ key: numeric ? Number(seg) : seg });
-			}
-			start = i + 1;
-		}
-		return out;
-	}
-	function standardJsonSchema(getSchema) {
-		const convert = (options) => {
-			const target = options && options.target;
-			const schema = getSchema();
-			if (schema === true) return {};
-			if (schema === false) return { not: {} };
-			const declared = typeof schema.$schema === "string" ? schema.$schema : "";
-			const dialect = declared === "" || declared.includes("draft/2020-12/schema") ? "draft-2020-12" : declared.includes("draft-07/schema") ? "draft-07" : declared;
-			if (target !== dialect) throw new TypeError(`ata-validator cannot provide a ${dialect} schema as ${String(target)}; it does not convert between dialects`);
-			return JSON.parse(JSON.stringify(schema));
-		};
-		return Object.freeze({
-			input: convert,
-			output: convert
-		});
-	}
-	function standardSchemaFor(self, getSchema, validate) {
-		return Object.freeze({
-			version: 1,
-			vendor: "ata-validator",
-			jsonSchema: standardJsonSchema(() => getSchema(self)),
-			validate(value) {
-				const result = validate(self, value);
-				if (result.valid) return { value };
-				const raw = typeof result._ataRaw === "function" ? result._ataRaw() : result.errors;
-				const issues = new Array(raw.length);
-				for (let i = 0; i < raw.length; i++) {
-					const err = raw[i];
-					const path = err.instancePath != null ? err.instancePath : err.path || "";
-					let message = err.message;
-					if (!message) {
-						const m = require_native_browser();
-						message = (typeof m === "function" ? m : m.default)(err);
-					}
-					issues[i] = {
-						message,
-						path: parsePointerPath(path)
-					};
-				}
-				return { issues };
-			}
-		});
-	}
-	function installStandard(target, getSchema, validate) {
-		Object.defineProperty(target, "~standard", {
-			configurable: true,
-			enumerable: false,
-			get() {
-				const std = standardSchemaFor(this, getSchema, validate);
-				Object.defineProperty(this, "~standard", {
-					value: std,
-					writable: false,
-					enumerable: false,
-					configurable: false
-				});
-				return std;
-			}
-		});
-	}
-	module.exports = {
-		parsePointerPath,
-		standardJsonSchema,
-		standardSchemaFor,
-		installStandard
-	};
-}));
-// ../node_modules/.pnpm/ata-validator@1.66.0_yaml@2.9.1/node_modules/ata-validator/lib/shape-classifier.js
-var require_shape_classifier = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	const PRIMITIVE_TYPES = /* @__PURE__ */ new Set([
-		"string",
-		"number",
-		"integer",
-		"boolean"
-	]);
-	const META_KEYS = /* @__PURE__ */ new Set([
-		"$schema",
-		"$id",
-		"$comment",
-		"title",
-		"description",
-		"default",
-		"examples",
-		"deprecated",
-		"readOnly",
-		"writeOnly"
-	]);
-	const TIER0_OBJECT_ALLOWED = /* @__PURE__ */ new Set([
-		"type",
-		"properties",
-		"required",
-		"additionalProperties",
-		...META_KEYS
-	]);
-	const TIER0_PRIMITIVE_ALLOWED = /* @__PURE__ */ new Set([
-		"type",
-		"enum",
-		"const",
-		"minLength",
-		"maxLength",
-		"minimum",
-		"maximum",
-		"exclusiveMinimum",
-		"exclusiveMaximum",
-		"multipleOf",
-		"format",
-		...META_KEYS
-	]);
-	const MAX_TIER0_PROPS = 10;
-	const MAX_TIER0_ENUM = 256;
-	function isPrimitiveType(t) {
-		return typeof t === "string" && PRIMITIVE_TYPES.has(t);
-	}
-	function isPrimitiveEnumValue(v) {
-		const t = typeof v;
-		return v === null || t === "string" || t === "number" || t === "boolean";
-	}
-	const TIER0_UNTYPED_ALLOWED = /* @__PURE__ */ new Set([
-		"enum",
-		"const",
-		...META_KEYS
-	]);
-	function isTier0Primitive(schema) {
-		if (typeof schema !== "object" || schema === null || Array.isArray(schema)) return false;
-		if (!isPrimitiveType(schema.type)) {
-			if (schema.type !== void 0 || schema.enum === void 0 && schema.const === void 0) return false;
-			for (const k of Object.keys(schema)) if (!TIER0_UNTYPED_ALLOWED.has(k)) return false;
-		}
-		for (const k of Object.keys(schema)) if (!TIER0_PRIMITIVE_ALLOWED.has(k)) return false;
-		if (schema.enum !== void 0) {
-			if (!Array.isArray(schema.enum)) return false;
-			if (schema.enum.length === 0 || schema.enum.length > MAX_TIER0_ENUM) return false;
-			for (const v of schema.enum) if (!isPrimitiveEnumValue(v)) return false;
-		}
-		if (schema.const !== void 0 && !isPrimitiveEnumValue(schema.const)) return false;
-		if (schema.format !== void 0 && (schema.type !== "string" || typeof schema.format !== "string")) return false;
-		return true;
-	}
-	function isTier0Object(schema) {
-		if (schema.type !== "object") return false;
-		for (const k of Object.keys(schema)) if (!TIER0_OBJECT_ALLOWED.has(k)) return false;
-		const ap = schema.additionalProperties;
-		if (ap !== void 0 && ap !== true && ap !== false) return false;
-		if (schema.required !== void 0) {
-			if (!Array.isArray(schema.required)) return false;
-			for (const r of schema.required) if (typeof r !== "string") return false;
-		}
-		const props = schema.properties;
-		if (schema.required !== void 0) {
-			for (const r of schema.required) if (props === void 0 || props === null || typeof props !== "object" || !Object.prototype.hasOwnProperty.call(props, r)) return false;
-		}
-		if (props === void 0) return true;
-		if (typeof props !== "object" || props === null || Array.isArray(props)) return false;
-		const keys = Object.keys(props);
-		if (keys.length > MAX_TIER0_PROPS) return false;
-		for (const k of keys) if (!isTier0Primitive(props[k])) return false;
-		return true;
-	}
-	function classify(schema) {
-		if (typeof schema !== "object" || schema === null || Array.isArray(schema)) return {
-			tier: 2,
-			plan: null
-		};
-		if (isTier0Primitive(schema)) return {
-			tier: 0,
-			plan: null
-		};
-		if (isTier0Object(schema)) return {
-			tier: 0,
-			plan: null
-		};
-		return {
-			tier: 2,
-			plan: null
-		};
-	}
-	module.exports = {
-		classify,
-		MAX_TIER0_PROPS,
-		MAX_TIER0_ENUM,
-		PRIMITIVE_TYPES
-	};
-}));
-// ../node_modules/.pnpm/ata-validator@1.66.0_yaml@2.9.1/node_modules/ata-validator/lib/tier0.js
-var require_tier0 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	const TYPE_MASK = {
-		string: 1,
-		number: 2,
-		integer: 4,
-		boolean: 8
-	};
-	const T_STRING = TYPE_MASK.string;
-	const T_NUMBER = TYPE_MASK.number;
-	const T_INTEGER = TYPE_MASK.integer;
-	const T_BOOLEAN = TYPE_MASK.boolean;
-	function codePointLength(s) {
-		const len = s.length;
-		for (let i = 0; i < len; i++) if (s.charCodeAt(i) >= 55296 && s.charCodeAt(i) <= 56319) {
-			let n = 0;
-			for (const _ of s) n++;
-			return n;
-		}
-		return len;
-	}
-	const F_MIN = 1;
-	const F_MAX = 2;
-	const F_EXCL_MIN = 4;
-	const F_EXCL_MAX = 8;
-	const F_MULT = 16;
-	const PROTO_NAMES = /* @__PURE__ */ new Set([...Object.getOwnPropertyNames(Object.prototype), "__proto__"]);
-	const _hop = Object.prototype.hasOwnProperty;
-	const _PN = typeof Bun === "undefined" && {}.__proto__ === Object.prototype;
-	let formatTable = null;
-	function formatFnOf(propSchema, userFormats) {
-		const f = propSchema.format;
-		if (typeof f !== "string") return null;
-		const own = Object.prototype.hasOwnProperty;
-		if (userFormats && own.call(userFormats, f) && typeof userFormats[f] === "function") return userFormats[f];
-		const fc = formatTable || (formatTable = require_formats().formatChecks());
-		return own.call(fc, f) && typeof fc[f] === "function" ? fc[f] : null;
-	}
-	function primConstraint(key, propSchema, userFormats) {
-		const t = propSchema.type;
-		const hasEnum = Array.isArray(propSchema.enum);
-		const hasConst = propSchema.const !== void 0;
-		let numFlags = 0;
-		if (typeof propSchema.minimum === "number") numFlags |= F_MIN;
-		if (typeof propSchema.maximum === "number") numFlags |= F_MAX;
-		if (typeof propSchema.exclusiveMinimum === "number") numFlags |= F_EXCL_MIN;
-		if (typeof propSchema.exclusiveMaximum === "number") numFlags |= F_EXCL_MAX;
-		if (typeof propSchema.multipleOf === "number") numFlags |= F_MULT;
-		return {
-			key,
-			protoName: PROTO_NAMES.has(key),
-			typeMask: TYPE_MASK[t] | 0,
-			numFlags,
-			hasEnum,
-			hasConst,
-			enumSet: hasEnum ? new Set(propSchema.enum) : null,
-			constVal: hasConst ? propSchema.const : void 0,
-			minLen: typeof propSchema.minLength === "number" ? propSchema.minLength : null,
-			maxLen: typeof propSchema.maxLength === "number" ? propSchema.maxLength : null,
-			min: typeof propSchema.minimum === "number" ? propSchema.minimum : 0,
-			max: typeof propSchema.maximum === "number" ? propSchema.maximum : 0,
-			exclMin: typeof propSchema.exclusiveMinimum === "number" ? propSchema.exclusiveMinimum : 0,
-			exclMax: typeof propSchema.exclusiveMaximum === "number" ? propSchema.exclusiveMaximum : 0,
-			multipleOf: typeof propSchema.multipleOf === "number" ? propSchema.multipleOf : 0,
-			formatFn: propSchema.type === "string" ? formatFnOf(propSchema, userFormats) : null
-		};
-	}
-	function buildTier0Plan(schema, userFormats) {
-		if (schema.type !== "object") return {
-			isPrimitive: true,
-			constraints: [primConstraint("__root__", schema, userFormats)],
-			requiredMask: 0,
-			additionalAllowed: true,
-			knownKeys: null
-		};
-		const props = schema.properties || {};
-		const keys = Object.keys(props);
-		const required = schema.required ? new Set(schema.required) : null;
-		const constraints = new Array(keys.length);
-		const knownKeys = /* @__PURE__ */ new Set();
-		let requiredMask = 0;
-		for (let i = 0; i < keys.length; i++) {
-			const k = keys[i];
-			constraints[i] = primConstraint(k, props[k], userFormats);
-			knownKeys.add(k);
-			if (required && required.has(k)) requiredMask |= 1 << i;
-		}
-		return {
-			isPrimitive: false,
-			constraints,
-			requiredMask,
-			additionalAllowed: schema.additionalProperties !== false,
-			knownKeys
-		};
-	}
-	function _multipleOk(v, m) {
-		if (m === 0) return false;
-		const q = v / m;
-		return Number.isInteger(q) || Math.abs(q - Math.round(q)) < 1e-9;
-	}
-	function checkPrimitive(c, v) {
-		const m = c.typeMask;
-		if (m === T_STRING) {
-			if (typeof v !== "string") return false;
-			const minLen = c.minLen;
-			const maxLen = c.maxLen;
-			if (minLen !== null) {
-				const l = v.length;
-				if (l < minLen) return false;
-				if (l < minLen * 2 && codePointLength(v) < minLen) return false;
-			}
-			if (maxLen !== null) {
-				if (v.length > maxLen && codePointLength(v) > maxLen) return false;
-			}
-			if (c.formatFn !== null && !c.formatFn(v)) return false;
-		} else if (m === T_INTEGER) {
-			if (typeof v !== "number" || !Number.isInteger(v)) return false;
-			const f = c.numFlags;
-			if (f !== 0) {
-				if (f & F_MIN && v < c.min) return false;
-				if (f & F_MAX && v > c.max) return false;
-				if (f & F_EXCL_MIN && v <= c.exclMin) return false;
-				if (f & F_EXCL_MAX && v >= c.exclMax) return false;
-				if (f & F_MULT && !_multipleOk(v, c.multipleOf)) return false;
-			}
-		} else if (m === T_NUMBER) {
-			if (!Number.isFinite(v)) return false;
-			const f = c.numFlags;
-			if (f !== 0) {
-				if (f & F_MIN && v < c.min) return false;
-				if (f & F_MAX && v > c.max) return false;
-				if (f & F_EXCL_MIN && v <= c.exclMin) return false;
-				if (f & F_EXCL_MAX && v >= c.exclMax) return false;
-				if (f & F_MULT && !_multipleOk(v, c.multipleOf)) return false;
-			}
-		} else if (m === T_BOOLEAN) {
-			if (typeof v !== "boolean") return false;
-		} else if (m !== 0) return false;
-		if (c.hasEnum && !c.enumSet.has(v)) return false;
-		if (c.hasConst && v !== c.constVal) return false;
-		return true;
-	}
-	function makeObjectVerdict(plan) {
-		const P_additionalAllowed = plan.additionalAllowed;
-		const P_constraints = plan.constraints;
-		const P_knownKeys = plan.knownKeys;
-		const P_requiredMask = plan.requiredMask;
-		return function tier0ObjectVerdict(data) {
-			if (typeof data !== "object" || data === null || Array.isArray(data)) return false;
-			const cs = P_constraints;
-			const n = cs.length;
-			const reqMask = P_requiredMask;
-			const plain = (_PN ? data.__proto__ : Object.getPrototypeOf(data)) === Object.prototype;
-			let seenMask = 0;
-			for (let i = 0; i < n; i++) {
-				const c = cs[i];
-				let v = data[c.key];
-				if (v !== void 0 && (c.protoName || !plain) && !_hop.call(data, c.key)) v = void 0;
-				if (v === void 0) {
-					if (reqMask & 1 << i) return false;
-					continue;
-				}
-				seenMask |= 1 << i;
-				const m = c.typeMask;
-				if (m === T_STRING) {
-					if (typeof v !== "string") return false;
-					const minLen = c.minLen;
-					const maxLen = c.maxLen;
-					if (minLen !== null) {
-						const l = v.length;
-						if (l < minLen) return false;
-						if (l < minLen * 2 && codePointLength(v) < minLen) return false;
-					}
-					if (maxLen !== null) {
-						if (v.length > maxLen && codePointLength(v) > maxLen) return false;
-					}
-					if (c.formatFn !== null && !c.formatFn(v)) return false;
-				} else if (m === T_INTEGER) {
-					if (typeof v !== "number" || !Number.isInteger(v)) return false;
-					const f = c.numFlags;
-					if (f !== 0) {
-						if (f & F_MIN && v < c.min) return false;
-						if (f & F_MAX && v > c.max) return false;
-						if (f & F_EXCL_MIN && v <= c.exclMin) return false;
-						if (f & F_EXCL_MAX && v >= c.exclMax) return false;
-						if (f & F_MULT && !_multipleOk(v, c.multipleOf)) return false;
-					}
-				} else if (m === T_NUMBER) {
-					if (!Number.isFinite(v)) return false;
-					const f = c.numFlags;
-					if (f !== 0) {
-						if (f & F_MIN && v < c.min) return false;
-						if (f & F_MAX && v > c.max) return false;
-						if (f & F_EXCL_MIN && v <= c.exclMin) return false;
-						if (f & F_EXCL_MAX && v >= c.exclMax) return false;
-						if (f & F_MULT && !_multipleOk(v, c.multipleOf)) return false;
-					}
-				} else if (m === T_BOOLEAN) {
-					if (typeof v !== "boolean") return false;
-				} else if (m !== 0) return false;
-				if (c.hasEnum && !c.enumSet.has(v)) return false;
-				if (c.hasConst && v !== c.constVal) return false;
-			}
-			if ((seenMask & reqMask) !== reqMask) return false;
-			if (!P_additionalAllowed) {
-				const known = P_knownKeys;
-				for (const k in data) {
-					if (!Object.prototype.hasOwnProperty.call(data, k)) continue;
-					if (!known.has(k)) return false;
-				}
-			}
-			return true;
-		};
-	}
-	function tier0ValidateObject(plan, data) {
-		let f = plan._objectVerdict;
-		if (f === void 0) f = plan._objectVerdict = makeObjectVerdict(plan);
-		return f(data);
-	}
-	function tier0Verdict(plan) {
-		if (plan.isPrimitive) {
-			const c = plan.constraints[0];
-			return (data) => checkPrimitive(c, data);
-		}
-		let f = plan._objectVerdict;
-		if (f === void 0) f = plan._objectVerdict = makeObjectVerdict(plan);
-		return f;
-	}
-	function tier0Validate(plan, data) {
-		if (plan.isPrimitive) return checkPrimitive(plan.constraints[0], data);
-		return tier0ValidateObject(plan, data);
-	}
-	module.exports = {
-		buildTier0Plan,
-		tier0Validate,
-		tier0Verdict,
-		tier0ValidateObject,
-		checkPrimitive,
-		TYPE_MASK
-	};
-}));
-// ../node_modules/.pnpm/ata-validator@1.66.0_yaml@2.9.1/node_modules/ata-validator/lib/validator-core.js
-var require_validator_core = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	let _nativeMod;
-	function callable(m) {
-		return typeof m === "function" ? m : m.default;
-	}
-	function getNative() {
-		if (_nativeMod === void 0) _nativeMod = callable(require_native_load_browser())();
-		return _nativeMod;
-	}
-	const { env } = require_env();
-	const { compileFunction } = require_compile_fn();
-	const { normalizeKeywords, schemaUsesKeywords } = require_keywords();
-	let _aotEntry = false;
-	function _markAotHost() {
-		_aotEntry = true;
-	}
-	function aotHost() {
-		if (_aotEntry) return true;
-		if (env("ATA_ENGINE") === "interpreter") return true;
-		const b = typeof Bun !== "undefined" ? Bun : void 0;
-		return !!(b && b.isAOT === true);
-	}
-	let _codegen = null;
-	let compileToJS;
-	let compileToJSCodegen;
-	let compileToJSCodegenWithErrors;
-	let compileToJSCombined;
-	function _registerCodegen(engine) {
-		_codegen = engine;
-		({compileToJS, compileToJSCodegen, compileToJSCodegenWithErrors, compileToJSCombined} = engine.jsCompiler);
-	}
-	let _loadCodegen = () => _codegen;
-	let _aotLoader = null;
-	let _tiering = null;
-	function _registerTiering(t) {
-		_tiering = t;
-	}
-	let _onBuilt = null;
-	function _registerBuiltHook(f) {
-		_onBuilt = f;
-	}
-	function _registerAot(load) {
-		_aotLoader = load;
-	}
-	function _pf(o) {
-		if (o.patternFallback === void 0 || o.patternFallback === "platform") return null;
-		if (!_I.pf) throw new TypeError("patternFallback needs import 'ata-validator/pattern-fallback'");
-		return _I.pf();
-	}
-	const _draft7 = () => require_draft7();
-	const _vocabularies = () => require_vocabularies();
-	const { needsNormalization, scan: scanSchema, UNFAITHFUL } = require_schema_scan();
-	const { isV1Dialect, draftCode } = require_dialect();
-	let _defaults = null;
-	function buildDefaultsApplier(schema, keyPattern) {
-		if (_defaults === null) _defaults = require_defaults();
-		return _defaults.buildDefaultsApplier(schema, keyPattern);
-	}
-	const _hasOwn = Object.prototype.hasOwnProperty;
-	function buildCoercer(schema, arrayMode) {
-		if (typeof schema !== "object" || schema === null) return null;
-		const node = buildNodeCoercer(schema, /* @__PURE__ */ new Set(), arrayMode === true);
-		if (node === null) return null;
-		return (data) => {
-			if (typeof data === "object" && data !== null) node(data);
-		};
-	}
-	function coercionFor(schema, seen) {
-		if (!schema || typeof schema !== "object") return null;
-		const scalar = schema.type && !Array.isArray(schema.type) ? buildSingleCoercion(schema.type) : null;
-		const inner = buildNodeCoercer(schema, seen);
-		return scalar || inner ? {
-			scalar,
-			inner
-		} : null;
-	}
-	function buildNodeCoercer(schema, seen, arrayMode) {
-		if (seen.has(schema)) return null;
-		seen.add(schema);
-		const steps = [];
-		if (schema.properties) for (const [key, prop] of Object.entries(schema.properties)) {
-			if (key === "__proto__") continue;
-			const wrap = arrayMode === true && prop && prop.type === "array";
-			const c = coercionFor(prop, seen);
-			if (!c && !wrap) continue;
-			const { scalar, inner } = c || {};
-			steps.push((o) => {
-				if (!_hasOwn.call(o, key)) return;
-				if (wrap && o[key] !== void 0 && !Array.isArray(o[key])) o[key] = [o[key]];
-				if (scalar) {
-					const v = scalar(o[key]);
-					if (v !== void 0) o[key] = v;
-				}
-				if (inner) {
-					const x = o[key];
-					if (typeof x === "object" && x !== null) inner(x);
-				}
-			});
-		}
-		if (schema.items && typeof schema.items === "object" && !Array.isArray(schema.items)) {
-			const c = coercionFor(schema.items, seen);
-			if (c) {
-				const { scalar, inner } = c;
-				steps.push((o) => {
-					if (!Array.isArray(o)) return;
-					for (let i = 0; i < o.length; i++) {
-						if (scalar) {
-							const v = scalar(o[i]);
-							if (v !== void 0) o[i] = v;
-						}
-						if (inner) {
-							const x = o[i];
-							if (typeof x === "object" && x !== null) inner(x);
-						}
-					}
-				});
-			}
-		}
-		seen.delete(schema);
-		if (steps.length === 0) return null;
-		if (steps.length === 1) return steps[0];
-		return (o) => {
-			for (let i = 0; i < steps.length; i++) steps[i](o);
-		};
-	}
-	function buildSingleCoercion(targetType) {
-		switch (targetType) {
-			case "number": return (v) => {
-				if (typeof v === "string") {
-					const n = Number(v);
-					if (v !== "" && !isNaN(n)) return n;
-				}
-				if (typeof v === "boolean") return v ? 1 : 0;
-			};
-			case "integer": return (v) => {
-				if (typeof v === "string") {
-					const n = Number(v);
-					if (v !== "" && Number.isInteger(n)) return n;
-				}
-				if (typeof v === "boolean") return v ? 1 : 0;
-			};
-			case "string": return (v) => {
-				if (typeof v === "number" || typeof v === "boolean") return String(v);
-			};
-			case "boolean": return (v) => {
-				if (v === "true" || v === "1") return true;
-				if (v === "false" || v === "0") return false;
-			};
-			default: return null;
-		}
-	}
-	const _removalPattern = (src) => (_interpMod || (_interpMod = require_interpreter_browser()))._compilePattern(src);
-	function buildRemover(schema, patternOf) {
-		return require_remove_additional().buildRemover(schema, patternOf);
-	}
-	let _codegenAvailable = null;
-	function _closurePass(schema, options, defaults, removes, keyPattern) {
-		const applyDefaults = defaults ? buildDefaultsApplier(schema, keyPattern) : null;
-		const applyCoerce = options.coerceTypes ? buildCoercer(schema, options.coerceTypes === "array") : null;
-		const mutators = [
-			removes ? buildRemover(schema, keyPattern || _removalPattern) : null,
-			applyCoerce,
-			applyDefaults
-		].filter(Boolean);
-		return mutators.length === 0 ? null : mutators.length === 1 ? mutators[0] : (data) => {
-			for (let i = 0; i < mutators.length; i++) mutators[i](data);
-		};
-	}
-	function codegenAvailable() {
-		if (_loadCodegen() === null) return false;
-		if (_codegenAvailable === null) try {
-			_codegenAvailable = compileFunction("return 1")() === 1;
-		} catch {
-			_codegenAvailable = false;
-		}
-		return _codegenAvailable;
-	}
-	const CACHE_ENTRIES = 128;
-	const CACHE_KEY_CHARS = 16777216;
-	const _compileCache = /* @__PURE__ */ new Map();
-	function _boundedSet(map, key, entry) {
-		if (!map.has(key)) map._chars = (map._chars || 0) + key.length;
-		map.set(key, entry);
-		while (map.size > CACHE_ENTRIES || map._chars > CACHE_KEY_CHARS && map.size > 1) {
-			const oldest = map.keys().next().value;
-			map.delete(oldest);
-			map._chars -= oldest.length;
-		}
-	}
-	function _compileCacheSet(key, entry) {
-		_boundedSet(_compileCache, key, entry);
-	}
-	const _preprocessCache = /* @__PURE__ */ new Map();
-	const _identityCache = /* @__PURE__ */ new WeakMap();
-	const SIMDJSON_PADDING = 64;
-	const VALID_RESULT = Object.freeze({
-		valid: true,
-		errors: Object.freeze([])
-	});
-	const HYBRID_TIER_CALLS = 64;
-	function _sharedError(e) {
-		Object.defineProperty(e, "_s", { value: true });
-		return Object.freeze(e);
-	}
-	const ABORT_EARLY_RESULT = Object.freeze({
-		valid: false,
-		errors: Object.freeze([_sharedError({
-			code: "ATA9000",
-			message: "validation failed",
-			keyword: "__abort_early__",
-			path: ""
-		})])
-	});
-	const SIMDJSON_THRESHOLD = 8192;
-	function resolveSchemaByPath(rootSchema, schemaPath) {
-		if (!schemaPath || typeof schemaPath !== "string" || !schemaPath.startsWith("#")) return;
-		const stripped = schemaPath.slice(1);
-		if (!stripped || stripped === "/") return rootSchema;
-		const parts = stripped.split("/").filter(Boolean).map((s) => s.replace(/~1/g, "/").replace(/~0/g, "~"));
-		let target = rootSchema;
-		for (let i = 0; i < parts.length - 1; i++) {
-			if (target == null || typeof target !== "object") return void 0;
-			target = target[parts[i]];
-		}
-		return target;
-	}
-	let LazyRejection;
-	let RichRejection;
-	let LazyJsonRejection;
-	let _enrichLazy;
-	let presentErrors;
-	let needsOrdering;
-	let sortErrorsBySchemaOrder;
-	let stripOrdinal;
-	function _loadRejections() {
-		({LazyRejection, RichRejection, _enrichLazy, presentErrors, needsOrdering, sortErrorsBySchemaOrder, stripOrdinal} = require_rejections());
-	}
-	function _loadJsonRejections() {
-		if (LazyJsonRejection === void 0) ({LazyJsonRejection} = require_json_rejections());
-	}
-	function _jsonSyntaxRejection(e) {
-		return {
-			valid: false,
-			errors: [{
-				keyword: "__parse__",
-				instancePath: "",
-				schemaPath: "",
-				params: {},
-				message: "invalid JSON: " + e.message
-			}]
-		};
-	}
-	function createPaddedBuffer(jsonStr) {
-		if (typeof Buffer === "undefined") throw new Error("createPaddedBuffer requires Node.js Buffer");
-		if (typeof jsonStr !== "string" && !(jsonStr instanceof Uint8Array)) throw new TypeError("createPaddedBuffer expects a string or a Uint8Array (Buffer) of JSON text");
-		const jsonBuf = Buffer.from(jsonStr);
-		const padded = Buffer.allocUnsafe(jsonBuf.length + SIMDJSON_PADDING);
-		jsonBuf.copy(padded);
-		padded.fill(0, jsonBuf.length);
-		return {
-			buffer: padded,
-			length: jsonBuf.length
-		};
-	}
-	function _deepCloneWithSymbols(v) {
-		if (v === null || typeof v !== "object") return v;
-		if (Array.isArray(v)) {
-			const a = new Array(v.length);
-			for (let i = 0; i < v.length; i++) a[i] = _deepCloneWithSymbols(v[i]);
-			return a;
-		}
-		const proto = Object.getPrototypeOf(v);
-		if (proto !== Object.prototype && proto !== null) return v;
-		const out = {};
-		const keys = Object.keys(v);
-		for (let i = 0; i < keys.length; i++) {
-			const k = keys[i];
-			if (k === "__proto__") Object.defineProperty(out, k, {
-				value: _deepCloneWithSymbols(v[k]),
-				writable: true,
-				enumerable: true,
-				configurable: true
-			});
-			else out[k] = _deepCloneWithSymbols(v[k]);
-		}
-		const syms = Object.getOwnPropertySymbols(v);
-		for (let i = 0; i < syms.length; i++) out[syms[i]] = v[syms[i]];
-		return out;
-	}
-	const _normalized = /* @__PURE__ */ new WeakMap();
-	function _normalizeCallerSchema(s, inheritDraft7) {
-		if (s === null || typeof s !== "object") return _normalizeCallerSchemaUncached(s, inheritDraft7);
-		const slot = inheritDraft7 || 0;
-		let byDraft = _normalized.get(s);
-		if (byDraft !== void 0 && byDraft[slot] !== void 0) return byDraft[slot];
-		const out = _normalizeCallerSchemaUncached(s, inheritDraft7);
-		if (out !== s) {
-			if (byDraft === void 0) {
-				byDraft = [
-					void 0,
-					void 0,
-					void 0,
-					void 0
-				];
-				_normalized.set(s, byDraft);
-			}
-			byDraft[slot] = out;
-		}
-		return out;
-	}
-	function _normalizeCallerSchemaUncached(s, inheritDraft7) {
-		const declared = s && typeof s === "object" ? s.$schema : void 0;
-		const code = declared !== void 0 ? draftCode(declared) : inheritDraft7 || 0;
-		const needsDraft7 = code === 1 || code === 2 || code === 4;
-		const draft4 = code === 4;
-		const draft6 = code === 2 || draft4;
-		const draft2019 = code === 3;
-		if (!draft6 && !draft2019 && !needsNormalization(s, needsDraft7)) return s;
-		const copy = _deepCloneWithSymbols(s);
-		const { normalizeDraft7, normalizeDraft2019, normalizeNullable, normalizeExclusiveBounds } = _draft7();
-		if (needsDraft7) normalizeDraft7(copy, true, draft6, draft4);
-		if (draft2019) normalizeDraft2019(copy, true);
-		normalizeNullable(copy);
-		normalizeExclusiveBounds(copy);
-		return _jsonEqual(s, copy) ? s : copy;
-	}
-	function _jsonEqual(a, b) {
-		if (a === b) return true;
-		if (typeof a === "number" && typeof b === "number") return a !== a && b !== b;
-		if (a === null || b === null || typeof a !== "object" || typeof b !== "object") return false;
-		const arr = Array.isArray(a);
-		if (arr !== Array.isArray(b)) return false;
-		if (arr) {
-			if (a.length !== b.length) return false;
-			for (let i = 0; i < a.length; i++) if (!_jsonEqual(a[i], b[i])) return false;
-			return true;
-		}
-		const ka = _jsonKeys(a), kb = _jsonKeys(b);
-		if (ka.length !== kb.length) return false;
-		for (let i = 0; i < ka.length; i++) {
-			if (ka[i] !== kb[i]) return false;
-			if (!_jsonEqual(a[ka[i]], b[kb[i]])) return false;
-		}
-		return true;
-	}
-	function _jsonKeys(o) {
-		const keys = Object.keys(o);
-		let out = null;
-		for (let i = 0; i < keys.length; i++) {
-			const v = o[keys[i]];
-			const t = typeof v;
-			if (v === void 0 || t === "function" || t === "symbol") {
-				if (out === null) out = keys.slice(0, i);
-			} else if (out !== null) out.push(keys[i]);
-		}
-		return out === null ? keys : out;
-	}
-	function declaredId(original, normalized) {
-		const n = normalized && typeof normalized === "object" ? normalized.$id : void 0;
-		if (typeof n === "string" && n !== "" && (n[0] !== "#" || n === "#")) return n;
-		const o = original && typeof original === "object" ? original.$id : void 0;
-		if (typeof o === "string" && o !== "" && o[0] !== "#") return o;
-	}
-	const _schemaMapCache = /* @__PURE__ */ new WeakMap();
-	function buildSchemaMap(schemas, inheritDraft7) {
-		if (!schemas) return null;
-		const byDraft = _schemaMapCache.get(schemas);
-		if (byDraft) {
-			const hit = byDraft[inheritDraft7 || 0];
-			if (hit) return hit;
-		}
-		const map = _buildSchemaMap(schemas, inheritDraft7);
-		const slot = byDraft || [
-			null,
-			null,
-			null,
-			null
-		];
-		slot[inheritDraft7 || 0] = map;
-		if (!byDraft) _schemaMapCache.set(schemas, slot);
-		return map;
-	}
-	function _buildSchemaMap(schemas, inheritDraft7) {
-		const map = /* @__PURE__ */ new Map();
-		if (Array.isArray(schemas)) for (const s of schemas) {
-			const normalized = _normalizeCallerSchema(s, inheritDraft7);
-			const id = declaredId(s, normalized);
-			if (!id) throw new Error("Schema in schemas option must have $id");
-			map.set(id, normalized);
-		}
-		else for (const [key, s] of Object.entries(schemas)) {
-			const normalized = _normalizeCallerSchema(s, inheritDraft7);
-			map.set(key, normalized);
-			const id = declaredId(s, normalized);
-			if (id && id !== key) map.set(id, normalized);
-		}
-		return map;
-	}
-	function _applyVocabularies(schemaObj, original, schemaMap) {
-		if (!schemaObj || typeof schemaObj !== "object") return schemaObj;
-		const declared = schemaObj.$schema;
-		if (typeof declared !== "string") return schemaObj;
-		const meta = schemaMap.get(declared);
-		if (!meta || typeof meta !== "object" || !meta.$vocabulary || typeof meta.$vocabulary !== "object") return schemaObj;
-		const { enabledKeywords, stripDisabledKeywords } = _vocabularies();
-		const enabled = enabledKeywords(meta);
-		if (!enabled) return schemaObj;
-		return stripDisabledKeywords(schemaObj === original ? _deepCloneWithSymbols(schemaObj) : schemaObj, enabled);
-	}
-	const _docDefaults = /* @__PURE__ */ new WeakMap();
-	let _oddKeys = 0;
-	function compileCacheKey(schemaStr, schemaMap, schemaObj) {
-		let key = schemaStr;
-		let odd = unfaithful(schemaObj, schemaStr);
-		if (schemaMap && schemaMap.size > 0) {
-			const parts = [];
-			for (const [id, s] of schemaMap) {
-				const text = JSON.stringify(s);
-				odd = odd || unfaithful(s, text);
-				parts.push(id + "=" + text);
-			}
-			parts.sort();
-			key = schemaStr + "\0" + parts.join("\0");
-		}
-		return odd ? key + "" + ++_oddKeys : key;
-	}
-	const unfaithful = (v, text) => v !== null && typeof v === "object" && text.includes("null") && /(?:^|[:,[])null(?=[,\]}]|$)/.test(text) && (scanSchema(v) & UNFAITHFUL) !== 0;
-	function uriOf(ref, from) {
-		try {
-			return new URL(ref, from || "ata://root").href;
-		} catch {
-			return null;
-		}
-	}
-	function resolveRefForPreprocess(ref, schemaMap, from) {
-		if (!schemaMap || schemaMap.size === 0 || typeof ref !== "string") return null;
-		const hashIdx = ref.indexOf("#");
-		const baseId = hashIdx >= 0 ? ref.slice(0, hashIdx) : ref;
-		const fragment = hashIdx >= 0 ? ref.slice(hashIdx + 1) : "";
-		if (!baseId) return null;
-		let at = uriOf(baseId, from);
-		let base = schemaMap.get(at);
-		if (!base) {
-			base = schemaMap.get(baseId);
-			at = uriOf(baseId);
-		}
-		if (!base) return null;
-		if (!fragment) return {
-			node: base,
-			at
-		};
-		let target = base;
-		for (const part of fragment.split("/")) {
-			if (part === "") continue;
-			if (target == null || typeof target !== "object") return null;
-			target = target[part.replace(/~1/g, "/").replace(/~0/g, "~")];
-		}
-		return target == null ? null : {
-			node: target,
-			at
-		};
-	}
-	function resolveSchemaForPreprocess(schema, schemaMap) {
-		if (!schema || typeof schema !== "object" || !schemaMap || schemaMap.size === 0) return schema;
-		let s = schema;
-		let from = typeof schema.$id === "string" ? uriOf(schema.$id.split("#")[0]) : void 0;
-		if (s.$ref && !s.properties) {
-			const r = resolveRefForPreprocess(s.$ref, schemaMap, from);
-			if (r && r.node && typeof r.node === "object") {
-				s = r.node;
-				from = r.at;
-			}
-		}
-		if (!s.properties) return s;
-		let cloned = null;
-		for (const key of Object.keys(s.properties)) {
-			const p = s.properties[key];
-			if (p && typeof p === "object" && p.$ref && !p.type) {
-				const r = resolveRefForPreprocess(p.$ref, schemaMap, from);
-				const t = r && r.node;
-				if (t && typeof t === "object") {
-					if (!cloned) {
-						cloned = { ...s };
-						cloned.properties = { ...s.properties };
-					}
-					Object.defineProperty(cloned.properties, key, {
-						value: t,
-						writable: true,
-						enumerable: true,
-						configurable: true
-					});
-				}
-			}
-		}
-		return cloned || s;
-	}
-	const NOT_FLAT = /"\$(?:id|anchor|dynamicAnchor|recursiveAnchor)"/;
-	function _flatOf(self, schemaObj) {
-		return self._schemaMap.size === 0 && !!self._schemaStr && Object.hasOwn(self, "_schemaObj") && schemaObj === self._schemaObj && !NOT_FLAT.test(self._schemaStr);
-	}
-	function _interpArgs(self, schemaObj) {
-		const options = self._options;
-		return {
-			flat: _flatOf(self, schemaObj),
-			schemaMap: self._schemaMap.size > 0 ? self._schemaMap : null,
-			formats: self._userFormats,
-			v1: isV1Dialect(schemaObj),
-			keywords: self._keywords,
-			patternHook: self._patternHook,
-			coerce: self._interpretOnly ? options._coerceInWalk : void 0,
-			discriminator: self._interpretOnly && options._discriminator === true,
-			numberFormats: self._interpretOnly ? options._numberFormats : void 0
-		};
-	}
-	function _materializeSchema(self) {
-		const raw = self._rawSchema;
-		const options = self._options;
-		let schemaObj = _normalizeCallerSchema(raw);
-		if (typeof options.baseURI === "string" && options.baseURI !== "" && schemaObj && typeof schemaObj === "object" && !Array.isArray(schemaObj) && typeof schemaObj.$id !== "string") schemaObj = {
-			...schemaObj,
-			$id: options.baseURI
-		};
-		const isCallers = self._rawIsCallers && schemaObj === raw;
-		if (options.assertFormat === false && JSON.stringify(schemaObj).includes("\"format\"")) schemaObj = _draft7().stripFormatAssertions(_deepCloneWithSymbols(schemaObj));
-		let usesKeywords = self._keywords !== null && schemaUsesKeywords(schemaObj, self._keywords);
-		if (!usesKeywords && self._keywords !== null && self._schemaMap && self._schemaMap.size > 0) {
-			for (const ext of self._schemaMap.values()) if (schemaUsesKeywords(ext, self._keywords)) {
-				usesKeywords = true;
-				break;
-			}
-		}
-		Object.defineProperty(self, "_schemaObj", {
-			value: schemaObj,
-			writable: true,
-			configurable: true,
-			enumerable: true
-		});
-		Object.defineProperty(self, "_usesKeywords", {
-			value: usesKeywords,
-			writable: true,
-			configurable: true,
-			enumerable: true
-		});
-		Object.defineProperty(self, "_schemaIsCallers", {
-			value: isCallers && schemaObj === raw,
-			writable: true,
-			configurable: true,
-			enumerable: true
-		});
-		return schemaObj;
-	}
-	var Validator = class Validator {
-		constructor(schema, opts) {
-			const options = opts || {};
-			if (!opts && typeof schema === "object" && schema !== null) {
-				const hit = _identityCache.get(schema);
-				if (hit) return hit;
-			}
-			const raw = typeof schema === "string" ? JSON.parse(schema) : schema;
-			const rootIsDraft7 = raw && typeof raw === "object" ? draftCode(raw.$schema) : 0;
-			const shared = buildSchemaMap(options.schemas, rootIsDraft7);
-			const schemaMap = shared || /* @__PURE__ */ new Map();
-			this._schemaMapShared = shared !== null;
-			this._vocabulariesApplied = false;
-			this._keywords = normalizeKeywords(options.keywords);
-			this._schemaStr = null;
-			this._rawSchema = raw;
-			this._rawIsCallers = typeof schema !== "string";
-			this._options = options;
-			this._noOpts = !opts;
-			if (options.engine !== void 0 && options.engine !== "auto" && options.engine !== "interpreter") throw new TypeError("engine must be 'auto' or 'interpreter', got " + JSON.stringify(options.engine));
-			this._interpretOnly = options.engine === "interpreter" || options.engine === void 0 && aotHost();
-			this._initialized = false;
-			this._nativeReady = false;
-			this._compiled = null;
-			this._fastSlot = -1;
-			this._jsFn = null;
-			this._engine = void 0;
-			this._preprocess = null;
-			this._applyDefaults = null;
-			this._schemaMap = schemaMap;
-			const pf = _pf(options);
-			if (pf !== null) pf.attach(this, raw);
-			this._userFormats = options.formats || null;
-			this._verbose = !!options.verbose;
-			if (options.strictSchema === true || options.strictSchema === "log") {
-				const { checkSchemaStrict } = require_strict_check();
-				const problems = checkSchemaStrict(typeof schema === "string" ? JSON.parse(schema) : schema, { userKeywords: options.keywords || null });
-				if (problems.length > 0) {
-					const text = problems.map((x) => `strict mode: ${x.message} at ${x.path}`).join("\n");
-					if (options.strictSchema === true) throw new Error(text);
-					const logger = options.logger;
-					if (logger !== false) (logger && typeof logger.warn === "function" ? logger.warn.bind(logger) : console.warn)(text);
-				}
-			}
-			this._richErrors = options && options.richErrors === false ? false : true;
-			this._onePass = void 0;
-			this._tierOnePass = void 0;
-			this._skipNativeFast = false;
-			this._scanner = void 0;
-			this._lastParsed = void 0;
-			this._twin = void 0;
-			this._coldCalls = void 0;
-			this._posCache = void 0;
-			this._source = options && options.source && typeof options.source === "object" ? {
-				path: String(options.source.path || ""),
-				content: String(options.source.content || "")
-			} : null;
-			if (this._source) {
-				const { buildPositionMap } = require_source_positions();
-				this._schemaPositions = buildPositionMap(this._source.content);
-			} else this._schemaPositions = null;
-			this._posCache = null;
-			this._lastRawInput = null;
-			this._lastParsed = void 0;
-			this._scanner = void 0;
-			this._verdictTail = null;
-			this._validateTail = null;
-			this._entryExt = null;
-			if (_tiering !== null) _tiering.built(this);
-			if (_onBuilt !== null) _onBuilt(this);
-		}
-		_needsPreprocess() {
-			const o = this._options;
-			if (o.coerceTypes || o.removeAdditional) return true;
-			if (o.useDefaults === false) return false;
-			if (!this._schemaStr) this._schemaStr = JSON.stringify(this._schemaObj);
-			if (this._schemaStr.includes("\"default\"")) return true;
-			for (const s of this._schemaMap.values()) {
-				let h = _docDefaults.get(s);
-				if (h === void 0) _docDefaults.set(s, h = JSON.stringify(s).includes("\"default\""));
-				if (h) return resolveSchemaForPreprocess(this._schemaObj, this._schemaMap) !== this._schemaObj;
-			}
-			return false;
-		}
-		_pos() {
-			return this._posCache || (this._posCache = require_data_position_cache().createCache(_loadCodegen() !== null && _codegen.nativePositions ? _codegen.nativePositions() : null));
-		}
-		_ensureVocabularies() {
-			if (this._vocabulariesApplied) return;
-			this._vocabulariesApplied = true;
-			const stripped = _applyVocabularies(this._schemaObj, this._schemaIsCallers ? this._schemaObj : null, this._schemaMap);
-			if (stripped !== this._schemaObj) {
-				this._schemaObj = stripped;
-				this._schemaStr = null;
-			}
-		}
-		_ensureCompiled() {
-			if (this._initialized) return;
-			try {
-				this._compile();
-			} catch (e) {
-				this._initialized = false;
-				throw e;
-			}
-		}
-		_compile() {
-			if (LazyRejection === void 0) _loadRejections();
-			this._ensureVocabularies();
-			this._initialized = true;
-			const schemaObj = this._schemaObj;
-			const options = this._options;
-			if (!this._schemaStr) this._schemaStr = JSON.stringify(schemaObj);
-			if (this._schemaStr.includes("json-schema.org/") && /"\$(?:ref|dynamicRef|recursiveRef)":"[^"]*json-schema\.org\//.test(this._schemaStr)) {
-				const { METASCHEMAS } = require_metaschemas();
-				this._ownSchemaMap();
-				for (const [id, meta] of METASCHEMAS) {
-					const bare = id.replace(/#$/, "");
-					for (const key of [
-						id,
-						bare,
-						bare + "#",
-						bare.replace(/^https:/, "http:"),
-						bare.replace(/^http:/, "https:")
-					]) if (!this._schemaMap.has(key)) this._schemaMap.set(key, meta);
-				}
-			}
-			if (this._schemaMap && this._schemaMap.size > 0) require_schema_order().registerDocuments(this._schemaObj, this._schemaMap);
-			const sm = this._schemaMap.size > 0 ? this._schemaMap : null;
-			const mapKey = _codegen !== null && _codegen.keyFor !== void 0 && _codegen.keyFor(this) || compileCacheKey(this._schemaStr, this._schemaMap, this._schemaObj) + "\0" + (_codegen && _codegen.jsCompiler && typeof _codegen.jsCompiler.targetEngine === "function" ? _codegen.jsCompiler.targetEngine() : "v8");
-			var _forceNapi = this._interpretOnly || env("ATA_FORCE_NAPI");
-			const cached = this._userFormats || this._usesKeywords || _forceNapi ? null : _compileCache.get(mapKey);
-			let jsFn, jsCombinedFn, jsErrFn, _isCodegen = false;
-			this._v1Dynamic = isV1Dialect(schemaObj) && (this._schemaStr.includes("\"$dynamicRef\"") || this._schemaStr.includes("\"$dynamicAnchor\""));
-			if (_forceNapi || this._v1Dynamic || !codegenAvailable()) {
-				jsFn = null;
-				jsCombinedFn = null;
-				jsErrFn = null;
-			} else if (cached && cached.jsFn !== void 0) {
-				jsFn = cached.jsFn;
-				jsCombinedFn = cached.combined;
-				jsErrFn = cached.errFn;
-				_isCodegen = !!cached.isCodegen;
-				this._engine = _isCodegen ? "codegen" : jsFn ? "closure" : null;
-			} else {
-				const uf = this._userFormats;
-				const kw = this._keywords ? { keywords: this._keywords } : void 0;
-				const _cgFn = this._usesKeywords && Object.keys(this._keywords).some((k) => this._keywords[k].dataContext) ? null : compileToJSCodegen(schemaObj, sm, uf, kw);
-				jsFn = _cgFn || (this._usesKeywords ? null : compileToJS(schemaObj, null, sm));
-				jsCombinedFn = void 0;
-				jsErrFn = void 0;
-				_isCodegen = !!_cgFn;
-				this._engine = _cgFn ? "codegen" : jsFn ? "closure" : null;
-				if (!uf && !this._keywords) _compileCacheSet(mapKey, {
-					jsFn,
-					combined: void 0,
-					errFn: void 0,
-					isCodegen: _isCodegen,
-					full: false
-				});
-			}
-			this._jsFn = jsFn;
-			if (this._engine === void 0) this._engine = null;
-			const preprocessSchema = resolveSchemaForPreprocess(schemaObj, this._schemaMap);
-			let preprocess = null;
-			const mayHaveDefaults = preprocessSchema !== schemaObj || this._schemaStr.includes("\"default\"");
-			const removes = !!options.removeAdditional && (preprocessSchema !== schemaObj || this._schemaStr.includes("\"additionalProperties\":false"));
-			if (!this._interpretOnly && _loadCodegen() !== null) {
-				const ppKey = !this._userFormats && !this._usesKeywords ? mapKey + "\0" + String(options.coerceTypes) + "|" + (options.useDefaults !== false) + "|" + String(options.removeAdditional) : null;
-				const hit = ppKey !== null ? _preprocessCache.get(ppKey) : void 0;
-				if (hit !== void 0) preprocess = hit;
-				else {
-					const ppOpts = mayHaveDefaults || options.useDefaults === false ? options : {
-						...options,
-						useDefaults: false
-					};
-					preprocess = _codegen.buildPreprocess(preprocessSchema, removes || !options.removeAdditional ? ppOpts : {
-						...ppOpts,
-						removeAdditional: false
-					}) || null;
-					if (ppKey !== null && preprocess !== null) _boundedSet(_preprocessCache, ppKey, preprocess);
-				}
-			}
-			if (!preprocess) preprocess = _closurePass(preprocessSchema, options, options.useDefaults !== false && mayHaveDefaults, removes, this._patternHook && this._patternHook.key);
-			this._applyDefaults = preprocess;
-			this._mutatesInput = !!(preprocess || options.coerceTypes || options.removeAdditional);
-			this._preprocess = preprocess;
-			let fusedRemove = null;
-			if (preprocess && options.removeAdditional && !options.coerceTypes && !this._interpretOnly && !this._userFormats && !this._usesKeywords && !this._schemaStr.includes("\"default\"")) try {
-				fusedRemove = compileToJSCodegen(schemaObj, this._schemaMap.size > 0 ? this._schemaMap : null, null, { removeAdditional: true });
-			} catch {
-				fusedRemove = null;
-			}
-			const useSimdjsonForLarge = !(schemaObj && (schemaObj.items || schemaObj.prefixItems || schemaObj.contains || schemaObj.properties && Object.values(schemaObj.properties).some((p) => p && (p.items || p.prefixItems || p.contains))));
-			const _upgradeCacheEntry = () => {
-				if (this._userFormats) return;
-				const entry = _compileCache.get(mapKey);
-				if (entry && entry.jsFn === jsFn) {
-					if (jsCombinedFn !== void 0) entry.combined = jsCombinedFn;
-					if (jsErrFn !== void 0) entry.errFn = jsErrFn;
-					if (jsCombinedFn !== void 0 && jsErrFn !== void 0) entry.full = true;
-				}
-			};
-			const _buildCombined = () => {
-				if (jsCombinedFn !== void 0) return;
-				jsCombinedFn = this._usesKeywords ? null : compileToJSCombined(schemaObj, VALID_RESULT, sm, this._userFormats, { runtimeShape: true }) || null;
-				_upgradeCacheEntry();
-			};
-			const _buildErr = () => {
-				if (jsErrFn !== void 0) return;
-				jsErrFn = this._usesKeywords ? null : compileToJSCodegenWithErrors(schemaObj, sm, this._userFormats, { runtimeShape: true }) || null;
-				_upgradeCacheEntry();
-			};
-			let _rejectBase = null, _rejectPresented = null, _rejectPlain = false, _oneShotRich = null, _richBuilder = null, _oneShotPlain = false, _isCleanShape = null, _onePassOf = null, _isCombined = null, _preVerdict = null, _rawVerdict = null;
-			if (jsFn) {
-				const _cg = {
-					jsFn,
-					_isCodegen,
-					preprocess,
-					fusedRemove,
-					options,
-					schemaObj,
-					useSimdjsonForLarge,
-					_buildCombined,
-					_buildErr,
-					combined: () => jsCombinedFn,
-					err: () => jsErrFn,
-					rejectBase: null,
-					richBuilder: null,
-					oneShotPlain: false,
-					isCleanShape: null,
-					isCombined: null,
-					onePassOf: null,
-					preVerdict: null,
-					rawVerdict: null,
-					buildRich: this._richErrors && !this._schemaPositions && !this._usesKeywords ? () => compileToJSCombined(schemaObj, VALID_RESULT, sm, this._userFormats, {
-						runtimeShape: true,
-						rich: true
-					}) || null : null,
-					oneShotRich: null
-				};
-				_codegen.installPaths.call(this, _cg);
-				_rejectBase = _cg.rejectBase;
-				_oneShotRich = _cg.oneShotRich;
-				_richBuilder = _cg.richBuilder;
-				_oneShotPlain = _cg.oneShotPlain;
-				_isCleanShape = _cg.isCleanShape;
-				_onePassOf = _cg.onePassOf;
-				_preVerdict = _cg.preVerdict;
-				_rawVerdict = _cg.rawVerdict;
-				_isCombined = _cg.isCombined;
-			} else {
-				const iargs = _interpArgs(this, schemaObj);
-				const interp = _tiering !== null && _tiering.adopt(this, schemaObj, iargs) || (_interpMod || (_interpMod = require_interpreter_browser())).createInterpreter(schemaObj, iargs);
-				this._engine = "interpreter";
-				if (_codegen === null && _tiering !== null && !_forceNapi && !this._v1Dynamic) _tiering.watch(this, interp);
-				const once = interp.dataContext === true;
-				const t0 = !preprocess && !once && !this._usesKeywords ? _tier0Verdict(this) : null;
-				if (!preprocess && !once) this._fastVerdict = t0 !== null ? t0 : (d) => interp.isValid(d);
-				if (preprocess && !once) _preVerdict = (d) => {
-					preprocess(d);
-					return interp.isValid(d);
-				};
-				const run = options.abortEarly ? preprocess ? (data) => {
-					preprocess(data);
-					return interp.isValid(data) ? VALID_RESULT : ABORT_EARLY_RESULT;
-				} : (data) => interp.isValid(data) ? VALID_RESULT : ABORT_EARLY_RESULT : preprocess ? (data) => {
-					preprocess(data);
-					return interp.validate(data);
-				} : (data) => interp.validate(data);
-				this.validate = this._verbose ? _verboseWrap(run, schemaObj) : run;
-				if (!options.abortEarly && !this._verbose && !once) _rejectBase = (data) => interp.validate(data);
-				_bindVerdict(this, this._fastVerdict ? this._fastVerdict : _preVerdict !== null && !options.abortEarly ? _preVerdict : (data) => run(data).valid);
-				const runText = options.abortEarly || once ? run : preprocess ? (data) => {
-					preprocess(data);
-					return interp.isValid(data) ? VALID_RESULT : interp.validate(data);
-				} : (data) => interp.isValid(data) ? VALID_RESULT : interp.validate(data);
-				this.validateJSON = (jsonStr) => {
-					let data;
-					try {
-						data = JSON.parse(jsonStr);
-					} catch (e) {
-						if (!(e instanceof SyntaxError)) throw e;
-						return _jsonSyntaxRejection(e);
-					}
-					this._lastParsed = data;
-					return runText(data);
-				};
-				this.isValidJSON = (jsonStr) => {
-					let data;
-					try {
-						data = JSON.parse(jsonStr);
-					} catch (e) {
-						if (!(e instanceof SyntaxError)) throw e;
-						return false;
-					}
-					return this.isValidObject(data);
-				};
-			}
-			if (this.validate) {
-				const inner = this.validate;
-				const enrich = this._richErrors ? _enrichLazy : null;
-				const root = this._schemaObj;
-				const self = this;
-				const present = (result, data) => {
-					if (result && result.valid === false && result !== ABORT_EARLY_RESULT) {
-						const rawInput = enrich ? self._lastRawInput : null;
-						if (rawInput != null) _loadJsonRejections();
-						return new RichRejection(result, data, rawInput, self, root, enrich);
-					}
-					return result;
-				};
-				this.validate = (data) => present(inner(data), data);
-				const rejectBase = _rejectBase;
-				_rejectPresented = rejectBase ? (data) => present(rejectBase(data), data) : null;
-				_rejectPlain = !!rejectBase;
-				if (this._richErrors && this.validateJSON) {
-					const innerJson = this.validateJSON;
-					this.validateJSON = (jsonStr) => {
-						this._lastRawInput = jsonStr;
-						this._lastParsed = void 0;
-						let result, parsed;
-						try {
-							result = innerJson(jsonStr);
-						} finally {
-							this._lastRawInput = null;
-							parsed = this._lastParsed;
-							this._lastParsed = void 0;
-						}
-						if (result && result.valid === false) {
-							_loadJsonRejections();
-							return new LazyJsonRejection(result, jsonStr, this, enrich, parsed);
-						}
-						return result;
-					};
-				} else if (this.validateJSON) {
-					const innerJson = this.validateJSON;
-					this.validateJSON = (jsonStr) => {
-						this._lastParsed = void 0;
-						const result = innerJson(jsonStr);
-						const parsed = this._lastParsed;
-						this._lastParsed = void 0;
-						if (!(result && result.valid === false && parsed !== void 0)) return result;
-						return present(result, parsed);
-					};
-				}
-			}
-			if (this.validate) {
-				const _bare = this.validate;
-				this.validate = fusedRemove ? (data) => {
-					if (fusedRemove(data)) return {
-						valid: true,
-						data,
-						errors: VALID_RESULT.errors
-					};
-					const r = _bare(data);
-					return r.valid === true && r.data === void 0 ? {
-						valid: true,
-						data,
-						errors: r.errors
-					} : r;
-				} : (data) => {
-					const r = _bare(data);
-					return r.valid === true && r.data === void 0 ? {
-						valid: true,
-						data,
-						errors: r.errors
-					} : r;
-				};
-			}
-			if ((this._schemaStr || (this._schemaObj ? JSON.stringify(this._schemaObj) : "")).indexOf("\"errorMessage\"") !== -1) {
-				const emLib = require_error_messages();
-				const root = this._schemaObj;
-				const wrap = (inner) => (arg) => {
-					const result = inner(arg);
-					if (result && result.valid === false && result.errors && result.errors.length && result !== ABORT_EARLY_RESULT) {
-						const overridden = emLib.applyErrorMessages(result.errors, root);
-						if (overridden !== result.errors) return {
-							valid: false,
-							errors: overridden
-						};
-					}
-					return result;
-				};
-				if (this.validate) this.validate = wrap(this.validate);
-				if (_rejectPresented) _rejectPresented = wrap(_rejectPresented);
-				_rejectPlain = false;
-				if (this.validateJSON) this.validateJSON = wrap(this.validateJSON);
-				if (this.validateAndParse) {
-					const innerVP = this.validateAndParse;
-					this.validateAndParse = (arg) => {
-						const result = innerVP(arg);
-						if (result && result.valid === false && result.errors && result.errors.length) {
-							const overridden = emLib.applyErrorMessages(result.errors, root);
-							if (overridden !== result.errors) return {
-								valid: false,
-								value: result.value,
-								errors: overridden
-							};
-						}
-						return result;
-					};
-				}
-			}
-			const _vx = this._validateTail !== null ? this._validateTail() : null;
-			let _vxApplied = false;
-			const _verdict0 = preprocess ? _preVerdict : this._fastVerdict;
-			if (_verdict0 && !options.abortEarly && this.validate) {
-				const _full = _vx === null && !fusedRemove && _rejectPresented ? _rejectPresented : this.validate;
-				const _fast = _vx ? _fuseTail(_verdict0, _vx.check) : _verdict0;
-				const _extra = _vx ? _vx.errors : null;
-				_vxApplied = true;
-				const EMPTY_ERRORS = Object.freeze([]);
-				const _verdictFallback = [{
-					keyword: "validation",
-					instancePath: "",
-					schemaPath: "#",
-					params: {},
-					message: "schema validation failed"
-				}];
-				const _withExtra = (own, data) => {
-					const more = _extra === null ? null : _extra(data);
-					if (more && more.length) return own ? own.concat(more) : more;
-					return own || _verdictFallback;
-				};
-				const _plain = _vx === null && !fusedRemove && _rejectPlain ? _plainBuilders(_rejectBase, this._richErrors ? _enrichLazy : null, this._schemaObj, this, _verdictFallback) : null;
-				const _buildErrors = _plain !== null ? _plain.errors : (data) => {
-					const r = _full(data);
-					return _withExtra(r && r.valid === false && r.errors && r.errors.length ? r.errors : null, data);
-				};
-				const _buildRawErrors = _plain !== null ? _plain.raw : (data) => {
-					const r = _full(data);
-					let raw = null;
-					if (r && r.valid === false) {
-						raw = typeof r._ataRaw === "function" ? r._ataRaw() : r.errors;
-						if (!raw || !raw.length) raw = null;
-					}
-					return _withExtra(raw, data);
-				};
-				let _errorsNow = _buildErrors;
-				let _onePass = null;
-				let _richLater = _plain !== null && _oneShotRich !== null && _richBuilder !== null && !_extra ? 1 : 0;
-				const _switchOnePass = () => {
-					if (_richLater === 0) return _onePass;
-					_richLater = 0;
-					{
-						const combRich = _oneShotRich();
-						if (combRich) {
-							const clean = !this._richErrors && _isCleanShape !== null && _isCleanShape(combRich);
-							_errorsNow = _richBuilder(combRich, this._schemaObj, (raw, d) => presentErrors(raw, d, null, this, this._schemaObj, this._richErrors ? _enrichLazy : null), _verdictFallback, _oneShotPlain, clean);
-							_errorsOf.final = !_oneShotPlain;
-							const onePass = !this._richErrors && _onePassOf !== null && _isCombined !== null && _isCombined(combRich) ? _onePassOf(EMPTY_ERRORS, _plainValidate) : null;
-							if (onePass) {
-								_onePass = onePass;
-								self.validate = onePass;
-								self._onePass = onePass;
-							}
-						}
-					}
-					return _onePass;
-				};
-				if (_richLater !== 0) this._tierOnePass = _switchOnePass;
-				const _errorsOf = (data) => {
-					if (_richLater !== 0 && ++_richLater > 2) _switchOnePass();
-					return _errorsNow(data);
-				};
-				_errorsOf.final = false;
-				const _plainValidate = (data) => {
-					if (_fast(data)) return {
-						valid: true,
-						data,
-						errors: EMPTY_ERRORS
-					};
-					return new LazyRejection(_errorsOf, data, _buildRawErrors);
-				};
-				const self = this;
-				const _gv = preprocess ? _rawVerdict : _fast === this._fastVerdict ? _fast : null;
-				const _factory = _vx === null && _gv !== null && typeof _gv._resultFactory === "function" ? _gv._resultFactory : null;
-				if (_factory !== null) {
-					let calls = 0;
-					this.validate = (data) => {
-						if (++calls === HYBRID_TIER_CALLS && _onePass === null) {
-							const gen = _factory(LazyRejection, _errorsOf, _buildRawErrors, EMPTY_ERRORS);
-							if (gen) self.validate = preprocess ? (data) => {
-								preprocess(data);
-								return gen(data);
-							} : gen;
-						}
-						return _plainValidate(data);
-					};
-				} else this.validate = _plainValidate;
-			}
-			if (_vx && !_vxApplied && this.validate) {
-				const inner = this.validate;
-				const { check, errors } = _vx;
-				this.validate = (data) => {
-					const r = inner(data);
-					if (r.valid && check(data)) return r;
-					return new ExtendedRejection(r, data, errors);
-				};
-			}
-			if (this._jsFn && !this._preprocess) _codegen.installScanner.call(this, schemaObj, options);
-			if (_vx) {
-				this._entryExt = _jsonEntryWrappers(this, _vx);
-				for (const name of [
-					"validateJSON",
-					"isValidJSON",
-					"validateAndParse"
-				]) if (Object.prototype.hasOwnProperty.call(this, name) && typeof this[name] === "function") _bindEntry(this, name, this[name]);
-			}
-			_rememberInstance(this);
-		}
-		engine() {
-			this._ensureCompiled();
-			return this._engine || "interpreter";
-		}
-		_ensureNative() {
-			if (this._nativeReady) return;
-			this._nativeReady = true;
-			callable(require_native_attach_browser())(this, getNative());
-		}
-		_installBufferApis(name) {
-			this._ensureCompiled();
-			require_buffer_gate_browser().installBufferApis(this, name, getNative(), _I.kv);
-		}
-		addSchema(schema) {
-			if (this._initialized || this._jsFn) throw new Error("Cannot add schema after compilation: call addSchema() before validate(), isValidObject(), validateJSON() or isValidJSON() (a schema object compiled before: pass options, even {}, for a new validator)");
-			const root = this._schemaObj;
-			const rootIsDraft7 = root && typeof root === "object" ? draftCode(root.$schema) : 0;
-			const normalized = schema && typeof schema === "object" && schema.$id ? _normalizeCallerSchema(schema, rootIsDraft7) : null;
-			const id = declaredId(schema, normalized);
-			if (id === void 0) throw new Error("Schema must have $id");
-			this._ownSchemaMap();
-			this._schemaMap.set(id, normalized);
-			if (this._twin !== void 0) this._twin = void 0;
-		}
-		_ownSchemaMap() {
-			if (!this._schemaMapShared) return;
-			this._schemaMap = new Map(this._schemaMap);
-			this._schemaMapShared = false;
-		}
-		_ensureCodegen() {
-			if (this._jsFn) return;
-			if (this._needsPreprocess() || this._usesKeywords) {
-				this._ensureCompiled();
-				return;
-			}
-			this._ensureVocabularies();
-			if (this._interpretOnly || env("ATA_FORCE_NAPI") || _loadCodegen() === null || !codegenAvailable()) return;
-			_codegen.compileVerdict.call(this);
-		}
-		static fromStandalone(mod, schema, opts) {
-			const host = _aotHost("standalone");
-			if (host === null) throw new TypeError("Validator.fromStandalone is not part of ata-validator/lite, like the bundle methods it loads for. Import it from ata-validator, or import a module from `ata build` directly.");
-			return host.fromStandalone(mod, schema, opts, Validator, _pf, draftCode, buildSchemaMap, _normalizeCallerSchema, resolveSchemaForPreprocess, _closurePass, compileToJSCodegenWithErrors, VALID_RESULT);
-		}
-	};
-	function validate(schema, data) {
-		if (schema instanceof Validator) return schema.validate(data);
-		return new Validator(typeof schema === "string" ? JSON.parse(schema) : schema).validate(data);
-	}
-	async function validateAsync(schemaOrValidator, data) {
-		const refineLib = require_refine();
-		let validator, schema;
-		if (schemaOrValidator instanceof Validator) {
-			validator = schemaOrValidator;
-			schema = validator._schemaObj;
-		} else {
-			schema = schemaOrValidator;
-			validator = new Validator(schema);
-		}
-		const structural = validator.validate(data);
-		if (!structural.valid) return structural;
-		const refinements = refineLib.getRefinements(schema);
-		if (!refinements) return structural;
-		const issues = await refineLib.runRefinements(refinements, structural.data !== void 0 ? structural.data : data);
-		if (issues.length) return {
-			valid: false,
-			errors: issues
-		};
-		return structural;
-	}
-	async function parseAsync(schemaOrValidator, data) {
-		const result = await validateAsync(schemaOrValidator, data);
-		if (result.valid) return result.data !== void 0 ? result.data : data;
-		const err = /* @__PURE__ */ new Error("ata: async validation failed");
-		err.errors = result.errors;
-		throw err;
-	}
-	function version() {
-		const native = getNative();
-		if (native) return native.version();
-		try {
-			return require_version();
-		} catch {
-			return "unknown";
-		}
-	}
-	function _aotHost(part) {
-		if (_loadCodegen() !== null) return _codegen[part]();
-		if (_aotLoader !== null) return _aotLoader();
-		if (_tiering !== null) return _tiering.aotStub();
-		return null;
-	}
-	function _aot() {
-		const host = _aotHost("aot");
-		if (host === null) throw new TypeError("The ahead-of-time bundle methods are not part of ata-validator/lite. Import them from ata-validator.");
-		return host;
-	}
-	Validator.bundle = function(schemas, opts) {
-		return _aot().bundle(Validator, schemas, opts);
-	};
-	Validator.bundleStandalone = function(schemas, opts) {
-		return _aot().bundleStandalone(Validator, schemas, opts);
-	};
-	Validator.bundleCompact = function(schemas, opts) {
-		return _aot().bundleCompact(Validator, schemas, opts);
-	};
-	Validator.loadBundle = function(mods, schemas, opts) {
-		return _aot().loadBundle(Validator, mods, schemas, opts);
-	};
-	function parseJSON(input) {
-		const native = getNative();
-		if (native && typeof native.parseJSON === "function") return native.parseJSON(input);
-		return JSON.parse(typeof input === "string" ? input : String(input));
-	}
-	const _compileFnCache = /* @__PURE__ */ new WeakMap();
-	function compile(schema, opts) {
-		if (!opts && typeof schema === "object" && schema !== null) {
-			const hit = _compileFnCache.get(schema);
-			if (hit) return hit;
-		}
-		const v = new Validator(schema, opts);
-		v._ensureCompiled();
-		const fn = v.validate;
-		if (!opts && typeof schema === "object" && schema !== null) _compileFnCache.set(schema, fn);
-		return fn;
-	}
-	Object.defineProperty(Validator.prototype, "~standard", {
-		configurable: true,
-		enumerable: false,
-		get() {
-			const std = require_standard_schema().standardSchemaFor(this, (self) => self._rawSchema, (self, value) => self.validate(value));
-			Object.defineProperty(this, "~standard", {
-				value: std,
-				writable: false,
-				enumerable: false,
-				configurable: false
-			});
-			return std;
-		}
-	});
-	const _VERDICT_DISAGREES = Object.freeze({
-		valid: false,
-		errors: Object.freeze([_sharedError({
-			keyword: "validation",
-			instancePath: "",
-			schemaPath: "#",
-			params: Object.freeze({}),
-			message: "schema validation failed"
-		})])
-	});
-	function _plainBuilders(reject, enrich, root, self, fallback) {
-		const rawOf = (data) => {
-			const r = reject(data);
-			const errors = r && r.errors;
-			return errors && errors.length ? errors : fallback;
-		};
-		return {
-			errors: (data) => presentErrors(rawOf(data), data, null, self, root, enrich),
-			raw: (data) => {
-				const raw = rawOf(data);
-				return (needsOrdering(raw) ? sortErrorsBySchemaOrder(root, raw) : raw).map(stripOrdinal);
-			}
-		};
-	}
-	function _verboseWrap(inner, root) {
-		const { resolvePointer } = require_pointer();
-		return (data) => {
-			const result = inner(data);
-			if (result && !result.valid && result.errors) return {
-				valid: false,
-				errors: result.errors.map((err) => {
-					if (!err || err.parentSchema !== void 0) return err;
-					const parentSchema = resolveSchemaByPath(root, err.schemaPath);
-					const sp = typeof err.schemaPath === "string" ? err.schemaPath : "";
-					const last = sp.slice(sp.lastIndexOf("/") + 1).replace(/~1/g, "/").replace(/~0/g, "~");
-					const keywordSchema = parentSchema !== null && typeof parentSchema === "object" && last ? parentSchema[last] : void 0;
-					return {
-						...err,
-						parentSchema,
-						schema: keywordSchema,
-						data: resolvePointer(data, err.instancePath, void 0)
-					};
-				})
-			};
-			return result;
-		};
-	}
-	function _mustReject(r) {
-		return r && r.valid === false ? r : _VERDICT_DISAGREES;
-	}
-	function _bindVerdict(self, fn) {
-		const resolve = self._verdictTail;
-		if (resolve !== null && typeof fn === "function") {
-			const tail = resolve();
-			if (typeof tail === "function") fn = _fuseTail(fn, tail);
-		}
-		self.isValidObject = fn;
-	}
-	function _bindEntry(self, name, fn) {
-		const ext = self._entryExt;
-		self[name] = ext !== null && ext[name] ? ext[name](fn) : fn;
-	}
-	function _jsonEntryWrappers(self, { check, errors }) {
-		const parse = (text) => {
-			const data = JSON.parse(typeof text === "string" ? text : new TextDecoder().decode(text));
-			const pre = self._preprocess;
-			if (pre !== null && pre !== void 0) pre(data);
-			return data;
-		};
-		return {
-			validateJSON: (inner) => (text) => {
-				const res = inner(text);
-				if (!res.valid) return res;
-				let data;
-				try {
-					data = parse(text);
-				} catch {
-					return res;
-				}
-				if (check(data)) return res;
-				const e = errors(data);
-				return e && e.length ? {
-					valid: false,
-					errors: e
-				} : {
-					valid: false,
-					errors: [_EXT_FALLBACK]
-				};
-			},
-			isValidJSON: (inner) => (text) => {
-				if (!inner(text)) return false;
-				let data;
-				try {
-					data = parse(text);
-				} catch {
-					return true;
-				}
-				return check(data);
-			},
-			validateAndParse: (inner) => (text) => {
-				const res = inner(text);
-				if (!res.valid) return res;
-				if (check(res.value)) return res;
-				const e = errors(res.value);
-				return {
-					valid: false,
-					value: res.value,
-					errors: e && e.length ? e : [_EXT_FALLBACK]
-				};
-			}
-		};
-	}
-	const _EXT_FALLBACK = _sharedError({
-		keyword: "validation",
-		instancePath: "",
-		schemaPath: "#",
-		params: {},
-		message: "schema validation failed"
-	});
-	function _fuseTail(fn, tail) {
-		return (typeof fn._withTail === "function" ? fn._withTail(tail) : null) || ((d) => fn(d) && tail(d));
-	}
-	var ExtendedRejection = class {
-		#inner;
-		#data;
-		#collect;
-		#errors = null;
-		constructor(inner, data, collect) {
-			this.valid = false;
-			this.#inner = inner;
-			this.#data = data;
-			this.#collect = collect;
-		}
-		get errors() {
-			if (this.#errors === null) {
-				const inner = this.#inner;
-				const more = this.#collect(this.#data) || [];
-				const all = inner.valid ? more : inner.errors.concat(more);
-				this.#errors = all.length ? all : [_EXT_FALLBACK];
-			}
-			return this.#errors;
-		}
-		toJSON() {
-			return {
-				valid: false,
-				errors: this.errors
-			};
-		}
-		_ataRaw() {
-			const inner = this.#inner;
-			const more = this.#collect(this.#data) || [];
-			const raw = inner.valid ? more : (typeof inner._ataRaw === "function" ? inner._ataRaw() : inner.errors).concat(more);
-			return raw.length ? raw : [_EXT_FALLBACK];
-		}
-	};
-	Object.defineProperty(ExtendedRejection.prototype, "errors", { enumerable: true });
-	Validator.prototype._verdictTail = null;
-	Validator.prototype._validateTail = null;
-	Validator.prototype._entryExt = null;
-	function _rememberInstance(self) {
-		if (!self._noOpts || self._verdictTail !== null || self._validateTail !== null) return;
-		const raw = self._rawSchema;
-		if (raw && typeof raw === "object" && !_identityCache.has(raw)) _identityCache.set(raw, self);
-		const obj = self._schemaObj;
-		if (obj !== raw && obj && typeof obj === "object" && !_identityCache.has(obj)) _identityCache.set(obj, self);
-	}
-	function _leaveIdentityCache(self) {
-		self._noOpts = false;
-		if (!self._initialized && self._jsFn === null) return;
-		const raw = self._rawSchema;
-		if (raw && typeof raw === "object" && _identityCache.get(raw) === self) _identityCache.delete(raw);
-		if (Object.prototype.hasOwnProperty.call(self, "_schemaObj")) {
-			const obj = self._schemaObj;
-			if (obj && typeof obj === "object" && _identityCache.get(obj) === self) _identityCache.delete(obj);
-		}
-	}
-	Validator.prototype._extendValidate = function(resolve) {
-		if (typeof resolve !== "function") throw new TypeError("_extendValidate expects a function");
-		if (this._initialized) throw new Error("_extendValidate must be called before the validator compiles");
-		_leaveIdentityCache(this);
-		const prev = this._validateTail;
-		this._validateTail = prev === null ? resolve : () => {
-			const a = prev(), b = resolve();
-			if (!a) return b;
-			if (!b) return a;
-			return {
-				check: (d) => a.check(d) && b.check(d),
-				errors: (d) => {
-					const x = a.errors(d), y = b.errors(d);
-					if (!x) return y;
-					if (!y) return x;
-					return x.concat(y);
-				}
-			};
-		};
-		return this;
-	};
-	Validator.prototype.parse = function(data) {
-		let fn = this._parseFn;
-		if (fn === void 0) {
-			fn = _buildParse(this);
-			if (!fn._untilCodegen) Object.defineProperty(this, "_parseFn", {
-				value: fn,
-				writable: true,
-				configurable: true,
-				enumerable: false
-			});
-		}
-		return fn(data);
-	};
-	function _buildParse(self) {
-		const decline = (why, instead = "Use validate() with removeAdditional instead.") => () => {
-			throw new TypeError(`parse() is not available for this validator: ${why}. ${instead}`);
-		};
-		const o = self._options;
-		if (o.coerceTypes) return decline("coerceTypes rewrites the input before it is checked");
-		if (o.removeAdditional === "all") return decline("removeAdditional: 'all' decides the kept keys at check time");
-		if (self._usesKeywords) return decline("custom keywords are in use, and what they accept is not known to the copy");
-		const extended = self._verdictTail !== null || self._validateTail !== null;
-		if (_codegen === null && _tiering !== null) {
-			const later = decline("in the browser build the code generator loads on demand", "Import 'ata-validator/codegen' once at startup to have it from the first call.");
-			later._untilCodegen = true;
-			return later;
-		}
-		if (_loadCodegen() === null) return decline("this entry has no code generator to build the copy with", "Use validate(); a valid result carries the input as it is.");
-		return _codegen.buildParse(self, decline, extended);
-	}
-	Validator.prototype._extendChecks = function(resolve) {
-		if (typeof resolve !== "function") throw new TypeError("_extendChecks expects a function");
-		this._extendValidate(resolve);
-		return this._extendVerdict(() => {
-			const x = resolve();
-			return x ? x.check : null;
-		});
-	};
-	Object.defineProperty(Validator.prototype, "_externalChecks", {
-		configurable: true,
-		get() {
-			if (this._validateTail !== null && this._validateTail()) return true;
-			if (this._verdictTail !== null && typeof this._verdictTail() === "function") return true;
-			return false;
-		}
-	});
-	Validator.prototype._extendVerdict = function(resolve) {
-		if (typeof resolve !== "function") throw new TypeError("_extendVerdict expects a function");
-		_leaveIdentityCache(this);
-		const prev = this._verdictTail;
-		this._verdictTail = prev === null ? resolve : () => {
-			const a = prev(), b = resolve();
-			if (typeof a !== "function") return b;
-			if (typeof b !== "function") return a;
-			return (d) => a(d) && b(d);
-		};
-		if (Object.prototype.hasOwnProperty.call(this, "isValidObject")) _bindVerdict(this, this.isValidObject);
-		return this;
-	};
-	function _defineLazyMethod(name, maker) {
-		Object.defineProperty(Validator.prototype, name, {
-			configurable: true,
-			get() {
-				const fn = maker(this);
-				Object.defineProperty(this, name, {
-					value: fn,
-					writable: true,
-					configurable: true,
-					enumerable: true
-				});
-				return fn;
-			},
-			set(fn) {
-				Object.defineProperty(this, name, {
-					value: fn,
-					writable: true,
-					configurable: true,
-					enumerable: true
-				});
-			}
-		});
-	}
-	for (const [name, pick] of [
-		["_schemaObj", (self) => _materializeSchema(self)],
-		["_usesKeywords", (self) => {
-			_materializeSchema(self);
-			return self._usesKeywords;
-		}],
-		["_schemaIsCallers", (self) => {
-			_materializeSchema(self);
-			return self._schemaIsCallers;
-		}]
-	]) Object.defineProperty(Validator.prototype, name, {
-		configurable: true,
-		get() {
-			return pick(this);
-		},
-		set(v) {
-			Object.defineProperty(this, name, {
-				value: v,
-				writable: true,
-				configurable: true,
-				enumerable: true
-			});
-		}
-	});
-	function _ticks(self) {
-		return _codegen === null && _tiering !== null && !self._interpretOnly && !env("ATA_FORCE_NAPI");
-	}
-	let _interpMod = null;
-	let _classifierMod = null;
-	let _tier0Mod = null;
-	function _tier0Verdict(self) {
-		if ((_classifierMod || (_classifierMod = require_shape_classifier())).classify(self._schemaObj).tier !== 0) return null;
-		const { buildTier0Plan, tier0Verdict } = _tier0Mod || (_tier0Mod = require_tier0());
-		const verdict = tier0Verdict(buildTier0Plan(self._schemaObj, self._userFormats));
-		if (!_ticks(self)) return verdict;
-		const tick = _tiering.counter(self);
-		return (d) => {
-			tick();
-			return verdict(d);
-		};
-	}
-	Validator.prototype._coldTwin = function() {
-		if (this._interpretOnly) return null;
-		const cg = _loadCodegen();
-		return cg === null || cg.coldTwin === void 0 || this._interpretOnly || !codegenAvailable() ? null : cg.coldTwin(this, Validator);
-	};
-	_defineLazyMethod("validate", (self) => (data) => {
-		const t = self._coldTwin();
-		if (t !== null) return t.validate(data);
-		self._ensureCompiled();
-		return self.validate(data);
-	});
-	_defineLazyMethod("isValidObject", (self) => {
-		let bound = false;
-		return (data) => {
-			if (!bound) {
-				const t = self._coldTwin();
-				if (t !== null) return t.isValidObject(data);
-			}
-			if (bound) return self.isValidObject(data);
-			return firstCall(data);
-		};
-		function firstCall(data) {
-			if (self._needsPreprocess() || self._usesKeywords) {
-				self._ensureCompiled();
-				bound = true;
-				return self.isValidObject(data);
-			}
-			const _t0 = _tier0Verdict(self);
-			if (_t0 !== null) {
-				let _n = 0;
-				_bindVerdict(self, _ticks(self) ? _t0 : (d) => {
-					const r = _t0(d);
-					if (++_n === 2) {
-						const before = self.isValidObject;
-						try {
-							self._ensureCodegen();
-						} catch {}
-						if (self.isValidObject === before) _bindVerdict(self, _t0);
-					}
-					return r;
-				});
-			} else {
-				try {
-					self._ensureCodegen();
-				} catch {}
-				if (!self._jsFn) self._ensureCompiled();
-			}
-			bound = true;
-			return self.isValidObject(data);
-		}
-	});
-	_defineLazyMethod("validateJSON", (self) => (jsonStr) => {
-		const t = self._coldTwin();
-		if (t !== null) return t.validateJSON(jsonStr);
-		self._ensureCompiled();
-		return self.validateJSON(jsonStr);
-	});
-	_defineLazyMethod("isValidJSON", (self) => (jsonStr) => {
-		const t = self._coldTwin();
-		if (t !== null) return t.isValidJSON(jsonStr);
-		self._ensureCompiled();
-		return self.isValidJSON(jsonStr);
-	});
-	_defineLazyMethod("validateAndParse", (self) => (jsonStr) => {
-		let value;
-		try {
-			value = JSON.parse(typeof jsonStr === "string" ? jsonStr : new TextDecoder().decode(jsonStr));
-		} catch (e) {
-			return {
-				valid: false,
-				value: void 0,
-				errors: [{
-					code: "ATA9001",
-					message: "invalid JSON: " + e.message,
-					keyword: "__parse__",
-					instancePath: "",
-					schemaPath: "",
-					params: {}
-				}]
-			};
-		}
-		const r = self.validate(value);
-		return {
-			valid: r.valid,
-			value,
-			errors: r.errors
-		};
-	});
-	for (const name of [
-		"isValid",
-		"isValidPrepadded",
-		"isValidParallel",
-		"isValidNDJSON",
-		"countValid",
-		"batchIsValid"
-	]) _defineLazyMethod(name, (self) => (...args) => {
-		self._installBufferApis(name);
-		return self[name](...args);
-	});
-	module.exports = {
-		Validator,
-		compile,
-		validate,
-		validateAsync,
-		parseAsync,
-		version,
-		createPaddedBuffer,
-		SIMDJSON_PADDING,
-		parseJSON
-	};
-	Object.defineProperty(module.exports, "_registerCodegen", {
-		value: _registerCodegen,
-		enumerable: false
-	});
-	Object.defineProperty(module.exports, "_setCodegenLoader", {
-		value: (load) => {
-			_loadCodegen = load;
-		},
-		enumerable: false
-	});
-	Object.defineProperty(module.exports, "_registerTiering", {
-		value: _registerTiering,
-		enumerable: false
-	});
-	Object.defineProperty(module.exports, "_registerBuiltHook", {
-		value: _registerBuiltHook,
-		enumerable: false
-	});
-	Object.defineProperty(module.exports, "_markAotHost", {
-		value: _markAotHost,
-		enumerable: false
-	});
-	Object.defineProperty(module.exports, "_codegenRegistered", {
-		value: () => _codegen !== null,
-		enumerable: false
-	});
-	Object.defineProperty(module.exports, "_tiering", {
-		get: () => _tiering,
-		enumerable: false
-	});
-	Object.defineProperty(module.exports, "_registerAot", {
-		value: _registerAot,
-		enumerable: false
-	});
-	const _I = {
-		_interpArgs,
-		NOT_FLAT,
-		_normalizeCallerSchemaUncached,
-		resolveSchemaForPreprocess,
-		buildCoercer,
-		buildRemover,
-		_removalPattern,
-		_jsonSyntaxRejection,
-		ABORT_EARLY_RESULT,
-		HYBRID_TIER_CALLS,
-		SIMDJSON_THRESHOLD,
-		VALID_RESULT,
-		_bindEntry,
-		_bindVerdict,
-		_compileCache,
-		_compileCacheSet,
-		_mustReject,
-		_rememberInstance,
-		_verboseWrap,
-		compileCacheKey,
-		getNative,
-		isV1Dialect,
-		resolveSchemaByPath
-	};
-	Object.defineProperty(module.exports, "_internals", {
-		value: _I,
-		enumerable: false
-	});
-}));
-// ../node_modules/.pnpm/ata-validator@1.66.0_yaml@2.9.1/node_modules/ata-validator/lib/aot.browser.js
+// ../node_modules/.pnpm/ata-validator@1.66.1_yaml@2.9.1/node_modules/ata-validator/lib/aot.browser.js
 var require_aot_browser = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	function unavailable(name) {
 		return function() {
@@ -10907,7 +10875,7 @@ var require_aot_browser = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		fromStandalone
 	};
 }));
-// ../node_modules/.pnpm/ata-validator@1.66.0_yaml@2.9.1/node_modules/ata-validator/lib/tiering.js
+// ../node_modules/.pnpm/ata-validator@1.66.1_yaml@2.9.1/node_modules/ata-validator/lib/tiering.js
 var require_tiering = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	const core = require_validator_core();
 	const { compileFunction } = require_compile_fn();
@@ -10992,7 +10960,7 @@ var require_tiering = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 					if (calls === 1) start = now();
 					return;
 				}
-				if (calls !== TIER_CALLS) return;
+				if (calls !== TIER_CALLS || v._v1Dynamic) return;
 				if (now() - start > WINDOW_MS) {
 					calls = 0;
 					return;
@@ -11157,19 +11125,33 @@ var require_tiering = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		TIER_CALLS
 	};
 }));
-// ../node_modules/.pnpm/ata-validator@1.66.0_yaml@2.9.1/node_modules/ata-validator/index.browser.mjs
+// ../node_modules/.pnpm/ata-validator@1.66.1_yaml@2.9.1/node_modules/ata-validator/lib/host.browser.js
+var require_host_browser = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+	module.exports = {
+		native: () => null,
+		attach() {},
+		installBufferApis(self, name) {
+			if (typeof Buffer === "undefined") throw new Error(`Native addon required for ${name}(). Use validate(), isValidObject() or validateJSON(), which do not need it.`);
+			throw new Error("The buffer APIs are not available in the browser build. Use validate(), isValidObject() or validateJSON().");
+		},
+		interpreter: () => require_interpreter_browser()
+	};
+}));
+// ../node_modules/.pnpm/ata-validator@1.66.1_yaml@2.9.1/node_modules/ata-validator/index.browser.mjs
 var import_keywords = require_keywords$1();
 var import_validator_core = /* @__PURE__ */ __toESM(require_validator_core(), 1);
 var import_tiering = /* @__PURE__ */ __toESM(require_tiering(), 1);
+var import_host_browser = /* @__PURE__ */ __toESM(require_host_browser(), 1);
 const api = /* @__PURE__ */ (() => {
-	import_validator_core.default._registerTiering(import_tiering.default.createTiering(() => import("./codegen-engine-K5_d6Nfv.js").then((m) => /* @__PURE__ */ __toESM(m.default, 1))));
+	import_validator_core.default._internals.host = import_host_browser.default;
+	import_validator_core.default._registerTiering(import_tiering.default.createTiering(() => import("./codegen-engine-IFaBVXQy.js").then((m) => /* @__PURE__ */ __toESM(m.default, 1))));
 	try {
 		if (typeof document !== "undefined") console.info("ata-validator: this page compiles its schemas in the browser, which takes the validator runtime (about 51 KB gzipped). A schema the build can read can be compiled by the build instead, a few KB for a form: https://github.com/ata-core/unplugin-ata");
 	} catch {}
 	return import_validator_core.default;
 })();
 const Validator = /* @__PURE__ */ (() => api.Validator)();
-// ../node_modules/.pnpm/ata-validator@1.66.0_yaml@2.9.1/node_modules/ata-validator/lib/t.js
+// ../node_modules/.pnpm/ata-validator@1.66.1_yaml@2.9.1/node_modules/ata-validator/lib/t.js
 var require_t$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	const OPTIONAL = Symbol.for("ata.t.optional");
 	const { attach: attachRefine } = require_refine();
@@ -11472,17 +11454,17 @@ const productSchema = t.object({
 	ratings: t.array(ratingSchema)
 });
 (0, import_keywords.withKeywords)(new Validator(productSchema)).validate({});
-export { require_defaults as _, require_enrich_error as a, require_env as b, require_error_codes as c, require_interpreter_browser as d, require_formats as f, require_branch_collapse as g, require_unique_items as h, require_rejections as i, require_schema_order as l, require_idna_browser as m, require_validator_core as n, require_suggestions as o, require_uri_core as p, require_buffer_gate_browser as r, require_native_browser as s, require_aot_browser as t, require_remove_additional as u, require_safe_regex as v, __commonJSMin as x, require_compile_fn as y };
+export { require_safe_regex as _, require_branch_collapse as a, require_env as b, require_uri_core as c, require_enrich_error as d, require_suggestions as f, require_defaults as g, require_remove_additional as h, require_unique_items as i, require_idna_browser as l, require_schema_order as m, require_aot_browser as n, require_validator_core as o, require_error_codes as p, require_interpreter_browser as r, require_formats as s, require_host_browser as t, require_rejections as u, require_dialect as v, __commonJSMin as x, require_compile_fn as y };
 
-import { _ as require_defaults, a as require_enrich_error, b as require_env, c as require_error_codes, d as require_interpreter_browser, f as require_formats, g as require_branch_collapse, h as require_unique_items, i as require_rejections, l as require_schema_order, m as require_idna_browser, n as require_validator_core, o as require_suggestions, p as require_uri_core, r as require_buffer_gate_browser, s as require_native_browser, t as require_aot_browser, u as require_remove_additional, v as require_safe_regex, x as __commonJSMin, y as require_compile_fn } from "./index.js";
-// ../node_modules/.pnpm/ata-validator@1.66.0_yaml@2.9.1/node_modules/ata-validator/lib/unique-items-source.js
+import { _ as require_safe_regex, a as require_branch_collapse, b as require_env, c as require_uri_core, d as require_enrich_error, f as require_suggestions, g as require_defaults, h as require_remove_additional, i as require_unique_items, l as require_idna_browser, m as require_schema_order, n as require_aot_browser, o as require_validator_core, p as require_error_codes, r as require_interpreter_browser, s as require_formats, t as require_host_browser, u as require_rejections, v as require_dialect, x as __commonJSMin, y as require_compile_fn } from "./index.js";
+// ../node_modules/.pnpm/ata-validator@1.66.1_yaml@2.9.1/node_modules/ata-validator/lib/unique-items-source.js
 var require_unique_items_source = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = {
 		uq: "function _uqh(x) {\nif (x === null) return 1;\nvar t = typeof x, h, i;\nif (t === 'boolean') return x ? 2 : 3;\nif (t === 'number') {\nif (x === 0) return 4;\nh = x | 0;\nif (h === x) return Math.imul(h, 0x9e3779b1) ^ 5;\nvar f = _uqh.f || (_uqh.f = new Float64Array(1)), w = _uqh.w || (_uqh.w = new Uint32Array(f.buffer));\nf[0] = x;\nreturn Math.imul(w[0] ^ Math.imul(w[1], 0x9e3779b1), 0x85ebca6b) ^ 5;\n}\nif (t === 'string') {\nh = 0x811c9dc5 ^ x.length;\nfor (i = 0; i < x.length; i++) h = Math.imul(h ^ x.charCodeAt(i), 16777619);\nreturn h;\n}\nif (t !== 'object') return 6;\nif (Array.isArray(x)) {\nh = 0x2545f491 ^ x.length;\nfor (i = 0; i < x.length; i++) h = Math.imul(h ^ _uqh(x[i]), 16777619);\nreturn h;\n}\nvar ks = Object.keys(x);\nh = 0x6c8e9cf5 ^ ks.length;\nfor (i = 0; i < ks.length; i++) h = (h + Math.imul(_uqh(ks[i]) ^ Math.imul(_uqh(x[ks[i]]), 0x5bd1e995), 0x27d4eb2d)) | 0;\nreturn h;\n}function _uq(a) {\nvar n = a.length, i, k;\nif (n < 2) return true;\nif (n <= 12) {\nfor (i = 1; i < n; i++) for (k = 0; k < i; k++) if (_deq(a[i], a[k])) return false;\nreturn true;\n}\nvar prim = true;\nfor (i = 0; i < n; i++) { var x = a[i]; if (x !== null && typeof x === 'object') { prim = false; break; } }\nif (prim) {\nvar s = new Set();\nfor (i = 0; i < n; i++) { if (s.has(a[i])) return false; s.add(a[i]); }\nreturn true;\n}\nvar m = new Map();\nfor (i = 0; i < n; i++) {\nvar hh = _uqh(a[i]), b = m.get(hh);\nif (b === undefined) m.set(hh, i);\nelse if (typeof b === 'number') { if (_deq(a[b], a[i])) return false; m.set(hh, [b, i]); }\nelse { for (k = 0; k < b.length; k++) if (_deq(a[b[k]], a[i])) return false; b.push(i); }\n}\nreturn true;\n}",
 		uqp: "var _uqpI=0;function _uqp(a) {\nvar n = a.length, i, k;\nif (n < 2) return -1;\nif (n <= 12) {\nfor (i = 0; i < n - 1; i++) for (k = i + 1; k < n; k++) if (_deq(a[i], a[k])) { _uqpI = i; return k; }\nreturn -1;\n}\nvar prim = true;\nfor (i = 0; i < n; i++) { var x = a[i]; if (x !== null && typeof x === 'object') { prim = false; break; } }\nvar bi = -1, bj = -1, m = new Map();\nif (prim) {\nfor (i = 0; i < n; i++) {\nvar p = m.get(a[i]);\nif (p === undefined) m.set(a[i], i);\nelse if (p >= 0) { if (bi < 0 || p < bi) { bi = p; bj = i; } m.set(a[i], -1); }\n}\n} else {\nvar paired = null;\nfor (i = 0; i < n; i++) {\nvar hh = _uqh(a[i]), b = m.get(hh), r = -1;\nif (b === undefined) { m.set(hh, i); continue; }\nif (typeof b === 'number') { if (_deq(a[b], a[i])) r = b; else m.set(hh, [b, i]); }\nelse { for (k = 0; k < b.length; k++) if (_deq(a[b[k]], a[i])) { r = b[k]; break; } if (r < 0) b.push(i); }\nif (r >= 0) {\nif (paired === null) paired = new Set();\nif (!paired.has(r)) { paired.add(r); if (bi < 0 || r < bi) { bi = r; bj = i; } }\n}\n}\n}\nif (bi < 0) return -1;\n_uqpI = bi;\nreturn bj;\n}"
 	};
 }));
-// ../node_modules/.pnpm/ata-validator@1.66.0_yaml@2.9.1/node_modules/ata-validator/lib/combined-runtime.js
+// ../node_modules/.pnpm/ata-validator@1.66.1_yaml@2.9.1/node_modules/ata-validator/lib/combined-runtime.js
 var require_combined_runtime = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	function apState() {
 		return {
@@ -11626,7 +11608,7 @@ var require_combined_runtime = /* @__PURE__ */ __commonJSMin(((exports, module) 
 		}
 	});
 }));
-// ../node_modules/.pnpm/ata-validator@1.66.0_yaml@2.9.1/node_modules/ata-validator/lib/regex-linear.js
+// ../node_modules/.pnpm/ata-validator@1.66.1_yaml@2.9.1/node_modules/ata-validator/lib/regex-linear.js
 var require_regex_linear = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	const { parse } = require_safe_regex();
 	const NATIVE_ESCAPES = /* @__PURE__ */ new Set([
@@ -12075,7 +12057,7 @@ var require_regex_linear = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	}
 	module.exports = { nativeIsLinear };
 }));
-// ../node_modules/.pnpm/ata-validator@1.66.0_yaml@2.9.1/node_modules/ata-validator/lib/pattern-choice.js
+// ../node_modules/.pnpm/ata-validator@1.66.1_yaml@2.9.1/node_modules/ata-validator/lib/pattern-choice.js
 var require_pattern_choice = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	let _safeRe = null;
 	const safeRe = () => _safeRe || (_safeRe = require_safe_regex());
@@ -12127,9 +12109,9 @@ var require_pattern_choice = /* @__PURE__ */ __commonJSMin(((exports, module) =>
 		matcherFor
 	};
 }));
-// (ignored) ../node_modules/.pnpm/ata-validator@1.66.0_yaml@2.9.1/node_modules/ata-validator/lib/email-literal.js
+// (ignored) ../node_modules/.pnpm/ata-validator@1.66.1_yaml@2.9.1/node_modules/ata-validator/lib/email-literal.js
 var require_email_literal = /* @__PURE__ */ __commonJSMin((() => {}));
-// ../node_modules/.pnpm/ata-validator@1.66.0_yaml@2.9.1/node_modules/ata-validator/lib/formats-source.js
+// ../node_modules/.pnpm/ata-validator@1.66.1_yaml@2.9.1/node_modules/ata-validator/lib/formats-source.js
 var require_formats_source = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	const _formats = () => require_formats();
 	function idnEmailSource(v, isStr) {
@@ -12304,7 +12286,7 @@ var require_formats_source = /* @__PURE__ */ __commonJSMin(((exports, module) =>
 		durationSource
 	};
 }));
-// ../node_modules/.pnpm/ata-validator@1.66.0_yaml@2.9.1/node_modules/ata-validator/lib/ref-bindings.js
+// ../node_modules/.pnpm/ata-validator@1.66.1_yaml@2.9.1/node_modules/ata-validator/lib/ref-bindings.js
 var require_ref_bindings = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	let crossDocTarget;
 	let subtreeHasLocalRef;
@@ -12417,7 +12399,7 @@ var require_ref_bindings = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	}
 	module.exports = { bind };
 }));
-// ../node_modules/.pnpm/ata-validator@1.66.0_yaml@2.9.1/node_modules/ata-validator/lib/enrich-site.js
+// ../node_modules/.pnpm/ata-validator@1.66.1_yaml@2.9.1/node_modules/ata-validator/lib/enrich-site.js
 var require_enrich_site = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	const { CODES, codeFor } = require_error_codes();
 	const { suggestFor } = require_suggestions();
@@ -12499,7 +12481,7 @@ var require_enrich_site = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		makeRich
 	};
 }));
-// ../node_modules/.pnpm/ata-validator@1.66.0_yaml@2.9.1/node_modules/ata-validator/lib/js-compiler-errors.js
+// ../node_modules/.pnpm/ata-validator@1.66.1_yaml@2.9.1/node_modules/ata-validator/lib/js-compiler-errors.js
 var require_js_compiler_errors = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	const { env } = require_env();
 	const { compileFunction } = require_compile_fn();
@@ -15660,7 +15642,7 @@ var require_js_compiler_errors = /* @__PURE__ */ __commonJSMin(((exports, module
 		}
 	};
 }));
-// ../node_modules/.pnpm/ata-validator@1.66.0_yaml@2.9.1/node_modules/ata-validator/lib/js-compiler.js
+// ../node_modules/.pnpm/ata-validator@1.66.1_yaml@2.9.1/node_modules/ata-validator/lib/js-compiler.js
 var require_js_compiler = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	const { compileFunction } = require_compile_fn();
 	let _compileSeq = 0;
@@ -15874,7 +15856,8 @@ var require_js_compiler = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		}
 		if (schema.$dynamicRef) {
 			const ref = schema.$dynamicRef;
-			const anchorName = ref.startsWith("#") ? ref : "#" + ref;
+			if (!ref.startsWith("#")) return null;
+			const anchorName = ref;
 			const m = ref.match(/^#\/(?:\$defs|definitions)\/(.+)$/);
 			const entry = rootDefs && (rootDefs[anchorName] || m && rootDefs[m[1]]);
 			const fn = entry ? entry.fn : null;
@@ -17763,7 +17746,7 @@ var require_js_compiler = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		};
 		const resolveDynamic = (ref, base, chain) => {
 			let { node, base: refBase } = resolveRef(ref, base, state);
-			const [, fragment] = splitFragment(resolveUri(base, ref));
+			const fragment = splitFragment(ref)[1];
 			if (fragment && !fragment.startsWith("/")) {
 				const initialDyn = state.dynamicAnchors.get(refBase);
 				if (node !== void 0 && initialDyn !== void 0 && initialDyn.get(fragment) === node) for (let i = 0; i < chain.length; i++) {
@@ -20710,7 +20693,14 @@ var require_js_compiler = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		formatNameOf
 	};
 }));
-// ../node_modules/.pnpm/ata-validator@1.66.0_yaml@2.9.1/node_modules/ata-validator/lib/scan-runtime.js
+// ../node_modules/.pnpm/ata-validator@1.66.1_yaml@2.9.1/node_modules/ata-validator/lib/buffer-gate.browser.js
+var require_buffer_gate_browser = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+	module.exports = {
+		bufferNeedsSlowPath: () => false,
+		installBufferApis: (self, name) => require_host_browser().installBufferApis(self, name)
+	};
+}));
+// ../node_modules/.pnpm/ata-validator@1.66.1_yaml@2.9.1/node_modules/ata-validator/lib/scan-runtime.js
 var require_scan_runtime = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	function hex4(s, i) {
 		for (let k = i; k < i + 4; k++) {
@@ -20867,7 +20857,7 @@ var require_scan_runtime = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		MAX_SKIP_DEPTH
 	};
 }));
-// ../node_modules/.pnpm/ata-validator@1.66.0_yaml@2.9.1/node_modules/ata-validator/lib/scan-compiler.js
+// ../node_modules/.pnpm/ata-validator@1.66.1_yaml@2.9.1/node_modules/ata-validator/lib/scan-compiler.js
 var require_scan_compiler = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	const { compileFunction } = require_compile_fn();
 	const { compileToJSCodegen } = require_js_compiler();
@@ -21263,6 +21253,7 @@ var require_scan_compiler = /* @__PURE__ */ __commonJSMin(((exports, module) => 
 		}
 		if (!isPlainObject(schema)) decline("schema-not-object");
 		if (++ctx.nodes > MAX_NODES) decline("too-many-nodes");
+		if (schema.format === "time" && require_dialect().isV1Dialect(ctx.root)) decline("v1:time");
 		for (const k of Object.keys(schema)) if (BASE_CHANGING.has(k) && !(k === "$id" && depth === 0)) decline("base-changing:" + k);
 		if (schema.$ref !== void 0) {
 			for (const k of Object.keys(schema)) if (k !== "$ref" && !IGNORED.has(k)) decline("$ref:sibling:" + k);
@@ -21329,6 +21320,7 @@ var require_scan_compiler = /* @__PURE__ */ __commonJSMin(((exports, module) => 
 			}
 			listedKinds = new Set(listed.map((v) => v === null ? "null" : Array.isArray(v) ? "array" : typeof v));
 			if (listed.some((v) => v !== null && typeof v === "object")) {
+				if (require_dialect().isV1Dialect(ctx.root) && JSON.stringify(schema).includes("\"format\":\"time\"")) decline("v1:time");
 				const fn = compileToJSCodegen(schema, null, ctx.userFormats);
 				if (typeof fn !== "function") decline("const/enum:composite");
 				ctx.helpers.push(fn);
@@ -21807,7 +21799,7 @@ var require_scan_compiler = /* @__PURE__ */ __commonJSMin(((exports, module) => 
 		BAIL
 	};
 }));
-// ../node_modules/.pnpm/ata-validator@1.66.0_yaml@2.9.1/node_modules/ata-validator/lib/clone-emit.js
+// ../node_modules/.pnpm/ata-validator@1.66.1_yaml@2.9.1/node_modules/ata-validator/lib/clone-emit.js
 var require_clone_emit = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	const { compileToJSCodegen, unevalContributions } = require_js_compiler();
 	function resolveLocalPointer(root, ref) {
@@ -22092,7 +22084,14 @@ var require_clone_emit = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		resolveLocalPointer
 	};
 }));
-// ../node_modules/.pnpm/ata-validator@1.66.0_yaml@2.9.1/node_modules/ata-validator/lib/codegen-engine.js
+// ../node_modules/.pnpm/ata-validator@1.66.1_yaml@2.9.1/node_modules/ata-validator/lib/native.browser.js
+var require_native_browser = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+	const message = (err) => err && err.message || "validation failed";
+	message.fromNative = message.nativeTargeted = () => null;
+	message.NATIVE_KEYWORDS = [];
+	module.exports = message;
+}));
+// ../node_modules/.pnpm/ata-validator@1.66.1_yaml@2.9.1/node_modules/ata-validator/lib/codegen-engine.js
 var require_codegen_engine = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	let _interpMod = null;
 	const { compileFunction } = require_compile_fn();
@@ -22439,10 +22438,11 @@ var require_codegen_engine = /* @__PURE__ */ __commonJSMin(((exports, module) =>
 		} : verdictFromText;
 	}
 	installCodegenPaths.compileVerdict = function compileVerdict() {
-		const { compileCacheKey, _compileCache, _compileCacheSet, _bindVerdict, _rememberInstance } = core._internals;
+		const { compileCacheKey, _compileCache, _compileCacheSet, _bindVerdict, _rememberInstance, isV1Dialect } = core._internals;
 		if (!this._schemaStr) this._schemaStr = JSON.stringify(this._schemaObj);
 		const sm = this._schemaMap.size > 0 ? this._schemaMap : null;
 		const mapKey = compileCacheKey(this._schemaStr, this._schemaMap, this._schemaObj);
+		if (isV1Dialect(this._schemaObj) && /"\$dynamic(?:Ref|Anchor)"|"format":"time"/.test(mapKey)) return;
 		const cached = this._userFormats || this._usesKeywords ? null : _compileCache.get(mapKey);
 		if (cached && cached.jsFn) {
 			this._jsFn = cached.jsFn;
@@ -23108,8 +23108,8 @@ var require_codegen_engine = /* @__PURE__ */ __commonJSMin(((exports, module) =>
 }));
 export default require_codegen_engine();
 
-import { g as require_branch_collapse, x as __commonJSMin } from "./index.js";
-// ../node_modules/.pnpm/ata-validator@1.66.0_yaml@2.9.1/node_modules/ata-validator/lib/plan-compiler.js
+import { a as require_branch_collapse, x as __commonJSMin } from "./index.js";
+// ../node_modules/.pnpm/ata-validator@1.66.1_yaml@2.9.1/node_modules/ata-validator/lib/plan-compiler.js
 var require_plan_compiler = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	const { collapseBranches } = require_branch_collapse();
 	const branchTitle = (n) => n && n.schema && typeof n.schema.title === "string" ? n.schema.title : "";
@@ -23165,7 +23165,7 @@ var require_plan_compiler = /* @__PURE__ */ __commonJSMin(((exports, module) => 
 		function dynTarget(interp, ref, base, chain) {
 			const state = interp.state;
 			let { node, base: refBase } = resolveRef(ref, base, state);
-			const [, fragment] = splitFragment(resolveUri(base, ref));
+			const fragment = splitFragment(ref)[1];
 			if (fragment && !fragment.startsWith("/")) {
 				const initialDyn = state.dynamicAnchors.get(refBase);
 				if (node !== void 0 && initialDyn && initialDyn.get(fragment) === node || !interp.bookending) for (let i = 0; i < chain.length; i++) {
