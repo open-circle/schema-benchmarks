@@ -58,11 +58,16 @@ export default defineBenchmarks({
     allErrors: [
       {
         run(data) {
-          return schema.safeParse(data);
+          const result = schema.safeParse(data);
+          if (!result.success) void result.error;
+          return result;
         },
         validateResult: (result) => result.success,
         getData: (result) => result.data,
-        snippet: ts`schema.safeParse(data)`,
+        snippet: ts`
+          const result = schema.safeParse(data);
+          if (!result.success) result.error;
+        `,
       },
     ],
   },
