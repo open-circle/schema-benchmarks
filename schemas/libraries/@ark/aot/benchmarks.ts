@@ -4,7 +4,7 @@ import ts from "dedent";
 
 import { assertNotReached, defineBenchmarks } from "#src";
 
-import { schema } from "./compiled/index.mjs";
+import { bigintStringCodec, bigintStringCodecEncoder, schema } from "./compiled/index.mjs";
 
 export default defineBenchmarks({
   library: {
@@ -38,4 +38,34 @@ export default defineBenchmarks({
     },
     snippet: ts`schema.assert(data)`,
   },
+  codec: [
+    {
+      encode: {
+        run: (data) => bigintStringCodecEncoder.assert(data),
+        snippet: ts`
+          // setup-start
+          const bigintStringCodec = codec("string", "bigint", {
+            decode: (value) => BigInt(value),
+            encode: (value) => value.toString(),
+          });
+          const bigintStringCodecEncoder = bigintStringCodec.encode;
+          // setup-end
+          bigintStringCodecEncoder.assert(data)
+        `,
+      },
+      decode: {
+        run: (data) => bigintStringCodec.assert(data),
+        snippet: ts`
+          // setup-start
+          const bigintStringCodec = codec("string", "bigint", {
+            decode: (value) => BigInt(value),
+            encode: (value) => value.toString(),
+          });
+          // setup-end
+          bigintStringCodec.assert(data)
+        `,
+      },
+      acceptsUnknown: true,
+    },
+  ],
 });
