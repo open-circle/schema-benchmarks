@@ -11,6 +11,7 @@
   "scripts": {
     "gen:paseri": "node ./libraries/@paseri/compiler/generate.ts",
     "gen:zod-compiler": "node ./libraries/zod-compiler/generate.ts",
+    "gen:ark-aot": "node ./libraries/@ark/aot/generate.ts",
     "gen:json-schemas": "node ./scripts/gen-accepted-json-schemas.ts",
     "coverage": "vp test run --coverage",
     "typecheck": "tsc",
@@ -59,6 +60,7 @@
     "zod-to-json-schema": "^3.25.2"
   },
   "devDependencies": {
+    "@ark/aot": "^3.0.1",
     "@mionjs/bin-compiler": "catalog:",
     "@mionjs/devtools": "catalog:",
     "@ttsc/unplugin": "catalog:",
