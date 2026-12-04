@@ -59,6 +59,15 @@ export default defineBenchmarks({
     snippet: ts`schema.allows(data)`,
   },
   parsing: {
+    abortEarly: {
+      run(data) {
+        return schema(data);
+      },
+      validateResult: (result) => !(result instanceof type.errors),
+      getData: (result) => (result instanceof type.errors ? undefined : result),
+      snippet: ts`schema(data)`,
+      note: "lazy",
+    },
     allErrors: {
       run(data) {
         const result = schema(data);

@@ -61,6 +61,62 @@ export default defineBenchmarks<{ data?: ProductData; success: boolean }>({
     },
   ],
   parsing: {
+    abortEarly: [
+      {
+        run(data) {
+          return schema.safeParse(data);
+        },
+        validateResult: (result) => result.success,
+        getData: (result) => result.data,
+        snippet: ts`schema.safeParse(data)`,
+        note: "lazy",
+      },
+      {
+        run(data) {
+          return bagSchema.safeParse(data);
+        },
+        validateResult: (result) => result.success,
+        getData: (result) => result.data,
+        snippet: ts`bagSchema.safeParse(data)`,
+        note: "bag + lazy",
+      },
+      {
+        run(data) {
+          return compactSchema.safeParse(data);
+        },
+        validateResult: (result) => result.success,
+        getData: (result) => result.data,
+        snippet: ts`compactSchema.safeParse(data)`,
+        note: "compact + lazy",
+      },
+      {
+        run(data) {
+          return miniSchema.safeParse(data);
+        },
+        validateResult: (result) => result.success,
+        getData: (result) => result.data,
+        snippet: ts`miniSchema.safeParse(data)`,
+        note: "mini + lazy",
+      },
+      {
+        run(data) {
+          return bagMiniSchema.safeParse(data);
+        },
+        validateResult: (result) => result.success,
+        getData: (result) => result.data,
+        snippet: ts`bagMiniSchema.safeParse(data)`,
+        note: "bag + mini + lazy",
+      },
+      {
+        run(data) {
+          return compactMiniSchema.safeParse(data);
+        },
+        validateResult: (result) => result.success,
+        getData: (result) => result.data,
+        snippet: ts`compactMiniSchema.safeParse(data)`,
+        note: "compact + mini + lazy",
+      },
+    ],
     allErrors: [
       {
         run(data) {

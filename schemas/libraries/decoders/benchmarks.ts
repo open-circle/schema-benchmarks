@@ -30,29 +30,40 @@ export default defineBenchmarks({
     snippet: ts`object(decoders)`,
   },
   parsing: {
-    allErrors: {
-      // manually annotate return type, as inferred return type is not portable
-      run(data): { ok: boolean; value?: ProductData } {
-        const result = schema.decode(data);
-        if (!result.ok) collectErrors(result.error);
-        return result;
-      },
-      validateResult: (result) => result.ok,
-      getData: (result) => result.value,
-      snippet: ts`
-        // setup-start
-        function collectErrors(annotation: Annotation): void {
-          if (annotation.type === "object") {
-            for (const child of annotation.fields.values()) collectErrors(child);
-          } else if (annotation.type === "array") {
-            for (const child of annotation.items) collectErrors(child);
+    allErrors: [
+      {
+        // manually annotate return type, as inferred return type is not portable
+        run(data): { ok: boolean; value?: ProductData } {
+          const result = schema.decode(data);
+          if (!result.ok) collectErrors(result.error);
+          return result;
+        },
+        validateResult: (result) => result.ok,
+        getData: (result) => result.value,
+        snippet: ts`
+          // setup-start
+          function collectErrors(annotation: Annotation): void {
+            if (annotation.type === "object") {
+              for (const child of annotation.fields.values()) collectErrors(child);
+            } else if (annotation.type === "array") {
+              for (const child of annotation.items) collectErrors(child);
+            }
           }
-        }
-        // setup-end
-        const result = schema.decode(data);
-        if (!result.ok) collectErrors(result.error);
-      `,
-    },
+          // setup-end
+          const result = schema.decode(data);
+          if (!result.ok) collectErrors(result.error);
+        `,
+      },
+      {
+        run(data): { ok: boolean; value?: ProductData } {
+          return schema.decode(data);
+        },
+        validateResult: (result) => result.ok,
+        getData: (result) => result.value,
+        snippet: ts`schema.decode(data)`,
+        note: "lazy",
+      },
+    ],
   },
   standard: {
     allErrors: { schema },

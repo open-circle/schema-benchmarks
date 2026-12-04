@@ -5,7 +5,7 @@ import type { FormatName } from "ajv-formats";
 import { Validator } from "ata-validator";
 import ts from "dedent";
 
-import type { StringBenchmarkConfig } from "#src";
+import type { ProductData, StringBenchmarkConfig } from "#src";
 import { defineBenchmarks, makeResultEnum } from "#src";
 
 import { getAtaValidatorSchema } from ".";
@@ -26,7 +26,7 @@ const remotesWithIds = Object.entries(remotes).flatMap(([uri, s]) =>
 
 const valid = makeResultEnum({ valid: false }, (data) => ({ valid: true, data }));
 
-export default defineBenchmarks({
+export default defineBenchmarks<{ valid: boolean; data?: ProductData }>({
   library: {
     name: "ata-validator",
     optimizeType: "jit",
@@ -45,6 +45,15 @@ export default defineBenchmarks({
     snippet: ts`schema.isValidObject(data)`,
   },
   parsing: {
+    abortEarly: {
+      run(data) {
+        return schema.validate(data);
+      },
+      validateResult: (result) => result.valid,
+      getData: (result) => result.data,
+      snippet: ts`schema.validate(data)`,
+      note: "lazy",
+    },
     allErrors: [
       {
         run(data) {
