@@ -2,6 +2,7 @@ import { jsonSchemaToType } from "@ark/json-schema";
 import type { ComplianceTarget } from "@schema-benchmarks/json-schema-tests/types";
 import { getVersion } from "@schema-benchmarks/utils/node" with { type: "macro" };
 import { type } from "arktype";
+import { codec } from "arktype/codecs";
 import ts from "dedent";
 
 import type { StringBenchmarkConfig } from "#src";
@@ -22,6 +23,10 @@ const createStringBenchmark = (format: Format): StringBenchmarkConfig => ({
 });
 
 const schema = getArkTypeSchema();
+const bigintStringCodec = codec("string", "bigint", {
+  decode: (value) => BigInt(value),
+  encode: (value) => value.toString(),
+});
 const jsonSchemaSubject = type({
   id: "number",
   name: "string",
@@ -122,4 +127,33 @@ export default defineBenchmarks({
     },
     snippet: ts`schema.assert(data)`,
   },
+  codec: [
+    {
+      encode: {
+        run: (data) => bigintStringCodec.encode.assert(data),
+        snippet: ts`
+          // setup-start
+          const bigintStringCodec = codec("string", "bigint", {
+            decode: (value) => BigInt(value),
+            encode: (value) => value.toString(),
+          });
+          // setup-end
+          bigintStringCodec.encode.assert(data)
+        `,
+      },
+      decode: {
+        run: (data) => bigintStringCodec.assert(data),
+        snippet: ts`
+          // setup-start
+          const bigintStringCodec = codec("string", "bigint", {
+            decode: (value) => BigInt(value),
+            encode: (value) => value.toString(),
+          });
+          // setup-end
+          bigintStringCodec.assert(data)
+        `,
+      },
+      acceptsUnknown: true,
+    },
+  ],
 });

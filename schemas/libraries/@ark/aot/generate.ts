@@ -25,8 +25,14 @@ await build({
 await fs.writeFile(
   path.join(outDir, "index.d.mts"),
   ts`
-    import type { getArkTypeSchema } from "../../../arktype/index.ts";
+    import type {
+      bigintStringCodec as sourceBigintStringCodec,
+      bigintStringCodecEncoder as sourceBigintStringCodecEncoder,
+      schema as sourceSchema,
+    } from "../index.ts";
 
-    export declare const schema: ReturnType<typeof getArkTypeSchema>;
+    export declare const schema: typeof sourceSchema;
+    export declare const bigintStringCodec: typeof sourceBigintStringCodec;
+    export declare const bigintStringCodecEncoder: typeof sourceBigintStringCodecEncoder;
   `,
 );
