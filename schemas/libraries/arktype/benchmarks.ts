@@ -75,7 +75,6 @@ export default defineBenchmarks({
     conversion: {
       toJson: {
         generate: ({ target, direction }) => {
-          assertJsonSchemaTarget(target, ["draft-2020-12", "draft-07"]);
           return (
             direction === "input" ? jsonSchemaSubject.in : jsonSchemaSubject.out
           ).toJsonSchema({
