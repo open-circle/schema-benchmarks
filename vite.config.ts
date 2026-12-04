@@ -5,7 +5,7 @@ import { defineConfig } from "vite-plus";
 import { benchLint } from "./bench/lint.overrides.ts";
 import { jsonSchemaTestsLint } from "./json-schema-tests/lint.overrides.ts";
 import { baseJsPlugins } from "./lint.common.ts";
-import { schemasLint } from "./schemas/lint.overrides.ts";
+import { schemasLint, schemasBenchmarksLint } from "./schemas/lint.overrides.ts";
 import { utilsLint } from "./utils/lint.overrides.ts";
 import { websiteLint, websiteLintSettings } from "./website/lint.overrides.ts";
 
@@ -95,9 +95,13 @@ export default defineConfig({
           "playwright/no-skipped-test": ["warn", { allowConditional: true }],
           "playwright/expect-expect": ["error", { assertFunctionPatterns: ["^expect.*"] }],
           "playwright/require-to-pass-timeout": "error",
+          // false positives: the page-object mixin pattern (e.g. withDataToggle(RuntimePage))
+          // loses nominal class identity, but fixture pages are created by those constructors
+          "typescript/no-unsafe-class-instance-assignment": "off",
         },
       },
       { files: ["schemas/**"], ...schemasLint },
+      { files: ["schemas/libraries/**/benchmarks.ts"], ...schemasBenchmarksLint },
       { files: ["bench/**"], ...benchLint },
       { files: ["json-schema-tests/**"], ...jsonSchemaTestsLint },
       { files: ["utils/**"], ...utilsLint },
