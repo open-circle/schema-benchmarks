@@ -64,55 +64,85 @@ export default defineBenchmarks<{ data?: ProductData; success: boolean }>({
     allErrors: [
       {
         run(data) {
-          return schema.safeParse(data);
+          const result = schema.safeParse(data);
+          if (!result.success) void result.error;
+          return result;
         },
         validateResult: (result) => result.success,
         getData: (result) => result.data,
-        snippet: ts`schema.safeParse(data)`,
+        snippet: ts`
+          const result = schema.safeParse(data);
+          if (!result.success) result.error;
+        `,
       },
       {
         run(data) {
-          return bagSchema.safeParse(data);
+          const result = bagSchema.safeParse(data);
+          if (!result.success) void result.error;
+          return result;
         },
         validateResult: (result) => result.success,
         getData: (result) => result.data,
-        snippet: ts`bagSchema.safeParse(data)`,
+        snippet: ts`
+          const result = bagSchema.safeParse(data);
+          if (!result.success) result.error;
+        `,
         note: "bag",
       },
       {
         run(data) {
-          return compactSchema.safeParse(data);
+          const result = compactSchema.safeParse(data);
+          if (!result.success) void result.error;
+          return result;
         },
         validateResult: (result) => result.success,
         getData: (result) => result.data,
-        snippet: ts`compactSchema.safeParse(data)`,
+        snippet: ts`
+          const result = compactSchema.safeParse(data);
+          if (!result.success) result.error;
+        `,
         note: "compact",
       },
       {
         run(data) {
-          return miniSchema.safeParse(data);
+          const result = miniSchema.safeParse(data);
+          if (!result.success) void result.error;
+          return result;
         },
         validateResult: (result) => result.success,
         getData: (result) => result.data,
-        snippet: ts`miniSchema.safeParse(data)`,
+        snippet: ts`
+          const result = miniSchema.safeParse(data);
+          if (!result.success) result.error;
+        `,
         note: "mini",
       },
       {
         run(data) {
-          return bagMiniSchema.safeParse(data);
+          const result = bagMiniSchema.safeParse(data);
+          if (!result.success) void result.error;
+          return result;
         },
         validateResult: (result) => result.success,
         getData: (result) => result.data,
-        snippet: ts`bagMiniSchema.safeParse(data)`,
+        snippet: ts`
+          const result = bagMiniSchema.safeParse(data);
+          if (!result.success) result.error;
+        `,
         note: "bag + mini",
       },
       {
         run(data) {
-          return compactMiniSchema.safeParse(data);
+          const result = compactMiniSchema.safeParse(data);
+          if (!result.success) void result.error;
+          return result;
         },
         validateResult: (result) => result.success,
         getData: (result) => result.data,
-        snippet: ts`compactMiniSchema.safeParse(data)`,
+        snippet: ts`
+          const result = compactMiniSchema.safeParse(data);
+          if (!result.success) result.error;
+        `,
         note: "compact + mini",
       },
     ],

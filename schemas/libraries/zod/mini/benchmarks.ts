@@ -96,29 +96,44 @@ export default defineBenchmarks({
     allErrors: [
       {
         run(data) {
-          return schema.safeParse(data);
+          const result = schema.safeParse(data);
+          if (!result.success) void result.error;
+          return result;
         },
         validateResult: (result) => result.success,
         getData: (result) => result.data,
-        snippet: ts`schema.safeParse(data)`,
+        snippet: ts`
+          const result = schema.safeParse(data);
+          if (!result.success) result.error;
+        `,
       },
       {
         run(data) {
-          return schema.safeParse(data, { jitless: true });
+          const result = schema.safeParse(data, { jitless: true });
+          if (!result.success) void result.error;
+          return result;
         },
         validateResult: (result) => result.success,
         getData: (result) => result.data,
-        snippet: ts`schema.safeParse(data, { jitless: true })`,
+        snippet: ts`
+          const result = schema.safeParse(data, { jitless: true });
+          if (!result.success) result.error;
+        `,
         note: "jitless",
         optimizeType: "none",
       },
       {
         run(data) {
-          return compiledSchema.safeParse(data);
+          const result = compiledSchema.safeParse(data);
+          if (!result.success) void result.error;
+          return result;
         },
         validateResult: (result) => result.success,
         getData: (result) => result.data,
-        snippet: ts`compiledSchema.safeParse(data)`,
+        snippet: ts`
+          const result = compiledSchema.safeParse(data);
+          if (!result.success) result.error;
+        `,
         note: "compile",
       },
     ],

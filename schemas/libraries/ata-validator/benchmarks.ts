@@ -62,11 +62,16 @@ export default defineBenchmarks({
       },
       {
         run(data) {
-          return schema.validate(data);
+          const result = schema.validate(data);
+          if (!result.valid) void result.errors;
+          return result;
         },
         validateResult: (result) => result.valid,
         getData: (result) => result.data,
-        snippet: ts`schema.validate(data)`,
+        snippet: ts`
+          const result = schema.validate(data);
+          if (!result.valid) result.errors;
+        `,
       },
     ],
   },
