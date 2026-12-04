@@ -2,6 +2,7 @@
 
 /** Installed library versions, read from the built benchmark configs. */
 export const libraryVersions = {
+  "@ark/aot": "3.0.1",
   "@cfworker/json-schema": "4.1.7",
   "@earendil-works/pi-schema": "1.7.0",
   "@mionjs/run-types": "0.20.0",
@@ -11,7 +12,7 @@ export const libraryVersions = {
   "@remix-run/data-schema": "1.0.1",
   "@sapphire/shapeshift": "6.0.1",
   ajv: "8.20.0",
-  arktype: "2.2.10",
+  arktype: "3.0.1",
   "ata-validator": "1.66.1",
   decoders: "2.13.0",
   effect: "4.2.0",
