@@ -61,11 +61,16 @@ export default defineBenchmarks({
   parsing: {
     allErrors: {
       run(data) {
-        return schema(data);
+        const result = schema(data);
+        if (result instanceof type.errors) void result.issues;
+        return result;
       },
       validateResult: (result) => !(result instanceof type.errors),
       getData: (result) => (result instanceof type.errors ? undefined : result),
-      snippet: ts`schema(data)`,
+      snippet: ts`
+        const result = schema(data);
+        if (result instanceof type.errors) result.issues;
+      `,
     },
   },
   standard: {

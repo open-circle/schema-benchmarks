@@ -3,12 +3,8 @@ import ts from "dedent";
 
 import { assertNotReached, defineBenchmarks } from "#src";
 
-import {
-  ArkErrors,
-  bigintStringCodec,
-  bigintStringCodecEncoder,
-  schema,
-} from "./compiled/index.mjs";
+import { bigintStringCodec, bigintStringCodecEncoder } from "./compiled/codec.mjs";
+import { ArkErrors, schema } from "./compiled/index.mjs";
 
 export default defineBenchmarks({
   library: {
@@ -25,11 +21,16 @@ export default defineBenchmarks({
   parsing: {
     allErrors: {
       run(data) {
-        return schema(data);
+        const result = schema(data);
+        if (result instanceof ArkErrors) void result.issues;
+        return result;
       },
       validateResult: (result) => !(result instanceof ArkErrors),
       getData: (result) => (result instanceof ArkErrors ? undefined : result),
-      snippet: ts`schema(data)`,
+      snippet: ts`
+        const result = schema(data);
+        if (result instanceof ArkErrors) result.issues;
+      `,
     },
   },
   standard: {
