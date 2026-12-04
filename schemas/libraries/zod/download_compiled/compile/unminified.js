@@ -190,8 +190,8 @@ function optionalKeys(shape) {
 }
 const NUMBER_FORMAT_RANGES = /*@__PURE__*/ (() => ({
 	safeint: [Number.MIN_SAFE_INTEGER, Number.MAX_SAFE_INTEGER],
-	int32: [-2147483648, 2147483647],
-	uint32: [0, 4294967295],
+	int32: [-0x80000000, 0x7fffffff],
+	uint32: [0, 0xffffffff],
 	float32: [-34028234663852886e22, 34028234663852886e22],
 	float64: [-Number.MAX_VALUE, Number.MAX_VALUE]
 }))();
@@ -2346,9 +2346,7 @@ function mergeValues(a, b) {
 		};
 		const newArray = [];
 		for (let index = 0; index < a.length; index++) {
-			const itemA = a[index];
-			const itemB = b[index];
-			const sharedValue = mergeValues(itemA, itemB);
+			const sharedValue = mergeValues(a[index], b[index]);
 			if (!sharedValue.valid) return {
 				valid: false,
 				mergeErrorPath: [index, ...sharedValue.mergeErrorPath]
@@ -4094,8 +4092,7 @@ function generateEnumCheck(doc, ctx, schema, accessor) {
 	return accessor;
 }
 function generateWrapperCheck(doc, ctx, schema, accessor) {
-	const def = schema._zod.def;
-	return generateCheck(doc, ctx, def.innerType, accessor);
+	return generateCheck(doc, ctx, schema._zod.def.innerType, accessor);
 }
 function generateDefaultCheck(doc, ctx, schema, accessor) {
 	const def = schema._zod.def;
@@ -4135,8 +4132,7 @@ function generateDefaultCheck(doc, ctx, schema, accessor) {
 	return outputVar;
 }
 function generateNonOptionalCheck(doc, ctx, schema, accessor) {
-	const def = schema._zod.def;
-	const innerOutput = generateCheck(doc, ctx, def.innerType, accessor);
+	const innerOutput = generateCheck(doc, ctx, schema._zod.def.innerType, accessor);
 	const outputVar = newVar(ctx);
 	doc.write(`const ${outputVar} = ${innerOutput};`);
 	doc.write(`if (${outputVar} === undefined) return INVALID;`);
@@ -4432,8 +4428,7 @@ function generateTemplateLiteralCheck(doc, ctx, schema, accessor) {
 	return accessor;
 }
 function generateLazyCheck(doc, ctx, schema, accessor) {
-	const def = schema._zod.def;
-	const getterConst = addUserConstant(ctx, def.getter);
+	const getterConst = addUserConstant(ctx, schema._zod.def.getter);
 	const cacheConst = addConstant(ctx, { parser: null });
 	doc.write(`if (!${cacheConst}.parser) {`);
 	doc.indented((d) => {
@@ -5633,8 +5628,7 @@ const dateProcessor = (schema, ctx, json, params) => {
 	handleUnrepresentable(schema, ctx, json, params, "Date cannot be represented in JSON Schema");
 };
 const enumProcessor = (schema, _ctx, json, _params) => {
-	const def = schema._zod.def;
-	const values = getEnumValues(def.entries);
+	const values = getEnumValues(schema._zod.def.entries);
 	if (values.length === 0) {
 		json.not = {};
 		return;

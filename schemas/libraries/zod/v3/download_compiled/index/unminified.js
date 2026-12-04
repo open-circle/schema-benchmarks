@@ -707,8 +707,7 @@ var ZodType = class {
 		});
 	}
 	describe(description) {
-		const This = this.constructor;
-		return new This({
+		return new this.constructor({
 			...this._def,
 			description
 		});
@@ -2535,9 +2534,7 @@ function mergeValues(a, b) {
 		if (a.length !== b.length) return { valid: false };
 		const newArray = [];
 		for (let index = 0; index < a.length; index++) {
-			const itemA = a[index];
-			const itemB = b[index];
-			const sharedValue = mergeValues(itemA, itemB);
+			const sharedValue = mergeValues(a[index], b[index]);
 			if (!sharedValue.valid) return { valid: false };
 			newArray.push(sharedValue.data);
 		}

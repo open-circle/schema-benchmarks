@@ -1167,8 +1167,7 @@ Object.defineProperty(schemaPrototype, reversedKey, { get() {
 			const has = {};
 			const newAnyOf = [];
 			for (let idx = 0; idx < anyOf2.length; idx++) {
-				const s2 = anyOf2[idx];
-				const reversed = /* @__PURE__ */ reverse(s2);
+				const reversed = /* @__PURE__ */ reverse(anyOf2[idx]);
 				newAnyOf.push(reversed);
 				setHas(has, reversed);
 			}
@@ -1468,8 +1467,7 @@ var arrayDecoder = (unknownInput) => {
 			c: isArrayCond,
 			f: failInvalidType
 		});
-		const schemaAdditionalItems = schema.additionalItems;
-		if (!(isItemSchema(schemaAdditionalItems) ? false : schema.items.length === expectedLength)) {
+		if (!(isItemSchema(schema.additionalItems) ? false : schema.items.length === expectedLength)) {
 			const expectedAdditionalItems2 = expectedSchema.additionalItems;
 			if (expectedAdditionalItems2 === "strict") checks.push({
 				c: (inputVar) => `${inputVar}.length===${expectedLength}`,

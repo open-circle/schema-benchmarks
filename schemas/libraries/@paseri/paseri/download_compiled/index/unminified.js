@@ -458,8 +458,7 @@ var ChainSchema = class extends Schema {
 		const baseResult = this._base._parse(value, _depth, _maxDepth);
 		if (baseResult !== void 0 && !isParseSuccess(baseResult)) return baseResult;
 		const parsed = baseResult === void 0 ? value : baseResult.value;
-		const predicate = this._predicate;
-		if (predicate(parsed)) return baseResult;
+		if ((0, this._predicate)(parsed)) return baseResult;
 		let issue = {
 			type: "leaf",
 			code: this._code,

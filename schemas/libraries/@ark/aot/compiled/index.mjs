@@ -1,4 +1,4 @@
-import { C as fixConfig, E as isValidDate, _ as unreadCallErrors, a as createValidatorWith, c as fallbackThrower, d as interned, h as throwJsonSchemaError, l as freeze, m as replayedJsonSchema, o as deepFreeze, r as bakedStandardJsonSchema, s as emptyMeta, v as Issues, x as failsKey } from "./chunk-YDF7EYRN-D8mmIBTz.mjs";
+import { C as fixConfig, E as isValidDate, _ as unreadCallErrors, a as createValidatorWith, c as fallbackThrower, d as interned, h as throwJsonSchemaError, l as freeze, m as replayedJsonSchema, o as deepFreeze, r as bakedStandardJsonSchema, s as emptyMeta, v as Issues, x as failsKey } from "./chunk-YDF7EYRN-DhtQdMPC.mjs";
 // ../node_modules/.pnpm/arktype@3.0.1/node_modules/arktype/out/chunk-HHY5LDF7.js
 var plainUrl = /^[Hh][Tt]{2}[Pp][Ss]?:\/\/(?:[\dA-Za-z]+(?:-[\dA-Za-z]+)*\.)*[A-Za-z]+(?::\d{1,4})?(?:[#/?]|$)/;
 var isParsableUrl = ((s) => plainUrl.test(s) || s.includes(":") && URL.canParse(s));
