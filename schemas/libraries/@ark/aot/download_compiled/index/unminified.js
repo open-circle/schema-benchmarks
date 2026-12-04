@@ -1,4 +1,4 @@
-// ../schemas/libraries/@ark/aot/compiled/index.mjs
+// ../schemas/libraries/@ark/aot/compiled/chunk-YDF7EYRN-D8mmIBTz.mjs
 var includes = (array, element) => array.includes(element);
 var hasDomain = (data, kind) => domainOf(data) === kind;
 var domainOf = (data) => {
@@ -253,12 +253,6 @@ var baseNameOf = (value) => {
 	return throwInternalError(`Unexpected attempt to register serializable value of type ${domainOf(value)}`);
 };
 var baseNameOfSymbol = (symbol) => symbol.description && isDotAccessible(symbol.description) ? symbol.description : "symbol";
-var pathAt = (path, key) => {
-	if (key !== void 0) path.push(key);
-	const copy = path.length === 1 ? [path[0]] : path.length === 2 ? [path[0], path[1]] : path.slice();
-	if (key !== void 0) path.pop();
-	return copy;
-};
 var ToJsonSchemaError = class extends Error {
 	name = "ToJsonSchemaError";
 	code;
@@ -374,35 +368,7 @@ var issuesOf = (apply, data, errors) => {
 	if (!errors._.length) errors._e(data, "predicate", "valid", "is invalid");
 	return errors._;
 };
-var issueAt = (path, site, data, key) => {
-	let context = site.v ?? site;
-	if (key !== void 0) {
-		if (site.m && !(key in data)) context = site.m;
-		else data = data[key];
-	}
-	const issue = {
-		code: context.code,
-		path: pathAt(path, key),
-		data,
-		expected: context.description,
-		message: context.x
-	};
-	context.text?.(issue);
-	return issue;
-};
 var throwOnDefault = (errors) => errors.throw();
-var mergeIssues = (errors, merged, prefix) => {
-	for (const issue of merged.issues) errors._.push(issue._m ? issue._m(prefix) : movedIssue(issue, [...prefix, ...issue.path]));
-};
-var codedIssue = (issue) => Object.defineProperty(issue, "_c", { value: 2 });
-var notedAs = (issue, copy) => issue._n !== void 0 ? labeledIssue(copy, issue._n) : issue._c ? codedIssue(copy) : copy;
-var movedIssue = (issue, path) => notedAs(issue, {
-	code: issue.code,
-	path,
-	data: issue.data,
-	expected: issue.expected,
-	message: issue.message
-});
 var pathOf = (issue) => {
 	let path = "";
 	for (const k of issue.path) path += typeof k === "number" ? `[${k}]` : !/^[$_a-z][\w$]*$/i.test(String(k)) ? `[${JSON.stringify(k) ?? String(k)}]` : (path && ".") + String(k);
@@ -428,237 +394,10 @@ var ThrownIssues = /* @__PURE__ */ (() => class TraversalError extends Error {
 		Object.defineProperty(this, "arkErrors", { value: errors });
 	}
 })();
-var labeledIssue = (issue, label) => Object.defineProperty(issue, "_n", {
-	value: label,
-	configurable: true
-});
 var labeledPathOf = (issue) => {
 	const { path } = issue;
 	const prefix = pathOf(typeof path[path.length - 1] === "string" ? { path: path.slice(0, -1) } : issue);
 	return prefix && prefix + ": ";
-};
-var removedProblemMessage = "problem was removed in 3.0; write message";
-var noBranches = [];
-var InternalTraversal = class {
-	constructor(root, config) {
-		this.context = callContext;
-		if (onContextRead) Object.defineProperty(this, "context", { get: onContextRead });
-		this.path = [];
-		this._errors = void 0;
-		this.root = root;
-		this.config = config;
-		this.branches = noBranches;
-		this.res = void 0;
-		this.allowRes = void 0;
-		this.isTree = true;
-		this.tfdById = void 0;
-		this.recv = root;
-		this.recvAt = 0;
-		this.chkOnly = false;
-		this.retFrom = void 0;
-	}
-	/**
-	* #### whether {@link currentBranch} (or the traversal root, outside a union) has one or more errors
-	*/
-	hasError() {
-		return this.errN !== 0;
-	}
-	get currentBranch() {
-		return this.branches.length === 0 ? void 0 : this.branches[this.branches.length - 1];
-	}
-	/** its result: the data, or its errors passed to `onFail` if it has any */
-	fin(onFail) {
-		if (this.hasError()) return onFail ? onFail(this._errors) : this._errors;
-		return this.root;
-	}
-	/** how many errors the current union branch has, or the traversal has outside a union */
-	get errN() {
-		const branches = this.branches;
-		return branches.length === 0 ? this._errors?.count ?? 0 : branches[branches.length - 1].errN;
-	}
-	get failFast() {
-		return this.branches.length !== 0;
-	}
-	/** starts counting a union branch's errors */
-	pushBr() {
-		const branch = {
-			error: void 0,
-			errN: 0
-		};
-		if (this.branches === noBranches) this.branches = [branch];
-		else this.branches.push(branch);
-	}
-	/** stops counting the innermost union branch's errors, returning it */
-	popBr() {
-		return this.branches.pop();
-	}
-	/**
-	* @internal
-	* Convenience for casting from InternalTraversal to Traversal
-	* for cases where the extra methods on the external type are expected, e.g.
-	* a morph or predicate.
-	*/
-	get external() {
-		return this;
-	}
-	nodeError(input, data) {
-		return this.addError({
-			code: input.code,
-			path: this.path.slice(),
-			data,
-			expected: input.description
-		});
-	}
-	/** @internal a validator's failure, as its errors take one */
-	_e(data, code, expected, message, text) {
-		const issue = {
-			code,
-			path: this.path.slice(),
-			data,
-			expected,
-			message
-		};
-		text?.(issue);
-		this.addError(issue);
-		return this.failFast;
-	}
-	/** @internal a validator's key, as its errors enter one */
-	_k(apply, data, key, ...missing) {
-		this.path.push(key);
-		const value = data[key];
-		const stops = value === void 0 && missing.length && !(key in data) ? this._e(data, "required", ...missing) : !apply(value, this);
-		this.path.pop();
-		return stops;
-	}
-	/** @internal */
-	failsUnion(branches, site, data) {
-		this.addError(issueAt(this.path, site, data, void 0));
-		return this.failFast;
-	}
-	/** @internal */
-	addError(error) {
-		if (this.currentBranch) this.failBranch(error);
-		else {
-			const errors = errorsOf(this);
-			if (errors._.length) errors._.push(error);
-			else errors._ = [error];
-		}
-		return error;
-	}
-	/**
-	* @internal adds the errors of a validator called with this traversal,
-	* returning its own
-	*/
-	piped(errors) {
-		const target = errorsOf(this);
-		if (target._merge) target._merge(errors, this.path);
-		else for (const issue of errors._) target._.push(issue._m ? issue._m(this.path) : notedAs(issue, {
-			...issue,
-			path: [...this.path, ...issue.path]
-		}));
-		return target;
-	}
-	/** @internal */
-	createErrors() {
-		return new Issues();
-	}
-	failBranch(error) {
-		const branch = this.currentBranch;
-		branch.error = error;
-		branch.errN++;
-	}
-};
-var Traversal = class extends InternalTraversal {
-	/**
-	* #### {@link ArkErrors} that will be part of this traversal's finalized result
-	*
-	* ✅ will always be empty for a valid traversal
-	*/
-	get errors() {
-		return errorsOf(this);
-	}
-	/**
-	* #### the data being validated or morphed
-	*
-	* ✅ the value at {@link path}, as transformed by any morphs that have already run
-	*/
-	get data() {
-		let result = this.recv;
-		for (let i = this.recvAt; i < this.path.length; i++) result = result?.[this.path[i]];
-		return result;
-	}
-	/**
-	* #### a string representing {@link path}
-	*
-	* @propString
-	*/
-	get propString() {
-		return pathOf(this);
-	}
-	/**
-	* #### add an {@link ArkError} and return `false`
-	*
-	* ✅ useful for predicates like `.narrow`
-	* ✅ `{ message: "Enter a valid email" }` is the whole sentence an issue says
-	* 🔗 to say what the value must be, as `must be even`, pass `"even"` to {@link mustBe}
-	*/
-	reject(input) {
-		this.raise(input);
-		return false;
-	}
-	/**
-	* #### add an {@link ArkError} from a description and return `false`
-	*
-	* ✅ useful for predicates like `.narrow`
-	* 🔗 equivalent to {@link reject}({ expected })
-	*/
-	mustBe(expected) {
-		this.raise(expected);
-		return false;
-	}
-	error(input) {
-		this.retFrom ??= errorsOf(this).count;
-		return this.raise(input);
-	}
-	raise(input) {
-		throwOnProblem(input);
-		const supplied = typeof input === "object" ? input : { expected: input };
-		const code = supplied.code ?? "predicate";
-		const issue = {
-			code,
-			path: [
-				...supplied.prefixPath ?? [],
-				...supplied.path ?? this.path,
-				...supplied.relativePath ?? []
-			],
-			data: "data" in supplied ? supplied.data : this.data,
-			expected: supplied.expected ?? supplied.description ?? (code === "predicate" || supplied.morph ? describePredicate(supplied) : "valid")
-		};
-		if (supplied.message !== void 0) issue.message = supplied.message;
-		else if (supplied.cause !== void 0 && supplied.morph) try {
-			issue.message = `must be ${issue.expected} (${String(supplied.cause)})`;
-		} catch {}
-		else if (supplied.actual) issue.message = `must be ${issue.expected} (was ${supplied.actual})`;
-		if (raisesLabeled(this, supplied)) {
-			issue.message = `${this.lbl} ${issue.message ?? messageOf(issue)}`;
-			labeledIssue(issue, this.lbl);
-		}
-		return this.addError(issue);
-	}
-};
-var raisesLabeled = (ctx, supplied) => ctx.lbl !== void 0 && (supplied.code ?? "predicate") === "predicate" && supplied.message === void 0 && supplied.path === void 0 && supplied.relativePath === void 0 && supplied.prefixPath === void 0;
-var throwOnProblem = (input) => {
-	if (typeof input === "object" && "problem" in input) throwError(removedProblemMessage);
-};
-var errorsOf = (ctx) => ctx._errors ??= ctx.createErrors();
-var describePredicate = (ctx) => {
-	const fn = ctx.predicate ?? ctx.morph;
-	return `valid according to ${fn && functionNameOf(fn) || "an anonymous predicate"}`;
-};
-var pipeApplied = (ctx, node, data) => {
-	if (node.allows(data)) return data;
-	node.tApply(data, ctx);
-	return errorsOf(ctx);
 };
 var callContext;
 var inContext = (context, run) => {
@@ -670,7 +409,6 @@ var inContext = (context, run) => {
 		callContext = outer;
 	}
 };
-var onContextRead;
 var withContextOf$1 = (t, context) => {
 	const standard = t["~standard"];
 	return Object.assign((data) => inContext(context, () => t(data)), {
@@ -685,13 +423,6 @@ var withContextOf$1 = (t, context) => {
 		})
 	});
 };
-var addErrors = (ctx, errors) => {
-	if (errors === ctx._errors) return;
-	const target = errorsOf(ctx);
-	if (target._merge) target._merge(errors, ctx.path);
-	else mergeIssues(target, errors, ctx.path);
-};
-var assign = /* @__PURE__ */ (() => Object.assign)();
 var freeze = /* @__PURE__ */ (() => Object.freeze)();
 var setPrototypeOf = /* @__PURE__ */ (() => Object.setPrototypeOf)();
 var Validator = class {
@@ -751,8 +482,6 @@ var createValidatorWith = ((make, parts, id, attributes = { meta: emptyMeta }, h
 	validator.withContext = freeze((context) => withContextOf(validator, context));
 	return holdHoles(freeze(validator), id, holes);
 });
-var pipedInto = (ctx) => (errors) => ctx.piped(errors);
-var callingRootApply = (([, rootApply], configuredOnFail) => ((data, ...args) => !args.length ? rootApply(data, configuredOnFail) : args[0] ? rootApply(data, pipedInto(args[0])) : rootApply(data, args[1] === void 0 ? configuredOnFail : args[1])));
 var bakedTargetOf = (opts, allowsFallback) => {
 	let target;
 	let hasUndefinedDialect = false;
@@ -803,14 +532,6 @@ var fallbackThrower = (code, header) => (ctx) => throwJsonSchemaError(code, head
 	quoteKeys: false,
 	indent: 4
 }), ctx);
-var type = /* @__PURE__ */ freeze({ errors: Issues });
-var applyErrors = (apply, data, config, onFail, Ctx) => {
-	const ctx = new Ctx(data, config);
-	apply(data, ctx);
-	const errors = ctx instanceof Issues ? ctx : ctx._errors;
-	return !errors?.count ? data : onFail ? onFail(errors) : errors;
-};
-var applyNodeErrors = (node, data, config, onFail, Ctx) => applyErrors(node.tApply, data, config, onFail, Ctx);
 var unreadClassOf = (Ctx) => {
 	class Unread {
 		constructor(data, config, apply) {
@@ -842,7 +563,6 @@ var unreadCallErrors = (apply, data, args, onFail, Ctx = Issues) => {
 	return onFail ? onFail(errors) : errors;
 };
 var emptyMeta = /* @__PURE__ */ freeze({});
-var unnamed2 = "A value a validator reads";
 var checkedDefaultOf = ([id, holes]) => {
 	let table = checkedDefaults.next(id);
 	for (const hole of holes) table = table.next(hole);
@@ -853,12 +573,6 @@ var holdHoles = ((value, id, holes = []) => {
 	holesByValue.set(value, [id, freeze(holes)]);
 	return value;
 });
-var holesOf = ((holder, id, label = unnamed2, kind = "Type") => {
-	const created = holesByValue.get(holder);
-	if (created?.[0] !== id) return throwError(writeCreationMismatchMessage(label, created ? `another ${kind}` : describeValue(holder), `the ${kind} it was at build`));
-	return created[1];
-});
-var receiverOf = ((id, label, kind) => ((holder) => holesOf(holder, id, label, kind)));
 var InternTable = class InternTable {
 	value = void 0;
 	tablesByObject = /* @__PURE__ */ new WeakMap();
@@ -883,307 +597,14 @@ var intern = (table, holes, create, defaults = []) => {
 	return table.value ??= create();
 };
 var interned = (key, create, ...args) => intern(internedTable(key), [], () => create(...args));
-var isValidator = (value) => value instanceof Validator;
-var describeValue = (value) => isValidator(value) ? Reflect.getOwnPropertyDescriptor(value, "expression") ? String(value) : "a Type" : typeof value === "string" ? JSON.stringify(value) : typeof value === "function" ? "a function" : value !== null && typeof value === "object" ? "an object" : String(value);
-var writeCreationMismatchMessage = (label, actual, expected) => `${label} is ${actual}, but was precompiled as ${expected}`;
 var bakedJsonSchemaOptionsMessage = `A standalone validator's JSON Schema takes only a target it was built with, and a fallback only where it was built to apply one; set members["toJsonSchema"] true, or build with runtime: "arktype"`;
 var deepFreeze = (value) => {
 	if (value && typeof value === "object" && !Object.isFrozen(value)) for (const k in freeze(value)) deepFreeze(value[k]);
 	return value;
 };
+// ../schemas/libraries/@ark/aot/compiled/index.mjs
 var plainUrl = /^[Hh][Tt]{2}[Pp][Ss]?:\/\/(?:[\dA-Za-z]+(?:-[\dA-Za-z]+)*\.)*[A-Za-z]+(?::\d{1,4})?(?:[#/?]|$)/;
 var isParsableUrl = ((s) => plainUrl.test(s) || s.includes(":") && URL.canParse(s));
-const domain1mu881r0ab445z = [function(data, ctx) {
-	return typeof data === "bigint";
-}, function(data, ctx) {
-	return typeof data === "bigint" || !ctx._e(data, "domain", "a bigint");
-}];
-const domain1mu881r0ab445zNode = /* @__PURE__ */ (() => freeze({
-	tApply: domain1mu881r0ab445z[1],
-	allows: domain1mu881r0ab445z[0]
-}))();
-const domainwf1rf311hsq3l = [function(data, ctx) {
-	return typeof data === "string";
-}, function(data, ctx) {
-	return typeof data === "string" || !ctx._e(data, "domain", "a string");
-}];
-const domainwf1rf311hsq3lNode = /* @__PURE__ */ (() => freeze({
-	tApply: domainwf1rf311hsq3l[1],
-	allows: domainwf1rf311hsq3l[0]
-}))();
-const localzl1nvi0e7d86j = ({ 0: domainwf1rf311hsq3lAllows, 1: domainwf1rf311hsq3lApply }, ...refs) => {
-	const morph1undq4r1i1yt4rR0 = refs[0];
-	const morph1undq4r1i1yt4rR1 = refs[1];
-	const morph1undq4r1i1yt4rR2 = refs[2];
-	const morph1undq4r1i1yt4rR3 = refs[3];
-	const morph1undq4r1i1yt4rR4 = refs[4];
-	const morph1undq4r1i1yt4rAllows = function(data, ctx) {
-		return domainwf1rf311hsq3lAllows(data);
-	};
-	const morph1undq4r1i1yt4rApply = function(data, ctx) {
-		return domainwf1rf311hsq3lApply(data, ctx);
-	};
-	const morph1undq4r1i1yt4rTransform = function(data, ctx) {
-		"use strict";
-		const morphed1 = morph1undq4r1i1yt4rR0(data);
-		if (morphed1 instanceof morph1undq4r1i1yt4rR1) {
-			morph1undq4r1i1yt4rR2(ctx, morphed1);
-			return data;
-		}
-		const morphed2 = morph1undq4r1i1yt4rR3(ctx, morph1undq4r1i1yt4rR4, morphed1);
-		if (ctx._errors !== void 0 && morphed2 === ctx._errors) return data;
-		return morphed2;
-	};
-	return [
-		morph1undq4r1i1yt4rAllows,
-		morph1undq4r1i1yt4rApply,
-		morph1undq4r1i1yt4rTransform
-	];
-};
-const expression6s43py1ajk3lh = (() => {
-	return "(In: string) => To<bigint>";
-});
-const schemad6i26c0xdzgq3 = () => {
-	return {
-		"code": "domain",
-		"base": {},
-		"domain": "bigint"
-	};
-};
-const apply106evgj07p5a3x = ((node, allows = node.allows, tTransform = node.tTransform) => {
-	return function RootApply(data, onFail) {
-		if (!allows(data)) return applyNodeErrors(node, data, runtimeConfig, onFail, Traversal);
-		const ctx = new Traversal(data, runtimeConfig);
-		const result = tTransform(data, ctx);
-		return ctx.hasError() ? ctx.fin(onFail) : result;
-	};
-});
-const receive109kunr1eh46md = /* @__PURE__ */ receiverOf("1bv1vc81", "`bigintStringCodec`");
-const local1dxw9dp1nkqkb0 = ({ 0: domain1mu881r0ab445zAllows, 1: domain1mu881r0ab445zApply }, ...refs) => {
-	const morphqiy00c1yso0jjR0 = refs[0];
-	const morphqiy00c1yso0jjR1 = refs[1];
-	const morphqiy00c1yso0jjR2 = refs[2];
-	const morphqiy00c1yso0jjR3 = refs[3];
-	const morphqiy00c1yso0jjR4 = refs[4];
-	const morphqiy00c1yso0jjAllows = function(data, ctx) {
-		return domain1mu881r0ab445zAllows(data);
-	};
-	const morphqiy00c1yso0jjApply = function(data, ctx) {
-		return domain1mu881r0ab445zApply(data, ctx);
-	};
-	const morphqiy00c1yso0jjTransform = function(data, ctx) {
-		"use strict";
-		const morphed1 = morphqiy00c1yso0jjR0(data);
-		if (morphed1 instanceof morphqiy00c1yso0jjR1) {
-			morphqiy00c1yso0jjR2(ctx, morphed1);
-			return data;
-		}
-		const morphed2 = morphqiy00c1yso0jjR3(ctx, morphqiy00c1yso0jjR4, morphed1);
-		if (ctx._errors !== void 0 && morphed2 === ctx._errors) return data;
-		return morphed2;
-	};
-	return [
-		morphqiy00c1yso0jjAllows,
-		morphqiy00c1yso0jjApply,
-		morphqiy00c1yso0jjTransform
-	];
-};
-const expression26rchq0akarlk = (() => {
-	return "(In: bigint) => To<string>";
-});
-const factory0 = ((p0, p1) => {
-	fixConfig();
-	return intern(internedTable("izwtfe1ggkftr"), [p0, p1], () => {
-		const shape0 = {};
-		const json0 = deepFreeze({
-			"inverse": "$ark." + baseNameOf(p1),
-			"morphs": [
-				"string",
-				"$ark." + baseNameOf(p0),
-				"bigint"
-			]
-		});
-		const jsonSchema0 = fallbackThrower("domain", "Can't convert \"domain\" to JSON Schema. Configure fallback.domain to write it:\n");
-		const jsonSchema1 = fallbackThrower("morph", "Can't convert \"morph\" to JSON Schema. Configure fallback.morph to write it:\n");
-		const jsonSchema2 = () => ({
-			"$schema": "https://json-schema.org/draft/2020-12/schema",
-			"type": "string"
-		});
-		const jsonSchema3 = () => ({
-			"$schema": "http://json-schema.org/draft-07/schema#",
-			"type": "string"
-		});
-		const jsonSchema4 = () => ({ "type": "string" });
-		const jsonSchema5 = () => ({ "$schema": "https://json-schema.org/draft/2020-12/schema" });
-		const jsonSchema6 = () => ({ "$schema": "http://json-schema.org/draft-07/schema#" });
-		const jsonSchema7 = () => ({});
-		const jsonSchema8 = () => throwJsonSchemaError("domain", "Can't convert \"domain\" to JSON Schema. Configure fallback.domain to write it:\n{\n    code: \"domain\",\n    base: {},\n    domain: \"bigint\"\n}", {
-			"code": "domain",
-			"base": {},
-			"domain": "bigint"
-		});
-		const jsonSchema9 = (f) => {
-			"use strict";
-			return {
-				"$schema": "https://json-schema.org/draft/2020-12/schema",
-				...f("morph", {
-					"code": "morph",
-					"base": { "type": "string" },
-					"out": f("domain", schemad6i26c0xdzgq3(), jsonSchema0)
-				}, jsonSchema1)
-			};
-		};
-		const jsonSchema10 = (f) => {
-			"use strict";
-			return {
-				"$schema": "http://json-schema.org/draft-07/schema#",
-				...f("morph", {
-					"code": "morph",
-					"base": { "type": "string" },
-					"out": f("domain", schemad6i26c0xdzgq3(), jsonSchema0)
-				}, jsonSchema1)
-			};
-		};
-		const jsonSchema11 = (f) => {
-			"use strict";
-			return { ...f("morph", {
-				"code": "morph",
-				"base": { "type": "string" },
-				"out": f("domain", schemad6i26c0xdzgq3(), jsonSchema0)
-			}, jsonSchema1) };
-		};
-		const traversals0 = localzl1nvi0e7d86j(domainwf1rf311hsq3l, p0, type.errors, addErrors, pipeApplied, domain1mu881r0ab445zNode);
-		freeze(assign(shape0, {
-			tfs: true,
-			tApply: traversals0[1],
-			tTransform: traversals0[2],
-			allows: traversals0[0]
-		}));
-		return createValidatorWith(callingRootApply, [shape0.allows, apply106evgj07p5a3x(shape0)], "1bv1vc81", {
-			meta: emptyMeta,
-			expression: expression6s43py1ajk3lh(),
-			description: "a morph from a string to a bigint",
-			json: json0,
-			toJSON: freeze(() => json0),
-			toJsonSchema: replayedJsonSchema(jsonSchema8, [
-				jsonSchema8,
-				jsonSchema8,
-				jsonSchema8
-			], [
-				jsonSchema9,
-				jsonSchema10,
-				jsonSchema11,
-				jsonSchema9
-			]),
-			"~standard": { jsonSchema: bakedStandardJsonSchema([
-				jsonSchema2,
-				jsonSchema3,
-				jsonSchema4
-			], [
-				jsonSchema5,
-				jsonSchema6,
-				jsonSchema7
-			]) }
-		}, [p0, p1]);
-	});
-});
-const factory1 = ((p0) => {
-	fixConfig();
-	const holes0 = receive109kunr1eh46md(p0);
-	return intern(internedTable("vbyqkb12o10wa"), [holes0[1], holes0[0]], () => {
-		const shape0 = {};
-		const json0 = deepFreeze({
-			"inverse": "$ark." + baseNameOf(holes0[0]),
-			"morphs": [
-				"bigint",
-				"$ark." + baseNameOf(holes0[1]),
-				"string"
-			]
-		});
-		const jsonSchema0 = fallbackThrower("domain", "Can't convert \"domain\" to JSON Schema. Configure fallback.domain to write it:\n");
-		const jsonSchema1 = fallbackThrower("morph", "Can't convert \"morph\" to JSON Schema. Configure fallback.morph to write it:\n");
-		const jsonSchema2 = () => ({ "$schema": "https://json-schema.org/draft/2020-12/schema" });
-		const jsonSchema3 = () => ({ "$schema": "http://json-schema.org/draft-07/schema#" });
-		const jsonSchema4 = () => ({});
-		const jsonSchema5 = () => ({
-			"$schema": "https://json-schema.org/draft/2020-12/schema",
-			"type": "string"
-		});
-		const jsonSchema6 = () => ({
-			"$schema": "http://json-schema.org/draft-07/schema#",
-			"type": "string"
-		});
-		const jsonSchema7 = () => ({ "type": "string" });
-		const jsonSchema8 = () => throwJsonSchemaError("domain", "Can't convert \"domain\" to JSON Schema. Configure fallback.domain to write it:\n{\n    code: \"domain\",\n    base: {},\n    domain: \"bigint\"\n}", {
-			"code": "domain",
-			"base": {},
-			"domain": "bigint"
-		});
-		const jsonSchema9 = (f) => {
-			"use strict";
-			return {
-				"$schema": "https://json-schema.org/draft/2020-12/schema",
-				...f("morph", {
-					"code": "morph",
-					"base": f("domain", schemad6i26c0xdzgq3(), jsonSchema0),
-					"out": { "type": "string" }
-				}, jsonSchema1)
-			};
-		};
-		const jsonSchema10 = (f) => {
-			"use strict";
-			return {
-				"$schema": "http://json-schema.org/draft-07/schema#",
-				...f("morph", {
-					"code": "morph",
-					"base": f("domain", schemad6i26c0xdzgq3(), jsonSchema0),
-					"out": { "type": "string" }
-				}, jsonSchema1)
-			};
-		};
-		const jsonSchema11 = (f) => {
-			"use strict";
-			return { ...f("morph", {
-				"code": "morph",
-				"base": f("domain", schemad6i26c0xdzgq3(), jsonSchema0),
-				"out": { "type": "string" }
-			}, jsonSchema1) };
-		};
-		const traversals0 = local1dxw9dp1nkqkb0(domain1mu881r0ab445z, holes0[1], type.errors, addErrors, pipeApplied, domainwf1rf311hsq3lNode);
-		freeze(assign(shape0, {
-			tfs: true,
-			tApply: traversals0[1],
-			tTransform: traversals0[2],
-			allows: traversals0[0]
-		}));
-		return createValidatorWith(callingRootApply, [shape0.allows, apply106evgj07p5a3x(shape0)], "1av722b1", {
-			meta: emptyMeta,
-			expression: expression26rchq0akarlk(),
-			description: "a morph from a bigint to a string",
-			json: json0,
-			toJSON: freeze(() => json0),
-			toJsonSchema: replayedJsonSchema(jsonSchema8, [
-				jsonSchema8,
-				jsonSchema8,
-				jsonSchema8
-			], [
-				jsonSchema9,
-				jsonSchema10,
-				jsonSchema11,
-				jsonSchema9
-			]),
-			"~standard": { jsonSchema: bakedStandardJsonSchema([
-				jsonSchema2,
-				jsonSchema3,
-				jsonSchema4
-			], [
-				jsonSchema5,
-				jsonSchema6,
-				jsonSchema7
-			]) }
-		}, [holes0[1], holes0[0]]);
-	});
-});
 const intersection1j56g0c1nt7rlc = [function(data, ctx) {
 	return typeof data === "string" && data.length <= 100 && data.length >= 1;
 }, function(data, ctx) {
@@ -2040,8 +1461,5 @@ function getArkTypeSchema() {
 	get1();
 	return get2();
 }
-const schema = getArkTypeSchema();
-fixConfig();
-factory1(/* @__PURE__ */ factory0((value) => BigInt(value), (value) => value.toString()));
 // ../schemas/libraries/@ark/aot/download/index.ts
-schema.assert({});
+getArkTypeSchema().assert({});
