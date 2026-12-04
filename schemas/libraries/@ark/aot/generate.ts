@@ -14,10 +14,11 @@ await build({
   entry: [path.resolve(import.meta.dirname, "./index.ts")],
   outDir,
   dts: false,
-  // Keep ArkErrors shared with the benchmark's `type.errors` check.
+  // Keep the benchmark's ArkErrors check on the validator's bundled runtime.
   plugins: [precompile.rolldown({ allowUnsafe: true })],
   deps: {
-    neverBundle: [/^arktype(\/|$)/, /node:/],
+    alwaysBundle: [/^arktype(\/|$)/],
+    neverBundle: [/^node:/],
   },
 });
 
@@ -30,7 +31,9 @@ await fs.writeFile(
       bigintStringCodecEncoder as sourceBigintStringCodecEncoder,
       schema as sourceSchema,
     } from "../index.ts";
+    import type { ArkErrors as sourceArkErrors } from "arktype/runtime";
 
+    export declare const ArkErrors: typeof sourceArkErrors;
     export declare const schema: typeof sourceSchema;
     export declare const bigintStringCodec: typeof sourceBigintStringCodec;
     export declare const bigintStringCodecEncoder: typeof sourceBigintStringCodecEncoder;

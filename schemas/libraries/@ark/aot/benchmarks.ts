@@ -1,10 +1,14 @@
 import { getVersion } from "@schema-benchmarks/utils/node" with { type: "macro" };
-import { type } from "arktype";
 import ts from "dedent";
 
 import { assertNotReached, defineBenchmarks } from "#src";
 
-import { bigintStringCodec, bigintStringCodecEncoder, schema } from "./compiled/index.mjs";
+import {
+  ArkErrors,
+  bigintStringCodec,
+  bigintStringCodecEncoder,
+  schema,
+} from "./compiled/index.mjs";
 
 export default defineBenchmarks({
   library: {
@@ -23,8 +27,8 @@ export default defineBenchmarks({
       run(data) {
         return schema(data);
       },
-      validateResult: (result) => !(result instanceof type.errors),
-      getData: (result) => (result instanceof type.errors ? undefined : result),
+      validateResult: (result) => !(result instanceof ArkErrors),
+      getData: (result) => (result instanceof ArkErrors ? undefined : result),
       snippet: ts`schema(data)`,
     },
   },
