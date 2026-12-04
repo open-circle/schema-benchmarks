@@ -1826,7 +1826,7 @@ function Encode(input) {
 	let bias = PUNYCODE_INITIAL_BIAS;
 	let handledCPCount = basicLength;
 	while (handledCPCount < codePoints.length) {
-		let m = Infinity;
+		let m = 1e400;
 		for (const cp of codePoints) if (cp >= n && cp < m) m = cp;
 		delta += (m - n) * (handledCPCount + 1);
 		n = m;
@@ -2526,9 +2526,7 @@ function IsValid(schema) {
 }
 function CheckUniqueItems(_stack, _context, schema, value) {
 	if (!IsValid(schema)) return true;
-	const set = new Set(value.map(Hash)).size;
-	const isLength = value.length;
-	return IsEqual(set, isLength);
+	return IsEqual(new Set(value.map(Hash)).size, value.length);
 }
 function ErrorUniqueItems(_stack, context, schemaPath, instancePath, schema, value) {
 	if (!IsValid(schema)) return true;

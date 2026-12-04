@@ -378,9 +378,9 @@ const hashCache = /*#__PURE__*/ new WeakMap();
 /** @internal */
 const mix = (h) => {
 	h ^= h >>> 16;
-	h = Math.imul(h, 2246822507);
+	h = Math.imul(h, 0x85ebca6b);
 	h ^= h >>> 13;
-	h = Math.imul(h, 3266489909);
+	h = Math.imul(h, 0xc2b2ae35);
 	return h ^ h >>> 16;
 };
 /**
@@ -389,7 +389,7 @@ const mix = (h) => {
 *
 * @internal
 */
-const combine$1 = (self, b) => mix(Math.imul(self, 2654435761) + Math.imul(b, 2246822507));
+const combine$1 = (self, b) => mix(Math.imul(self, 0x9e3779b1) + Math.imul(b, 0x85ebca6b));
 // ../node_modules/.pnpm/effect@4.2.0/node_modules/effect/dist/internal/predicate.js
 /**
 * Data-first `Predicate.hasProperty`.
@@ -601,7 +601,7 @@ const combine = /*#__PURE__*/ dual(2, combine$1);
 * @category hashing
 * @since 2.0.0
 */
-const optimize = (n) => n & 3221225471 | n >>> 1 & 1073741824;
+const optimize = (n) => n & 0xbfffffff | n >>> 1 & 0x40000000;
 /**
 * Checks whether a value implements the Hash interface.
 *
@@ -3416,8 +3416,8 @@ const fromInputUnsafe = (input) => {
 			if (Array.isArray(input)) {
 				if (input.length !== 2 || !input.every(isNumber)) return invalid$1(input);
 				if (Number.isNaN(input[0]) || Number.isNaN(input[1])) return zero;
-				if (input[0] === -Infinity || input[1] === -Infinity) return negativeInfinity;
-				if (input[0] === Infinity || input[1] === Infinity) return infinity;
+				if (input[0] === -1e400 || input[1] === -1e400) return negativeInfinity;
+				if (input[0] === 1e400 || input[1] === 1e400) return infinity;
 				const nanos = input[0] * 1e9 + input[1];
 				return Number.isFinite(nanos) && Number.isInteger(input[0]) && Number.isInteger(input[1]) ? make$8(BigInt(input[0]) * bigint1e9 + BigInt(input[1])) : fromNanosNumber(nanos);
 			}
@@ -3581,7 +3581,7 @@ const zero = /*#__PURE__*/ make$8(0);
 * @category constructors
 * @since 2.0.0
 */
-const infinity = /*#__PURE__*/ make$8(Infinity);
+const infinity = /*#__PURE__*/ make$8(1e400);
 /**
 * A Duration representing negative infinite time.
 *
@@ -3597,7 +3597,7 @@ const infinity = /*#__PURE__*/ make$8(Infinity);
 * @category constructors
 * @since 4.0.0
 */
-const negativeInfinity = /*#__PURE__*/ make$8(-Infinity);
+const negativeInfinity = /*#__PURE__*/ make$8(-1e400);
 /**
 * Creates a Duration from nanoseconds.
 *
@@ -4319,8 +4319,7 @@ const fail$3 = exitFail;
 const sync = /*#__PURE__*/ makePrimitive({
 	op: "Sync",
 	[evaluate](fiber) {
-		const thunk = this[args];
-		const value = thunk();
+		const value = (0, this[args])();
 		const cont = fiber.getCont(contA);
 		return cont ? cont[contA](value, fiber) : fiber.yieldWith(exitSucceed(value));
 	}
@@ -4329,8 +4328,7 @@ const sync = /*#__PURE__*/ makePrimitive({
 const suspend$1 = /*#__PURE__*/ makePrimitive({
 	op: "Suspend",
 	[evaluate](_fiber) {
-		const thunk = this[args];
-		return thunk();
+		return (0, this[args])();
 	}
 });
 /** @internal */
@@ -4501,8 +4499,7 @@ const mapCont = function(value, fiber) {
 	return fiber.succeedWith(continuationMarksStack ? f(value) : internalCall(() => f(value)));
 };
 const andThenCont = function(value) {
-	const f = this.payload;
-	return f(value);
+	return (0, this.payload)(value);
 };
 /** @internal */
 const asVoid = (self) => new ContImpl(self, returnPayload, exitVoid);

@@ -1,13 +1,13 @@
 // \0rolldown/runtime.js
 var __defProp = Object.defineProperty;
-var __exportAll = (all, no_symbols) => {
-	let target = {};
+var __exportAll = (all, flags) => {
+	let target = Object.setPrototypeOf({}, null);
 	for (var name in all) __defProp(target, name, {
 		get: all[name],
 		enumerable: true
 	});
-	if (!no_symbols) __defProp(target, Symbol.toStringTag, { value: "Module" });
-	return target;
+	if (!(flags & 1)) __defProp(target, Symbol.toStringTag, { value: "Module" });
+	return flags & 2 ? target : Object.preventExtensions(target);
 };
 // ../node_modules/.pnpm/typebox@1.4.7/node_modules/typebox/build/system/memory/metrics.mjs
 /** TypeBox instantiation metrics */
@@ -2339,7 +2339,7 @@ function Encode(input) {
 	let bias = PUNYCODE_INITIAL_BIAS;
 	let handledCPCount = basicLength;
 	while (handledCPCount < codePoints.length) {
-		let m = Infinity;
+		let m = 1e400;
 		for (const cp of codePoints) if (cp >= n && cp < m) m = cp;
 		delta += (m - n) * (handledCPCount + 1);
 		n = m;
@@ -3247,9 +3247,7 @@ function BuildUniqueItems(_stack, _context, schema, value) {
 }
 function CheckUniqueItems(_stack, _context, schema, value) {
 	if (!IsValid(schema)) return true;
-	const set = new Set(value.map(Hash)).size;
-	const isLength = value.length;
-	return IsEqual$1(set, isLength);
+	return IsEqual$1(new Set(value.map(Hash)).size, value.length);
 }
 function ErrorUniqueItems(_stack, context, schemaPath, instancePath, schema, value) {
 	if (!IsValid(schema)) return true;

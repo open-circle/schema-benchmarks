@@ -7,12 +7,14 @@ var __getProtoOf = Object.getPrototypeOf;
 var __hasOwnProp = Object.prototype.hasOwnProperty;
 var __commonJSMin = (cb, mod) => () => (mod || (cb((mod = { exports: {} }).exports, mod, mod.exports), cb = null), mod.exports);
 var __copyProps = (to, from, except, desc) => {
-	if (from && typeof from === "object" || typeof from === "function") for (var keys = __getOwnPropNames(from), i = 0, n = keys.length, key; i < n; i++) {
-		key = keys[i];
-		if (!__hasOwnProp.call(to, key) && key !== except) __defProp(to, key, {
-			get: ((k) => from[k]).bind(null, key),
-			enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable
-		});
+	if (from && typeof from === "object" || typeof from === "function") {
+		for (let key of __getOwnPropNames(from)) if (!__hasOwnProp.call(to, key) && key !== except) {
+			desc = __getOwnPropDesc(from, key);
+			__defProp(to, key, {
+				get: desc && desc.get && !desc.configurable ? desc.get : () => from[key],
+				enumerable: !desc || desc.enumerable
+			});
+		}
 	}
 	return to;
 };
@@ -2366,7 +2368,7 @@ var require_safe_regex = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 					}
 					if (peek() !== "}") return null;
 					i++;
-					max = m === "" ? Infinity : +m;
+					max = m === "" ? 1e400 : +m;
 					return {
 						min: +min,
 						max
@@ -2627,7 +2629,7 @@ var require_safe_regex = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 					}
 					case "repeat":
 						for (let k = 0; k < n.min; k++) rec(n.child);
-						if (n.max === Infinity) rec({
+						if (n.max === 1e400) rec({
 							t: "star",
 							child: n.child
 						});
@@ -3858,7 +3860,7 @@ var require_levenshtein = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		const n = a.length;
 		const m = b.length;
 		const max = maxDistance == null || maxDistance > n + m ? n + m : maxDistance;
-		if (Math.abs(n - m) > max) return Infinity;
+		if (Math.abs(n - m) > max) return 1e400;
 		if (n === 0) return m;
 		if (m === 0) return n;
 		const big = max + 1;
@@ -3894,13 +3896,13 @@ var require_levenshtein = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 				if (v < rowMin) rowMin = v;
 			}
 			if (hi < m) curr[hi + 1] = big;
-			if (rowMin > max) return Infinity;
+			if (rowMin > max) return 1e400;
 			const t = prev2;
 			prev2 = prev;
 			prev = curr;
 			curr = t;
 		}
-		return prev[m] > max ? Infinity : prev[m];
+		return prev[m] > max ? 1e400 : prev[m];
 	}
 	module.exports = { levenshtein };
 }));
@@ -4498,7 +4500,7 @@ var require_correlate = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 			}
 			for (let m = 0; m < bucket.missing.length; m++) {
 				let bestX = -1;
-				let bestD = Infinity;
+				let bestD = 1e400;
 				let tied = false;
 				for (let x = 0; x < bucket.extra.length; x++) {
 					const d = dist[m][x];
@@ -4506,12 +4508,12 @@ var require_correlate = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 						bestD = d;
 						bestX = x;
 						tied = false;
-					} else if (d === bestD && d !== Infinity) tied = true;
+					} else if (d === bestD && d !== 1e400) tied = true;
 				}
 				if (bestX === -1 || tied) continue;
 				if (!(bestD > 0 && bestD <= MAX_DISTANCE)) continue;
 				let backM = -1;
-				let backD = Infinity;
+				let backD = 1e400;
 				let backTied = false;
 				for (let m2 = 0; m2 < bucket.missing.length; m2++) {
 					const d = dist[m2][bestX];
@@ -4519,7 +4521,7 @@ var require_correlate = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 						backD = d;
 						backM = m2;
 						backTied = false;
-					} else if (d === backD && d !== Infinity) backTied = true;
+					} else if (d === backD && d !== 1e400) backTied = true;
 				}
 				if (backTied || backM !== m) continue;
 				out.set(bucket.missing[m].index, bucket.extra[bestX].index);
@@ -5002,7 +5004,7 @@ var require_strict_check = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	]);
 	function nearest(word, known) {
 		let best = null;
-		let bestD = Infinity;
+		let bestD = 1e400;
 		for (const k of known) {
 			const d = levenshtein(word, k);
 			if (d < bestD) {
@@ -8731,7 +8733,7 @@ var require_branch_collapse = /* @__PURE__ */ __commonJSMin(((exports, module) =
 			}
 		} else if (pass.length >= 1) return null;
 		let bi = 0;
-		let bs = Infinity;
+		let bs = 1e400;
 		for (let i = 0; i < br.length; i++) {
 			const s = __ataCollapse.F(br[i].errors);
 			if (s < bs) {
@@ -8810,13 +8812,13 @@ var require_unique_items = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		if (t === "number") {
 			if (x === 0) return 4;
 			h = x | 0;
-			if (h === x) return Math.imul(h, 2654435761) ^ 5;
+			if (h === x) return Math.imul(h, 0x9e3779b1) ^ 5;
 			var f = _uqh.f || (_uqh.f = /* @__PURE__ */ new Float64Array(1)), w = _uqh.w || (_uqh.w = new Uint32Array(f.buffer));
 			f[0] = x;
-			return Math.imul(w[0] ^ Math.imul(w[1], 2654435761), 2246822507) ^ 5;
+			return Math.imul(w[0] ^ Math.imul(w[1], 0x9e3779b1), 0x85ebca6b) ^ 5;
 		}
 		if (t === "string") {
-			h = 2166136261 ^ x.length;
+			h = 0x811c9dc5 ^ x.length;
 			for (i = 0; i < x.length; i++) h = Math.imul(h ^ x.charCodeAt(i), 16777619);
 			return h;
 		}
@@ -8827,8 +8829,8 @@ var require_unique_items = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 			return h;
 		}
 		var ks = Object.keys(x);
-		h = 1821285621 ^ ks.length;
-		for (i = 0; i < ks.length; i++) h = h + Math.imul(_uqh(ks[i]) ^ Math.imul(_uqh(x[ks[i]]), 1540483477), 668265261) | 0;
+		h = 0x6c8e9cf5 ^ ks.length;
+		for (i = 0; i < ks.length; i++) h = h + Math.imul(_uqh(ks[i]) ^ Math.imul(_uqh(x[ks[i]]), 0x5bd1e995), 668265261) | 0;
 		return h;
 	}
 	function _uq(a) {
@@ -10741,7 +10743,7 @@ var require_interpreter_browser = /* @__PURE__ */ __commonJSMin(((exports, modul
 		if (t && typeof t.unref === "function") t.unref();
 	};
 	function load() {
-		import("./plan-compiler-qdHwYrCD.js").then((m) => /* @__PURE__ */ __toESM(m.default, 1)).then((m) => {
+		import("./plan-compiler-CJ0pkkoL.js").then((m) => /* @__PURE__ */ __toESM(m.default, 1)).then((m) => {
 			const mod = m && m.install ? m : m.default;
 			core._setPlanCompiler(() => mod.install);
 		}, () => core._setPlanCompiler(null));
@@ -11144,7 +11146,7 @@ var import_tiering = /* @__PURE__ */ __toESM(require_tiering(), 1);
 var import_host_browser = /* @__PURE__ */ __toESM(require_host_browser(), 1);
 const api = /* @__PURE__ */ (() => {
 	import_validator_core.default._internals.host = import_host_browser.default;
-	import_validator_core.default._registerTiering(import_tiering.default.createTiering(() => import("./codegen-engine-IFaBVXQy.js").then((m) => /* @__PURE__ */ __toESM(m.default, 1))));
+	import_validator_core.default._registerTiering(import_tiering.default.createTiering(() => import("./codegen-engine-DrAFjRwF.js").then((m) => /* @__PURE__ */ __toESM(m.default, 1))));
 	try {
 		if (typeof document !== "undefined") console.info("ata-validator: this page compiles its schemas in the browser, which takes the validator runtime (about 51 KB gzipped). A schema the build can read can be compiled by the build instead, a few KB for a form: https://github.com/ata-core/unplugin-ata");
 	} catch {}
@@ -11678,14 +11680,14 @@ var require_regex_linear = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 					};
 				}
 				case "repeat": {
-					if (atom(n.child)) return n.max === Infinity ? {
+					if (atom(n.child)) return n.max === 1e400 ? {
 						u: 1,
 						b: 0
 					} : {
 						u: 0,
 						b: n.max - n.min
 					};
-					if (n.max === Infinity) return null;
+					if (n.max === 1e400) return null;
 					const c = info(n.child);
 					return c === null || c.u > 0 ? null : {
 						u: 0,
@@ -11752,7 +11754,7 @@ var require_regex_linear = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		switch (n.t) {
 			case "star":
 			case "plus": return true;
-			case "repeat": return n.max === Infinity || hasUnbounded(n.child);
+			case "repeat": return n.max === 1e400 || hasUnbounded(n.child);
 			case "quest":
 			case "group": return hasUnbounded(n.child);
 			case "concat": return n.parts.some(hasUnbounded);
@@ -11813,7 +11815,7 @@ var require_regex_linear = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 				case "plus":
 				case "quest":
 				case "repeat": {
-					const infinite = n.t === "star" || n.t === "plus" || n.t === "repeat" && n.max === Infinity;
+					const infinite = n.t === "star" || n.t === "plus" || n.t === "repeat" && n.max === 1e400;
 					const loops = infinite || n.t === "repeat" && n.max > 1 && hasUnbounded(n.child);
 					const optional = n.t === "star" || n.t === "quest" || n.t === "repeat" && n.min === 0;
 					if (loops) depth++;
@@ -11885,7 +11887,7 @@ var require_regex_linear = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 			case "plus": return waysOf(n.child);
 			case "quest": return atom(n.child) ? 2 : 1 + waysOf(n.child);
 			case "repeat":
-				if (n.max === Infinity) return waysOf(n.child);
+				if (n.max === 1e400) return waysOf(n.child);
 				if (atom(n.child)) return n.max - n.min + 1;
 				return (n.max - n.min + 1) * Math.pow(waysOf(n.child), n.max);
 			case "group": return waysOf(n.child);
@@ -11909,14 +11911,14 @@ var require_regex_linear = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		return parts.slice(1, -1);
 	}
 	const repeatOfAtom = (n) => (n.t === "star" || n.t === "plus" || n.t === "quest" || n.t === "repeat") && atom(n.child);
-	const unboundedNode = (n) => n.t === "star" || n.t === "plus" || n.t === "repeat" && n.max === Infinity;
+	const unboundedNode = (n) => n.t === "star" || n.t === "plus" || n.t === "repeat" && n.max === 1e400;
 	function oneChoiceRule(ast) {
 		const seq = sequenceOf(ast);
 		if (seq === null) return false;
 		let varying = 0;
 		for (const n of seq) {
 			if (atom(n)) continue;
-			if (n.t === "repeat" && atom(n.child) && n.max !== Infinity) {
+			if (n.t === "repeat" && atom(n.child) && n.max !== 1e400) {
 				if (n.max > 256) return false;
 				if (n.max > n.min) varying++;
 				continue;
@@ -11942,7 +11944,7 @@ var require_regex_linear = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 				const a = atom(n) ? n : repeatOfAtom(n) ? n.child : null;
 				if (a === null || overlap(charSet(a), D)) return false;
 				if (unboundedNode(n)) unbounded++;
-				if (n.t === "repeat" && n.max !== Infinity && n.max - n.min > 64) return false;
+				if (n.t === "repeat" && n.max !== 1e400 && n.max - n.min > 64) return false;
 			}
 			return unbounded <= 1;
 		};
@@ -12135,8 +12137,8 @@ var require_formats_source = /* @__PURE__ */ __commonJSMin(((exports, module) =>
 	const HOST_CHAR_WORDS = [
 		0,
 		67051520,
-		134217726,
-		134217726
+		0x7fffffe,
+		0x7fffffe
 	];
 	const HOST_CHAR_SRC = (v) => maskSource(v, HOST_CHAR_WORDS);
 	function hostnameRangeSource(v, st, en) {
@@ -12239,9 +12241,9 @@ var require_formats_source = /* @__PURE__ */ __commonJSMin(((exports, module) =>
 	}
 	const EMAIL_LOCAL_WORDS = [
 		0,
-		2751458554,
-		3355443198,
-		2147483647
+		0xa3ffecfa,
+		0xc7fffffe,
+		0x7fffffff
 	];
 	const EMAIL_LOCAL_SRC = (v) => maskSource(v, EMAIL_LOCAL_WORDS);
 	const _literalByParsers = () => `if((_in.charCodeAt(0)|32)===105&&(_in.charCodeAt(1)|32)===112&&(_in.charCodeAt(2)|32)===118&&_in.charCodeAt(3)===54&&_in.charCodeAt(4)===58){const _i6=_in.slice(5);${ipv6Source("_i6", true)}}else{${ipv4Source("_in", true)}}`;
@@ -15950,7 +15952,7 @@ var require_js_compiler = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 			const containsCheck = compileToJS(schema.contains, rootDefs);
 			if (!containsCheck) return null;
 			const minC = schema.minContains !== void 0 ? schema.minContains : 1;
-			const maxC = schema.maxContains !== void 0 ? schema.maxContains : Infinity;
+			const maxC = schema.maxContains !== void 0 ? schema.maxContains : 1e400;
 			checks.push((d) => {
 				if (!Array.isArray(d)) return true;
 				let count = 0;
@@ -19022,14 +19024,14 @@ var require_js_compiler = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	function genContainsNode(schema, v, lines, ctx, knownType, isArr) {
 		const ci = ctx.varCounter++;
 		const minC = schema.minContains !== void 0 ? numLit(schema.minContains) : 1;
-		const maxC = schema.maxContains !== void 0 ? numLit(schema.maxContains) : Infinity;
+		const maxC = schema.maxContains !== void 0 ? numLit(schema.maxContains) : 1e400;
 		const subLines = [];
 		genCode(schema.contains, `_cv`, subLines, ctx);
 		const fnBody = subLines.length === 0 ? `return true` : `${subLines.join(";")};return true`;
 		const guard = isArr ? "" : `if(!Array.isArray(${v})){}else `;
 		lines.push(`${guard}{const _cf${ci}=function(_cv){${fnBody}};let _cc${ci}=0`);
 		lines.push(`for(let _ci${ci}=0;_ci${ci}<${v}.length;_ci${ci}++){if(_cf${ci}(${v}[_ci${ci}]))_cc${ci}++}`);
-		if (maxC === Infinity) lines.push(`if(_cc${ci}<${minC})return false}`);
+		if (maxC === 1e400) lines.push(`if(_cc${ci}<${minC})return false}`);
 		else lines.push(`if(_cc${ci}<${minC}||_cc${ci}>${maxC})return false}`);
 	}
 	function inlineBranchBody(body, param, label, local) {
@@ -19901,13 +19903,13 @@ var require_js_compiler = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		} else {
 			let baseIdx = 0;
 			if (schema.prefixItems) baseIdx = Math.max(baseIdx, schema.prefixItems.length);
-			if (schema.items && typeof schema.items === "object") baseIdx = Infinity;
+			if (schema.items && typeof schema.items === "object") baseIdx = 1e400;
 			if (schema.allOf) for (const sub of schema.allOf) {
 				const subR = collectEvaluated(sub, ctx.schemaMap, ctx.rootDefs);
 				if (subR.items !== null) baseIdx = Math.max(baseIdx, subR.items);
-				if (subR.allItems) baseIdx = Infinity;
+				if (subR.allItems) baseIdx = 1e400;
 			}
-			if (baseIdx === Infinity) baseIdx = 0;
+			if (baseIdx === 1e400) baseIdx = 0;
 			const branchKeyword = schema.anyOf ? "anyOf" : schema.oneOf ? "oneOf" : null;
 			if (branchKeyword && (schema.unevaluatedItems === false || typeof schema.unevaluatedItems === "object")) {
 				const branches = schema[branchKeyword];
@@ -20088,7 +20090,7 @@ var require_js_compiler = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		let min, max;
 		if (m[2] === "+") {
 			min = 1;
-			max = Infinity;
+			max = 1e400;
 		} else if (m[3] !== void 0) {
 			min = max = +m[3];
 			if (max <= 16) return null;
@@ -20111,7 +20113,7 @@ var require_js_compiler = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 			ctx.classRuns.set(key, name);
 			const bits = [];
 			for (let c = 0; c < 128; c++) bits.push(re.test(String.fromCharCode(c)) ? 1 : 0);
-			const lenCheck = max === Infinity ? `n<${min}` : min === max ? `n!==${min}` : `n<${min}||n>${max}`;
+			const lenCheck = max === 1e400 ? `n<${min}` : min === max ? `n!==${min}` : `n<${min}||n>${max}`;
 			hoist(ctx, `const ${name}_t=new Uint8Array([${bits.join(",")}])\n  function ${name}(s){const n=s.length;if(${lenCheck})return false;for(let i=0;i<n;i++){const c=s.charCodeAt(i);if(c>127||${name}_t[c]===0)return false}return true}`);
 		}
 		return `${name}(${v})`;
@@ -22763,13 +22765,13 @@ var require_codegen_engine = /* @__PURE__ */ __commonJSMin(((exports, module) =>
 	function defaultsVisits(node, st, stack) {
 		const known = st.visits.get(node);
 		if (known !== void 0) return known;
-		if (stack.has(node)) return Infinity;
+		if (stack.has(node)) return 1e400;
 		stack.add(node);
 		let n = 1;
 		const add = (x) => {
 			if (n <= DEFAULTS_MAX_LINES && hasDefaultsInside(x, st.reach)) n += defaultsVisits(x, st, stack);
 		};
-		if (defaultsNeedPatterns(node, st.reach)) n = Infinity;
+		if (defaultsNeedPatterns(node, st.reach)) n = 1e400;
 		for (const prop of Object.values(node.properties || {})) if (prop && typeof prop === "object") add(prop);
 		if (Array.isArray(node.prefixItems)) node.prefixItems.forEach(add);
 		add(node.items);
@@ -22778,7 +22780,7 @@ var require_codegen_engine = /* @__PURE__ */ __commonJSMin(((exports, module) =>
 		if (typeof node.$ref === "string") add(refOf(st.reach, node));
 		if (Array.isArray(node.allOf)) node.allOf.forEach(add);
 		stack.delete(node);
-		if (n > DEFAULTS_MAX_LINES) n = Infinity;
+		if (n > DEFAULTS_MAX_LINES) n = 1e400;
 		st.visits.set(node, n);
 		return n;
 	}
@@ -23274,7 +23276,7 @@ var require_plan_compiler = /* @__PURE__ */ __commonJSMin(((exports, module) => 
 				checks.push((data) => deepEqual(c, data));
 			}
 			const reqFolded = P.required !== null && P.requiredUndef === null && P.properties !== null;
-			let nLo = -Infinity, nHi = Infinity, nPlain = true;
+			let nLo = -1e400, nHi = 1e400, nPlain = true;
 			let sLo = -1, sHi = -1, sRe = null, sPlain = true;
 			let numsRun = null;
 			if (P.hasNumber) {

@@ -1327,9 +1327,7 @@ function mergeValues(a, b) {
 		};
 		const newArray = [];
 		for (let index = 0; index < a.length; index++) {
-			const itemA = a[index];
-			const itemB = b[index];
-			const sharedValue = mergeValues(itemA, itemB);
+			const sharedValue = mergeValues(a[index], b[index]);
 			if (!sharedValue.valid) return {
 				valid: false,
 				mergeErrorPath: [index, ...sharedValue.mergeErrorPath]
@@ -2559,8 +2557,7 @@ function generateEnumCheck(doc, ctx, schema, accessor) {
 	return accessor;
 }
 function generateWrapperCheck(doc, ctx, schema, accessor) {
-	const def = schema._zod.def;
-	return generateCheck(doc, ctx, def.innerType, accessor);
+	return generateCheck(doc, ctx, schema._zod.def.innerType, accessor);
 }
 function generateDefaultCheck(doc, ctx, schema, accessor) {
 	const def = schema._zod.def;
@@ -2600,8 +2597,7 @@ function generateDefaultCheck(doc, ctx, schema, accessor) {
 	return outputVar;
 }
 function generateNonOptionalCheck(doc, ctx, schema, accessor) {
-	const def = schema._zod.def;
-	const innerOutput = generateCheck(doc, ctx, def.innerType, accessor);
+	const innerOutput = generateCheck(doc, ctx, schema._zod.def.innerType, accessor);
 	const outputVar = newVar(ctx);
 	doc.write(`const ${outputVar} = ${innerOutput};`);
 	doc.write(`if (${outputVar} === undefined) return INVALID;`);
@@ -2897,8 +2893,7 @@ function generateTemplateLiteralCheck(doc, ctx, schema, accessor) {
 	return accessor;
 }
 function generateLazyCheck(doc, ctx, schema, accessor) {
-	const def = schema._zod.def;
-	const getterConst = addUserConstant(ctx, def.getter);
+	const getterConst = addUserConstant(ctx, schema._zod.def.getter);
 	const cacheConst = addConstant(ctx, { parser: null });
 	doc.write(`if (!${cacheConst}.parser) {`);
 	doc.indented((d) => {

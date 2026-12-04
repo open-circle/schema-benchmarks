@@ -510,8 +510,7 @@ function _objectIssues160(_val115) {
 			else {
 				let _issue131;
 				for (let _index132 = 0; _index132 < _value129.length; _index132++) {
-					let _element133 = _value129[_index132];
-					const _childIssue156 = _objectIssues108(_element133);
+					const _childIssue156 = _objectIssues108(_value129[_index132]);
 					if (_childIssue156 !== void 0) _issue131 = addIssue(_issue131, {
 						type: "nest",
 						key: _index132,
@@ -933,8 +932,7 @@ function _slowProduct(value, options) {
 		else {
 			let _issue84;
 			for (let _index85 = 0; _index85 < _value82.length; _index85++) {
-				let _element86 = _value82[_index85];
-				const _childIssue109 = _objectIssues108(_element86);
+				const _childIssue109 = _objectIssues108(_value82[_index85]);
 				if (_childIssue109 !== void 0) _issue84 = addIssue(_issue84, {
 					type: "nest",
 					key: _index85,
@@ -964,8 +962,7 @@ function _slowProduct(value, options) {
 		else {
 			let _issue112;
 			for (let _index113 = 0; _index113 < _value110.length; _index113++) {
-				let _element114 = _value110[_index113];
-				const _childIssue161 = _objectIssues160(_element114);
+				const _childIssue161 = _objectIssues160(_value110[_index113]);
 				if (_childIssue161 !== void 0) _issue112 = addIssue(_issue112, {
 					type: "nest",
 					key: _index113,

@@ -103,8 +103,8 @@ var ownEntriesOf = (o, opts) => {
 };
 var nonFiniteNumbers = {
 	NaN: NaN,
-	Infinity: Infinity,
-	"-Infinity": -Infinity
+	Infinity: 1e400,
+	"-Infinity": -1e400
 };
 var numericStringMatcher = /^(?:(?:0|[1-9]\d*)(?:\.\d+)?|\.\d+|-(?:[1-9]\d*(?:\.\d+)?|0?\.\d*[1-9]\d*))(?:[Ee][+-]?\d+)?$/;
 var isDigitCode = (code) => code >= 48 && code <= 57;
@@ -698,17 +698,17 @@ var whitespaceChars = {
 	"	": 1
 };
 var hashOf = (input) => {
-	let h1 = 3735928559;
-	let h2 = 1103547991;
+	let h1 = 0xdeadbeef;
+	let h2 = 0x41c6ce57;
 	for (let i = 0; i < input.length; i++) {
 		const code = input.charCodeAt(i);
-		h1 = Math.imul(h1 ^ code, 2654435761);
-		h2 = Math.imul(h2 ^ code, 1597334677);
+		h1 = Math.imul(h1 ^ code, 0x9e3779b1);
+		h2 = Math.imul(h2 ^ code, 0x5f356495);
 	}
-	h1 = Math.imul(h1 ^ h1 >>> 16, 2246822507);
-	h1 ^= Math.imul(h2 ^ h2 >>> 13, 3266489909);
-	h2 = Math.imul(h2 ^ h2 >>> 16, 2246822507);
-	h2 ^= Math.imul(h1 ^ h1 >>> 13, 3266489909);
+	h1 = Math.imul(h1 ^ h1 >>> 16, 0x85ebca6b);
+	h1 ^= Math.imul(h2 ^ h2 >>> 13, 0xc2b2ae35);
+	h2 = Math.imul(h2 ^ h2 >>> 16, 0x85ebca6b);
+	h2 ^= Math.imul(h1 ^ h1 >>> 13, 0xc2b2ae35);
 	return (h2 >>> 0).toString(36) + (h1 >>> 0).toString(36).padStart(7, "0");
 };
 var editsBetween = (a, b) => {
@@ -1106,7 +1106,7 @@ var mayOverflow = (s) => {
 };
 var positiveExponent = /\d[Ee]\+?\d/;
 var rejectInfinity = (k, v) => {
-	if (v === Infinity || v === -Infinity) throw new SyntaxError("Number is out of range");
+	if (v === 1e400 || v === -1e400) throw new SyntaxError("Number is out of range");
 	return v;
 };
 var parseJson = (s, ctx, says) => {
@@ -1215,8 +1215,8 @@ var parseFormData = (data) => {
 // ../node_modules/.pnpm/arktype@3.0.1/node_modules/arktype/out/chunk-ZHAKZH65.js
 var arrayIndexSource = `^(?:0|[1-9]\\d*)$`;
 var arrayIndexMatcher = /* @__PURE__ */ new RegExp(arrayIndexSource);
-var maxArrayLength = 4294967295;
-var arrayPathKeyOf = (k) => typeof k === "string" && arrayIndexMatcher.test(k) && +k < 4294967295 ? +k : k;
+var maxArrayLength = 0xffffffff;
+var arrayPathKeyOf = (k) => typeof k === "string" && arrayIndexMatcher.test(k) && +k < 0xffffffff ? +k : k;
 // ../node_modules/.pnpm/arktype@3.0.1/node_modules/arktype/out/chunk-UWYRN2MW.js
 var defineLazily = (o, k, thunk, isFinal) => {
 	let result = unset;
@@ -1574,7 +1574,7 @@ var markUnchecked = (node) => {
 };
 var uncheckedOwners = [];
 var uncheckedPending = () => uncheckedAssertions.length;
-var ownUnchecked = (fail, from = 0, to = Infinity, unrun = fail) => {
+var ownUnchecked = (fail, from = 0, to = 1e400, unrun = fail) => {
 	const owner = [
 		fail,
 		from,
@@ -2738,8 +2738,7 @@ var ArkErrors = class ArkErrors extends Issues {
 	* A human-readable summary of all errors.
 	*/
 	get summary() {
-		const issues = this.issues;
-		return summarize(issues, selectedLocaleOf(this));
+		return summarize(this.issues, selectedLocaleOf(this));
 	}
 	/**
 	* Each error's JSON: what it says and where, without its data or any other
@@ -4787,8 +4786,7 @@ var BaseNode = class BaseNode extends Callable {
 				if (!branch.is("morph")) return data;
 				let result = data;
 				for (let j = 0; j < branch.piped.length; j++) {
-					const morph = branch.piped[j];
-					const morphed = morph(result);
+					const morphed = (0, branch.piped[j])(result);
 					if (morphed instanceof Issues) {
 						const ctx = new Traversal(data, this.$.cfg);
 						addErrors(ctx, morphed);
@@ -5506,8 +5504,7 @@ var PredicateNode = class extends BaseConstraint {
 	implied = null;
 	expression = baseNameOf(this.predicate);
 	tAllows(data, ctx) {
-		const predicate = this.predicate;
-		return predicate(data, this.reportsPred ? silentCtx : ctx);
+		return (0, this.predicate)(data, this.reportsPred ? silentCtx : ctx);
 	}
 	errorCtx = {
 		code: "predicate",
@@ -7628,8 +7625,7 @@ var UnionNode = class extends BaseRoot {
 		else {
 			ctx.pushBr();
 			this.errorFromMiss(ctx, data, value);
-			const miss = ctx.popBr().error;
-			errorFromUnion(ctx, [miss, failed], this.meta, data);
+			errorFromUnion(ctx, [ctx.popBr().error, failed], this.meta, data);
 		}
 		return !ctx.failFast;
 	}
@@ -8836,7 +8832,7 @@ var StructureNode = class extends BaseConstraint {
 		return (this._tfsByKey ??= /* @__PURE__ */ Object.create(null))[prop.key] = tfs;
 	}
 	defaultable = this.optional?.some((prop) => prop.hasDef()) ? this.inOrder.filter((prop) => prop.hasDef()) : [];
-	declaresKey = (k) => k in this.byKey || this.index?.some((n) => n.signature.allows(k)) || this.sequence !== void 0 && typeof k === "string" && arrayIndexMatcher.test(k) && +k < 4294967295;
+	declaresKey = (k) => k in this.byKey || this.index?.some((n) => n.signature.allows(k)) || this.sequence !== void 0 && typeof k === "string" && arrayIndexMatcher.test(k) && +k < 0xffffffff;
 	/** writes whether `k` is a declared key */
 	_jsDeclaresKey(js) {
 		const parts = [];
@@ -10313,7 +10309,7 @@ var BaseScope = class {
 			ctx.error = e;
 			nodesById.set(ctx.id, ctx);
 			this.res[name] = ctx;
-		}, uncheckedPending(), Infinity, () => unresolve(ctx));
+		}, uncheckedPending(), 1e400, () => unresolve(ctx));
 		try {
 			const resolution = resolving(() => this.resolveContext(name, ctx, resolveShallowAliases(pending)));
 			$ark.reached?.store(mark, this.res, name);
@@ -15363,7 +15359,7 @@ var record = /^Record<string, (.+)>$/;
 var fits = function(value, facts) {
 	if (value === void 0) return false;
 	if (facts.values) return facts.values.includes(value);
-	if (typeof value === "string") return facts.base === "string" && value.length >= (facts.min ?? 0) && value.length <= (facts.max ?? Infinity);
+	if (typeof value === "string") return facts.base === "string" && value.length >= (facts.min ?? 0) && value.length <= (facts.max ?? 1e400);
 	return typeof value === "number" && Number.isFinite(value) && (facts.base === "number" || facts.base === "integer" && Number.isInteger(value)) && (facts.min === void 0 || (facts.minExclusive ? value > facts.min : value >= facts.min)) && (facts.max === void 0 || (facts.maxExclusive ? value < facts.max : value <= facts.max));
 };
 var holdsNarrow = 1;
@@ -15432,7 +15428,7 @@ var scanRange = function(def) {
 		min2 = +left + (leftOp === "<" ? step : 0);
 	}
 	if (min2 !== void 0 && !Number.isFinite(min2) || max2 !== void 0 && !Number.isFinite(max2)) return;
-	if ((min2 ?? -Infinity) > (max2 ?? Infinity)) return;
+	if ((min2 ?? -1e400) > (max2 ?? 1e400)) return;
 	if (min2 === max2 && (op.length === 1 || leftOp === "<")) return;
 	if (isLength && ((max2 ?? 0) < 0 || (min2 ?? 0) < 0)) return;
 	if (isLength || op.length === 2 && (!left || leftOp === "<=")) return rangeFacts(of, min2, max2);
@@ -15972,7 +15968,7 @@ var boundMethod = function(bases, isMin) {
 		if (message !== void 0 || cyclic === true || !over || !pure && (!of || over !== "array") || !bases.includes(over) || typeof n !== "number" || Object.is(n, -0) || !(over === "number" ? Number.isFinite(n) : Number.isSafeInteger(n) && n >= 0)) return;
 		const lo = isMin && !(min2 > n) ? n : min2;
 		const hi = !isMin && !(max2 < n) ? n : max2;
-		if ((lo ?? -Infinity) > (hi ?? Infinity)) return;
+		if ((lo ?? -1e400) > (hi ?? 1e400)) return;
 		if (!of && lo === hi && (over === "number" || over === "integer")) return;
 		return of ? rangeFacts(d.facts, lo, hi) : {
 			...d.facts,

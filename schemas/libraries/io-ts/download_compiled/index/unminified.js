@@ -370,8 +370,7 @@ function getIndex(codecs) {
 		var all = tags[k].slice();
 		var index = [tags[k]];
 		for (var i = 1; i < len; i++) {
-			var codec = codecs[i];
-			var values = getTags(codec)[k];
+			var values = getTags(codecs[i])[k];
 			if (values === void 0) return "continue-keys";
 			else if (values.some(function(v) {
 				return all.indexOf(v) !== -1;
@@ -384,8 +383,7 @@ function getIndex(codecs) {
 		return { value: [k, index] };
 	};
 	keys: for (var _i = 0, keys_1 = keys; _i < keys_1.length; _i++) {
-		var k = keys_1[_i];
-		var state_1 = _loop_1(k);
+		var state_1 = _loop_1(keys_1[_i]);
 		if (typeof state_1 === "object") return state_1.value;
 		switch (state_1) {
 			case "continue-keys": continue keys;

@@ -307,9 +307,8 @@ const Intersect = (...intersectees) => {
 		const details = {};
 		let success = SUCCESS(received);
 		for (let i = 0; i < expected.intersectees.length; i++) {
-			const intersectee = expected.intersectees[i];
 			const result = innerValidate({
-				expected: intersectee,
+				expected: expected.intersectees[i],
 				received,
 				parsing
 			});
@@ -366,9 +365,8 @@ const Union = (...alternatives) => {
 		const results = [];
 		const details = {};
 		for (let i = 0; i < expected.alternatives.length; i++) {
-			const alternative = expected.alternatives[i];
 			const result = innerValidate({
-				expected: alternative,
+				expected: expected.alternatives[i],
 				received,
 				parsing
 			});
