@@ -142,6 +142,12 @@ export const acceptedJsonSchemas = {
   },
   "openapi-3.0": {
     input: [
+      // arktype, sury, valibot, zod, zod/mini
+      {
+        type: "object",
+        properties: { id: { type: "number" }, name: { type: "string" }, price: { type: "string" } },
+        required: ["id", "name", "price"],
+      },
       // joi, zod/v3
       {
         type: "object",
@@ -149,15 +155,9 @@ export const acceptedJsonSchemas = {
         required: ["id", "name", "price"],
         additionalProperties: false,
       },
-      // sury, valibot, zod, zod/mini
-      {
-        type: "object",
-        properties: { id: { type: "number" }, name: { type: "string" }, price: { type: "string" } },
-        required: ["id", "name", "price"],
-      },
     ],
     output: [
-      // sury, valibot
+      // arktype, sury, valibot
       {
         type: "object",
         properties: { id: { type: "number" }, name: { type: "string" }, price: { type: "number" } },
