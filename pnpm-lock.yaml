@@ -451,8 +451,8 @@ importers:
         specifier: ^5.1.0
         version: 5.1.0(ajv@8.20.0)
       arktype:
-        specifier: ^2.2.10
-        version: 2.2.10
+        specifier: ^3.0.1
+        version: 3.0.1
       ata-validator:
         specifier: ^1.66.1
         version: 1.66.1(yaml@2.9.1)
@@ -5381,6 +5381,10 @@ packages:
 
   arktype@2.2.10:
     resolution: {integrity: sha512-xfum3++1RGjULFBeeXph3XrejEhAfswZlpH/V5m324j8aZ/53tHUd8OPCXE1v5iU/2UEkn/ZDFUT0Exkjv96xA==}
+
+  arktype@3.0.1:
+    resolution: {integrity: sha512-yClx5awD//QimkMPvICJcvuh5Spp7xU6p6p77XPl2n/dPQjYgAZ+mdbKXOWieG/tc3SJo2xcQYX5pH/M9uT1nQ==}
+    hasBin: true
 
   array-buffer-byte-length@1.0.2:
     resolution: {integrity: sha512-LHE+8BuR7RYGDKvnrmcuSq3tDcKv9OFEXQt/HpbZhY7V6h0zlUXutnAD82GiFx9rdieCMjkvtcsPqBwgUl1Iiw==}
@@ -13739,6 +13743,8 @@ snapshots:
       '@ark/schema': 0.56.9
       '@ark/util': 0.56.9
       arkregex: 0.0.15
+
+  arktype@3.0.1: {}
 
   array-buffer-byte-length@1.0.2:
     dependencies:
