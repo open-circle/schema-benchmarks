@@ -136,6 +136,34 @@ export default defineBenchmarks({
         `,
         note: "compile",
       },
+      {
+        run(data) {
+          return schema.safeParse(data);
+        },
+        validateResult: (result) => result.success,
+        getData: (result) => result.data,
+        snippet: ts`schema.safeParse(data)`,
+        note: "lazy",
+      },
+      {
+        run(data) {
+          return schema.safeParse(data, { jitless: true });
+        },
+        validateResult: (result) => result.success,
+        getData: (result) => result.data,
+        snippet: ts`schema.safeParse(data, { jitless: true })`,
+        note: "jitless + lazy",
+        optimizeType: "none",
+      },
+      {
+        run(data) {
+          return compiledSchema.safeParse(data);
+        },
+        validateResult: (result) => result.success,
+        getData: (result) => result.data,
+        snippet: ts`compiledSchema.safeParse(data)`,
+        note: "compile + lazy",
+      },
     ],
   },
   standard: {
