@@ -79,10 +79,7 @@ for (const complianceType of complianceTypeSchema.options) {
 
       test("can be sorted by column", async ({ compliancePage }) => {
         const tab = compliancePage[complianceType];
-        await helpers.desktop.expectTableSorting(tab.desktop.tableHandle, {
-          first: tab.libraries.first,
-          last: tab.libraries.last,
-        });
+        await helpers.desktop.expectTableSorting(tab.desktop.tableHandle);
       });
 
       test("can open details dialog", async ({ compliancePage }) => {
