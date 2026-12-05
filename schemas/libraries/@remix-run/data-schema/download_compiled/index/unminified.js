@@ -1,4 +1,4 @@
-// ../node_modules/.pnpm/@remix-run+data-schema@1.0.1_patch_hash=80774737b19a268f4086238ffbacf79073f56687752981c6f278c8fe6c398b1c/node_modules/@remix-run/data-schema/dist/lib/schema.js
+// ../node_modules/.pnpm/@remix-run+data-schema@1.0.2/node_modules/@remix-run/data-schema/dist/lib/schema.js
 const schemaMetadata = Symbol("schemaMetadata");
 function getSchemaMetadata(schema) {
 	return readSchemaMetadata(schema) ?? { checks: [] };
@@ -307,6 +307,18 @@ function number() {
 		return { value };
 	});
 }
+function setOutputProperty(output, key, value) {
+	if (typeof key === "string" && key !== "__proto__") {
+		output[key] = value;
+		return;
+	}
+	Object.defineProperty(output, key, {
+		value,
+		enumerable: true,
+		writable: true,
+		configurable: true
+	});
+}
 /**
 * Create a schema that validates an object with a fixed shape.
 *
@@ -333,12 +345,12 @@ function object(shape, options) {
 			if (result.issues) {
 				if (abortEarly) return result;
 				issues.push(...result.issues);
-			} else if (Object.prototype.hasOwnProperty.call(input, key) || result.value !== void 0) outputValues[key] = result.value;
+			} else if (Object.prototype.hasOwnProperty.call(input, key) || result.value !== void 0) setOutputProperty(outputValues, key, result.value);
 		}
 		if (unknownKeys === "passthrough" || unknownKeys === "error") for (let key in input) {
 			if (!Object.prototype.hasOwnProperty.call(input, key)) continue;
 			if (Object.prototype.hasOwnProperty.call(shape, key)) continue;
-			if (unknownKeys === "passthrough") outputValues[key] = input[key];
+			if (unknownKeys === "passthrough") setOutputProperty(outputValues, key, input[key]);
 			else {
 				let issue = createIssueFromContext(context, {
 					code: "object.unknown_key",
@@ -407,7 +419,7 @@ function parse(schema, value, options) {
 	if (result.issues) throw new ValidationError(result.issues);
 	return result.value;
 }
-// ../node_modules/.pnpm/@remix-run+data-schema@1.0.1_patch_hash=80774737b19a268f4086238ffbacf79073f56687752981c6f278c8fe6c398b1c/node_modules/@remix-run/data-schema/dist/lib/checks.js
+// ../node_modules/.pnpm/@remix-run+data-schema@1.0.2/node_modules/@remix-run/data-schema/dist/lib/checks.js
 /**
 * Require a string to be at least `length` characters long.
 *
