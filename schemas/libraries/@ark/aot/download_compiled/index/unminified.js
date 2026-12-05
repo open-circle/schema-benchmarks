@@ -1,4 +1,4 @@
-// ../schemas/libraries/@ark/aot/compiled/chunk-YDF7EYRN-DhtQdMPC.mjs
+// ../schemas/libraries/@ark/aot/compiled/chunk-PPY3ZT7D-Cq4S4QUD.mjs
 var includes = (array, element) => array.includes(element);
 var hasDomain = (data, kind) => domainOf(data) === kind;
 var domainOf = (data) => {
@@ -290,11 +290,6 @@ var runtimeConfig = {
 var fixConfig = (() => {
 	Object.freeze(runtimeConfig);
 });
-var refuseLocale = (locale) => {
-	if (locale === void 0) return;
-	if (typeof locale !== "object" || locale === null || Array.isArray(locale)) throw Error("Expected a Locale object");
-	throw Error("import \"arktype/i18n\" to write errors in locales other than en");
-};
 var failsKey = (ctx, data, key, code, expected, missing = expected) => ctx._k((value, ctx2) => !ctx2._e(value, code, expected), data, key, missing);
 var Issues = class ArkIssues {
 	constructor() {
@@ -324,12 +319,10 @@ var Issues = class ArkIssues {
 		return stops;
 	}
 	get summary() {
-		let summary = "";
-		for (const issue of this._) summary += (summary && "\n") + issueLineOf(issue);
-		return summary;
+		return this._.map(issueLineOf).join("\n");
 	}
 	summaryIn(locale) {
-		refuseLocale(locale);
+		if (locale !== void 0) throw Error(typeof locale !== "object" || !locale || Array.isArray(locale) ? "Expected a Locale object" : "import \"arktype/i18n\" to write errors in locales other than en");
 		return this.summary;
 	}
 	throw() {
@@ -444,28 +437,14 @@ var failureMessage = {
 	},
 	enumerable: true
 };
-var failureToJson = {
-	value() {
-		return {
-			issues: this._s(true),
-			message: this._s()
-		};
-	},
-	writable: true,
-	configurable: true
-};
-var standardResultOf = (out) => {
-	if (!(out instanceof Issues)) return { value: out };
-	const issues = out.issues;
-	return Object.defineProperty(Object.defineProperty(Object.defineProperty({ issues }, "_s", {
-		value: (json) => json ? typeof out.toJSON === "function" ? out.toJSON() : issues.toJSON() : out.summary,
-		writable: true
-	}), "message", failureMessage), "toJSON", failureToJson);
-};
 var withContextOf = (validator, context) => withContextOf$1(validator, context);
 var standardValidated = (validator, input, options) => {
 	const context = options?.libraryOptions?.context;
-	return standardResultOf(context !== void 0 ? inContext(context, () => validator(input, void 0, null)) : validator(input, void 0, null));
+	const out = context !== void 0 ? inContext(context, () => validator(input, void 0, null)) : validator(input, void 0, null);
+	return out instanceof Issues ? Object.defineProperty(Object.defineProperty({ issues: out.issues }, "_s", {
+		value: () => out.summary,
+		writable: true
+	}), "message", failureMessage) : { value: out };
 };
 var standardOf = (validator, attributes) => freeze({
 	vendor: "arktype",
@@ -1140,13 +1119,13 @@ var created2;
 const get0 = (() => {
 	return created0 === void 0 ? created0 = (() => {
 		fixConfig();
-		return interned("1bdgeq11xeqwfk", () => createValidatorWith(apply1jdwk3d07u1v4j, intersectiont9aj8a1jh80fl, "y1kp830r"));
+		return interned("1dlyien00dlocj", () => createValidatorWith(apply1jdwk3d07u1v4j, intersectiont9aj8a1jh80fl, "y1kp830r"));
 	})() : created0;
 });
 const get1 = (() => {
 	return created1 === void 0 ? created1 = (() => {
 		fixConfig();
-		return interned("fluxfj0y62k7y", () => createValidatorWith(apply1lytzb81sbihub, intersection1omst330oq0by3, "1uckp1i0"));
+		return interned("txm6f61himgwl", () => createValidatorWith(apply1lytzb81sbihub, intersection1omst330oq0by3, "1uckp1i0"));
 	})() : created1;
 });
 const get2 = (() => {
@@ -1428,7 +1407,7 @@ const get2 = (() => {
 				"required": schema54ixc908w0qu2()
 			};
 		};
-		return interned("1rgkww60gztfqk", () => createValidatorWith(applyiyvy171teemcr, intersection1arwjc51sd19gy, "1sapq4k0", {
+		return interned("15hi1c513nzzj6", () => createValidatorWith(applyiyvy171teemcr, intersection1arwjc51sd19gy, "1sapq4k0", {
 			meta: emptyMeta,
 			expression: expressionxh1qi613kmxag(),
 			description: description11yosge1fpjwt6(),

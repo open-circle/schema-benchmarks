@@ -1,4 +1,4 @@
-// ../node_modules/.pnpm/arktype@3.0.1/node_modules/arktype/out/chunk-R53NOHWF.js
+// ../node_modules/.pnpm/arktype@3.0.2/node_modules/arktype/out/chunk-2DN3MM2J.js
 var liftArray = (data) => Array.isArray(data) ? data : [data];
 var spliterate = (arr, predicate) => {
 	const result = [[], []];
@@ -239,16 +239,16 @@ var enumValues = (tsEnum) => Object.values(tsEnum).filter((v) => {
 var flatMorph = (o, flatMapEntry) => {
 	const result = {};
 	const inputIsArray = Array.isArray(o);
-	let outputShouldBeArray = false;
+	let outputShouldBeArray;
 	const entries = Object.entries(o);
 	for (let i = 0; i < entries.length; i++) {
 		const entry = entries[i];
 		const mapped = inputIsArray ? flatMapEntry(i, entry[1]) : flatMapEntry(entry[0], entry[1], i);
-		outputShouldBeArray ||= typeof mapped[0] === "number";
 		const flattenedEntries = Array.isArray(mapped[0]) || mapped.length === 0 ? mapped : [mapped];
 		for (let j = 0; j < flattenedEntries.length; j++) {
 			const k = flattenedEntries[j][0];
 			const v = flattenedEntries[j][1];
+			outputShouldBeArray = outputShouldBeArray !== false && typeof k === "number";
 			if (typeof k === "object") {
 				const existing = hasOwn(result, k.group) ? result[k.group] : void 0;
 				defineValue(result, k.group, append(existing, v));
@@ -598,7 +598,7 @@ var appendStringifiedKey = ((path, prop, opts) => {
 	switch (typeof prop) {
 		case "string": {
 			const suffix = keySuffixOf(prop);
-			return path === "" && suffix[0] === "." ? prop : path + suffix;
+			return path === "" && suffix.charCodeAt(0) === 46 ? prop : path + suffix;
 		}
 		case "number": return path + (prop >>> 0 === prop && prop < 256 ? indexSuffixes[prop] ??= `[${prop}]` : `[${prop}]`);
 		case "symbol": return `${path}[${(opts?.stringifySymbol ?? String)(prop)}]`;
@@ -606,8 +606,14 @@ var appendStringifiedKey = ((path, prop, opts) => {
 	return opts?.stringifyNonKey ? `${path}[${opts.stringifyNonKey(prop)}]` : throwParseError(`${typeof prop} must be a PropertyKey or stringifyNonKey must be passed to options`);
 });
 var stringifyPath = ((path, opts) => {
+	const len = path.length;
+	if (len === 0) return "";
+	if (len === 1 && typeof path[0] === "string") {
+		const suffix = keySuffixOf(path[0]);
+		return suffix.charCodeAt(0) === 46 ? path[0] : suffix;
+	}
 	let s = "";
-	for (const k of path) s = appendStringifiedKey(s, k, opts);
+	for (let i = 0; i < len; i++) s = appendStringifiedKey(s, path[i], opts);
 	return s;
 });
 var pathAt = (path, key) => {
@@ -616,7 +622,7 @@ var pathAt = (path, key) => {
 	if (key !== void 0) path.pop();
 	return copy;
 };
-// ../node_modules/.pnpm/arktype@3.0.1/node_modules/arktype/out/chunk-56VEBX3O.js
+// ../node_modules/.pnpm/arktype@3.0.2/node_modules/arktype/out/chunk-366IA3UM.js
 var InternalFnParser = class extends Callable {
 	constructor($) {
 		const parse = (...signature) => {
@@ -690,7 +696,7 @@ var hasTopLevelUnion = (expression) => {
 };
 var badFnReturnTypeMessage = `":" must be followed by exactly one return type e.g:
 fn("string", ":", "number")(s => s.length)`;
-// ../node_modules/.pnpm/arktype@3.0.1/node_modules/arktype/out/chunk-TACLEIDM.js
+// ../node_modules/.pnpm/arktype@3.0.2/node_modules/arktype/out/chunk-TACLEIDM.js
 var capitalize$1 = (s) => s.length === 0 ? s : s[0].toUpperCase() + s.slice(1);
 var whitespaceChars = {
 	" ": 1,
@@ -723,7 +729,7 @@ var editsBetween = (a, b) => {
 	}
 	return Math.min(last[b.length], 3);
 };
-// ../node_modules/.pnpm/arktype@3.0.1/node_modules/arktype/out/chunk-MPRKTPZ3.js
+// ../node_modules/.pnpm/arktype@3.0.2/node_modules/arktype/out/chunk-MPRKTPZ3.js
 var Hkt = class {
 	constructor() {}
 };
@@ -868,7 +874,7 @@ var Scanner = class {
 };
 var writeUnmatchedGroupCloseMessage = (char, unscanned) => `Unmatched ${char}${unscanned === "" ? "" : ` before ${unscanned}`}`;
 var writeUnclosedGroupMessage = (missingChar) => `Missing ${missingChar}`;
-// ../node_modules/.pnpm/arktype@3.0.1/node_modules/arktype/out/chunk-Z6UULCYJ.js
+// ../node_modules/.pnpm/arktype@3.0.2/node_modules/arktype/out/chunk-FRL5GC6P.js
 var isHexCode = (code) => code - 48 >>> 0 < 10 || (code | 32) - 97 >>> 0 < 6;
 var uuidMatcher = /^(?:[\dA-Fa-f]{8}-[\dA-Fa-f]{4}-[1-8][\dA-Fa-f]{3}-[89ABab][\dA-Fa-f]{3}-[\dA-Fa-f]{12}|0{8}-(?:0{4}-){3}0{12}|[Ff]{8}-(?:[Ff]{4}-){3}[Ff]{12})$/;
 var uuidWrittenOut = /^(?:[\dA-Fa-f][\dA-Fa-f][\dA-Fa-f][\dA-Fa-f][\dA-Fa-f][\dA-Fa-f][\dA-Fa-f][\dA-Fa-f]-[\dA-Fa-f][\dA-Fa-f][\dA-Fa-f][\dA-Fa-f]-[1-8][\dA-Fa-f][\dA-Fa-f][\dA-Fa-f]-[89ABab][\dA-Fa-f][\dA-Fa-f][\dA-Fa-f]-[\dA-Fa-f][\dA-Fa-f][\dA-Fa-f][\dA-Fa-f][\dA-Fa-f][\dA-Fa-f][\dA-Fa-f][\dA-Fa-f][\dA-Fa-f][\dA-Fa-f][\dA-Fa-f][\dA-Fa-f]|0{8}-(?:0{4}-){3}0{12}|[Ff]{8}-(?:[Ff]{4}-){3}[Ff]{12})$/;
@@ -936,10 +942,34 @@ var isIpv6 = (s) => {
 	return (isCompressed ? segments < 8 : segments === 8) && (end === length || isZoneFrom(s, end + 1, length));
 };
 var iso8601Matcher = /^(?:[+-]?(?:\d{4}(?:-(?:(?:0[1-9]|1[0-2])(?:-(?:0[1-9]|1\d|2[0-8]))?|(?:0[13-9]|1[0-2])-(?:29|30)|(?:0[13578]|1[02])-31)|(?:(?:0[1-9]|1[0-2])(?:0[1-9]|1\d|2[0-8])|(?:0[13-9]|1[0-2])(?:29|30)|(?:0[13578]|1[02])31)|-?(?:W(?:0[1-9]|[1-4]\d|5[0-2])(?:-?[1-7])?|00[1-9]|0[1-9]\d|[12]\d\d|3(?:[0-5]\d|6[0-5])))?|(?:\d\d(?:0[48]|[2468][048]|[13579][26])|(?:[02468][048]|[13579][26])00)(?:-02-29|0229|-?366))|\+?(?:(?:[02468][048]|[13579][26])(?:0[49]|15|2[06]|3[27]|4[38]|54|6[05]|7[16]|8[28]|9[39])|(?:[02468][159]|[13579][37])(?:05|1[16]|2[28]|3[39]|44|5[06]|6[17]|7[28]|8[49]|95)|(?:[02468][26]|[13579][048])(?:0[17]|1[28]|2[49]|35|4[06]|5[27]|6[38]|74|8[05]|9[16])|(?:[02468][37]|[13579][159])(?:[27]0|[38]1|[49]2|[05]3|[16]4|25|[37]6|87|[049]8|59))-?W53(?:-?[1-7])?)(?:T(?:(?:[01]\d|2[0-3])(?:(?::[0-5]\d){1,2}|(?:[0-5]\d){1,2})?(?:[,.]\d+)?|24(?::00(?::00)?|00(?:00)?)(?:[,.]0+)?)(?:[Zz]|[+-](?:[01]\d|2[0-3])(?::?[0-5]\d)?)?)?$/;
+var iso8601Structure = /^([+-])?(\d{4})(?:-(\d\d)(?:-(\d\d))?|(\d\d)(\d\d)|-?(?:W(\d\d)(?:-?[1-7])?|(\d{3})))?(?:T(?:(?:[01]\d|2[0-3])(?:(?::[0-5]\d){1,2}|(?:[0-5]\d){1,2})?(?:[,.]\d+)?|24(?::00(?::00)?|00(?:00)?)(?:[,.]0+)?)(?:[Zz]|[+-](?:[01]\d|2[0-3])(?::?[0-5]\d)?)?)?$/;
+var isoYearEndDay = (y) => (y + (y >> 2) - (y / 100 | 0) + (y / 400 | 0)) % 7;
+var isIso8601Compact = (s) => {
+	const m = iso8601Structure.exec(s);
+	if (!m) return false;
+	const y = +m[2];
+	const leap = y % 4 === 0 && (y % 100 !== 0 || y % 400 === 0);
+	if (m[3] || m[5]) {
+		const mo = +(m[3] || m[5]);
+		if (mo < 1 || mo > 12) return false;
+		const d = m[4] || m[6];
+		if (d) {
+			const day = +d;
+			if (day < 1 || day > (mo === 2 ? 28 + +leap : 30 + (mo + +(mo > 7) & 1))) return false;
+		}
+	} else if (m[7]) {
+		const w = +m[7];
+		if (w < 1 || w > 53 || w === 53 && (m[1] === "-" || isoYearEndDay(y) !== 4 && (y === 0 || isoYearEndDay(y - 1) !== 3))) return false;
+	} else if (m[8]) {
+		const ord = +m[8];
+		if (ord < 1 || ord > 365 + +leap) return false;
+	}
+	return true;
+};
 var commonIso8601 = /^\d\d\d\d-(?:0[1-9]|1[0-2])-(?:1\d|0[1-9]|2[0-8])(?:T(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:[,.]\d+)?(?:[Zz]|[+-](?:[01]\d|2[0-3]):[0-5]\d)?)?$/;
 var isIso8601 = (s) => {
 	const code = s.charCodeAt(0);
-	return (isDigitCode(code) || code === 43 || code === 45) && (commonIso8601.test(s) || iso8601Matcher.test(s));
+	return (isDigitCode(code) || code === 43 || code === 45) && (commonIso8601.test(s) || isIso8601Compact(s));
 };
 var iso8601DateMatcher = /^(?:\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|02-(?:0[1-9]|1\d|2[0-8]))|(?:\d\d(?:0[48]|[2468][048]|[13579][26])|(?:[02468][048]|[13579][26])00)-02-29)$/;
 var isIso8601Date = (s) => {
@@ -964,7 +994,7 @@ var isIso8601Date = (s) => {
 	}
 	return day <= (month === 4 || month === 6 || month === 9 || month === 11 ? 30 : 31);
 };
-// ../node_modules/.pnpm/arktype@3.0.1/node_modules/arktype/out/chunk-HHY5LDF7.js
+// ../node_modules/.pnpm/arktype@3.0.2/node_modules/arktype/out/chunk-6TYAWGFC.js
 var keywordError = (alias, description) => ({
 	code: "predicate",
 	description,
@@ -1027,12 +1057,12 @@ var isoDateOf = (parts) => {
 };
 var lateDay = /^([+-]?\d{4}(-?)(?:0[1-9]|1[0-2])\2)(?:29|3[01])(?=T|$)/;
 var readDate = (s) => {
-	if (iso8601Matcher.test(s)) {
+	if (isIso8601(s)) {
 		const parts = isoDateParts.exec(s);
 		return parts ? isoDateOf(parts) : void 0;
 	}
 	const on28th = s.replace(lateDay, (_, monthOf) => `${monthOf}28`);
-	if (on28th !== s && iso8601Matcher.test(on28th)) return;
+	if (on28th !== s && isIso8601(on28th)) return;
 	const date = new Date(s);
 	return Number.isNaN(date.valueOf()) ? void 0 : date;
 };
@@ -1212,12 +1242,12 @@ var parseFormData = (data) => {
 	else result[k] = v;
 	return result;
 };
-// ../node_modules/.pnpm/arktype@3.0.1/node_modules/arktype/out/chunk-ZHAKZH65.js
+// ../node_modules/.pnpm/arktype@3.0.2/node_modules/arktype/out/chunk-ZHAKZH65.js
 var arrayIndexSource = `^(?:0|[1-9]\\d*)$`;
 var arrayIndexMatcher = /* @__PURE__ */ new RegExp(arrayIndexSource);
 var maxArrayLength = 0xffffffff;
 var arrayPathKeyOf = (k) => typeof k === "string" && arrayIndexMatcher.test(k) && +k < 0xffffffff ? +k : k;
-// ../node_modules/.pnpm/arktype@3.0.1/node_modules/arktype/out/chunk-UWYRN2MW.js
+// ../node_modules/.pnpm/arktype@3.0.2/node_modules/arktype/out/chunk-RZT7ULU7.js
 var defineLazily = (o, k, thunk, isFinal) => {
 	let result = unset;
 	Object.defineProperty(o, k, {
@@ -1234,7 +1264,7 @@ var defineLazily = (o, k, thunk, isFinal) => {
 		configurable: true
 	});
 };
-// ../node_modules/.pnpm/arktype@3.0.1/node_modules/arktype/out/chunk-NSPPWOJD.js
+// ../node_modules/.pnpm/arktype@3.0.2/node_modules/arktype/out/chunk-M26DFUSG.js
 var ToJsonSchemaError = class extends Error {
 	name = "ToJsonSchemaError";
 	code;
@@ -1323,29 +1353,38 @@ var writeNullableJsonSchema = (schema, isUnion, target) => {
 	if (target === "openapi-3.0" && typeof schema.type === "string") return Object.assign(schema, { nullable: true }, "enum" in schema && { enum: [...schema.enum, null] });
 	return { anyOf: [...isUnion && "anyOf" in schema ? schema.anyOf : [schema], target === "openapi-3.0" ? openApiNull() : { type: "null" }] };
 };
-// ../node_modules/.pnpm/arktype@3.0.1/node_modules/arktype/out/chunk-3SH2BQ4T.js
+// ../node_modules/.pnpm/arktype@3.0.2/node_modules/arktype/out/chunk-3SH2BQ4T.js
 var listPattern = (or, and) => (items, type) => {
 	const pattern = type === "or" ? or : and;
 	if (items.length < 2) return items[0] ?? "";
 	if (items.length === 2) return `${items[0]}${pattern.two}${items[1]}`;
 	return `${items.slice(0, -1).join(pattern.middle)}${pattern.end}${items[items.length - 1]}`;
 };
-// ../node_modules/.pnpm/arktype@3.0.1/node_modules/arktype/out/chunk-H27QGYLT.js
+// ../node_modules/.pnpm/arktype@3.0.2/node_modules/arktype/out/chunk-LPUKV54F.js
 var Stamp = class {
 	constructor(o) {
 		return o;
 	}
 };
-var DescribedActual = class extends Stamp {
-	#described = true;
+var DescribedActual = class DescribedActual extends Stamp {
+	#described;
+	constructor(o, described = true) {
+		super(o);
+		this.#described = described;
+	}
 	static has(o) {
-		return #described in o;
+		return #described in o && o.#described;
+	}
+	static mark(o) {
+		if (#described in o) o.#described = true;
+		else new DescribedActual(o, true);
 	}
 };
+var initDescribedActual = (ctx) => {
+	new DescribedActual(ctx, false);
+};
 var describeUnwrittenActual = (ctx) => {
-	try {
-		new DescribedActual(ctx);
-	} catch {}
+	DescribedActual.mark(ctx);
 };
 var printedActualOf = (ctx) => DescribedActual.has(ctx) ? "" : ctx.actual;
 var writeMessage = (ctx) => {
@@ -1383,11 +1422,6 @@ var enInfo = /* @__PURE__ */ Object.freeze({
 	date: describeCollapsibleDate,
 	verbatim: (text) => text
 });
-var refuseLocale = (locale) => {
-	if (locale === void 0) return;
-	if (typeof locale !== "object" || locale === null || Array.isArray(locale)) throw Error("Expected a Locale object");
-	throw Error("import \"arktype/i18n\" to write errors in locales other than en");
-};
 var Issues = class ArkIssues {
 	constructor() {
 		this._ = [];
@@ -1416,12 +1450,10 @@ var Issues = class ArkIssues {
 		return stops;
 	}
 	get summary() {
-		let summary = "";
-		for (const issue of this._) summary += (summary && "\n") + issueLineOf(issue);
-		return summary;
+		return this._.map(issueLineOf).join("\n");
 	}
 	summaryIn(locale) {
-		refuseLocale(locale);
+		if (locale !== void 0) throw Error(typeof locale !== "object" || !locale || Array.isArray(locale) ? "Expected a Locale object" : "import \"arktype/i18n\" to write errors in locales other than en");
 		return this.summary;
 	}
 	throw() {
@@ -1586,7 +1618,7 @@ var ownUnchecked = (fail, from = 0, to = 1e400, unrun = fail) => {
 };
 var assertingUnchecked = false;
 var assertUnchecked = () => {
-	if (!isResolutionFinal() || assertingUnchecked) return;
+	if (!isResolutionFinal() || assertingUnchecked || !uncheckedAssertions.length && !uncheckedOwners.length) return;
 	assertingUnchecked = true;
 	let passed = false;
 	let i = 0;
@@ -1606,6 +1638,7 @@ var assertUnchecked = () => {
 var discards = 0;
 var uncheckedDiscards = () => discards;
 var discardUnchecked = (passed) => {
+	if (!uncheckedAssertions.length && !uncheckedOwners.length) return;
 	if (!passed && uncheckedAssertions.length) {
 		discards++;
 		for (const [, from, to, unrun] of uncheckedOwners) if (from < to) unrun();
@@ -1716,19 +1749,21 @@ var deletableKeysOf = (data) => [...Object.keys(data), ...Object.getOwnPropertyS
 var isDeletableKeyOf = (data, k) => typeof k === "symbol" ? hasOwn(data, k) : Object.prototype.propertyIsEnumerable.call(data, k);
 var copyOf = (data) => {
 	if (isArray(data)) {
-		const copy2 = Array.prototype.slice.call(data);
+		const copy = Array.prototype.slice.call(data);
 		const keys = Object.keys(data);
-		return keys.length !== copy2.length || keys[copy2.length - 1] !== `${copy2.length - 1}` || Object.getOwnPropertySymbols(data).length ? Object.defineProperties(copy2, Object.getOwnPropertyDescriptors({ ...data })) : copy2;
+		return keys.length !== copy.length || keys[copy.length - 1] !== `${copy.length - 1}` || Object.getOwnPropertySymbols(data).length ? Object.defineProperties(copy, Object.getOwnPropertyDescriptors({ ...data })) : copy;
 	}
 	const prototype = Object.getPrototypeOf(data);
 	if (prototype === Object.prototype) return { ...data };
 	if (copiedInPlace?.has(data)) return data;
 	if (Object.prototype.toString.call(data) === "[object Object]") return Object.setPrototypeOf({ ...data }, prototype);
-	if (!copiedInPlace) return data;
-	const copy = /* @__PURE__ */ Object.create(null);
-	for (const k of deletableKeysOf(data)) copy[k] = data[k];
-	copiedInPlace.set(copy, data);
-	return copy;
+	if (copiedInPlace) {
+		const copy = /* @__PURE__ */ Object.create(null);
+		for (const k of deletableKeysOf(data)) copy[k] = data[k];
+		copiedInPlace.set(copy, data);
+		return copy;
+	}
+	return data;
 };
 var transformKept = (data, ctx, transforms, nodes) => {
 	if (transforms.length === 1) return transforms[0].call(nodes?.[0], data, ctx);
@@ -2537,7 +2572,7 @@ var computeDefaultValueMorph = (key, value, defaultInput, node = value, isThunkI
 	};
 };
 var registry = {
-	version: "3.0.1",
+	version: "3.0.2",
 	FileConstructor,
 	inPlace: void 0,
 	errorModes: void 0,
@@ -2618,7 +2653,7 @@ var WeakCache = class {
 		return this.refs.size;
 	}
 };
-// ../node_modules/.pnpm/arktype@3.0.1/node_modules/arktype/out/chunk-KA5PUKF3.js
+// ../node_modules/.pnpm/arktype@3.0.2/node_modules/arktype/out/chunk-4WZYYWRS.js
 var errorWriters = {
 	actual: printKind,
 	message: writeMessage
@@ -2688,6 +2723,15 @@ var listsErrors = (ctx) => ctx.errors.length !== 0 && ctx.description === void 0
 var writtenKey = Symbol("written");
 var localeKey = Symbol("locale");
 var configKey = Symbol("config");
+var writeIssues = function(errors) {
+	const issues = errors._;
+	if (errors[writtenKey] < issues.length) {
+		const locale = selectedLocaleOf(errors);
+		const config = errors[configKey];
+		while (errors[writtenKey] < issues.length) writeError(issues[errors[writtenKey]++], config, locale);
+	}
+	return issues;
+};
 var hasInstance$1 = Function.prototype[Symbol.hasInstance];
 var ArkErrors = class ArkErrors extends Issues {
 	constructor(config) {
@@ -2708,13 +2752,7 @@ var ArkErrors = class ArkErrors extends Issues {
 	* locale selected when they were first read.
 	*/
 	get issues() {
-		const issues = this._;
-		if (this[writtenKey] < issues.length) {
-			const locale = selectedLocaleOf(this);
-			const config = this[configKey];
-			while (this[writtenKey] < issues.length) writeError(issues[this[writtenKey]++], config, locale);
-		}
-		return serializableErrors(issues);
+		return serializableErrors(writeIssues(this));
 	}
 	/** @internal the first of issues, its text written alone */
 	get _first() {
@@ -2738,7 +2776,7 @@ var ArkErrors = class ArkErrors extends Issues {
 	* A human-readable summary of all errors.
 	*/
 	get summary() {
-		return summarize(this.issues, selectedLocaleOf(this));
+		return summarize(writeIssues(this), selectedLocaleOf(this));
 	}
 	/**
 	* Each error's JSON: what it says and where, without its data or any other
@@ -2792,7 +2830,10 @@ var errorOfIssue = function(issue, prefix, config) {
 		meta,
 		...issue.code === "union" && { errors: [] }
 	}, config);
-	if (!isCustomIssue(issue)) templated.add(error);
+	if (!isCustomIssue(issue)) {
+		templated.add(error);
+		hasTemplated = true;
+	}
 	if (!prefix.length && issue._l !== void 0) noteLine(error, issue._l);
 	if (issue._n !== void 0) labeledIssue(error, issue._n);
 	return error;
@@ -3130,8 +3171,9 @@ var inputOf$1 = (error) => {
 	const source = ErrorSource.of(error);
 	return source instanceof Supplied ? source.input : void 0;
 };
-var stampError = (error, config, input) => {
+var stampError = function(error, config, input) {
 	new ErrorSource(error, input ? new Supplied(config, input) : config);
+	initDescribedActual(error);
 	return error;
 };
 var suppliedText = (error, slot) => inputOf$1(error)?.[slot];
@@ -3175,10 +3217,13 @@ var relativeTo = function(error, config, locale, message) {
 	return relative;
 };
 var sharing = /* @__PURE__ */ new WeakSet();
+var hasSharing = false;
 var templated = /* @__PURE__ */ new WeakSet();
+var hasTemplated = false;
 var asTemplated = function(error, line) {
 	if (isArkError(error)) {
 		templated.add(error);
+		hasTemplated = true;
 		if (line !== void 0) noteLine(error, line);
 	} else if (line !== void 0) error._l = line;
 	if (error.message?.startsWith("must be ")) error.expected = error.message.slice(8);
@@ -3190,15 +3235,18 @@ var asTemplated = function(error, line) {
 	return error;
 };
 var asLabeled = function(error, label) {
-	if (isArkError(error)) templated.add(error);
+	if (isArkError(error)) {
+		templated.add(error);
+		hasTemplated = true;
+	}
 	labeledIssue(error, label);
 	const unlabeled = error.message?.slice(label.length + 1);
 	if (unlabeled?.startsWith("must be ")) error.expected = unlabeled.slice(8);
 	return error;
 };
 var isCustom = function(error) {
-	if (templated.has(error)) return false;
-	if (sharing.has(error)) return true;
+	if (hasTemplated && templated.has(error)) return false;
+	if (hasSharing && error.code === "union" && sharing.has(error)) return true;
 	const source = ErrorSource.of(error);
 	let config;
 	if (source instanceof Supplied) {
@@ -3279,6 +3327,7 @@ var writeAtPaths = function(error, config, locale) {
 		if (shared) {
 			error.message = shared;
 			sharing.add(error);
+			hasSharing = true;
 		}
 		if (error.path.length !== 0 && error.expected === void 0 && error.message === void 0 && !unconfigured(error, config)) error.expected = relativeTo(error, config, locale, "").expected;
 	}
@@ -3321,7 +3370,7 @@ var writeText = function(error, config, locale, code = error.code) {
 	if (error.message === void 0 || error.message === null) {
 		const message = meta?.message ?? (code === "required" ? configuredMessageOf(error) : void 0) ?? writers.message;
 		error.message = message === writeMessage && described ? `must be ${expected}` : typeof message === "function" ? message(error, locale) : message;
-		if (message === defaultConfig$1[code].message) labelMessage(error, locale);
+		if (message === defaultConfig$1[code].message && (meta?.label !== void 0 || code === "required" || code === "union")) labelMessage(error, locale);
 	}
 };
 var labelMessage = function(error, locale) {
@@ -3392,6 +3441,7 @@ var writtenKeys = {
 	message: 1
 };
 var summarize = function(issues, locale) {
+	if (issues.length === 1) return errorLineOf(issues[0], locale);
 	let result = "";
 	for (let i = 0; i < issues.length; i++) result += (i ? "\n" : "") + errorLineOf(issues[i], locale);
 	return result;
@@ -3430,21 +3480,26 @@ var describeMissing = function(missing, locale) {
 	if (missing.code === "intersection") return locale.nouns.unknown;
 	if (missing.code !== "union") return describeBasis(missing, locale);
 	if (missing.branches.length === 0) return locale.nouns.never;
-	if (isBooleanPair(missing.branches)) return locale.nouns.boolean;
+	if (isMissingBooleanPair(missing.branches)) return locale.nouns.boolean;
 	return locale.list(describeEachMissing(missing, locale), "or");
 };
 var describeEachMissing = function(missing, locale) {
-	if (missing.code !== "union" || authoredDescriptionOf(missing.meta) !== void 0 || missing.branches.length === 0 || isBooleanPair(missing.branches)) return [describeMissing(missing, locale)];
+	if (missing.code !== "union" || authoredDescriptionOf(missing.meta) !== void 0 || missing.branches.length === 0 || isMissingBooleanPair(missing.branches)) return [describeMissing(missing, locale)];
 	const branches = [];
 	for (const branch of missing.branches) appendUnique(branches, describeMissing(branch, locale));
 	return branches;
 };
-var describeBasis = function(basis, locale) {
+var customBasisDescriptionOf = function(basis) {
+	if (basis.code !== "unit" && basis.code !== "proto" || basis.meta.keyword !== void 0 || basis.meta.expected !== void 0) return;
 	const defaultDescription = defaultConfig$1[basis.code].description;
-	return (basis.code === "unit" || basis.code === "proto") && basis.meta.keyword === void 0 && basis.description !== (typeof defaultDescription === "string" ? defaultDescription : defaultDescription(basis)) ? locale.cite(basis.description) : locale.basis(basis, locale);
+	return basis.description !== (typeof defaultDescription === "string" ? defaultDescription : defaultDescription(basis)) ? basis.description : void 0;
 };
-var isBooleanPair = function(values) {
-	return values.length === 2 && values.every((value) => value.code === "unit" && typeof value.unit === "boolean" && value.meta?.description === void 0);
+var describeBasis = function(basis, locale) {
+	const custom = customBasisDescriptionOf(basis);
+	return custom === void 0 ? locale.basis(basis, locale) : locale.cite(custom);
+};
+var isMissingBooleanPair = function(values) {
+	return values.length === 2 && values.every((value) => value.code === "unit" && typeof value.unit === "boolean" && authoredDescriptionOf(value.meta) === void 0 && customBasisDescriptionOf(value) === void 0);
 };
 var actualAtPathOf = function(union) {
 	let actual;
@@ -3473,7 +3528,7 @@ var ambientResolver = {};
 var reference = (name) => `${registryName}.${name}`;
 var registeredReference = (value) => reference(register(value));
 var namedReference = (value) => reference(nameOf(value));
-// ../node_modules/.pnpm/arktype@3.0.1/node_modules/arktype/out/chunk-P4INVQCP.js
+// ../node_modules/.pnpm/arktype@3.0.2/node_modules/arktype/out/chunk-5JFHAIVA.js
 var writeErrorBuilder = function(context) {
 	let body = "error.data = data\nerror.path = path\n";
 	for (const k in context) {
@@ -3492,7 +3547,17 @@ var writtenSlots = [
 	"actual",
 	"message"
 ];
-registerBuilderCompiler((context) => tryJit(() => new DynamicFunction("context", "path", "data", "error", writeErrorBuilder(context))));
+var buildersByShape = /* @__PURE__ */ new Map();
+registerBuilderCompiler(function(context) {
+	let shape = "";
+	for (const k in context) shape += `${k}\0`;
+	let build = buildersByShape.get(shape);
+	if (!build) {
+		build = tryJit(() => new DynamicFunction("context", "path", "data", "error", writeErrorBuilder(context)));
+		if (build) buildersByShape.set(shape, build);
+	}
+	return build;
+});
 var refusesJit = false;
 var canJit = (config) => !config.jitless && !refusesJit;
 var tryJit = function(jit) {
@@ -3826,7 +3891,7 @@ var isPredicate = (node) => node.is("predicate");
 var isDecidedByAllows = (node) => !node.hasMorph && !node.allowsCtx && !node.selectReferences(isPredicate).length;
 var isRefinedBasis = (node) => node.is("intersection") && node.basis !== null && node.children.length === 2 && node.preStruct.length === 1;
 var isRefinedPattern = (node) => isRefinedBasis(node) && node.preStruct[0].is("pattern");
-// ../node_modules/.pnpm/arktype@3.0.1/node_modules/arktype/out/chunk-6XRS773N.js
+// ../node_modules/.pnpm/arktype@3.0.2/node_modules/arktype/out/chunk-UGU45PEI.js
 var basisKinds = [
 	"unit",
 	"proto",
@@ -4076,7 +4141,7 @@ var mergeFallbacks = function(base, merged) {
 	return result;
 };
 var normalizeFallback = (fallback) => typeof fallback === "function" ? { default: fallback } : fallback ?? {};
-// ../node_modules/.pnpm/arktype@3.0.1/node_modules/arktype/out/chunk-ZRY62SLI.js
+// ../node_modules/.pnpm/arktype@3.0.2/node_modules/arktype/out/chunk-7ATNQTSC.js
 var rootApplyRuntime = {
 	Traversal: ArkTraversal,
 	TransformErrors,
@@ -4136,7 +4201,7 @@ var rootApplyParts = function(node, name, refOf) {
 		failurePath
 	];
 };
-// ../node_modules/.pnpm/arktype@3.0.1/node_modules/arktype/out/chunk-46VHIK4U.js
+// ../node_modules/.pnpm/arktype@3.0.2/node_modules/arktype/out/chunk-APGZFQKK.js
 var boundUnits = {
 	character: /* @__PURE__ */ Object.freeze({
 		singular: "character",
@@ -4179,7 +4244,7 @@ var preferBoundUnit = function(l, r) {
 	return sameBoundUnit(l, r) ? l : isCustomBoundUnit(l) ? isCustomBoundUnit(r) ? void 0 : l : isCustomBoundUnit(r) ? r : l && r ? void 0 : l ?? r;
 };
 var formatBoundCount = (rule, unit, fallback = `${rule}`) => unit ? `${rule} ${rule === 1 ? unit.singular : unit.plural}` : fallback;
-// ../node_modules/.pnpm/arktype@3.0.1/node_modules/arktype/out/chunk-SDOTE2JM.js
+// ../node_modules/.pnpm/arktype@3.0.2/node_modules/arktype/out/chunk-RM4PFDSP.js
 var Disjoint = class Disjoint extends Array {
 	static init(kind, l, r, ctx) {
 		return new Disjoint({
@@ -4394,10 +4459,20 @@ var jsonLengthOf = function(json) {
 	if (length !== void 0) return length;
 	length = 2;
 	let nests = false;
-	for (const k in json) {
+	if (isArray(json)) for (let i = 0; i < json.length; i++) {
+		const v = json[i];
+		const keyOverhead = i < 10 ? 5 : i < 100 ? 6 : 7;
+		if (typeof v === "object" && v !== null) {
+			nests = true;
+			length += keyOverhead + jsonLengthOf(v);
+		} else length += keyOverhead + (typeof v === "string" ? v.length + 2 : 5);
+	}
+	else for (const k in json) {
 		const v = json[k];
-		if (typeof v === "object" && v !== null) nests = true;
-		length += k.length + 4 + jsonLengthOf(v);
+		if (typeof v === "object" && v !== null) {
+			nests = true;
+			length += k.length + 4 + jsonLengthOf(v);
+		} else length += k.length + (typeof v === "string" ? v.length + 6 : 9);
 	}
 	if (nests) jsonLengths.set(json, length);
 	return length;
@@ -4555,20 +4630,35 @@ var BaseNode = class BaseNode extends Callable {
 	reaches(flag, resolvesIntersections = false) {
 		if (this[flag] || !this.hasAlias) return this[flag];
 		const cached2 = flag === "alters" ? "tfs" : "checksCtx";
+		const checkMorphOther = flag === "ctxPred";
 		let reachesOperands = false;
 		const reached = /* @__PURE__ */ new Map([[this.id, this]]);
-		for (const node2 of reached.values()) for (const reference2 of referencesWithoutCases(node2)) {
-			if (reference2[flag]) return !reachesOperands || this.reaches(flag, true);
-			if (!reference2.is("alias")) continue;
-			if (reference2.operator === "&" && !(resolvesIntersections && reference2.hasResolvableOperands)) {
-				reachesOperands ||= !resolvesIntersections;
-				for (const operand of reference2.operands) reached.set(operand.id, operand);
-				continue;
+		const visited = /* @__PURE__ */ new Set();
+		const walk = (reference2) => {
+			if (visited.has(reference2)) return false;
+			visited.add(reference2);
+			if (reference2[flag]) return true;
+			if (reference2.c[cached2] === false) return false;
+			if (reference2.is("alias")) {
+				if (reference2.operator === "&" && !(resolvesIntersections && reference2.hasResolvableOperands)) {
+					reachesOperands ||= !resolvesIntersections;
+					for (const operand of reference2.operands) reached.set(operand.id, operand);
+					return false;
+				}
+				const registered = $ark.nodesById.get(reference2.reference) ?? reference2.target;
+				const resolution = isNode(registered) ? registered : !reference2.isIo ? reference2.resolution : flag !== "alters" ? reference2.operands[0].resolution : void 0;
+				if (resolution && resolution.c[cached2] !== false) reached.set(resolution.id, resolution);
+				return false;
 			}
-			const registered = $ark.nodesById.get(reference2.reference) ?? reference2.target;
-			const resolution = isNode(registered) ? registered : !reference2.isIo ? reference2.resolution : flag !== "alters" ? reference2.operands[0].resolution : void 0;
-			if (resolution && resolution.c[cached2] !== false) reached.set(resolution.id, resolution);
-		}
+			if (!reference2.hasAlias && !(checkMorphOther && reference2.hasMorph)) return false;
+			const children = reference2.children;
+			for (let i = 0; i < children.length; i++) if (walk(children[i])) return true;
+			if (reference2.is("union")) return false;
+			const otherRefs = reference2.otherRefs;
+			for (let i = 0; i < otherRefs.length; i++) if (walk(otherRefs[i])) return true;
+			return false;
+		};
+		for (const node2 of reached.values()) if (walk(node2)) return !reachesOperands || this.reaches(flag, true);
 		if (isIoFinal()) for (const node2 of reached.values()) node2.c[cached2] = false;
 		return false;
 	}
@@ -4641,30 +4731,45 @@ var BaseNode = class BaseNode extends Callable {
 		return noReferences;
 	}
 	collectReferences() {
-		const collected = /* @__PURE__ */ new Map();
+		const byId = /* @__PURE__ */ Object.create(null);
 		let replaced = false;
+		let merged;
 		const include = (node2) => {
+			if (!node2.children.length && !node2.is("union") && !node2.is("morph")) {
+				const included2 = byId[node2.id];
+				if (included2 === node2) return;
+				if (included2 !== void 0) replaced = true;
+				byId[node2.id] = node2;
+				return;
+			}
 			if (replaced || node2.c.byId) {
+				if (!replaced && !node2.c.replacedRefs) {
+					if (merged?.has(node2)) return;
+					(merged ??= /* @__PURE__ */ new Set()).add(node2);
+				}
 				const references = node2.byId;
 				if (node2.c.replacedRefs) replaced = true;
 				for (const id in references) {
-					const included2 = collected.get(id);
-					if (included2 !== void 0 && included2 !== references[id]) replaced = true;
-					collected.set(id, references[id]);
+					const ref = references[id];
+					const included2 = byId[id];
+					if (included2 !== void 0 && included2 !== ref) replaced = true;
+					byId[id] = ref;
 				}
 				return;
 			}
-			const included = collected.get(node2.id);
+			const included = byId[node2.id];
 			if (included === node2) return;
 			if (included !== void 0) replaced = true;
-			collected.set(node2.id, node2);
-			for (let i = 0; i < node2.children.length; i++) include(node2.children[i]);
-			for (const referenced of node2.otherRefs) include(referenced);
+			byId[node2.id] = node2;
+			const children = node2.children;
+			for (let i = 0; i < children.length; i++) include(children[i]);
+			if (node2.is("union") || node2.is("morph")) {
+				const otherRefs = node2.otherRefs;
+				for (let i = 0; i < otherRefs.length; i++) include(otherRefs[i]);
+			}
 		};
 		include(this);
 		this.c.replacedRefs = replaced;
-		const byId = /* @__PURE__ */ Object.create(null);
-		for (const [id, node2] of collected) byId[id] = node2;
 		return byId;
 	}
 	get shallowRefs() {
@@ -5901,6 +6006,7 @@ var testsByExpression = {
 	[`${iso8601Matcher}`]: isIso8601,
 	[`${iso8601DateMatcher}`]: isIso8601Date
 };
+var shortestTestsByExpression = { [`${iso8601Matcher}`]: isIso8601Compact };
 var repeatedAtom = /^\^(?:\[(?:[^\\\]]|\\.)*]|\\[DSWdsw]|\\[^\dA-Za-z]|[^$()*+?[\\\]^{|}])(?:[*+]|{\d+,})\$$/;
 var isRepeatedAtom = (rule, flags) => (flags === void 0 || /^[disu]*$/.test(flags)) && repeatedAtom.test(rule);
 var escapesInRegexLiteral = {
@@ -5936,6 +6042,7 @@ var PatternNode = class extends InternalPrimitiveConstraint {
 	tested = writtenOut(this.instance);
 	expression = writeRegexLiteral(this.rule, this.flags);
 	test = testsByExpression[`${this.instance}`];
+	shortestTest = shortestTestsByExpression[`${this.instance}`];
 	isRepeated = isRepeatedAtom(this.rule, this.flags);
 	resetsLastIndex = this.instance.global || this.instance.sticky;
 	tAllows = this.test ?? (this.isRepeated ? (string) => matchesRepeated(this.tested, string) : this.resetsLastIndex ? (string) => {
@@ -5943,7 +6050,8 @@ var PatternNode = class extends InternalPrimitiveConstraint {
 		return this.tested.test(string);
 	} : this.tested.test.bind(this.tested));
 	jsCond(js, data) {
-		if (this.test && !js.shortest) return `${js.ref(this.test)}(${data})`;
+		const test = js.shortest ? this.shortestTest : this.test;
+		if (test) return `${js.ref(test)}(${data})`;
 		const instance = js.ref(js.shortest ? this.instance : this.tested);
 		if (this.isRepeated) return `${js.ref(matchesRepeated)}(${instance}, ${data})`;
 		return this.resetsLastIndex ? `(${instance}.lastIndex = 0, ${instance}.test(${data}))` : `${instance}.test(${data})`;
@@ -6044,12 +6152,25 @@ var BaseProp = class extends BaseConstraint {
 		return `${js.serialize(this.key)} in ${data}`;
 	}
 	tAllows(data, ctx) {
-		if (this.key in data) return travKey(this.key, () => this.value.tAllows(data[this.key], ctx), ctx);
+		if (this.key in data) {
+			if (typeof ctx !== "object") return this.value.tAllows(data[this.key], ctx);
+			ctx.path.push(this.key);
+			const ok = this.value.tAllows(data[this.key], ctx);
+			ctx.path.pop();
+			return ok;
+		}
 		return this.optional;
 	}
 	tApply(data, ctx) {
-		if (this.key in data) travKey(this.key, () => applyValue(this.value, data[this.key], ctx), ctx);
-		else if (this.is("required")) travKey(this.key, () => ctx.nodeError(this.errorCtx, data), ctx);
+		if (this.key in data) {
+			ctx.path.push(this.key);
+			applyValue(this.value, data[this.key], ctx);
+			ctx.path.pop();
+		} else if (this.is("required")) {
+			ctx.path.push(this.key);
+			ctx.nodeError(this.errorCtx, data);
+			ctx.path.pop();
+		}
 	}
 	compile(js) {
 		const expression = this.jsExpression(js);
@@ -6734,7 +6855,7 @@ var AliasNode = class extends BaseRoot {
 			resolution = this._resolve();
 			if (resolution.is("alias")) resolution = resolution.resolution;
 			if (this.resolve) resolution.c.isAliasResolution = true;
-			if (this.resolve ? isFinal : this.$.resolved) {
+			if (this.resolve || !this.c.aliasResolve && this.reference[0] !== "$" ? isFinal : this.$.resolved) {
 				this.c.resolution = resolution;
 				ownUnchecked(() => {
 					this.c.resolution = void 0;
@@ -7073,7 +7194,9 @@ var IntersectionNode = class extends BaseRoot {
 		return this.basis?.brief ?? "present";
 	}
 	tAllows(data, ctx) {
-		return this.children.every((child) => child.tAllows(data, ctx));
+		const children = this.children;
+		for (let i = 0; i < children.length; i++) if (!children[i].tAllows(data, ctx)) return false;
+		return true;
 	}
 	tApply(data, ctx) {
 		const errN = ctx.errN;
@@ -7449,7 +7572,7 @@ var ProtoNode = class extends InternalBasis {
 	}
 	domain = "object";
 	get brief() {
-		return this.description;
+		return this.meta.keyword === void 0 && this.meta.expected === void 0 ? this.description : implementation18.defaults.description(this);
 	}
 	boundUnit = this.isArrayProto ? boundUnits.item : void 0;
 };
@@ -7578,7 +7701,14 @@ var UnionNode = class extends BaseRoot {
 	}
 	tAllows(data, ctx) {
 		const discriminant = this.uncompiledDisc;
-		if (!discriminant) return this.branches.some((b) => b.checksCtx ? allowsInBranch(ctx, b, data) : b.tAllows(data, ctx));
+		if (!discriminant) {
+			const branches = this.branches;
+			for (let i = 0; i < branches.length; i++) {
+				const b = branches[i];
+				if (b.checksCtx ? allowsInBranch(ctx, b, data) : b.tAllows(data, ctx)) return true;
+			}
+			return false;
+		}
 		const k = caseKeyOf(discriminant, valueAtPath(discriminant.path, data));
 		const caseNode = discriminant.cases[k];
 		if (caseNode === true || caseNode && (discriminant.ownEnumerableDefault && k !== "default" && caseNode.checksCtx ? allowsInBranch(ctx, caseNode, data) : caseNode.tAllows(data, ctx))) return true;
@@ -7822,8 +7952,18 @@ var readsPath = function(path, data) {
 	}
 	return true;
 };
+var quotedDomain = {
+	bigint: "\"bigint\"",
+	boolean: "\"boolean\"",
+	null: "\"null\"",
+	number: "\"number\"",
+	object: "\"object\"",
+	string: "\"string\"",
+	symbol: "\"symbol\"",
+	undefined: "\"undefined\""
+};
 var caseKeyOf = function(discriminant, value) {
-	const k = discriminant.kind === "domain" ? `"${domainOf(value)}"` : unitKeyOf(value);
+	const k = discriminant.kind === "domain" ? quotedDomain[domainOf(value)] : unitKeyOf(value);
 	return k !== void 0 && discriminant.cases[k] !== void 0 ? k : "default";
 };
 var unitKeyOf = function(value) {
@@ -7901,7 +8041,7 @@ var UnitNode = class extends InternalBasis {
 	expression = dateTimeOf(this.unit) !== void 0 ? this.unitJson === "Invalid Date" ? "Invalid Date" : `d'${this.unitJson}'` : typeof this.unit === "number" ? printDecimal(this.unit) : printUnit(this.unit);
 	domain = domainOf(this.unit);
 	get brief() {
-		return this.domain === "object" ? domainDescriptions.object : this.description;
+		return this.domain === "object" ? domainDescriptions.object : this.meta.keyword === void 0 && this.meta.expected === void 0 ? this.description : describeUnit(this.unit);
 	}
 	tAllows = (() => {
 		const time = dateTimeOf(this.unit);
@@ -7933,7 +8073,7 @@ var IndexNode = class extends BaseConstraint {
 	constructor(...args) {
 		super(...args);
 		const key = this.signature;
-		if (!key.equals($ark.kw.string) && !key.equals($ark.kw.symbol) && !key.equals($ark.kw.key) && !key.extends($ark.kw.key)) throwParseError(writeInvalidPropertyKeyMessage(key.expression));
+		if (key.hasMorph || !key.equals($ark.kw.string) && !key.equals($ark.kw.symbol) && !key.equals($ark.kw.key) && !key.extends($ark.kw.key)) throwParseError(writeInvalidPropertyKeyMessage(key.expression));
 		const enumerableBranches = key.branches.filter((b) => b.is("unit"));
 		if (enumerableBranches.length) throwParseError(writeEnumerableIndexBranches(enumerableBranches.map((b) => printable(b.unit))));
 	}
@@ -8215,14 +8355,42 @@ var SequenceNode = class extends BaseConstraint {
 		};
 	}
 	tAllows(data, ctx) {
-		for (let i = 0; i < data.length; i++) if (!travKey(i, () => this.atIndex(data, i).node.tAllows(data[i], ctx), ctx)) return false;
+		const variadic = this.variadic;
+		const hasCtx = typeof ctx === "object";
+		if (variadic && !this.leading.length && !this.postLen) {
+			if (!hasCtx) {
+				for (let i = 0; i < data.length; i++) if (!variadic.tAllows(data[i], ctx)) return false;
+				return true;
+			}
+			for (let i = 0; i < data.length; i++) {
+				ctx.path.push(i);
+				const ok = variadic.tAllows(data[i], ctx);
+				ctx.path.pop();
+				if (!ok) return false;
+			}
+			return true;
+		}
+		for (let i = 0; i < data.length; i++) {
+			const node2 = nodeAtIndex(this, data, i);
+			if (!hasCtx) {
+				if (!node2.tAllows(data[i], ctx)) return false;
+			} else {
+				ctx.path.push(i);
+				const ok = node2.tAllows(data[i], ctx);
+				ctx.path.pop();
+				if (!ok) return false;
+			}
+		}
 		return true;
 	}
 	tApply(data, ctx) {
 		const errN = ctx.errN;
-		let i = 0;
-		for (; i < data.length; i++) {
-			travKey(i, () => applyValue(this.atIndex(data, i).node, data[i], ctx), ctx);
+		const variadic = !this.leading.length && !this.postLen ? this.variadic : void 0;
+		for (let i = 0; i < data.length; i++) {
+			const node2 = variadic ?? nodeAtIndex(this, data, i);
+			ctx.path.push(i);
+			applyValue(node2, data[i], ctx);
+			ctx.path.pop();
 			if (ctx.failFast && ctx.errN > errN) return;
 		}
 	}
@@ -8302,6 +8470,12 @@ var SequenceNode = class extends BaseConstraint {
 	get expression() {
 		return this.description;
 	}
+};
+var nodeAtIndex = function(seq, data, index) {
+	if (index < seq.leading.length) return seq.tuple[index].node;
+	const firstPostfixIndex = data.length - seq.postLen;
+	if (index >= firstPostfixIndex) return seq.postfix[index - firstPostfixIndex];
+	return seq.variadic ?? throwInternalError(`Unexpected attempt to access index ${index} on ${seq}`);
 };
 var Sequence = {
 	impl: implementation23,
@@ -8598,64 +8772,39 @@ var StructureNode = class extends BaseConstraint {
 		return result;
 	}
 	tAllows(data, ctx) {
-		return this._traverse("Allows", data, ctx);
-	}
-	tApply(data, ctx) {
-		if (this.sharesTfs && transformsValid(ctx)) this.applySharedKeys(data, ctx);
-		else this._traverse("Apply", data, ctx);
-	}
-	_traverse(trav, data, ctx, transformsKeys = true, inPlace = false) {
-		const errN = ctx?.errN ?? 0;
-		const valueOf = (node2) => inPlace ? inPlaceShapeOf(node2) : node2;
-		const props = trav === "Allows" ? this.allowsProps : this.inOrder;
-		for (let i = 0; i < props.length; i++) {
-			const prop = props[i];
-			if (trav === "Allows") {
-				if (!prop.tAllows(data, ctx)) return false;
-			} else {
-				if (transformsKeys) prop.tApply(data, ctx);
-				else if (prop.key in data) travKey(prop.key, () => applyValue(valueOf(prop.value), data[prop.key], ctx, false), ctx);
-				else if (prop.is("required")) travKey(prop.key, () => ctx.nodeError(prop.errorCtx, data), ctx);
-				if (ctx.failFast && ctx.errN > errN) return false;
-			}
-		}
-		if (this.sequence) {
-			if (trav === "Allows") {
-				if (!this.sequence.tAllows(data, ctx)) return false;
-			} else {
-				this.sequence.tApply(data, ctx);
-				if (ctx.failFast && ctx.errN > errN) return false;
-			}
-		}
+		const props = this.allowsProps;
+		for (let i = 0; i < props.length; i++) if (!props[i].tAllows(data, ctx)) return false;
+		if (this.sequence && !this.sequence.tAllows(data, ctx)) return false;
 		if (this.index || this.undeclared === "reject") {
 			const keys = this.index ? ownKeysOf(data) : Object.keys(data);
 			const isArray2 = Array.isArray(data);
+			const hasCtx = typeof ctx === "object";
 			for (let i = 0; i < keys.length; i++) {
 				const k = keys[i];
 				if (this.index) {
 					const pathKey = isArray2 ? arrayPathKeyOf(k) : k;
 					for (const node2 of this.index) if (node2.allowsKey(k, ctx)) {
-						if (trav === "Allows") {
-							if (!travKey(pathKey, () => node2.value.tAllows(data[k], ctx), ctx)) return false;
+						if (!hasCtx) {
+							if (!node2.value.tAllows(data[k], ctx)) return false;
 						} else {
-							travKey(pathKey, () => applyValue(valueOf(node2.value), data[k], ctx, transformsKeys), ctx);
-							if (ctx.failFast && ctx.errN > errN) return false;
+							ctx.path.push(pathKey);
+							const ok = node2.value.tAllows(data[k], ctx);
+							ctx.path.pop();
+							if (!ok) return false;
 						}
 					}
 				}
-				if (this.undeclared === "reject" && typeof k === "string" && !this.declaresKey(k)) {
-					if (trav === "Allows") return false;
-					errorFromContext(ctx, {
-						code: "undeclared",
-						relativePath: [k],
-						data: data[k],
-						meta: this.meta
-					});
-					if (ctx.failFast) return false;
-				}
+				if (this.undeclared === "reject" && typeof k === "string" && !this.declaresKey(k)) return false;
 			}
 		}
 		return true;
+	}
+	tApply(data, ctx) {
+		if (this.sharesTfs && transformsValid(ctx)) this.applySharedKeys(data, ctx);
+		else applyStructure(this, data, ctx);
+	}
+	_traverse(trav, data, ctx, transformsKeys = true, inPlace = false) {
+		return trav === "Allows" ? this.tAllows(data, ctx) : applyStructure(this, data, ctx, transformsKeys, inPlace);
 	}
 	tTransform(data, ctx) {
 		const errN = ctx.errN;
@@ -8722,7 +8871,7 @@ var StructureNode = class extends BaseConstraint {
 	}
 	applySharedKeys(data, ctx, inPlace = ctx.inPlace) {
 		const errN = ctx.errN;
-		this._traverse("Apply", data, ctx, false, inPlace);
+		applyStructure(this, data, ctx, false, inPlace);
 		for (const prop of this.inOrder) if (prop.holdsValue(data)) this.tfSharedKey(data, prop.key, ctx, inPlace);
 		const isArray2 = Array.isArray(data);
 		for (const k of ownKeysOf(data)) if (!(k in this.byKey)) this.tfSharedKey(data, k, ctx, inPlace, isArray2 ? arrayPathKeyOf(k) : k);
@@ -9108,6 +9257,54 @@ var StructureNode = class extends BaseConstraint {
 		return js;
 	}
 };
+var applyStructure = function(structure, data, ctx, transformsKeys = true, inPlace = false) {
+	const errN = ctx.errN;
+	const props = structure.inOrder;
+	for (let i = 0; i < props.length; i++) {
+		const prop = props[i];
+		if (transformsKeys) prop.tApply(data, ctx);
+		else if (prop.key in data) {
+			ctx.path.push(prop.key);
+			applyValue(inPlace ? inPlaceShapeOf(prop.value) : prop.value, data[prop.key], ctx, false);
+			ctx.path.pop();
+		} else if (prop.is("required")) {
+			ctx.path.push(prop.key);
+			ctx.nodeError(prop.errorCtx, data);
+			ctx.path.pop();
+		}
+		if (ctx.failFast && ctx.errN > errN) return false;
+	}
+	if (structure.sequence) {
+		structure.sequence.tApply(data, ctx);
+		if (ctx.failFast && ctx.errN > errN) return false;
+	}
+	if (structure.index || structure.undeclared === "reject") {
+		const keys = structure.index ? ownKeysOf(data) : Object.keys(data);
+		const isArray2 = Array.isArray(data);
+		for (let i = 0; i < keys.length; i++) {
+			const k = keys[i];
+			if (structure.index) {
+				const pathKey = isArray2 ? arrayPathKeyOf(k) : k;
+				for (const node2 of structure.index) if (node2.allowsKey(k, ctx)) {
+					ctx.path.push(pathKey);
+					applyValue(inPlace ? inPlaceShapeOf(node2.value) : node2.value, data[k], ctx, transformsKeys);
+					ctx.path.pop();
+					if (ctx.failFast && ctx.errN > errN) return false;
+				}
+			}
+			if (structure.undeclared === "reject" && typeof k === "string" && !structure.declaresKey(k)) {
+				errorFromContext(ctx, {
+					code: "undeclared",
+					relativePath: [k],
+					data: data[k],
+					meta: structure.meta
+				});
+				if (ctx.failFast) return false;
+			}
+		}
+	}
+	return true;
+};
 var withKind = function(structure, to, keys) {
 	const from = to === "required" ? "optional" : "required";
 	const convert = (prop) => prop.is("optional") ? structure.$.node("required", {
@@ -9214,7 +9411,7 @@ var writeNumberIndexMessage = function(indexExpression, sequenceExpression) {
 var normalizeIndex = function(signature, value, $) {
 	const [enumerableBranches, nonEnumerableBranches] = spliterate(signature.branches, (k) => k.is("unit"));
 	for (const n of enumerableBranches) if (typeof n.unit !== "string" && typeof n.unit !== "symbol") throwParseError(writeInvalidPropertyKeyMessage(signature.expression));
-	if (nonEnumerableBranches.length && !signature.equals($ark.kw.string) && !signature.equals($ark.kw.symbol) && !signature.equals($ark.kw.key) && !signature.extends($ark.kw.key)) throwParseError(writeInvalidPropertyKeyMessage(signature.expression));
+	if (nonEnumerableBranches.length && (signature.hasMorph || !signature.equals($ark.kw.string) && !signature.equals($ark.kw.symbol) && !signature.equals($ark.kw.key) && !signature.extends($ark.kw.key))) throwParseError(writeInvalidPropertyKeyMessage(signature.expression));
 	if (!enumerableBranches.length) return { index: $.node("index", {
 		signature,
 		value
@@ -9284,7 +9481,7 @@ var en = {
 	...enInfo,
 	cite: (text) => text,
 	basis: function(basis, locale) {
-		return basis.code === "domain" ? locale.nouns[basis.domain] : basis.meta.description === void 0 ? nodeImplementationsByKind[basis.code].defaults.description(basis) : locale.cite(basis.meta.description);
+		return basis.code === "domain" ? locale.nouns[basis.domain] : basis.code === "morph" || authoredDescriptionOf(basis.meta) !== void 0 ? locale.cite(basis.meta.description) : nodeImplementationsByKind[basis.code].defaults.description(basis);
 	},
 	nouns: {
 		...domainDescriptions,
@@ -9379,7 +9576,8 @@ var parseNode = function(ctx) {
 	const impl = nodeImplementationsByKind[ctx.kind];
 	const input = impl.applyConfig?.(ctx.def, ctx.$.cfg) ?? ctx.def;
 	const metaInput = input.meta;
-	const meta = metaInput === void 0 ? {} : typeof metaInput === "string" ? { description: metaInput } : metaInput.label === "" ? withoutLabel(metaInput) : metaInput;
+	const rawMeta = metaInput === void 0 ? emptyMeta : typeof metaInput === "string" ? { description: metaInput } : metaInput.label === "" ? withoutLabel(metaInput) : metaInput;
+	const meta = hasNoMeta$1(rawMeta) ? emptyMeta : rawMeta;
 	const keys = Object.keys(input);
 	for (let i = 1; i < keys.length; i++) if (compareInnerKeys(keys[i - 1], keys[i]) > 0) {
 		keys.sort(compareInnerKeys);
@@ -9449,8 +9647,9 @@ var withBoundUnit = (node2, unit) => node2.$.node(node2.kind, {
 }, { reduced: true });
 var compareInnerKeys = (l, r) => isNodeKind(l) ? isNodeKind(r) ? precedenceOfKind(l) - precedenceOfKind(r) : 1 : isNodeKind(r) ? -1 : l < r ? -1 : 1;
 var withoutLabel = ({ label, ...meta }) => meta;
-var hasSymbolMeta = (meta) => Object.getOwnPropertySymbols(meta).length > 0;
-var hasNoMeta$1 = (meta) => isEmptyObject(meta) && !hasSymbolMeta(meta);
+var emptyMeta = Object.freeze({});
+var hasSymbolMeta = (meta) => meta !== emptyMeta && Object.getOwnPropertySymbols(meta).length > 0;
+var hasNoMeta$1 = (meta) => meta === emptyMeta || isEmptyObject(meta) && !hasSymbolMeta(meta);
 var deferAliases = function(v, $) {
 	if (isArray(v)) {
 		const deferred = v.map((element) => deferAliases(element, $));
@@ -9463,7 +9662,7 @@ var deferAliases = function(v, $) {
 var noChildren = [];
 var lastCreated;
 var createNode = function({ id, alias, kind, inner, meta, $, ignoreCache, shell, unchecked }) {
-	const metaJson = isEmptyObject(meta) ? void 0 : metaJsonOf(meta);
+	const metaJson = meta === emptyMeta || isEmptyObject(meta) ? void 0 : metaJsonOf(meta);
 	const impl = nodeImplementationsByKind[kind];
 	const key = ignoreCache || hasSymbolMeta(meta) || !$ark.sets ? void 0 : nodeKeyOf(kind, impl, inner, metaJson, $);
 	if (key) {
@@ -9491,7 +9690,13 @@ var createNode = function({ id, alias, kind, inner, meta, $, ignoreCache, shell,
 		children,
 		shell
 	};
-	const node2 = composing(() => resolveDescription(new nodeClassesByKind[kind](attachments, $)));
+	inProgress.compositions++;
+	let node2;
+	try {
+		node2 = resolveDescription(new nodeClassesByKind[kind](attachments, $));
+	} finally {
+		inProgress.compositions--;
+	}
 	if (unchecked) markUnchecked(node2);
 	if (key) {
 		node2.c.key = key;
@@ -9501,17 +9706,29 @@ var createNode = function({ id, alias, kind, inner, meta, $, ignoreCache, shell,
 	return node2;
 };
 var nodeKeyOf = function(kind, impl, inner, metaJson, $) {
-	let key = kind;
-	for (const k in inner) {
-		const v = inner[k];
-		key += `,${k}:${impl.keys[k].child === true ? isArray(v) ? `[${idsOf(v, $)}]` : idOf(v, $) : k === "unit" ? kind === "unit" ? literalKeyOf(v) : `${JSON.stringify(v.singular)}/${JSON.stringify(v.plural)}` : valueKeyOf(v, $)}`;
+	let key;
+	if (kind === "required") key = `required,key:${literalKeyOf(inner.key)},value:${idOf(inner.value, $)}`;
+	else if (kind === "unit") key = `unit,unit:${literalKeyOf(inner.unit)}`;
+	else if (kind === "union") key = `union,branches:[${idsOf(inner.branches, $)}]${inner.ordered === void 0 ? "" : `,ordered:${inner.ordered}`}`;
+	else {
+		key = kind;
+		for (const k in inner) {
+			const v = inner[k];
+			key += `,${k}:${impl.keys[k].child === true ? isArray(v) ? `[${idsOf(v, $)}]` : idOf(v, $) : k === "unit" ? `${JSON.stringify(v.singular)}/${JSON.stringify(v.plural)}` : valueKeyOf(v, $)}`;
+		}
+		if (kind === "alias" && hasArkKind(nodesById.get(inner.reference), "root")) key += ",!";
 	}
-	if (kind === "alias" && hasArkKind(nodesById.get(inner.reference), "root")) key += ",!";
 	return metaJson ? `${key},${JSON.stringify(metaJson)}` : key;
 };
 var idsOf = function(nodes, $) {
-	let ids = "";
-	for (let i = 0; i < nodes.length; i++) ids += i === 0 ? idOf(nodes[i], $) : `,${idOf(nodes[i], $)}`;
+	const len = nodes.length;
+	if (len === 0) return "";
+	const first = nodes[0];
+	let ids = first.$ === $ ? `#${first.id}` : `#${first.id}@${first.$.index}`;
+	for (let i = 1; i < len; i++) {
+		const node2 = nodes[i];
+		ids += node2.$ === $ ? `,#${node2.id}` : `,#${node2.id}@${node2.$.index}`;
+	}
 	return ids;
 };
 var idOf = (node2, $) => node2.$ === $ ? `#${node2.id}` : `#${node2.id}@${node2.$.index}`;
@@ -9859,9 +10076,10 @@ var writeArgCountMessage = function(name, params, args) {
 var writeUnclosedGenericCycleMessage = (name) => `Instantiating ${name} recursed with new arguments more than ${maxOpenInstantiations} times`;
 var writeUnsatisfiedParameterConstraintMessage = (name, constraint, arg) => `${name} must be assignable to ${constraint} (was ${arg})`;
 var isLeafIn = function(node2, byId) {
-	if (!node2.isRoot()) return false;
-	for (const id in node2.byId) {
-		const reference2 = node2.byId[id];
+	if (!node2.isRoot() || node2.hasAlias) return false;
+	const nodeById = node2.byId;
+	for (const id in nodeById) {
+		const reference2 = nodeById[id];
 		if (reference2 !== byId[id] || reference2.is("structure") || reference2.is("alias")) return false;
 	}
 	return true;
@@ -10110,7 +10328,7 @@ var BaseScope = class {
 	_refsById;
 	get byId() {
 		if (!this._refsById && this._exported) {
-			this._refsById = {};
+			this._refsById = /* @__PURE__ */ Object.create(null);
 			for (const name in this._exported) {
 				const resolution = this._exported[name];
 				if (isNode(resolution)) addReferences(this._refsById, resolution.byId);
@@ -10905,7 +11123,7 @@ var withPrefixedMeta = function(input) {
 		meta
 	} : input;
 };
-// ../node_modules/.pnpm/arktype@3.0.1/node_modules/arktype/out/chunk-GTK5RQAY.js
+// ../node_modules/.pnpm/arktype@3.0.2/node_modules/arktype/out/chunk-S6JKUWU6.js
 var preferredUnitFor = (winnerUnit, otherUnit) => isCustomBoundUnit(winnerUnit) ? winnerUnit : isCustomBoundUnit(otherUnit) ? otherUnit : winnerUnit ?? otherUnit;
 var withPreferredUnit = function(winner, other, ctx) {
 	const target = winner;
@@ -11348,6 +11566,7 @@ var discriminateUnion = function(node2) {
 		};
 	}
 	let candidates = !node2.ordered && node2.branches.length >= 16 ? fastCoveringCandidates(node2.branches) : void 0;
+	if (!candidates && node2.branches.length >= 16 && hasNoObjectDiscriminant(node2.branches)) return null;
 	if (!candidates) {
 		candidates = [];
 		for (let lIndex = 0; lIndex < node2.branches.length - 1; lIndex++) {
@@ -11570,6 +11789,19 @@ var fastCoveringCandidates = function(branches) {
 		});
 	}
 	return candidates.length ? candidates : void 0;
+};
+var hasNoObjectDiscriminant = function(branches) {
+	const valueByKey = /* @__PURE__ */ new Map();
+	for (let i = 0; i < branches.length; i++) {
+		const input = branches[i]._in;
+		if (!input.is("intersection") || input.hasAlias || !input.basis?.is("domain") || input.basis.domain !== "object" || !input.structure || input.structure.index?.length || input.structure.sequence) return false;
+		for (const prop of input.structure.props) {
+			const seen = valueByKey.get(prop.key);
+			if (seen === void 0) valueByKey.set(prop.key, prop.value);
+			else if (seen !== prop.value) return false;
+		}
+	}
+	return true;
 };
 var isStrictlyCoveredAt = function(branch, candidate) {
 	let value = branch._in;
@@ -11859,6 +12091,22 @@ var reduceBranches = function({ branches, ordered }) {
 	const reduceObjectSubset = (indices, splitKeys, depth) => {
 		if (indices.length >= 16 && depth < 32) {
 			const structureAt = (i) => branches[i].structure;
+			if (depth === 0 && indices.every((i) => {
+				const s = structureAt(i);
+				return s.undeclared === "reject" && !s.optional?.length && !s.index?.length && s.required.every((prop) => typeof prop.key === "string");
+			})) {
+				const keyIds = /* @__PURE__ */ new Map();
+				const byKeySet = /* @__PURE__ */ new Map();
+				for (const i of indices) pushAt(byKeySet, structureAt(i).required.map((prop) => {
+					let id = keyIds.get(prop.key);
+					if (id === void 0) keyIds.set(prop.key, id = keyIds.size);
+					return id;
+				}).sort((l, r) => l - r).join(","), i);
+				if (byKeySet.size > 1) {
+					for (const bucket of byKeySet.values()) reduceObjectSubset(bucket, splitKeys, depth + 1);
+					return;
+				}
+			}
 			for (const { key } of structureAt(indices[0]).required) {
 				if (splitKeys.has(key)) continue;
 				let allRequired = true;
@@ -11944,14 +12192,22 @@ var mergeAlike = function(branches) {
 	const candidates = mergeCandidates(branches);
 	if (!candidates) return branches;
 	const { rangeCandidates, propGroups } = candidates;
-	for (let i = 0; i < branches.length; i++) for (const j of rangeCandidates[i]) {
+	if (rangeCandidates) for (let i = 0; i < branches.length; i++) for (const j of rangeCandidates[i]) {
 		const merged = mergeRangeBranches(branches[i], branches[j]);
 		if (!merged) continue;
 		return reduceBranches({ branches: branches.flatMap((branch, k) => k === i ? merged : k === j ? [] : branch) });
 	}
-	for (const { key, indices } of propGroups) {
-		const merged = mergePropGroup(branches, indices, key);
-		if (merged) return reduceBranches({ branches: merged });
+	if (propGroups.length) {
+		const mergePass = {
+			replacements: /* @__PURE__ */ new Map(),
+			dropped: /* @__PURE__ */ new Set(),
+			claimed: /* @__PURE__ */ new Set()
+		};
+		for (const { key, indices } of propGroups) {
+			const available = indices.filter((idx) => !mergePass.claimed.has(idx));
+			if (available.length >= 2) mergePropGroup(branches, available, key, mergePass);
+		}
+		if (mergePass.replacements.size) return reduceBranches({ branches: branches.flatMap((branch, k) => mergePass.replacements.has(k) ? mergePass.replacements.get(k) : mergePass.dropped.has(k) ? [] : branch) });
 	}
 	return branches;
 };
@@ -11962,37 +12218,72 @@ var mergeCandidates = function(branches) {
 		if (id === void 0) ids.set(hashOrKey, id = ids.size);
 		return id;
 	};
-	const hashIds = (nodes) => nodes.map((node2) => signatureId(node2.hash)).join();
+	const hashIds = (nodes) => {
+		if (!nodes.length) return "";
+		if (nodes.length === 1) return `${signatureId(nodes[0].hash)}`;
+		let s = `${signatureId(nodes[0].hash)}`;
+		for (let i = 1; i < nodes.length; i++) s += `,${signatureId(nodes[i].hash)}`;
+		return s;
+	};
 	const units = [];
 	const intersections = [];
-	for (const [i, branch] of branches.entries()) if (branch.is("intersection")) intersections.push(i);
-	else if (branch.is("unit") && (typeof branch.unit === "number" || branch.unit instanceof Date)) units.push(i);
+	for (let i = 0; i < branches.length; i++) {
+		const branch = branches[i];
+		if (branch.is("intersection")) intersections.push(i);
+		else if (branch.is("unit") && (typeof branch.unit === "number" || branch.unit instanceof Date)) units.push(i);
+	}
 	if (!intersections.length || intersections.length + units.length < 2) return;
-	const rangeAlike = {};
-	for (const [f, family] of rangeFamilies.entries()) {
-		if (!intersections.some((i) => family.kinds.some((kind) => branches[i].inner[kind]))) continue;
-		for (const i of intersections) {
+	const rangeAlike = /* @__PURE__ */ new Map();
+	let hasRangePair = false;
+	for (let f = 0; f < rangeFamilies.length; f++) {
+		const family = rangeFamilies[f];
+		let anyInFamily = false;
+		for (let idx = 0; idx < intersections.length; idx++) {
+			const inner = branches[intersections[idx]].inner;
+			for (let k = 0; k < family.kinds.length; k++) if (inner[family.kinds[k]]) {
+				anyInFamily = true;
+				break;
+			}
+			if (anyInFamily) break;
+		}
+		if (!anyInFamily) continue;
+		for (let idx = 0; idx < intersections.length; idx++) {
+			const i = intersections[idx];
 			const branch = branches[i];
-			(rangeAlike[`${f}:${hashIds(childrenExcept(branch, family.kinds))}`] ??= []).push(i);
+			const key = `${f}:${hashIds(childrenExcept(branch, family.kinds))}`;
+			const bucket = rangeAlike.get(key);
+			if (bucket) {
+				bucket.push(i);
+				hasRangePair = true;
+			} else rangeAlike.set(key, [i]);
 		}
 	}
-	const byKeys = {};
-	for (const i of intersections) {
+	const byKeys = /* @__PURE__ */ new Map();
+	for (let idx = 0; idx < intersections.length; idx++) {
+		const i = intersections[idx];
 		const { structure: structure2 } = branches[i];
 		if (!structure2) continue;
-		const keys = structure2.props.map((prop) => signatureId(prop.key));
-		(byKeys[keys.sort((l, r) => l - r).join()] ??= []).push(i);
+		const props = structure2.props;
+		const keys = new Array(props.length);
+		for (let p = 0; p < props.length; p++) keys[p] = signatureId(props[p].key);
+		keys.sort((l, r) => l - r);
+		const keySig = keys.join();
+		const bucket = byKeys.get(keySig);
+		if (bucket) bucket.push(i);
+		else byKeys.set(keySig, [i]);
 	}
 	const propGroupsBySig = /* @__PURE__ */ new Map();
-	for (const alikeKeys in byKeys) {
-		if (byKeys[alikeKeys].length < 2) continue;
-		for (const i of byKeys[alikeKeys]) {
+	for (const bucket of byKeys.values()) {
+		if (bucket.length < 2) continue;
+		for (let b = 0; b < bucket.length; b++) {
+			const i = bucket[b];
 			const branch = branches[i];
 			const structure2 = branch.structure;
 			const rest = `${hashIds(childrenExcept(branch, ["structure"]))}|${structure2.undeclared}|${hashIds(structure2.index ?? [])}|${structure2.sequence?.hash}`;
 			const propNodes = structure2.props;
 			const propCount = propNodes.length;
-			const propIds = propNodes.map((prop) => signatureId(prop.hash));
+			const propIds = new Array(propCount);
+			for (let p = 0; p < propCount; p++) propIds[p] = signatureId(propNodes[p].hash);
 			const prefix = new Array(propCount);
 			const suffix = new Array(propCount);
 			prefix[0] = "";
@@ -12012,16 +12303,23 @@ var mergeCandidates = function(branches) {
 			}
 		}
 	}
-	const candidates = branches.map(() => /* @__PURE__ */ new Set());
-	const pair = (i, j) => i < j ? candidates[i].add(j) : candidates[j].add(i);
-	for (const indices of Object.values(rangeAlike)) for (let a = 0; a < indices.length; a++) for (let b = a + 1; b < indices.length; b++) pair(indices[a], indices[b]);
-	for (const u of units) for (const i of intersections) pair(u, i);
+	const propGroups = [];
+	for (const group of propGroupsBySig.values()) if (group.indices.length >= 2) propGroups.push(group);
+	let rangeCandidates;
+	if (hasRangePair || units.length) {
+		const candidates = branches.map(() => /* @__PURE__ */ new Set());
+		const pair = (i, j) => i < j ? candidates[i].add(j) : candidates[j].add(i);
+		for (const indices of rangeAlike.values()) for (let a = 0; a < indices.length; a++) for (let b = a + 1; b < indices.length; b++) pair(indices[a], indices[b]);
+		for (const u of units) for (const i of intersections) pair(u, i);
+		rangeCandidates = candidates.map((set) => [...set].sort((l, r) => l - r));
+	}
+	if (!rangeCandidates && !propGroups.length) return;
 	return {
-		rangeCandidates: candidates.map((set) => [...set].sort((l, r) => l - r)),
-		propGroups: [...propGroupsBySig.values()].filter((group) => group.indices.length >= 2)
+		rangeCandidates,
+		propGroups
 	};
 };
-var mergePropGroup = function(branches, indices, propKey) {
+var mergePropGroup = function(branches, indices, propKey, pass) {
 	const byMeta = /* @__PURE__ */ new Map();
 	for (const idx of indices) {
 		const branch = branches[idx];
@@ -12080,8 +12378,12 @@ var mergePropGroup = function(branches, indices, propKey) {
 			}),
 			meta: lead.meta
 		});
-		const dropped = new Set(matchedIndices);
-		return branches.flatMap((branch, k) => k === leadIdx ? merged : dropped.has(k) ? [] : branch);
+		pass.replacements.set(leadIdx, merged);
+		pass.claimed.add(leadIdx);
+		for (const idx of matchedIndices) {
+			pass.dropped.add(idx);
+			pass.claimed.add(idx);
+		}
 	}
 };
 var mergeRangeBranches = function(a, b) {
@@ -12540,9 +12842,9 @@ var transformingAliasRefsOf = (node2) => node2.flatRefs.filter((ref) => ref.node
 var formatFlatPath = function(path) {
 	return stringifyPath(path, { stringifyNonKey: (node2) => node2.equals($ark.kw.nonNegativeIntegerString.internal) ? "number" : node2.expression });
 };
-var morphLabelOf = (morphs) => {
-	const names = morphs.map((m) => m.name).filter(Boolean);
-	return names.length ? names.join(" -> ") : void 0;
+var morphLabelOf = function(node2) {
+	const names = node2.piped.map((m) => m.name).filter(Boolean);
+	return names.length ? names.join(" -> ") : node2.meta.description;
 };
 var defaultMorphsByKey = function(node2) {
 	const map = /* @__PURE__ */ new Map();
@@ -12588,16 +12890,16 @@ var describeIndiscriminableDetails = function(l, r) {
 		const lRefs = lFlatAt.get(path);
 		const rRefs = rFlatAt.get(path);
 		if (lRefs?.length === 1 && rRefs?.length === 1 && lRefs[0].node.is("morph") && rRefs[0].node.is("morph")) {
-			const lName = morphLabelOf(lRefs[0].node.piped);
-			const rName = morphLabelOf(rRefs[0].node.piped);
+			const lName = morphLabelOf(lRefs[0].node);
+			const rName = morphLabelOf(rRefs[0].node);
 			if (lName && rName && lName !== rName) return `Conflicting morph at ${path}: ${lName} vs ${rName}`;
 		}
 		return `Conflicting morph at ${path}${sameExpression ? " (distinct morphs with identical expressions)" : ""}`;
 	}
 	if (paths.length > 1) return `Conflicting morphs at ${paths.length > 3 ? `${paths.slice(0, 3).join(", ")} (+${paths.length - 3} more)` : paths.join(", ")}`;
 	if (l.is("morph") && r.is("morph")) {
-		const lName = morphLabelOf(l.piped);
-		const rName = morphLabelOf(r.piped);
+		const lName = morphLabelOf(l);
+		const rName = morphLabelOf(r);
 		if (lName && rName && lName !== rName) return `Conflicting morphs: ${lName} vs ${rName}`;
 		if (sameExpression) return `Left and Right have distinct ${l.inverse !== r.inverse ? "codec encoders" : "morphs"} despite identical expressions`;
 	}
@@ -13352,11 +13654,13 @@ var nameDef = function(node2, name, ctx) {
 	defineValue(ctx.defNamesById, node2.id, unique);
 };
 var nonJsonAnnotation = Symbol();
-var jsonAnnotationValue = function(value, seen = /* @__PURE__ */ new Set()) {
+var jsonAnnotationValue = function(value, seen) {
 	if (value === null || typeof value === "boolean" || typeof value === "string") return value;
 	if (typeof value === "number") return Number.isFinite(value) ? value : nonJsonAnnotation;
 	if (value instanceof Date) return Number.isNaN(value.getTime()) ? nonJsonAnnotation : value.toISOString();
-	if (typeof value !== "object" || seen.has(value)) return nonJsonAnnotation;
+	if (typeof value !== "object") return nonJsonAnnotation;
+	seen ??= /* @__PURE__ */ new Set();
+	if (seen.has(value)) return nonJsonAnnotation;
 	seen.add(value);
 	if (Array.isArray(value)) {
 		const out2 = [];
@@ -13752,17 +14056,7 @@ var writeIndex = function(index2, node2, schema, ctx, indexes) {
 			});
 			continue;
 		}
-		let keyIn = keyBranch;
-		let keySchema;
-		if (keyBranch.is("morph")) {
-			keyIn = keyBranch._in;
-			if (ctx.io !== "in") keySchema = ctx.fallback.morph({
-				code: "morph",
-				base: toResolvedJsonSchema(keyBranch._in, ctx),
-				out: keyBranch.tail ? toResolvedJsonSchema(keyBranch.tail._out, ctx) : null
-			});
-		}
-		const pattern2 = keyPatternOf(keyIn, ctx);
+		const pattern2 = keyPatternOf(keyBranch, ctx);
 		const protoKey = pattern2 ? protoKeyOf(pattern2) : void 0;
 		if (protoKey !== void 0 && (!schema.properties || !hasOwn(schema.properties, protoKey))) {
 			defineValue(schema.properties ??= {}, protoKey, valueJsonSchema);
@@ -13771,8 +14065,8 @@ var writeIndex = function(index2, node2, schema, ctx, indexes) {
 		}
 		if (pattern2 === "" && !indexes.anyString) {
 			indexes.anyString = {
-				node: keyIn,
-				key: keySchema ?? toResolvedJsonSchema(keyIn, ctx),
+				node: keyBranch,
+				key: toResolvedJsonSchema(keyBranch, ctx),
 				value: valueJsonSchema,
 				valueNode: indexValue
 			};
@@ -13783,8 +14077,8 @@ var writeIndex = function(index2, node2, schema, ctx, indexes) {
 			continue;
 		}
 		indexes.keys.push({
-			node: keyIn,
-			key: keySchema ?? toResolvedJsonSchema(keyIn, ctx),
+			node: keyBranch,
+			key: toResolvedJsonSchema(keyBranch, ctx),
 			value: valueJsonSchema,
 			valueNode: indexValue
 		});
@@ -13835,6 +14129,7 @@ var differsUnderUnicodeFlag = function(source) {
 	}
 	return false;
 };
+var differsUnderUnicodeFlagCache = /* @__PURE__ */ new WeakMap();
 var isJsonSchemaPattern = function(node2, ctx) {
 	let hasU = false;
 	if (node2.flags) {
@@ -13843,14 +14138,22 @@ var isJsonSchemaPattern = function(node2, ctx) {
 			hasU = true;
 		} else if (flag !== "d" && flag !== "g") return false;
 	}
-	return hasU || !differsUnderUnicodeFlag(node2.rule);
+	if (hasU) return true;
+	let differs = differsUnderUnicodeFlagCache.get(node2);
+	if (differs === void 0) {
+		differs = differsUnderUnicodeFlag(node2.rule);
+		differsUnderUnicodeFlagCache.set(node2, differs);
+	}
+	return !differs;
 };
 var isJsonPrimitive = function(value) {
 	return value === null || typeof value === "string" || typeof value === "boolean" || typeof value === "number" && Number.isFinite(value);
 };
-var isJsonData = function(value, seen = /* @__PURE__ */ new Set()) {
+var isJsonData = function(value, seen) {
 	if (isJsonPrimitive(value)) return true;
-	if (typeof value !== "object" || value === null || seen.has(value)) return false;
+	if (typeof value !== "object" || value === null) return false;
+	seen ??= /* @__PURE__ */ new Set();
+	if (seen.has(value)) return false;
 	seen.add(value);
 	try {
 		if (Array.isArray(value)) {
@@ -16477,7 +16780,7 @@ var tsGenericDefinitions = {
 	Required
 };
 var writeUnresolvedFilterMessage = (operator) => `${operator} can't filter a type still being defined`;
-// ../node_modules/.pnpm/arktype@3.0.1/node_modules/arktype/out/chunk-B4U7WV3H.js
+// ../node_modules/.pnpm/arktype@3.0.2/node_modules/arktype/out/chunk-R6AI3Y47.js
 var epoch$1 = "an integer representing a safe Unix timestamp";
 var keywordPhrases = {
 	"Array.index": "an array index",
@@ -16546,7 +16849,7 @@ var keywordMeta = (alias) => ({
 	description: nounOf(alias),
 	keyword: alias
 });
-// ../node_modules/.pnpm/arktype@3.0.1/node_modules/arktype/out/chunk-RXXDVGHT.js
+// ../node_modules/.pnpm/arktype@3.0.2/node_modules/arktype/out/chunk-XZ2Q5LKE.js
 var MergeHkt = class extends Hkt {
 	description = "merge an object's properties onto another like `Merge(User, { isAdmin: \"true\" })`";
 };
@@ -17034,9 +17337,9 @@ ark.generic;
 ark.schema;
 ark.define;
 ark.declare;
-// ../node_modules/.pnpm/arktype@3.0.1/node_modules/arktype/out/chunk-5K4QJCE2.js
-var regex = ((src, flags) => new RegExp(src, flags));
-Object.assign(regex, { as: regex });
+// ../node_modules/.pnpm/arktype@3.0.2/node_modules/arktype/out/chunk-XDZZK6WA.js
+var createRegex = (src, flags) => new RegExp(src, flags);
+Object.assign(createRegex, { as: createRegex });
 // ../schemas/libraries/arktype/download/index.ts
 const image = type({
 	id: "number",
