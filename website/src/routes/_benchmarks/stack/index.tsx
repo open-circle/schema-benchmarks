@@ -32,28 +32,20 @@ const exampleStack = `ValiError: Invalid length: Expected >=1 but received 0
 export const Route = createFileRoute("/_benchmarks/stack/")({
   component: RouteComponent,
   validateSearch: searchSchema,
-  loader: async ({ context: { queryClient }, abortController }) => {
+  loader: async ({ context: { queryClient } }) => {
     const results = await queryClient.query({
       ...getStackResults(),
       staleTime: "static",
     });
     await Promise.all([
-      queryClient.query(
-        getHighlightedAnsi({ input: exampleStack, lineNumbers: true }, abortController.signal),
-      ),
+      queryClient.query(getHighlightedAnsi({ input: exampleStack, lineNumbers: true })),
       ...results.flatMap(({ output, snippet }) => [
         output &&
           queryClient.query(
-            getHighlightedAnsi(
-              { input: highlightFrame(output), lineNumbers: true },
-              abortController.signal,
-            ),
+            getHighlightedAnsi({ input: highlightFrame(output), lineNumbers: true }),
           ),
-        queryClient.query(getHighlightedCode({ code: snippet }, abortController.signal)),
-        ResponsiveCodeBlock.prefetch(
-          { sourceText: snippet },
-          { queryClient, signal: abortController.signal },
-        ),
+        queryClient.query(getHighlightedCode({ code: snippet })),
+        ResponsiveCodeBlock.prefetch({ sourceText: snippet }, queryClient),
       ]),
     ]);
   },

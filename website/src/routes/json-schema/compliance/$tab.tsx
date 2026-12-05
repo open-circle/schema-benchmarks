@@ -58,7 +58,7 @@ export const Route = createFileRoute("/json-schema/compliance/$tab")({
     },
   },
   loaderDeps: ({ search: { target } }) => ({ target }),
-  async loader({ context: { queryClient }, params: { tab }, deps: { target }, abortController }) {
+  async loader({ context: { queryClient }, params: { tab }, deps: { target } }) {
     assert(tab, "Tab is required");
     const { compliance } = await queryClient.query({
       ...getJsonSchemaBenchResults(),
@@ -66,15 +66,9 @@ export const Route = createFileRoute("/json-schema/compliance/$tab")({
     });
     await Promise.all(
       (compliance[tab]?.[target] ?? []).flatMap(({ libraryName, snippet }) => [
-        DownloadCount.prefetch(libraryName, {
-          queryClient,
-          signal: abortController.signal,
-        }),
-        queryClient.query(getHighlightedCode({ code: snippet }, abortController.signal)),
-        ResponsiveCodeBlock.prefetch(
-          { sourceText: snippet },
-          { queryClient, signal: abortController.signal },
-        ),
+        DownloadCount.prefetch(libraryName, queryClient),
+        queryClient.query(getHighlightedCode({ code: snippet })),
+        ResponsiveCodeBlock.prefetch({ sourceText: snippet }, queryClient),
       ]),
     );
   },

@@ -29,7 +29,7 @@ export const Route = createFileRoute("/_benchmarks/_runtime/initialization/")({
   validateSearch: searchSchema,
   component: RouteComponent,
   loaderDeps: ({ search: { optimizeType } }) => ({ optimizeType }),
-  async loader({ context: { queryClient }, deps: { optimizeType }, abortController }) {
+  async loader({ context: { queryClient }, deps: { optimizeType } }) {
     const benchResults = await queryClient.query({
       ...getBenchResults(),
       staleTime: "static",
@@ -37,15 +37,9 @@ export const Route = createFileRoute("/_benchmarks/_runtime/initialization/")({
     await Promise.all(
       Object.values(benchResults.initialization.filter(shallowFilter({ optimizeType }))).flatMap(
         ({ snippet, libraryName }) => [
-          DownloadCount.prefetch(libraryName, {
-            queryClient,
-            signal: abortController.signal,
-          }),
-          queryClient.query(getHighlightedCode({ code: snippet }, abortController.signal)),
-          ResponsiveCodeBlock.prefetch(
-            { sourceText: snippet },
-            { queryClient, signal: abortController.signal },
-          ),
+          DownloadCount.prefetch(libraryName, queryClient),
+          queryClient.query(getHighlightedCode({ code: snippet })),
+          ResponsiveCodeBlock.prefetch({ sourceText: snippet }, queryClient),
         ],
       ),
     );

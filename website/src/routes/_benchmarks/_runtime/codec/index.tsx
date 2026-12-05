@@ -37,7 +37,7 @@ export const Route = createFileRoute("/_benchmarks/_runtime/codec/")({
   component: RouteComponent,
   validateSearch: searchSchema,
   loaderDeps: ({ search: { optimizeType } }) => ({ optimizeType }),
-  async loader({ context: { queryClient }, deps: { optimizeType }, abortController }) {
+  async loader({ context: { queryClient }, deps: { optimizeType } }) {
     const benchResults = await queryClient.query({
       ...getBenchResults(),
       staleTime: "static",
@@ -45,20 +45,11 @@ export const Route = createFileRoute("/_benchmarks/_runtime/codec/")({
     await Promise.all(
       Object.values(benchResults.codec.filter(shallowFilter({ optimizeType }))).flatMap(
         ({ encode, decode, libraryName }) => [
-          DownloadCount.prefetch(libraryName, {
-            queryClient,
-            signal: abortController.signal,
-          }),
-          queryClient.query(getHighlightedCode({ code: encode.snippet }, abortController.signal)),
-          queryClient.query(getHighlightedCode({ code: decode.snippet }, abortController.signal)),
-          ResponsiveCodeBlock.prefetch(
-            { sourceText: encode.snippet },
-            { queryClient, signal: abortController.signal },
-          ),
-          ResponsiveCodeBlock.prefetch(
-            { sourceText: decode.snippet },
-            { queryClient, signal: abortController.signal },
-          ),
+          DownloadCount.prefetch(libraryName, queryClient),
+          queryClient.query(getHighlightedCode({ code: encode.snippet })),
+          queryClient.query(getHighlightedCode({ code: decode.snippet })),
+          ResponsiveCodeBlock.prefetch({ sourceText: encode.snippet }, queryClient),
+          ResponsiveCodeBlock.prefetch({ sourceText: decode.snippet }, queryClient),
         ],
       ),
     );

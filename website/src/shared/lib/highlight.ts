@@ -1,4 +1,3 @@
-import { anyAbortSignal } from "@schema-benchmarks/utils";
 import { getCyrb53Hash } from "@schema-benchmarks/utils";
 import { queryOptions } from "@tanstack/react-query";
 import { createServerFn } from "@tanstack/react-start";
@@ -94,7 +93,7 @@ export const getHighlightedCodeFn = createServerFn({ method: "POST" })
     return highlightCode(Prism, data);
   });
 
-export const getHighlightedCode = (data: HighlightInput, signalOpt?: AbortSignal) => {
+export const getHighlightedCode = (data: HighlightInput) => {
   const { code, language, lineNumbers } = v.parse(highlightInput, data);
   return queryOptions({
     queryKey: ["highlight-code", language, getCyrb53Hash(code), lineNumbers],
@@ -102,7 +101,7 @@ export const getHighlightedCode = (data: HighlightInput, signalOpt?: AbortSignal
     queryFn: ({ signal }) =>
       getHighlightedCodeFn({
         data: { code, language, lineNumbers },
-        signal: anyAbortSignal(signal, signalOpt),
+        signal,
       }),
   });
 };
@@ -177,14 +176,14 @@ export const getHighlightedAnsiFn = createServerFn({ method: "POST" })
   .validator(highlightAnsiInput)
   .handler(({ data }) => highlightAnsi(parseAnsiSequences, data));
 
-export const getHighlightedAnsi = (data: HighlightAnsiInput, signalOpt?: AbortSignal) => {
+export const getHighlightedAnsi = (data: HighlightAnsiInput) => {
   const { input, lineNumbers } = v.parse(highlightAnsiInput, data);
   return queryOptions({
     queryKey: ["highlight-ansi", getCyrb53Hash(input), lineNumbers],
     queryFn: ({ signal }) =>
       getHighlightedAnsiFn({
         data: { input, lineNumbers },
-        signal: anyAbortSignal(signal, signalOpt),
+        signal,
       }),
   });
 };
@@ -201,16 +200,19 @@ export const getFormattedCodeFn = createServerFn({ method: "POST" })
     return result.code;
   });
 
-export const getFormattedCode = (
-  { fileName, sourceText }: { fileName: string; sourceText: string },
-  signalOpt?: AbortSignal,
-) => {
+export const getFormattedCode = ({
+  fileName,
+  sourceText,
+}: {
+  fileName: string;
+  sourceText: string;
+}) => {
   return queryOptions({
     queryKey: ["format-code", fileName, getCyrb53Hash(sourceText)],
     queryFn: ({ signal }) =>
       getFormattedCodeFn({
         data: { fileName, sourceText },
-        signal: anyAbortSignal(signal, signalOpt),
+        signal,
       }),
   });
 };
@@ -219,16 +221,19 @@ export const getResponsiveFormattedCodeFn = createServerFn({ method: "POST" })
   .validator(v.object({ fileName: v.string(), sourceText: v.string() }))
   .handler(({ data: { fileName, sourceText } }) => formatResponsiveCode(fileName, sourceText));
 
-export const getResponsiveFormattedCode = (
-  { fileName, sourceText }: { fileName: string; sourceText: string },
-  signalOpt?: AbortSignal,
-) => {
+export const getResponsiveFormattedCode = ({
+  fileName,
+  sourceText,
+}: {
+  fileName: string;
+  sourceText: string;
+}) => {
   return queryOptions({
     queryKey: ["responsive-format-code", fileName, getCyrb53Hash(sourceText)],
     queryFn: ({ signal }) =>
       getResponsiveFormattedCodeFn({
         data: { fileName, sourceText },
-        signal: anyAbortSignal(signal, signalOpt),
+        signal,
       }),
   });
 };

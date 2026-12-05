@@ -70,12 +70,7 @@ export const Route = createFileRoute("/repo/raw/$")({
   },
   staticData: { crumb: undefined },
   loaderDeps: ({ search: { formatted } }) => ({ formatted }),
-  async loader({
-    context: { queryClient },
-    params: { _splat: fileName },
-    deps: { formatted },
-    abortController,
-  }) {
+  async loader({ context: { queryClient }, params: { _splat: fileName }, deps: { formatted } }) {
     if (!fileName) throw notFound();
     try {
       const code = await queryClient.query({
@@ -84,19 +79,15 @@ export const Route = createFileRoute("/repo/raw/$")({
       });
       if (formatted) {
         const groups = await queryClient.query(
-          getResponsiveFormattedCode({ fileName, sourceText: code }, abortController.signal),
+          getResponsiveFormattedCode({ fileName, sourceText: code }),
         );
         await Promise.all(
           groups.map(({ code }) =>
-            queryClient.query(
-              getHighlightedCode({ code, language: getLanguage(fileName) }, abortController.signal),
-            ),
+            queryClient.query(getHighlightedCode({ code, language: getLanguage(fileName) })),
           ),
         );
       } else {
-        await queryClient.query(
-          getHighlightedCode({ code, language: getLanguage(fileName) }, abortController.signal),
-        );
+        await queryClient.query(getHighlightedCode({ code, language: getLanguage(fileName) }));
       }
     } catch (e) {
       if (isResponseError(e) && e.status === 404) throw notFound();

@@ -1,5 +1,5 @@
 import type { Override } from "@schema-benchmarks/utils";
-import { useSuspenseQuery } from "@tanstack/react-query";
+import { useSuspenseQuery, type QueryClient } from "@tanstack/react-query";
 import clsx from "clsx";
 import { Suspense, type ReactNode } from "react";
 import bem from "react-bem-helper";
@@ -7,7 +7,6 @@ import bem from "react-bem-helper";
 import { ToggleButton } from "#src/shared/components/button/toggle";
 import { toastWithHaptics } from "#src/shared/components/snackbar/toast";
 import { MdSymbol } from "#src/shared/components/symbol";
-import type { PrefetchContext } from "#src/shared/lib/fetch";
 import { getHighlightedCode, getResponsiveFormattedCode } from "#src/shared/lib/highlight";
 
 const defaultLanguage = "typescript";
@@ -198,19 +197,19 @@ ResponsiveCodeBlock.prefetch = (
     language = defaultLanguage,
     lineNumbers = false,
   }: ResponsiveCodeBlockPrefetchParams,
-  { queryClient, signal }: PrefetchContext,
+  queryClient: QueryClient,
 ) =>
   queryClient
     .query(
-      getResponsiveFormattedCode(
-        { fileName: fileName ?? getDefaultFileName(language), sourceText },
-        signal,
-      ),
+      getResponsiveFormattedCode({
+        fileName: fileName ?? getDefaultFileName(language),
+        sourceText,
+      }),
     )
     .then((groups) =>
       Promise.all(
         groups.map(({ code }) =>
-          queryClient.query(getHighlightedCode({ code, language, lineNumbers }, signal)),
+          queryClient.query(getHighlightedCode({ code, language, lineNumbers })),
         ),
       ),
     );
