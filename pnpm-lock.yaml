@@ -261,9 +261,6 @@ overrides:
   vite@*: npm:@voidzero-dev/vite-plus-core@8.4.0
   vitest@*: 5.1.2
 
-patchedDependencies:
-  '@remix-run/data-schema': 80774737b19a268f4086238ffbacf79073f56687752981c6f278c8fe6c398b1c
-
 importers:
 
   .:
@@ -422,7 +419,7 @@ importers:
         version: 0.7.0(typescript@7.0.2)
       '@remix-run/data-schema':
         specifier: ^1.0.2
-        version: 1.0.2(patch_hash=80774737b19a268f4086238ffbacf79073f56687752981c6f278c8fe6c398b1c)
+        version: 1.0.2
       '@sapphire/shapeshift':
         specifier: ^6.0.1
         version: 6.0.1
@@ -12436,7 +12433,7 @@ snapshots:
     optionalDependencies:
       typescript: 7.0.2
 
-  '@remix-run/data-schema@1.0.2(patch_hash=80774737b19a268f4086238ffbacf79073f56687752981c6f278c8fe6c398b1c)':
+  '@remix-run/data-schema@1.0.2':
     dependencies:
       '@standard-schema/spec': 1.1.0
 
