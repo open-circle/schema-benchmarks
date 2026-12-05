@@ -49,7 +49,7 @@ export const Route = createFileRoute("/_benchmarks/download/")({
   loaderDeps: ({ search: { minifyType } }) => ({ minifyType }),
   async loader({ context: { queryClient }, deps: { minifyType }, abortController }) {
     const results = await queryClient.query({
-      ...getDownloadResults(abortController.signal),
+      ...getDownloadResults(),
       staleTime: "static",
     });
     const downloadPromises = [];

@@ -20,7 +20,7 @@ export const Route = createFileRoute("/json-schema/_conversion/from-json/")({
   component: RouteComponent,
   async loader({ context: { queryClient }, abortController }) {
     const benchResults = await queryClient.query({
-      ...getJsonSchemaBenchResults(abortController.signal),
+      ...getJsonSchemaBenchResults(),
       staleTime: "static",
     });
     await Promise.all(

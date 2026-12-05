@@ -1,4 +1,3 @@
-import { anyAbortSignal } from "@schema-benchmarks/utils";
 import { queryOptions } from "@tanstack/react-query";
 import { notFound } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
@@ -11,12 +10,12 @@ export const getBlogsFn = createServerFn().handler(() =>
   ),
 );
 
-export const getBlogs = (signalOpt?: AbortSignal) =>
+export const getBlogs = () =>
   queryOptions({
     queryKey: ["blog"],
     queryFn: ({ signal }) =>
       getBlogsFn({
-        signal: anyAbortSignal(signal, signalOpt),
+        signal,
       }),
   });
 
@@ -28,13 +27,13 @@ export const getBlogFn = createServerFn()
     return blog;
   });
 
-export const getBlog = (slug: string, signalOpt?: AbortSignal) =>
+export const getBlog = (slug: string) =>
   queryOptions({
     queryKey: ["blog", slug],
     queryFn: ({ signal }) =>
       getBlogFn({
         data: { slug },
-        signal: anyAbortSignal(signal, signalOpt),
+        signal,
       }),
   });
 

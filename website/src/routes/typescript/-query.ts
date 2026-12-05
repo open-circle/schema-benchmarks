@@ -1,5 +1,4 @@
 import { typesBenchResultsSchema } from "@schema-benchmarks/bench";
-import { anyAbortSignal } from "@schema-benchmarks/utils";
 import { queryOptions } from "@tanstack/react-query";
 import { createIsomorphicFn } from "@tanstack/react-start";
 
@@ -17,8 +16,8 @@ export const getTypesBenchResultsFn = createIsomorphicFn()
     ),
   );
 
-export const getTypesBenchResults = (signalOpt?: AbortSignal) =>
+export const getTypesBenchResults = () =>
   queryOptions({
     queryKey: ["types"],
-    queryFn: ({ signal }) => getTypesBenchResultsFn({ signal: anyAbortSignal(signal, signalOpt) }),
+    queryFn: ({ signal }) => getTypesBenchResultsFn({ signal }),
   });

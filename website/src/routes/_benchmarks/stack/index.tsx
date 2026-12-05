@@ -34,7 +34,7 @@ export const Route = createFileRoute("/_benchmarks/stack/")({
   validateSearch: searchSchema,
   loader: async ({ context: { queryClient }, abortController }) => {
     const results = await queryClient.query({
-      ...getStackResults(abortController.signal),
+      ...getStackResults(),
       staleTime: "static",
     });
     await Promise.all([

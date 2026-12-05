@@ -45,7 +45,7 @@ export const Route = createFileRoute("/_benchmarks/_runtime/string/")({
     abortController,
   }) {
     const benchResults = await queryClient.query({
-      ...getBenchResults(abortController.signal),
+      ...getBenchResults(),
       staleTime: "static",
     });
 

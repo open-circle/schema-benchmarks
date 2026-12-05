@@ -37,7 +37,7 @@ export const Route = createFileRoute("/_benchmarks/_runtime/validation/")({
   }),
   async loader({ context: { queryClient }, deps: { optimizeType, dataType }, abortController }) {
     const benchResults = await queryClient.query({
-      ...getBenchResults(abortController.signal),
+      ...getBenchResults(),
       staleTime: "static",
     });
     await Promise.all(

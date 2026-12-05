@@ -12,17 +12,15 @@ import Content from "./content.mdx";
 import libraryCss from "./index.css?url";
 
 export const Route = createFileRoute("/libraries/")({
-  loader: async ({ abortController, context: { queryClient } }) => {
+  loader: async ({ context: { queryClient } }) => {
     const libraries = await queryClient.query({
-      ...getAllPackages(abortController.signal),
+      ...getAllPackages(),
       staleTime: "static",
     });
     await Promise.all(
       Object.entries(libraries).flatMap(([packageName, versions]) => [
-        queryClient.query(
-          getPackageMetadata(packageName, getMostCommonVersion(versions), abortController.signal),
-        ),
-        queryClient.query(getReplacementUrl(packageName, abortController.signal)),
+        queryClient.query(getPackageMetadata(packageName, getMostCommonVersion(versions))),
+        queryClient.query(getReplacementUrl(packageName)),
       ]),
     );
   },

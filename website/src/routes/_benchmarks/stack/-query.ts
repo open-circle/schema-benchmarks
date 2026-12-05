@@ -1,5 +1,4 @@
 import { stackResultSchema } from "@schema-benchmarks/bench";
-import { anyAbortSignal } from "@schema-benchmarks/utils";
 import { queryOptions } from "@tanstack/react-query";
 import { createIsomorphicFn } from "@tanstack/react-start";
 import * as v from "valibot";
@@ -18,8 +17,8 @@ export const getStackResultsFn = createIsomorphicFn()
     ),
   );
 
-export const getStackResults = (signalOpt?: AbortSignal) =>
+export const getStackResults = () =>
   queryOptions({
     queryKey: ["stack"],
-    queryFn: ({ signal }) => getStackResultsFn({ signal: anyAbortSignal(signal, signalOpt) }),
+    queryFn: ({ signal }) => getStackResultsFn({ signal }),
   });

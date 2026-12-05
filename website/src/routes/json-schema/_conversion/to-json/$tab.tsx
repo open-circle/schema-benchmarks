@@ -53,7 +53,7 @@ export const Route = createFileRoute("/json-schema/_conversion/to-json/$tab")({
   loaderDeps: ({ search: { target, direction } }) => ({ target, direction }),
   async loader({ context: { queryClient }, deps: { target, direction }, abortController }) {
     const benchResults = await queryClient.query({
-      ...getJsonSchemaBenchResults(abortController.signal),
+      ...getJsonSchemaBenchResults(),
       staleTime: "static",
     });
     await Promise.all(

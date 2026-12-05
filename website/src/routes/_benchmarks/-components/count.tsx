@@ -40,8 +40,8 @@ export function DownloadCount({
   );
 }
 
-DownloadCount.prefetch = (libraryName: string, { queryClient, signal }: PrefetchContext) =>
+DownloadCount.prefetch = (libraryName: string, { queryClient }: PrefetchContext) =>
   queryClient.query({
-    ...getAllWeeklyDownloads(getPackageName(libraryName), signal),
+    ...getAllWeeklyDownloads(getPackageName(libraryName)),
     staleTime: "static",
   });

@@ -61,7 +61,7 @@ export const Route = createFileRoute("/json-schema/compliance/$tab")({
   async loader({ context: { queryClient }, params: { tab }, deps: { target }, abortController }) {
     assert(tab, "Tab is required");
     const { compliance } = await queryClient.query({
-      ...getJsonSchemaBenchResults(abortController.signal),
+      ...getJsonSchemaBenchResults(),
       staleTime: "static",
     });
     await Promise.all(

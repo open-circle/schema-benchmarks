@@ -1,9 +1,4 @@
-import {
-  anyAbortSignal,
-  collator,
-  getOrInsertComputed,
-  promiseAllKeyed,
-} from "@schema-benchmarks/utils";
+import { collator, getOrInsertComputed, promiseAllKeyed } from "@schema-benchmarks/utils";
 import { queryOptions } from "@tanstack/react-query";
 import { createServerFn } from "@tanstack/react-start";
 import { getRequest } from "@tanstack/react-start/server";
@@ -60,10 +55,10 @@ export const getAllPackagesFn = createServerFn().handler(async () => {
   );
 });
 
-export const getAllPackages = (signalOpt?: AbortSignal) =>
+export const getAllPackages = () =>
   queryOptions({
     queryKey: ["packages"],
-    queryFn: ({ signal }) => getAllPackagesFn({ signal: anyAbortSignal(signal, signalOpt) }),
+    queryFn: ({ signal }) => getAllPackagesFn({ signal }),
   });
 
 export const getReplacementUrlFn = createServerFn()
@@ -72,11 +67,10 @@ export const getReplacementUrlFn = createServerFn()
     resolveDocUrl(preferredReplacements.mappings[pkgName]?.url),
   );
 
-export const getReplacementUrl = (pkgName: string, signalOpt?: AbortSignal) =>
+export const getReplacementUrl = (pkgName: string) =>
   queryOptions({
     queryKey: ["replacementUrl", pkgName],
-    queryFn: ({ signal }) =>
-      getReplacementUrlFn({ data: { pkgName }, signal: anyAbortSignal(signal, signalOpt) }),
+    queryFn: ({ signal }) => getReplacementUrlFn({ data: { pkgName }, signal }),
   });
 
 export function getMostCommonVersion(versions: Array<string>) {

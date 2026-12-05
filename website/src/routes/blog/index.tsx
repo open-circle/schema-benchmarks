@@ -11,9 +11,9 @@ import { getAvatarUrl, getBlog, getBlogs } from "./-query";
 
 export const Route = createFileRoute("/blog/")({
   component: RouteComponent,
-  async loader({ context: { queryClient }, abortController }) {
+  async loader({ context: { queryClient } }) {
     const blogs = await queryClient.query({
-      ...getBlogs(abortController.signal),
+      ...getBlogs(),
       staleTime: "static",
     });
     const images = new Set<string>();

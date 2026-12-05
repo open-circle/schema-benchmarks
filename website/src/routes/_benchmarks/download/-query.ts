@@ -1,5 +1,4 @@
 import { downloadResultsSchema, type MinifyType } from "@schema-benchmarks/bench";
-import { anyAbortSignal } from "@schema-benchmarks/utils";
 import { queryOptions } from "@tanstack/react-query";
 import { createIsomorphicFn } from "@tanstack/react-start";
 
@@ -21,8 +20,8 @@ export const getDownloadResultsFn = createIsomorphicFn()
     ),
   );
 
-export const getDownloadResults = (signalOpt?: AbortSignal) =>
+export const getDownloadResults = () =>
   queryOptions({
     queryKey: ["download"],
-    queryFn: ({ signal }) => getDownloadResultsFn({ signal: anyAbortSignal(signal, signalOpt) }),
+    queryFn: ({ signal }) => getDownloadResultsFn({ signal }),
   });

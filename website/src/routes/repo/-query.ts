@@ -1,4 +1,3 @@
-import { anyAbortSignal } from "@schema-benchmarks/utils";
 import { queryOptions } from "@tanstack/react-query";
 import { createServerFn } from "@tanstack/react-start";
 import { getRequest } from "@tanstack/react-start/server";
@@ -31,12 +30,12 @@ const getRawFn = createServerFn()
     return raw;
   });
 
-export const getRaw = ({ repo, branch, fileName }: RawSpecifier, signalOpt?: AbortSignal) =>
+export const getRaw = ({ repo, branch, fileName }: RawSpecifier) =>
   queryOptions({
     queryKey: ["raw", repo, branch, fileName],
     queryFn: ({ signal }) =>
       getRawFn({
         data: { repo, branch, fileName },
-        signal: anyAbortSignal(signal, signalOpt),
+        signal,
       }),
   });

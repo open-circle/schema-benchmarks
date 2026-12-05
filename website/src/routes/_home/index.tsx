@@ -9,12 +9,12 @@ import Content from "./content.mdx";
 
 export const Route = createFileRoute("/_home/")({
   component: App,
-  loader: async ({ context: { queryClient }, abortController }) => {
+  loader: async ({ context: { queryClient } }) => {
     await Promise.all([
-      queryClient.query({ ...getBenchResults(abortController.signal), staleTime: "static" }),
-      queryClient.query({ ...getDownloadResults(abortController.signal), staleTime: "static" }),
+      queryClient.query({ ...getBenchResults(), staleTime: "static" }),
+      queryClient.query({ ...getDownloadResults(), staleTime: "static" }),
       queryClient.query({
-        ...getJsonSchemaBenchResults(abortController.signal),
+        ...getJsonSchemaBenchResults(),
         staleTime: "static",
       }),
     ]);

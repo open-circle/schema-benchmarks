@@ -24,9 +24,9 @@ const searchSchema = v.object({
 export const Route = createFileRoute("/typescript/")({
   component: RouteComponent,
   validateSearch: searchSchema,
-  loader: async ({ context: { queryClient }, abortController }) => {
+  loader: async ({ context: { queryClient } }) => {
     await queryClient.query({
-      ...getTypesBenchResults(abortController.signal),
+      ...getTypesBenchResults(),
       staleTime: "static",
     });
   },

@@ -50,7 +50,6 @@ export const websiteLint = {
     "react/rules-of-hooks": "error",
     ...eslintPluginRouter.configs.recommended.rules,
     ...eslintPluginQuery.configs.recommended.rules,
-    "@tanstack/query/exhaustive-deps": "off",
     "no-relative/no-relative-import-paths": [
       "error",
       { allowSameFolder: true, rootDir: "website/src", prefix: "#src" },

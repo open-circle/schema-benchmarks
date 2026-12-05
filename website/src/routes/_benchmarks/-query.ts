@@ -1,4 +1,3 @@
-import { anyAbortSignal } from "@schema-benchmarks/utils";
 import { queryOptions } from "@tanstack/react-query";
 import hostedGitInfo from "hosted-git-info";
 import { isResponseError } from "up-fetch";
@@ -65,7 +64,7 @@ const jsrDownloadsSchema = v.pipe(
   }),
 );
 
-export const getAllWeeklyDownloads = (packageName: string, signalOpt?: AbortSignal) => {
+export const getAllWeeklyDownloads = (packageName: string) => {
   if (isJsrPackage(packageName)) {
     const { scope, name } = jsrScopeAndName(packageName);
     return queryOptions({
@@ -73,7 +72,7 @@ export const getAllWeeklyDownloads = (packageName: string, signalOpt?: AbortSign
       queryFn: async ({ signal }) => {
         try {
           return await upfetch(`https://api.jsr.io/scopes/${scope}/packages/${name}/downloads`, {
-            signal: anyAbortSignal(signal, signalOpt),
+            signal,
             schema: jsrDownloadsSchema,
           });
         } catch (error) {
@@ -91,7 +90,7 @@ export const getAllWeeklyDownloads = (packageName: string, signalOpt?: AbortSign
         return await upfetch(
           `https://api.npmjs.org/downloads/point/last-week/${encodeURIComponent(packageName)}`,
           {
-            signal: anyAbortSignal(signal, signalOpt),
+            signal,
             schema: downloadsResponseSchema,
           },
         );
@@ -150,11 +149,7 @@ const jsrMetadataSchema = v.pipe(
   ),
 );
 
-export const getPackageMetadata = (
-  packageName: string,
-  version: string,
-  signalOpt?: AbortSignal,
-) => {
+export const getPackageMetadata = (packageName: string, version: string) => {
   if (isJsrPackage(packageName)) {
     const { scope, name } = jsrScopeAndName(packageName);
     return queryOptions({
@@ -164,7 +159,7 @@ export const getPackageMetadata = (
         // but it's missing fields (description, repository, etc.) that are present in the package-level metadata (https://api.jsr.io/scopes/paseri/packages/paseri).
         // So we fetch the package-level metadata and just add the version to it.
         const data = await upfetch(`https://api.jsr.io/scopes/${scope}/packages/${name}`, {
-          signal: anyAbortSignal(signal, signalOpt),
+          signal,
           schema: jsrMetadataSchema,
         });
         return {
@@ -181,7 +176,7 @@ export const getPackageMetadata = (
         return await upfetch(
           `https://registry.npmjs.org/${encodeURIComponent(packageName)}/${encodeURIComponent(version)}`,
           {
-            signal: anyAbortSignal(signal, signalOpt),
+            signal,
             schema: packageMetadataSchema,
           },
         );
@@ -205,12 +200,12 @@ const githubRepoSchema = v.object({
   stargazers_count: v.number(),
 });
 
-export const getRepo = (repoName: string, signalOpt?: AbortSignal) =>
+export const getRepo = (repoName: string) =>
   queryOptions({
     queryKey: ["github", "repo", repoName],
     queryFn: ({ signal }) =>
       upfetch(`https://api.github.com/repos/${encodeURIComponent(repoName)}`, {
-        signal: anyAbortSignal(signal, signalOpt),
+        signal,
         schema: githubRepoSchema,
         headers: {
           Accept: "application/vnd.github+json",

@@ -28,9 +28,9 @@ const importMdx = (filePath: string) =>
 
 export const Route = createFileRoute("/blog/$slug")({
   component: RouteComponent,
-  async loader({ context: { queryClient }, params: { slug }, abortController }) {
+  async loader({ context: { queryClient }, params: { slug } }) {
     const data = await queryClient.query({
-      ...getBlog(slug, abortController.signal),
+      ...getBlog(slug),
       staleTime: "static",
     });
     const images = data.authors.map(getAvatarUrl);

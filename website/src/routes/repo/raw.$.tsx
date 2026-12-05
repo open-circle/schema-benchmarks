@@ -79,7 +79,7 @@ export const Route = createFileRoute("/repo/raw/$")({
     if (!fileName) throw notFound();
     try {
       const code = await queryClient.query({
-        ...getRaw({ fileName }, abortController.signal),
+        ...getRaw({ fileName }),
         staleTime: "static",
       });
       if (formatted) {

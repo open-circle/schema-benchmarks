@@ -39,7 +39,7 @@ export const Route = createFileRoute("/_benchmarks/_runtime/codec/")({
   loaderDeps: ({ search: { optimizeType } }) => ({ optimizeType }),
   async loader({ context: { queryClient }, deps: { optimizeType }, abortController }) {
     const benchResults = await queryClient.query({
-      ...getBenchResults(abortController.signal),
+      ...getBenchResults(),
       staleTime: "static",
     });
     await Promise.all(
