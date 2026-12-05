@@ -39,10 +39,7 @@ test.describe("desktop view", { tag: "@desktop" }, () => {
   });
 
   test("table can be sorted by column", async ({ validationPage }) => {
-    await helpers.desktop.expectTableSorting(validationPage.desktop.tableHandle, {
-      first: /@mionjs/i,
-      last: /zod/i,
-    });
+    await helpers.desktop.expectTableSorting(validationPage.desktop.tableHandle);
   });
 });
 

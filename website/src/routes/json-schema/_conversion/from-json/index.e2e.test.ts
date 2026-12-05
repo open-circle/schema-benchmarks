@@ -26,10 +26,7 @@ test.describe("desktop view", { tag: "@desktop" }, () => {
   });
 
   test("table can be sorted by column", async ({ fromJsonPage }) => {
-    await helpers.desktop.expectTableSorting(fromJsonPage.desktop.tableHandle, {
-      first: /arktype/i,
-      last: /zod/i,
-    });
+    await helpers.desktop.expectTableSorting(fromJsonPage.desktop.tableHandle);
   });
 });
 

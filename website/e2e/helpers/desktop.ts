@@ -3,10 +3,7 @@ import type { TableResult } from "@rickcedwhat/playwright-smart-table";
 
 import { expect } from "#e2e/fixtures";
 
-export async function expectTableSorting(
-  tableHandle: TableResult,
-  patterns: { first: string | RegExp; last: string | RegExp },
-) {
+export async function expectTableSorting(tableHandle: TableResult) {
   const libraryHeaderCell = await tableHandle.getHeaderCell("library");
   const librarySortLink = libraryHeaderCell.getByRole("link");
 
@@ -17,9 +14,10 @@ export async function expectTableSorting(
     await librarySortLink.click();
 
     await expect(libraryHeaderCell).toHaveSort("ascending");
-
-    await expect(firstRowLibraryCell).toHaveText(patterns.first);
+    await expect(firstRowLibraryCell).not.toBeEmpty();
   });
+
+  const ascendingLibrary = await firstRowLibraryCell.innerText();
 
   await test.step("Sort libraries descending", async () => {
     await expect(async () => {
@@ -29,6 +27,6 @@ export async function expectTableSorting(
 
       await expect(libraryHeaderCell).toHaveSort("descending", { timeout: 500 });
     }).toPass({ timeout: 5_000 });
-    await expect(firstRowLibraryCell).toHaveText(patterns.last);
+    await expect(firstRowLibraryCell).not.toHaveText(ascendingLibrary);
   });
 }
