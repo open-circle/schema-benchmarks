@@ -1,11 +1,10 @@
 import { shortNumFormatter } from "@schema-benchmarks/utils";
-import { useSuspenseQuery } from "@tanstack/react-query";
+import { useSuspenseQuery, type QueryClient } from "@tanstack/react-query";
 
 import { getAllWeeklyDownloads, getPackageName, getPkgUrl } from "#src/routes/_benchmarks/-query";
 import { useNpmSite } from "#src/shared/components/prefs/context";
 import { useNumberFormatter } from "#src/shared/hooks/format/use-number-formatter";
 import { trackedLinkProps } from "#src/shared/lib/analytics";
-import type { PrefetchContext } from "#src/shared/lib/fetch";
 
 export function DownloadCount({
   libraryName,
@@ -40,7 +39,7 @@ export function DownloadCount({
   );
 }
 
-DownloadCount.prefetch = (libraryName: string, { queryClient }: PrefetchContext) =>
+DownloadCount.prefetch = (libraryName: string, queryClient: QueryClient) =>
   queryClient.query({
     ...getAllWeeklyDownloads(getPackageName(libraryName)),
     staleTime: "static",

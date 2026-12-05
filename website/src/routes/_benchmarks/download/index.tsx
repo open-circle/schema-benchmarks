@@ -47,19 +47,14 @@ const searchSchema = v.object({
 export const Route = createFileRoute("/_benchmarks/download/")({
   validateSearch: searchSchema,
   loaderDeps: ({ search: { minifyType } }) => ({ minifyType }),
-  async loader({ context: { queryClient }, deps: { minifyType }, abortController }) {
+  async loader({ context: { queryClient }, deps: { minifyType } }) {
     const results = await queryClient.query({
       ...getDownloadResults(),
       staleTime: "static",
     });
     const downloadPromises = [];
     for (const { libraryName } of results[minifyType]) {
-      downloadPromises.push(
-        DownloadCount.prefetch(libraryName, {
-          queryClient,
-          signal: abortController.signal,
-        }),
-      );
+      downloadPromises.push(DownloadCount.prefetch(libraryName, queryClient));
     }
     await Promise.all(downloadPromises);
   },

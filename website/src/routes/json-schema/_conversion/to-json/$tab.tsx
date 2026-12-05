@@ -51,7 +51,7 @@ export const Route = createFileRoute("/json-schema/_conversion/to-json/$tab")({
   validateSearch: searchSchema,
   component: RouteComponent,
   loaderDeps: ({ search: { target, direction } }) => ({ target, direction }),
-  async loader({ context: { queryClient }, deps: { target, direction }, abortController }) {
+  async loader({ context: { queryClient }, deps: { target, direction } }) {
     const benchResults = await queryClient.query({
       ...getJsonSchemaBenchResults(),
       staleTime: "static",
@@ -60,12 +60,9 @@ export const Route = createFileRoute("/json-schema/_conversion/to-json/$tab")({
       benchResults.conversion.toJson
         .filter(shallowFilter({ target, direction }))
         .flatMap(({ snippet, libraryName }) => [
-          DownloadCount.prefetch(libraryName, { queryClient, signal: abortController.signal }),
-          queryClient.query(getHighlightedCode({ code: snippet }, abortController.signal)),
-          ResponsiveCodeBlock.prefetch(
-            { sourceText: snippet },
-            { queryClient, signal: abortController.signal },
-          ),
+          DownloadCount.prefetch(libraryName, queryClient),
+          queryClient.query(getHighlightedCode({ code: snippet })),
+          ResponsiveCodeBlock.prefetch({ sourceText: snippet }, queryClient),
         ]),
     );
   },

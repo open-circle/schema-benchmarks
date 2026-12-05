@@ -35,7 +35,7 @@ export const Route = createFileRoute("/_benchmarks/_runtime/validation/")({
     optimizeType,
     dataType,
   }),
-  async loader({ context: { queryClient }, deps: { optimizeType, dataType }, abortController }) {
+  async loader({ context: { queryClient }, deps: { optimizeType, dataType } }) {
     const benchResults = await queryClient.query({
       ...getBenchResults(),
       staleTime: "static",
@@ -44,15 +44,9 @@ export const Route = createFileRoute("/_benchmarks/_runtime/validation/")({
       Object.values(
         benchResults.validation[dataType].filter(shallowFilter({ optimizeType })),
       ).flatMap(({ snippet, libraryName }) => [
-        DownloadCount.prefetch(libraryName, {
-          queryClient,
-          signal: abortController.signal,
-        }),
-        queryClient.query(getHighlightedCode({ code: snippet }, abortController.signal)),
-        ResponsiveCodeBlock.prefetch(
-          { sourceText: snippet },
-          { queryClient, signal: abortController.signal },
-        ),
+        DownloadCount.prefetch(libraryName, queryClient),
+        queryClient.query(getHighlightedCode({ code: snippet })),
+        ResponsiveCodeBlock.prefetch({ sourceText: snippet }, queryClient),
       ]),
     );
   },

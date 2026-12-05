@@ -1,12 +1,6 @@
-import type { QueryClient } from "@tanstack/react-query";
 import { createIsomorphicFn } from "@tanstack/react-start";
 import { radEventListeners } from "rad-event-listeners";
 import { isResponseError, type RetryOptions, up } from "up-fetch";
-
-export interface PrefetchContext {
-  queryClient: QueryClient;
-  signal?: AbortSignal;
-}
 
 const RETRYABLE_STATUS_CODES = new Set([408, 425, 429, 500, 502, 503, 504]);
 const MAX_FETCH_RETRIES = 4;

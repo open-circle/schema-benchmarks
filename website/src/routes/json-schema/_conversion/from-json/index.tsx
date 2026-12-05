@@ -18,19 +18,16 @@ const searchSchema = v.object({
 export const Route = createFileRoute("/json-schema/_conversion/from-json/")({
   validateSearch: searchSchema,
   component: RouteComponent,
-  async loader({ context: { queryClient }, abortController }) {
+  async loader({ context: { queryClient } }) {
     const benchResults = await queryClient.query({
       ...getJsonSchemaBenchResults(),
       staleTime: "static",
     });
     await Promise.all(
       benchResults.conversion.fromJson.flatMap(({ snippet, libraryName }) => [
-        DownloadCount.prefetch(libraryName, { queryClient, signal: abortController.signal }),
-        queryClient.query(getHighlightedCode({ code: snippet }, abortController.signal)),
-        ResponsiveCodeBlock.prefetch(
-          { sourceText: snippet },
-          { queryClient, signal: abortController.signal },
-        ),
+        DownloadCount.prefetch(libraryName, queryClient),
+        queryClient.query(getHighlightedCode({ code: snippet })),
+        ResponsiveCodeBlock.prefetch({ sourceText: snippet }, queryClient),
       ]),
     );
   },
