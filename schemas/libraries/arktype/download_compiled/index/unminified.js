@@ -1,4 +1,4 @@
-// ../node_modules/.pnpm/arktype@3.0.2/node_modules/arktype/out/chunk-2DN3MM2J.js
+// ../node_modules/.pnpm/arktype@3.0.4/node_modules/arktype/out/chunk-HAHCP74R.js
 var liftArray = (data) => Array.isArray(data) ? data : [data];
 var spliterate = (arr, predicate) => {
 	const result = [[], []];
@@ -622,7 +622,7 @@ var pathAt = (path, key) => {
 	if (key !== void 0) path.pop();
 	return copy;
 };
-// ../node_modules/.pnpm/arktype@3.0.2/node_modules/arktype/out/chunk-366IA3UM.js
+// ../node_modules/.pnpm/arktype@3.0.4/node_modules/arktype/out/chunk-6FECY3AZ.js
 var InternalFnParser = class extends Callable {
 	constructor($) {
 		const parse = (...signature) => {
@@ -696,7 +696,7 @@ var hasTopLevelUnion = (expression) => {
 };
 var badFnReturnTypeMessage = `":" must be followed by exactly one return type e.g:
 fn("string", ":", "number")(s => s.length)`;
-// ../node_modules/.pnpm/arktype@3.0.2/node_modules/arktype/out/chunk-TACLEIDM.js
+// ../node_modules/.pnpm/arktype@3.0.4/node_modules/arktype/out/chunk-TACLEIDM.js
 var capitalize$1 = (s) => s.length === 0 ? s : s[0].toUpperCase() + s.slice(1);
 var whitespaceChars = {
 	" ": 1,
@@ -729,7 +729,7 @@ var editsBetween = (a, b) => {
 	}
 	return Math.min(last[b.length], 3);
 };
-// ../node_modules/.pnpm/arktype@3.0.2/node_modules/arktype/out/chunk-MPRKTPZ3.js
+// ../node_modules/.pnpm/arktype@3.0.4/node_modules/arktype/out/chunk-MPRKTPZ3.js
 var Hkt = class {
 	constructor() {}
 };
@@ -874,7 +874,7 @@ var Scanner = class {
 };
 var writeUnmatchedGroupCloseMessage = (char, unscanned) => `Unmatched ${char}${unscanned === "" ? "" : ` before ${unscanned}`}`;
 var writeUnclosedGroupMessage = (missingChar) => `Missing ${missingChar}`;
-// ../node_modules/.pnpm/arktype@3.0.2/node_modules/arktype/out/chunk-FRL5GC6P.js
+// ../node_modules/.pnpm/arktype@3.0.4/node_modules/arktype/out/chunk-C563REPK.js
 var isHexCode = (code) => code - 48 >>> 0 < 10 || (code | 32) - 97 >>> 0 < 6;
 var uuidMatcher = /^(?:[\dA-Fa-f]{8}-[\dA-Fa-f]{4}-[1-8][\dA-Fa-f]{3}-[89ABab][\dA-Fa-f]{3}-[\dA-Fa-f]{12}|0{8}-(?:0{4}-){3}0{12}|[Ff]{8}-(?:[Ff]{4}-){3}[Ff]{12})$/;
 var uuidWrittenOut = /^(?:[\dA-Fa-f][\dA-Fa-f][\dA-Fa-f][\dA-Fa-f][\dA-Fa-f][\dA-Fa-f][\dA-Fa-f][\dA-Fa-f]-[\dA-Fa-f][\dA-Fa-f][\dA-Fa-f][\dA-Fa-f]-[1-8][\dA-Fa-f][\dA-Fa-f][\dA-Fa-f]-[89ABab][\dA-Fa-f][\dA-Fa-f][\dA-Fa-f]-[\dA-Fa-f][\dA-Fa-f][\dA-Fa-f][\dA-Fa-f][\dA-Fa-f][\dA-Fa-f][\dA-Fa-f][\dA-Fa-f][\dA-Fa-f][\dA-Fa-f][\dA-Fa-f][\dA-Fa-f]|0{8}-(?:0{4}-){3}0{12}|[Ff]{8}-(?:[Ff]{4}-){3}[Ff]{12})$/;
@@ -994,7 +994,7 @@ var isIso8601Date = (s) => {
 	}
 	return day <= (month === 4 || month === 6 || month === 9 || month === 11 ? 30 : 31);
 };
-// ../node_modules/.pnpm/arktype@3.0.2/node_modules/arktype/out/chunk-6TYAWGFC.js
+// ../node_modules/.pnpm/arktype@3.0.4/node_modules/arktype/out/chunk-N6CGSOBM.js
 var keywordError = (alias, description) => ({
 	code: "predicate",
 	description,
@@ -1242,12 +1242,12 @@ var parseFormData = (data) => {
 	else result[k] = v;
 	return result;
 };
-// ../node_modules/.pnpm/arktype@3.0.2/node_modules/arktype/out/chunk-ZHAKZH65.js
+// ../node_modules/.pnpm/arktype@3.0.4/node_modules/arktype/out/chunk-ZHAKZH65.js
 var arrayIndexSource = `^(?:0|[1-9]\\d*)$`;
 var arrayIndexMatcher = /* @__PURE__ */ new RegExp(arrayIndexSource);
 var maxArrayLength = 0xffffffff;
 var arrayPathKeyOf = (k) => typeof k === "string" && arrayIndexMatcher.test(k) && +k < 0xffffffff ? +k : k;
-// ../node_modules/.pnpm/arktype@3.0.2/node_modules/arktype/out/chunk-RZT7ULU7.js
+// ../node_modules/.pnpm/arktype@3.0.4/node_modules/arktype/out/chunk-VPOPIM3Z.js
 var defineLazily = (o, k, thunk, isFinal) => {
 	let result = unset;
 	Object.defineProperty(o, k, {
@@ -1264,7 +1264,7 @@ var defineLazily = (o, k, thunk, isFinal) => {
 		configurable: true
 	});
 };
-// ../node_modules/.pnpm/arktype@3.0.2/node_modules/arktype/out/chunk-M26DFUSG.js
+// ../node_modules/.pnpm/arktype@3.0.4/node_modules/arktype/out/chunk-ATWJF7OI.js
 var ToJsonSchemaError = class extends Error {
 	name = "ToJsonSchemaError";
 	code;
@@ -1353,14 +1353,14 @@ var writeNullableJsonSchema = (schema, isUnion, target) => {
 	if (target === "openapi-3.0" && typeof schema.type === "string") return Object.assign(schema, { nullable: true }, "enum" in schema && { enum: [...schema.enum, null] });
 	return { anyOf: [...isUnion && "anyOf" in schema ? schema.anyOf : [schema], target === "openapi-3.0" ? openApiNull() : { type: "null" }] };
 };
-// ../node_modules/.pnpm/arktype@3.0.2/node_modules/arktype/out/chunk-3SH2BQ4T.js
+// ../node_modules/.pnpm/arktype@3.0.4/node_modules/arktype/out/chunk-3SH2BQ4T.js
 var listPattern = (or, and) => (items, type) => {
 	const pattern = type === "or" ? or : and;
 	if (items.length < 2) return items[0] ?? "";
 	if (items.length === 2) return `${items[0]}${pattern.two}${items[1]}`;
 	return `${items.slice(0, -1).join(pattern.middle)}${pattern.end}${items[items.length - 1]}`;
 };
-// ../node_modules/.pnpm/arktype@3.0.2/node_modules/arktype/out/chunk-LPUKV54F.js
+// ../node_modules/.pnpm/arktype@3.0.4/node_modules/arktype/out/chunk-DUOZ7HU2.js
 var Stamp = class {
 	constructor(o) {
 		return o;
@@ -2572,7 +2572,7 @@ var computeDefaultValueMorph = (key, value, defaultInput, node = value, isThunkI
 	};
 };
 var registry = {
-	version: "3.0.2",
+	version: "3.0.4",
 	FileConstructor,
 	inPlace: void 0,
 	errorModes: void 0,
@@ -2653,7 +2653,7 @@ var WeakCache = class {
 		return this.refs.size;
 	}
 };
-// ../node_modules/.pnpm/arktype@3.0.2/node_modules/arktype/out/chunk-4WZYYWRS.js
+// ../node_modules/.pnpm/arktype@3.0.4/node_modules/arktype/out/chunk-QWZFEEPO.js
 var errorWriters = {
 	actual: printKind,
 	message: writeMessage
@@ -3528,7 +3528,7 @@ var ambientResolver = {};
 var reference = (name) => `${registryName}.${name}`;
 var registeredReference = (value) => reference(register(value));
 var namedReference = (value) => reference(nameOf(value));
-// ../node_modules/.pnpm/arktype@3.0.2/node_modules/arktype/out/chunk-5JFHAIVA.js
+// ../node_modules/.pnpm/arktype@3.0.4/node_modules/arktype/out/chunk-TIOUGTLQ.js
 var writeErrorBuilder = function(context) {
 	let body = "error.data = data\nerror.path = path\n";
 	for (const k in context) {
@@ -3891,7 +3891,7 @@ var isPredicate = (node) => node.is("predicate");
 var isDecidedByAllows = (node) => !node.hasMorph && !node.allowsCtx && !node.selectReferences(isPredicate).length;
 var isRefinedBasis = (node) => node.is("intersection") && node.basis !== null && node.children.length === 2 && node.preStruct.length === 1;
 var isRefinedPattern = (node) => isRefinedBasis(node) && node.preStruct[0].is("pattern");
-// ../node_modules/.pnpm/arktype@3.0.2/node_modules/arktype/out/chunk-UGU45PEI.js
+// ../node_modules/.pnpm/arktype@3.0.4/node_modules/arktype/out/chunk-BJ4J65LE.js
 var basisKinds = [
 	"unit",
 	"proto",
@@ -4141,7 +4141,7 @@ var mergeFallbacks = function(base, merged) {
 	return result;
 };
 var normalizeFallback = (fallback) => typeof fallback === "function" ? { default: fallback } : fallback ?? {};
-// ../node_modules/.pnpm/arktype@3.0.2/node_modules/arktype/out/chunk-7ATNQTSC.js
+// ../node_modules/.pnpm/arktype@3.0.4/node_modules/arktype/out/chunk-VUJNVKL2.js
 var rootApplyRuntime = {
 	Traversal: ArkTraversal,
 	TransformErrors,
@@ -4201,7 +4201,7 @@ var rootApplyParts = function(node, name, refOf) {
 		failurePath
 	];
 };
-// ../node_modules/.pnpm/arktype@3.0.2/node_modules/arktype/out/chunk-APGZFQKK.js
+// ../node_modules/.pnpm/arktype@3.0.4/node_modules/arktype/out/chunk-I5OQ4TRJ.js
 var boundUnits = {
 	character: /* @__PURE__ */ Object.freeze({
 		singular: "character",
@@ -4244,7 +4244,7 @@ var preferBoundUnit = function(l, r) {
 	return sameBoundUnit(l, r) ? l : isCustomBoundUnit(l) ? isCustomBoundUnit(r) ? void 0 : l : isCustomBoundUnit(r) ? r : l && r ? void 0 : l ?? r;
 };
 var formatBoundCount = (rule, unit, fallback = `${rule}`) => unit ? `${rule} ${rule === 1 ? unit.singular : unit.plural}` : fallback;
-// ../node_modules/.pnpm/arktype@3.0.2/node_modules/arktype/out/chunk-RM4PFDSP.js
+// ../node_modules/.pnpm/arktype@3.0.4/node_modules/arktype/out/chunk-43Q6XBMZ.js
 var Disjoint = class Disjoint extends Array {
 	static init(kind, l, r, ctx) {
 		return new Disjoint({
@@ -11123,7 +11123,7 @@ var withPrefixedMeta = function(input) {
 		meta
 	} : input;
 };
-// ../node_modules/.pnpm/arktype@3.0.2/node_modules/arktype/out/chunk-S6JKUWU6.js
+// ../node_modules/.pnpm/arktype@3.0.4/node_modules/arktype/out/chunk-FFN4EEKQ.js
 var preferredUnitFor = (winnerUnit, otherUnit) => isCustomBoundUnit(winnerUnit) ? winnerUnit : isCustomBoundUnit(otherUnit) ? otherUnit : winnerUnit ?? otherUnit;
 var withPreferredUnit = function(winner, other, ctx) {
 	const target = winner;
@@ -16780,7 +16780,7 @@ var tsGenericDefinitions = {
 	Required
 };
 var writeUnresolvedFilterMessage = (operator) => `${operator} can't filter a type still being defined`;
-// ../node_modules/.pnpm/arktype@3.0.2/node_modules/arktype/out/chunk-R6AI3Y47.js
+// ../node_modules/.pnpm/arktype@3.0.4/node_modules/arktype/out/chunk-KDAWJKUC.js
 var epoch$1 = "an integer representing a safe Unix timestamp";
 var keywordPhrases = {
 	"Array.index": "an array index",
@@ -16849,7 +16849,7 @@ var keywordMeta = (alias) => ({
 	description: nounOf(alias),
 	keyword: alias
 });
-// ../node_modules/.pnpm/arktype@3.0.2/node_modules/arktype/out/chunk-XZ2Q5LKE.js
+// ../node_modules/.pnpm/arktype@3.0.4/node_modules/arktype/out/chunk-7PAHCETI.js
 var MergeHkt = class extends Hkt {
 	description = "merge an object's properties onto another like `Merge(User, { isAdmin: \"true\" })`";
 };
@@ -17337,7 +17337,7 @@ ark.generic;
 ark.schema;
 ark.define;
 ark.declare;
-// ../node_modules/.pnpm/arktype@3.0.2/node_modules/arktype/out/chunk-XDZZK6WA.js
+// ../node_modules/.pnpm/arktype@3.0.4/node_modules/arktype/out/chunk-XDZZK6WA.js
 var createRegex = (src, flags) => new RegExp(src, flags);
 Object.assign(createRegex, { as: createRegex });
 // ../schemas/libraries/arktype/download/index.ts
