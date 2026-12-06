@@ -1,4 +1,4 @@
-// ../node_modules/.pnpm/@railway-ts+pipelines@0.7.0_typescript@7.0.2/node_modules/@railway-ts/pipelines/dist/option-BwSKfXch.mjs
+// ../node_modules/.pnpm/@railway-ts+pipelines@0.7.1_typescript@7.0.2/node_modules/@railway-ts/pipelines/dist/option-BwSKfXch.mjs
 /**
 * Symbol used to identify Result objects.
 *
@@ -75,7 +75,7 @@ function isOk(result) {
 function isErr(result) {
 	return !result.ok;
 }
-// ../node_modules/.pnpm/@railway-ts+pipelines@0.7.0_typescript@7.0.2/node_modules/@railway-ts/pipelines/dist/schema/index.mjs
+// ../node_modules/.pnpm/@railway-ts+pipelines@0.7.1_typescript@7.0.2/node_modules/@railway-ts/pipelines/dist/schema/index.mjs
 /** From the global registry, so a second copy of the package still reads the parts another copy set. */
 const PARTS = Symbol.for("@railway-ts/pipelines/parts");
 /** What every validator that checks one value says: this one frozen object. */
@@ -144,14 +144,11 @@ const tried = (record, key) => {
 *
 * So what is said below such a key is not fixed when the schema is built, and it can lead back to the schema.
 */
-const standIn = (record, key) => {
-	const run = (value, path) => {
-		const entry = Reflect.get(record, key);
-		if (!isFieldPart(entry)) throw new TypeError(`The getter of ${String(key)} gives no validator`);
-		return entry(value, path);
-	};
-	return Object.defineProperty(run, PARTS, { get: () => partsOf(tried(record, key)) });
-};
+const standIn = (record, key) => Object.defineProperty((value, ...[path]) => {
+	const entry = Reflect.get(record, key);
+	if (!isFieldPart(entry)) throw new TypeError(`The getter of ${String(key)} gives no validator`);
+	return entry(value, path);
+}, PARTS, { get: () => partsOf(tried(record, key)) });
 /**
 * Whether `object()` and `discriminatedUnion()` say a record as it is given: no key of its own is a getter or holds an
 * entry they skip, and none is a symbol. Almost every record is one. No getter of the record is run to find out: a key
@@ -374,10 +371,10 @@ const isParts = (value) => {
 * Records on a validator a frozen copy of the parts it is given, its records copied by `copyRecord`. It reads the parts
 * with {@link readParts}, so what is recorded is what {@link partsOf} reads back, and nothing of a list or a record is
 * read unless the parts can be: the copy then reads each entry once, a list up to its first entry that is no validator,
-* and it is the copy's entries that {@link namesValidators} checks. Given parts that can't be read, or whose list or
-* record has an entry that is no validator, it records nothing and returns the validator as it is, so the validator
-* says nothing. An error thrown by the list or the record as it is read, or by a getter of the parts, reaches the
-* caller.
+* and it is the copy's entries that {@link namesValidators} checks. Given parts that can't be read, `undefined` among
+* them, or whose list or record has an entry that is no validator, it records nothing and returns the validator as it
+* is, so the validator says nothing. An error thrown by the list or the record as it is read, or by a getter of the
+* parts, reaches the caller.
 */
 const marked = (validator, parts, copyRecord) => {
 	const said = readParts(parts);
@@ -405,12 +402,17 @@ const markedByCombinator = (validator, parts, copyRecord) => {
 * only name validators that were there before it. What it keeps is a frozen copy of the parts ({@link marked}), so a
 * list or a record changed afterwards changes nothing. Given parts that can't be read, or whose list or record has an
 * entry that is no validator, which the types reject, or can't be read without an error, the validator says nothing
-* ({@link markedByCombinator}).
+* ({@link markedByCombinator}). Given `undefined`, it records nothing: that is for a combinator that says something
+* for some of its arguments and nothing for others, as `literal()` says nothing for an object. One that never says
+* anything returns its function unmarked.
+*
+* The function is written where it is passed, never assigned to a name first: a function assigned to a `const` takes
+* that name, and a validator has none.
 *
 * Not part of the package's API: {@link withParts} is.
 *
 * @param validator - The function the combinator just built
-* @param parts - What it says
+* @param parts - What it says, or `undefined` when it says nothing
 * @returns The same function
 */
 const mark = (validator, parts) => markedByCombinator(validator, parts, frozenRecord);
@@ -427,8 +429,7 @@ const mark = (validator, parts) => markedByCombinator(validator, parts, frozenRe
 */
 const markSkipping = (validator, parts) => markedByCombinator(validator, parts, frozenRunRecord);
 function withParts(validator, parts) {
-	const run = (value, path) => validator(value, path);
-	return marked(run, parts, frozenRecord);
+	return marked((value, ...[path]) => validator(value, path), parts, frozenRecord);
 }
 /**
 * What a validator says about itself, or undefined when it says nothing. It reads the parts only when the validator
@@ -471,7 +472,7 @@ function _withAbortEarly(enabled, fn) {
 	}
 }
 function object(schema, { strict = true } = {}) {
-	const run = (obj, parentPath = []) => {
+	return markSkipping((obj, parentPath = []) => {
 		if (obj === null || typeof obj !== "object") return err([{
 			path: parentPath,
 			message: "Expected an object"
@@ -521,22 +522,20 @@ function object(schema, { strict = true } = {}) {
 		});
 		if (allErrors.length > 0) return err(allErrors);
 		return ok(validatedObj);
-	};
-	return markSkipping(run, {
+	}, {
 		kind: "object",
 		fields: schema,
 		strict
 	});
 }
 function required(validator, message = "Field is required") {
-	const run = (value, path = []) => {
+	return mark((value, path = []) => {
 		if (value === void 0 || value === null) return err([{
 			path,
 			message
 		}]);
 		return validator(value, path);
-	};
-	return mark(run, {
+	}, {
 		kind: "required",
 		inner: validator
 	});
@@ -574,7 +573,7 @@ function nullable(message = "Must be null") {
 * @returns A combined validator that applies all validators in sequence
 */
 function chain(...validators) {
-	const run = (value, path = []) => {
+	return mark((value, path = []) => {
 		let result = ok(value);
 		for (const validator of validators) {
 			if (isErr(result)) return result;
@@ -582,8 +581,7 @@ function chain(...validators) {
 			result = isErr(nextResult) ? nextResult : ok(nextResult.value);
 		}
 		return result;
-	};
-	return mark(run, {
+	}, {
 		kind: "chain",
 		steps: validators
 	});
@@ -680,7 +678,7 @@ function url(message = "Invalid URL format") {
 	};
 }
 function array(itemValidator) {
-	const run = (value, parentPath = []) => {
+	return mark((value, parentPath = []) => {
 		if (!Array.isArray(value)) return err([{
 			path: parentPath,
 			message: "Expected an array"
@@ -711,8 +709,7 @@ function array(itemValidator) {
 		});
 		if (allErrors.length > 0) return err(allErrors);
 		return ok(validatedItems);
-	};
-	return mark(run, {
+	}, {
 		kind: "array",
 		item: itemValidator
 	});
@@ -834,7 +831,7 @@ function union(validators, options) {
 			message: `${errorPrefix}: ${error.message}`
 		})) : reported);
 	};
-	const run = (value, parentPath = []) => {
+	return mark((value, parentPath = []) => {
 		if (validators.length === 0) return buildError([[{
 			path: parentPath,
 			message: "No validators provided to union"
@@ -854,8 +851,7 @@ function union(validators, options) {
 			allErrors.push(result.error);
 		}
 		return buildError(allErrors);
-	};
-	return mark(run, {
+	}, {
 		kind: "union",
 		members: validators
 	});
