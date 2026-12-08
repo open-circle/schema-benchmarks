@@ -1,4 +1,4 @@
-// ../node_modules/.pnpm/@railway-ts+pipelines@0.7.1_typescript@7.0.2/node_modules/@railway-ts/pipelines/dist/option-BwSKfXch.mjs
+// ../node_modules/.pnpm/@railway-ts+pipelines@0.8.0_typescript@7.0.2/node_modules/@railway-ts/pipelines/dist/option-BwSKfXch.mjs
 /**
 * Symbol used to identify Result objects.
 *
@@ -75,7 +75,7 @@ function isOk(result) {
 function isErr(result) {
 	return !result.ok;
 }
-// ../node_modules/.pnpm/@railway-ts+pipelines@0.7.1_typescript@7.0.2/node_modules/@railway-ts/pipelines/dist/schema/index.mjs
+// ../node_modules/.pnpm/@railway-ts+pipelines@0.8.0_typescript@7.0.2/node_modules/@railway-ts/pipelines/dist/schema/index.mjs
 /** From the global registry, so a second copy of the package still reads the parts another copy set. */
 const PARTS = Symbol.for("@railway-ts/pipelines/parts");
 /** What every validator that checks one value says: this one frozen object. */
@@ -456,6 +456,76 @@ const partsOf = (validator) => {
 	const said = Reflect.get(validator, PARTS);
 	return isParts(said) ? said : void 0;
 };
+/**
+* The type tag of an object, as `Object.prototype.toString` gives it, such as `[object Date]`. Reading it reads the
+* object's `Symbol.toStringTag`, which runs a getter or a Proxy's `get` trap: where that throws, the tag is
+* `[object Object]`, the tag of an object read by its own keys.
+*
+* Not part of the package's API.
+*
+* @param value - The object
+* @returns Its type tag
+*/
+const tagOf = (value) => {
+	try {
+		return Object.prototype.toString.call(value);
+	} catch {
+		return "[object Object]";
+	}
+};
+/**
+* Whether a value is a record, an object read by its own keys: a non-null object that is no list, whose type tag is
+* `Object`, as `Object.prototype.toString` gives it. An object literal, what `JSON.parse` gives for `{…}`, an
+* `Object.create(null)`, an instance of a class that sets no type tag of its own, Node's `process.env` and an object
+* literal from another realm, such as an iframe or `node:vm`, are records. So is an object whose tag can't be read,
+* such as a strict config object behind a Proxy that throws for a key it doesn't hold: it is read by its own keys.
+*
+* A list is not, whatever its prototype or its tag was set to. Nor is a value with a type tag of its own: a `Date`, a
+* `Map`, a `Set`, a `RegExp`, a typed array, a `FormData`, a `URLSearchParams`, an `Error`, a promise, `Math`, `JSON`
+* or `arguments`. Nor is a `Blob`, a `File` among them, even where a DOM library such as happy-dom builds one without a
+* tag of its own. happy-dom builds a `FormData` without a tag too, and there it is a record with no fields of its own:
+* a test run under happy-dom that gives one to `object()` sees its fields missing, where Node and the browsers give
+* `Expected an object`.
+*
+* `object()`, `discriminatedUnion()` and `decodeResult()` take a record only.
+*
+* Every plain object ({@link isPlainObject}) is a record.
+*
+* The guard is meant for a value typed `unknown`. Given a value whose type is already an object type alias, such as an
+* `InferSchemaType`, TypeScript takes the `false` branch for unreachable (`never`), though a list or a `Date` with those
+* fields gets there when the code runs.
+*
+* @example
+* isObjectRecord({ name: 'Ada' });         // true
+* isObjectRecord(new (class User {})());   // true
+* isObjectRecord([]);                      // false
+* isObjectRecord(new Date());              // false
+* isObjectRecord(new Map());               // false
+* isObjectRecord(null);                    // false
+*
+* @param value - Any value
+* @returns Whether the value is a record, which narrows it to a record read by key
+*/
+const isObjectRecord = (value) => value !== null && typeof value === "object" && !Array.isArray(value) && tagOf(value) === "[object Object]" && !(typeof Blob !== "undefined" && value instanceof Blob);
+/**
+* Writes `key` of an object as a key of its own. Assigning a key named `__proto__` sets the object's prototype and
+* writes no key, so that one is defined. Every other key is assigned, which is the fast way.
+*
+* Not part of the package's API, as {@link isObjectRecord} and {@link isPlainObject} are.
+*
+* @param target - The object to write to
+* @param key - The key, whatever it is named
+* @param value - What the key holds afterwards
+*/
+const setKey = (target, key, value) => {
+	if (key === "__proto__") Object.defineProperty(target, key, {
+		value,
+		writable: true,
+		enumerable: true,
+		configurable: true
+	});
+	else target[key] = value;
+};
 let _abortEarly = false;
 /** @internal */
 function _getAbortEarly() {
@@ -473,7 +543,7 @@ function _withAbortEarly(enabled, fn) {
 }
 function object(schema, { strict = true } = {}) {
 	return markSkipping((obj, parentPath = []) => {
-		if (obj === null || typeof obj !== "object") return err([{
+		if (!isObjectRecord(obj)) return err([{
 			path: parentPath,
 			message: "Expected an object"
 		}]);
@@ -506,11 +576,11 @@ function object(schema, { strict = true } = {}) {
 				if (abortEarly && allErrors.length > 0) continue;
 				pendingResults.push(result.then((r) => {
 					if (isOk(r)) {
-						if (present || r.value !== void 0) validatedObj[key] = r.value;
+						if (present || r.value !== void 0) setKey(validatedObj, key, r.value);
 					} else allErrors.push(...r.error);
 				}));
 			} else if (isOk(result)) {
-				if (present || result.value !== void 0) validatedObj[key] = result.value;
+				if (present || result.value !== void 0) setKey(validatedObj, key, result.value);
 			} else {
 				allErrors.push(...result.error);
 				if (abortEarly) break;
@@ -687,9 +757,9 @@ function array(itemValidator) {
 		const allErrors = [];
 		const validatedItems = Array.from({ length: value.length });
 		const pendingResults = [];
-		for (const [i, item] of value.entries()) {
+		for (let i = 0; i < value.length; i += 1) {
 			if (abortEarly && allErrors.length > 0) break;
-			const result = itemValidator(item, [...parentPath, i.toString()]);
+			const result = itemValidator(value[i], [...parentPath, i.toString()]);
 			if (result instanceof Promise) {
 				if (abortEarly && allErrors.length > 0) continue;
 				const index = i;
