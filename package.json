@@ -24,13 +24,13 @@
     "e2e": "vpr -r e2e"
   },
   "devDependencies": {
-    "@tanstack/eslint-plugin-query": "^5.108.5",
+    "@tanstack/eslint-plugin-query": "^5.108.6",
     "@tanstack/eslint-plugin-router": "^1.163.0",
     "@types/node": "catalog:",
     "eslint-plugin-depend": "^1.5.0",
     "eslint-plugin-no-relative-import-paths": "^1.7.3",
     "eslint-plugin-playwright": "^2.12.2",
-    "knip": "^6.52.0",
+    "knip": "^6.53.0",
     "playwright": "catalog:",
     "typescript": "catalog:",
     "vite-plus": "catalog:",
