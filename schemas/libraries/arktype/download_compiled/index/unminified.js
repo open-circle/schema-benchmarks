@@ -1,4 +1,4 @@
-// ../node_modules/.pnpm/arktype@3.0.4/node_modules/arktype/out/chunk-HAHCP74R.js
+// ../node_modules/.pnpm/arktype@3.0.5/node_modules/arktype/out/chunk-I2TIH2SO.js
 var liftArray = (data) => Array.isArray(data) ? data : [data];
 var spliterate = (arr, predicate) => {
 	const result = [[], []];
@@ -108,19 +108,19 @@ var nonFiniteNumbers = {
 };
 var numericStringMatcher = /^(?:(?:0|[1-9]\d*)(?:\.\d+)?|\.\d+|-(?:[1-9]\d*(?:\.\d+)?|0?\.\d*[1-9]\d*))(?:[Ee][+-]?\d+)?$/;
 var isDigitCode = (code) => code >= 48 && code <= 57;
-var isNumericString = (s) => {
-	let i = 0;
-	let code = s.charCodeAt(0);
-	const isNegative = code === 45;
-	if (isNegative) code = s.charCodeAt(++i);
+var isNumericTail = (s, i, code) => {
+	const isNegative = i === 0 && code === 45;
 	let isZero = true;
-	if (code === 48) code = s.charCodeAt(++i);
-	else if (code > 48 && code <= 57) {
-		isZero = false;
-		do
-			code = s.charCodeAt(++i);
-		while (isDigitCode(code));
-	} else if (code !== 46) return false;
+	if (isNegative) {
+		code = s.charCodeAt(++i);
+		if (code === 48) code = s.charCodeAt(++i);
+		else if (code > 48 && code <= 57) {
+			isZero = false;
+			do
+				code = s.charCodeAt(++i);
+			while (isDigitCode(code));
+		} else if (code !== 46) return false;
+	}
 	if (code === 46) {
 		code = s.charCodeAt(++i);
 		if (!isDigitCode(code)) return false;
@@ -138,6 +138,20 @@ var isNumericString = (s) => {
 		while (isDigitCode(code));
 	}
 	return i === s.length && !(isNegative && isZero);
+};
+var isNumericString = (s) => {
+	const len = s.length;
+	const code = s.charCodeAt(0);
+	if (len === 1) return code - 48 >>> 0 < 10;
+	if (code > 48 && code <= 57) {
+		for (let i = 1; i < len; i++) {
+			const c = s.charCodeAt(i);
+			if (c - 48 >>> 0 > 9) return isNumericTail(s, i, c);
+		}
+		return true;
+	}
+	if (code === 48) return isNumericTail(s, 1, s.charCodeAt(1));
+	return (code === 45 || code === 46) && isNumericTail(s, 0, code);
 };
 var numberLikeMatcher = /^-?\d*\.?\d*$/;
 var isNumberLike = (s) => s.length !== 0 && numberLikeMatcher.test(s);
@@ -219,7 +233,9 @@ var isEmptyObject = (o) => {
 };
 var stringAndSymbolicEntriesOf = (o) => [...Object.entries(o), ...Object.getOwnPropertySymbols(o).map((k) => [k, o[k]])];
 var defineProperties = ((base, merged) => Object.defineProperties(base, Object.getOwnPropertyDescriptors(merged)));
-var defineValue = (o, k, value) => Object.defineProperty(o, k, {
+var defineProperty = /* @__PURE__ */ (() => Object.defineProperty)();
+var setPrototypeOf = /* @__PURE__ */ (() => Object.setPrototypeOf)();
+var defineValue = (o, k, value) => defineProperty(o, k, {
 	value,
 	writable: true,
 	enumerable: true,
@@ -622,7 +638,7 @@ var pathAt = (path, key) => {
 	if (key !== void 0) path.pop();
 	return copy;
 };
-// ../node_modules/.pnpm/arktype@3.0.4/node_modules/arktype/out/chunk-6FECY3AZ.js
+// ../node_modules/.pnpm/arktype@3.0.5/node_modules/arktype/out/chunk-4W4DOITL.js
 var InternalFnParser = class extends Callable {
 	constructor($) {
 		const parse = (...signature) => {
@@ -696,7 +712,7 @@ var hasTopLevelUnion = (expression) => {
 };
 var badFnReturnTypeMessage = `":" must be followed by exactly one return type e.g:
 fn("string", ":", "number")(s => s.length)`;
-// ../node_modules/.pnpm/arktype@3.0.4/node_modules/arktype/out/chunk-TACLEIDM.js
+// ../node_modules/.pnpm/arktype@3.0.5/node_modules/arktype/out/chunk-TACLEIDM.js
 var capitalize$1 = (s) => s.length === 0 ? s : s[0].toUpperCase() + s.slice(1);
 var whitespaceChars = {
 	" ": 1,
@@ -729,7 +745,7 @@ var editsBetween = (a, b) => {
 	}
 	return Math.min(last[b.length], 3);
 };
-// ../node_modules/.pnpm/arktype@3.0.4/node_modules/arktype/out/chunk-MPRKTPZ3.js
+// ../node_modules/.pnpm/arktype@3.0.5/node_modules/arktype/out/chunk-MPRKTPZ3.js
 var Hkt = class {
 	constructor() {}
 };
@@ -874,14 +890,14 @@ var Scanner = class {
 };
 var writeUnmatchedGroupCloseMessage = (char, unscanned) => `Unmatched ${char}${unscanned === "" ? "" : ` before ${unscanned}`}`;
 var writeUnclosedGroupMessage = (missingChar) => `Missing ${missingChar}`;
-// ../node_modules/.pnpm/arktype@3.0.4/node_modules/arktype/out/chunk-C563REPK.js
+// ../node_modules/.pnpm/arktype@3.0.5/node_modules/arktype/out/chunk-BXZ62CDO.js
 var isHexCode = (code) => code - 48 >>> 0 < 10 || (code | 32) - 97 >>> 0 < 6;
 var uuidMatcher = /^(?:[\dA-Fa-f]{8}-[\dA-Fa-f]{4}-[1-8][\dA-Fa-f]{3}-[89ABab][\dA-Fa-f]{3}-[\dA-Fa-f]{12}|0{8}-(?:0{4}-){3}0{12}|[Ff]{8}-(?:[Ff]{4}-){3}[Ff]{12})$/;
 var uuidWrittenOut = /^(?:[\dA-Fa-f][\dA-Fa-f][\dA-Fa-f][\dA-Fa-f][\dA-Fa-f][\dA-Fa-f][\dA-Fa-f][\dA-Fa-f]-[\dA-Fa-f][\dA-Fa-f][\dA-Fa-f][\dA-Fa-f]-[1-8][\dA-Fa-f][\dA-Fa-f][\dA-Fa-f]-[89ABab][\dA-Fa-f][\dA-Fa-f][\dA-Fa-f]-[\dA-Fa-f][\dA-Fa-f][\dA-Fa-f][\dA-Fa-f][\dA-Fa-f][\dA-Fa-f][\dA-Fa-f][\dA-Fa-f][\dA-Fa-f][\dA-Fa-f][\dA-Fa-f][\dA-Fa-f]|0{8}-(?:0{4}-){3}0{12}|[Ff]{8}-(?:[Ff]{4}-){3}[Ff]{12})$/;
 var isUuid = (s) => s.length === 36 && uuidWrittenOut.test(s);
 var ipv4Matcher = /^((?:(?:[1-9]|1\d|2[0-4])?\d|25[0-5])\.){3}(?:(?:[1-9]|1\d|2[0-4])?\d|25[0-5])$/;
 var ipv4SegmentEnd = (s, i, length) => {
-	const first = i < length ? s.charCodeAt(i++) - 48 : -1;
+	const first = s.charCodeAt(i++) - 48;
 	if (!(first >= 0 && first <= 9)) return -1;
 	if (first === 0 || i === length) return i;
 	const second = s.charCodeAt(i) - 48;
@@ -893,7 +909,7 @@ var ipv4SegmentEnd = (s, i, length) => {
 var ipv4AddressEnd = (s, i, length) => {
 	i = ipv4SegmentEnd(s, i, length);
 	for (let dots = 0; dots < 3; dots++) {
-		if (i === -1 || i === length || s.charCodeAt(i) !== 46) return -1;
+		if (s.charCodeAt(i) !== 46) return -1;
 		i = ipv4SegmentEnd(s, i + 1, length);
 	}
 	return i;
@@ -948,23 +964,12 @@ var isIso8601Compact = (s) => {
 	const m = iso8601Structure.exec(s);
 	if (!m) return false;
 	const y = +m[2];
-	const leap = y % 4 === 0 && (y % 100 !== 0 || y % 400 === 0);
-	if (m[3] || m[5]) {
-		const mo = +(m[3] || m[5]);
-		if (mo < 1 || mo > 12) return false;
-		const d = m[4] || m[6];
-		if (d) {
-			const day = +d;
-			if (day < 1 || day > (mo === 2 ? 28 + +leap : 30 + (mo + +(mo > 7) & 1))) return false;
-		}
-	} else if (m[7]) {
-		const w = +m[7];
-		if (w < 1 || w > 53 || w === 53 && (m[1] === "-" || isoYearEndDay(y) !== 4 && (y === 0 || isoYearEndDay(y - 1) !== 3))) return false;
-	} else if (m[8]) {
-		const ord = +m[8];
-		if (ord < 1 || ord > 365 + +leap) return false;
-	}
-	return true;
+	const leap = +(!(y & 3) && (y % 100 > 0 || !(y % 400)));
+	const mo = +(m[3] || m[5]);
+	const d = +(m[4] || m[6]);
+	const w = +m[7];
+	const ord = +m[8];
+	return !(mo < 1 || mo > 12 || d < 1 || d > (mo === 2 ? 28 + leap : 30 + ((mo ^ mo >> 3) & 1)) || w < 1 || w > 53 || w === 53 && (m[1] === "-" || isoYearEndDay(y) !== 4 && (!y || isoYearEndDay(y - 1) !== 3)) || ord < 1 || ord > 365 + leap);
 };
 var commonIso8601 = /^\d\d\d\d-(?:0[1-9]|1[0-2])-(?:1\d|0[1-9]|2[0-8])(?:T(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:[,.]\d+)?(?:[Zz]|[+-](?:[01]\d|2[0-3]):[0-5]\d)?)?$/;
 var isIso8601 = (s) => {
@@ -994,7 +999,7 @@ var isIso8601Date = (s) => {
 	}
 	return day <= (month === 4 || month === 6 || month === 9 || month === 11 ? 30 : 31);
 };
-// ../node_modules/.pnpm/arktype@3.0.4/node_modules/arktype/out/chunk-N6CGSOBM.js
+// ../node_modules/.pnpm/arktype@3.0.5/node_modules/arktype/out/chunk-QY4RAVSO.js
 var keywordError = (alias, description) => ({
 	code: "predicate",
 	description,
@@ -1214,7 +1219,7 @@ var raisedErrorPhrases = {
 	"string.json.parse": jsonString,
 	"string.regex": regexPattern
 };
-var plainUrl = /^[Hh][Tt]{2}[Pp][Ss]?:\/\/(?:[\dA-Za-z]+(?:-[\dA-Za-z]+)*\.)*[A-Za-z]+(?::\d{1,4})?(?:[#/?]|$)/;
+var plainUrl = /^https?:\/\/[a-z]+(?:\.[a-z]+)*(?:[#/?]|$)/;
 var isParsableUrl = ((s) => plainUrl.test(s) || s.includes(":") && URL.canParse(s));
 var urlParseError = /* @__PURE__ */ keywordError("string.url.parse", "a URL string");
 var parseUrl = (s, ctx, says) => {
@@ -1242,12 +1247,12 @@ var parseFormData = (data) => {
 	else result[k] = v;
 	return result;
 };
-// ../node_modules/.pnpm/arktype@3.0.4/node_modules/arktype/out/chunk-ZHAKZH65.js
+// ../node_modules/.pnpm/arktype@3.0.5/node_modules/arktype/out/chunk-CPC4RXSI.js
 var arrayIndexSource = `^(?:0|[1-9]\\d*)$`;
 var arrayIndexMatcher = /* @__PURE__ */ new RegExp(arrayIndexSource);
 var maxArrayLength = 0xffffffff;
-var arrayPathKeyOf = (k) => typeof k === "string" && arrayIndexMatcher.test(k) && +k < 0xffffffff ? +k : k;
-// ../node_modules/.pnpm/arktype@3.0.4/node_modules/arktype/out/chunk-VPOPIM3Z.js
+var arrayPathKeyOf = (k) => typeof k === "string" && `${k >>> 0}` === k && +k < 0xffffffff ? +k : k;
+// ../node_modules/.pnpm/arktype@3.0.5/node_modules/arktype/out/chunk-SHSFO6WA.js
 var defineLazily = (o, k, thunk, isFinal) => {
 	let result = unset;
 	Object.defineProperty(o, k, {
@@ -1264,7 +1269,7 @@ var defineLazily = (o, k, thunk, isFinal) => {
 		configurable: true
 	});
 };
-// ../node_modules/.pnpm/arktype@3.0.4/node_modules/arktype/out/chunk-ATWJF7OI.js
+// ../node_modules/.pnpm/arktype@3.0.5/node_modules/arktype/out/chunk-Q4BMBJIB.js
 var ToJsonSchemaError = class extends Error {
 	name = "ToJsonSchemaError";
 	code;
@@ -1353,14 +1358,14 @@ var writeNullableJsonSchema = (schema, isUnion, target) => {
 	if (target === "openapi-3.0" && typeof schema.type === "string") return Object.assign(schema, { nullable: true }, "enum" in schema && { enum: [...schema.enum, null] });
 	return { anyOf: [...isUnion && "anyOf" in schema ? schema.anyOf : [schema], target === "openapi-3.0" ? openApiNull() : { type: "null" }] };
 };
-// ../node_modules/.pnpm/arktype@3.0.4/node_modules/arktype/out/chunk-3SH2BQ4T.js
+// ../node_modules/.pnpm/arktype@3.0.5/node_modules/arktype/out/chunk-3SH2BQ4T.js
 var listPattern = (or, and) => (items, type) => {
 	const pattern = type === "or" ? or : and;
 	if (items.length < 2) return items[0] ?? "";
 	if (items.length === 2) return `${items[0]}${pattern.two}${items[1]}`;
 	return `${items.slice(0, -1).join(pattern.middle)}${pattern.end}${items[items.length - 1]}`;
 };
-// ../node_modules/.pnpm/arktype@3.0.4/node_modules/arktype/out/chunk-DUOZ7HU2.js
+// ../node_modules/.pnpm/arktype@3.0.5/node_modules/arktype/out/chunk-IGNPJLSR.js
 var Stamp = class {
 	constructor(o) {
 		return o;
@@ -1443,14 +1448,15 @@ var Issues = class ArkIssues {
 		});
 		text?.(this._[this._.length - 1]);
 	}
-	_k(apply, data, key, ...missing) {
+	_k(apply, data, key, expected, message, text) {
 		this._p.push(key);
-		const stops = missing.length && !(key in data) ? this._e(data, "required", ...missing) : !apply(data[key], this);
+		const value = data[key];
+		const stops = value === void 0 && arguments.length > 3 && !(key in data) ? this._e(data, "required", expected, message, text) : !apply(value, this);
 		this._p.pop();
 		return stops;
 	}
 	get summary() {
-		return this._.map(issueLineOf).join("\n");
+		return this._.reduce((summary, issue, i) => summary + (i ? "\n" : "") + issueLineOf(issue), "");
 	}
 	summaryIn(locale) {
 		if (locale !== void 0) throw Error(typeof locale !== "object" || !locale || Array.isArray(locale) ? "Expected a Locale object" : "import \"arktype/i18n\" to write errors in locales other than en");
@@ -1485,7 +1491,7 @@ var issuesToJson$1 = {
 };
 var serializableIssues = (issues) => {
 	for (const issue of issues) issue.message ??= messageOf(issue);
-	return issues.toJSON ? issues : Object.defineProperty(issues, "toJSON", issuesToJson$1);
+	return issues.toJSON ? issues : defineProperty(issues, "toJSON", issuesToJson$1);
 };
 var issueAt = (path, site, data, key) => {
 	let context = site.v ?? site;
@@ -1508,7 +1514,7 @@ var mergeIssues = (errors, merged, prefix) => {
 	for (const issue of merged.issues) errors._.push(issue._m ? issue._m(prefix) : movedIssue(issue, [...prefix, ...issue.path]));
 };
 var isCustomIssue = (issue) => issue._l !== void 0 || issue._n !== void 0 ? false : issue.message !== void 0 && !issue.message.startsWith(messageOf(issue));
-var codedIssue = (issue) => Object.defineProperty(issue, "_c", { value: 2 });
+var codedIssue = (issue) => defineProperty(issue, "_c", { value: 2 });
 var notedAs = (issue, copy) => issue._n !== void 0 ? labeledIssue(copy, issue._n) : issue._c ? codedIssue(copy) : copy;
 var movedIssue = (issue, path) => notedAs(issue, {
 	code: issue.code,
@@ -1519,9 +1525,10 @@ var movedIssue = (issue, path) => notedAs(issue, {
 });
 var pathOf = (issue) => {
 	let path = "";
-	for (const k of issue.path) path += typeof k === "number" ? `[${k}]` : !/^[$_a-z][\w$]*$/i.test(String(k)) ? `[${JSON.stringify(k) ?? String(k)}]` : (path && ".") + String(k);
+	for (const k of issue.path) path += typeof k === "number" ? `[${k}]` : !identifierMatcher.test(String(k)) ? `[${JSON.stringify(k) ?? String(k)}]` : (path && ".") + String(k);
 	return path;
 };
+var identifierMatcher = /^[$_a-z][\w$]*$/i;
 var isLabeledIssue = (issue, message, defaultMessage) => {
 	if (issue._n !== void 0) return true;
 	const meta = issue.code === "required" ? issue.valueMeta : issue.meta;
@@ -1532,17 +1539,17 @@ var issueLineOf = (issue) => {
 	const defaultMessage = messageOf(issue);
 	const message = issue.message ?? defaultMessage;
 	const path = pathOf(issue);
-	return issue._l !== void 0 ? issue._l : isLabeledIssue(issue, message, defaultMessage) ? labeledPathOf(issue) + message : path ? path + (!(message === "is invalid" && issue.expected === "valid") && !message.startsWith(defaultMessage) ? ": " : " ") + message : message;
+	return issue._l !== void 0 ? issue._l : isLabeledIssue(issue, message, defaultMessage) ? labeledPathOf(issue) + message : path ? path + (message !== defaultMessage && !(message === "is invalid" && issue.expected === "valid") && !message.startsWith(defaultMessage) ? ": " : " ") + message : message;
 };
 var messageOf = (issue) => issue.expected !== void 0 ? "must be " + issue.expected + (issue.code === "required" ? " (was missing)" : "") : issue.code === "required" ? "is missing" : "is invalid";
 var ThrownIssues = /* @__PURE__ */ (() => class TraversalError extends Error {
 	constructor(errors) {
 		super(errors.summary);
 		this.name = "TraversalError";
-		Object.defineProperty(this, "arkErrors", { value: errors });
+		defineProperty(this, "arkErrors", { value: errors });
 	}
 })();
-var labeledIssue = (issue, label) => Object.defineProperty(issue, "_n", {
+var labeledIssue = (issue, label) => defineProperty(issue, "_n", {
 	value: label,
 	configurable: true
 });
@@ -1725,7 +1732,7 @@ var expressBranches = (expressions) => describeBranches(expressions, describeExp
 var describeCases = ({ discriminantKind, cases }) => describeBranches(discriminantKind === "domain" ? cases.map((domain) => domain === "Array" ? objectKindDescriptions.Array : domainDescriptions[domain]) : cases.map((unit) => unit === "" ? "empty" : printable(unit, { ownDataOnly: true })));
 var TransformErrors = class TransformErrors {
 	constructor(result, data) {
-		const errors = Object.setPrototypeOf(() => {}, TransformErrors.prototype);
+		const errors = setPrototypeOf(() => {}, TransformErrors.prototype);
 		errors.entries = [{
 			reversedPath: [],
 			result,
@@ -1756,7 +1763,7 @@ var copyOf = (data) => {
 	const prototype = Object.getPrototypeOf(data);
 	if (prototype === Object.prototype) return { ...data };
 	if (copiedInPlace?.has(data)) return data;
-	if (Object.prototype.toString.call(data) === "[object Object]") return Object.setPrototypeOf({ ...data }, prototype);
+	if (Object.prototype.toString.call(data) === "[object Object]") return setPrototypeOf({ ...data }, prototype);
 	if (copiedInPlace) {
 		const copy = /* @__PURE__ */ Object.create(null);
 		for (const k of deletableKeysOf(data)) copy[k] = data[k];
@@ -1825,9 +1832,12 @@ var setOwnValue = (out, k, value) => {
 	if (k in out && !hasOwn(out, k)) defineValue(out, k, value);
 	else out[k] = value;
 };
-var keepOwn = (out, data, k) => {
-	if (!hasOwn(out, k) && hasOwn(data, k)) setOwnValue(out, k, data[k]);
-};
+function keepOwn(out, data) {
+	for (let i = 2; i < arguments.length; i++) {
+		const k = arguments[i];
+		if (!hasOwn(out, k) && hasOwn(data, k)) setOwnValue(out, k, data[k]);
+	}
+}
 var copyDeclared = (data, declared, changes) => {
 	"use strict";
 	let out = data;
@@ -1939,10 +1949,10 @@ var InternalTraversal = class {
 		return this.failFast;
 	}
 	/** @internal a validator's key, as its errors enter one */
-	_k(apply, data, key, ...missing) {
+	_k(apply, data, key, expected, message, text) {
 		this.path.push(key);
 		const value = data[key];
-		const stops = value === void 0 && missing.length && !(key in data) ? this._e(data, "required", ...missing) : !apply(value, this);
+		const stops = value === void 0 && arguments.length > 3 && !(key in data) ? this._e(data, "required", expected, message, text) : !apply(value, this);
 		this.path.pop();
 		return stops;
 	}
@@ -2231,17 +2241,21 @@ var readingContextWith = (onRead, run) => {
 };
 var withContextOf = (t, context) => {
 	const standard = t["~standard"];
-	return Object.assign((data) => inContext(context, () => t(data)), {
+	const bound = Object.assign((data) => inContext(context, () => t(data)), {
 		assert: (data) => inContext(context, () => t.assert(data)),
-		allows: (data) => inContext(context, () => t.allows(data)),
-		"~standard": Object.defineProperties({}, {
+		allows: (data) => inContext(context, () => t.allows(data))
+	});
+	if (standard) Object.defineProperty(bound, "~standard", {
+		value: Object.defineProperties({}, {
 			...Object.getOwnPropertyDescriptors(standard),
 			validate: {
 				value: (value, options) => inContext(context, () => standard.validate(value, options)),
 				enumerable: true
 			}
-		})
+		}),
+		enumerable: true
 	});
+	return bound;
 };
 var allowsInBranchBy = (ctx, allows, data, node) => {
 	const pathLength = ctx.path.length;
@@ -2273,11 +2287,30 @@ var rejects = (allows, value) => {
 };
 var minStickyLength = 16;
 var stickyCopies = /* @__PURE__ */ new WeakMap();
+var makeSticky = (pattern) => {
+	const body = pattern.source.slice(1, -1);
+	const flags = `${pattern.flags}y`;
+	let atom;
+	let min;
+	if (body.endsWith("*")) {
+		atom = body.slice(0, -1);
+		min = 0;
+	} else if (body.endsWith("+")) {
+		atom = body.slice(0, -1);
+		min = 1;
+	} else {
+		const brace = body.lastIndexOf("{");
+		atom = body.slice(0, brace);
+		min = +body.slice(brace + 1, -2);
+	}
+	if (min > minStickyLength || pattern.unicode && min > 1 || atom.length > 32) return new RegExp(body, flags);
+	return new RegExp(`(?:${atom.repeat(16)})*${atom}*`, flags);
+};
 var matchesRepeated = (pattern, data) => {
 	if (data.length < minStickyLength) return pattern.test(data);
 	let sticky = stickyCopies.get(pattern);
 	if (!sticky) {
-		sticky = new RegExp(pattern.source.slice(1, -1), `${pattern.flags}y`);
+		sticky = makeSticky(pattern);
 		stickyCopies.set(pattern, sticky);
 	}
 	sticky.lastIndex = 0;
@@ -2572,7 +2605,7 @@ var computeDefaultValueMorph = (key, value, defaultInput, node = value, isThunkI
 	};
 };
 var registry = {
-	version: "3.0.4",
+	version: "3.0.5",
 	FileConstructor,
 	inPlace: void 0,
 	errorModes: void 0,
@@ -2653,7 +2686,7 @@ var WeakCache = class {
 		return this.refs.size;
 	}
 };
-// ../node_modules/.pnpm/arktype@3.0.4/node_modules/arktype/out/chunk-QWZFEEPO.js
+// ../node_modules/.pnpm/arktype@3.0.5/node_modules/arktype/out/chunk-G46KIF6M.js
 var errorWriters = {
 	actual: printKind,
 	message: writeMessage
@@ -3528,7 +3561,7 @@ var ambientResolver = {};
 var reference = (name) => `${registryName}.${name}`;
 var registeredReference = (value) => reference(register(value));
 var namedReference = (value) => reference(nameOf(value));
-// ../node_modules/.pnpm/arktype@3.0.4/node_modules/arktype/out/chunk-TIOUGTLQ.js
+// ../node_modules/.pnpm/arktype@3.0.5/node_modules/arktype/out/chunk-MU7KPACF.js
 var writeErrorBuilder = function(context) {
 	let body = "error.data = data\nerror.path = path\n";
 	for (const k in context) {
@@ -3742,6 +3775,12 @@ var NodeCompiler = class extends CompiledFunction {
 	applied(key, value, missing) {
 		return this.shortest || this.readsApplied ? missing === void 0 ? key : `${key}, ${missing}` : `${key}, ${missing ?? "void 0"}, ${value}`;
 	}
+	optionalKeyHolds(key, fails) {
+		return `!(${key} in data) || !(${fails})`;
+	}
+	requiredKeyHolds(key, fails, missing) {
+		return `${key} in data ? !(${fails}) : !${missing}`;
+	}
 	switch(on, cases, otherwise) {
 		return this.block(`switch(${on})`, () => {
 			for (const [i, [label, returned]] of cases.entries()) {
@@ -3891,7 +3930,7 @@ var isPredicate = (node) => node.is("predicate");
 var isDecidedByAllows = (node) => !node.hasMorph && !node.allowsCtx && !node.selectReferences(isPredicate).length;
 var isRefinedBasis = (node) => node.is("intersection") && node.basis !== null && node.children.length === 2 && node.preStruct.length === 1;
 var isRefinedPattern = (node) => isRefinedBasis(node) && node.preStruct[0].is("pattern");
-// ../node_modules/.pnpm/arktype@3.0.4/node_modules/arktype/out/chunk-BJ4J65LE.js
+// ../node_modules/.pnpm/arktype@3.0.5/node_modules/arktype/out/chunk-Y3UR64SD.js
 var basisKinds = [
 	"unit",
 	"proto",
@@ -4141,7 +4180,7 @@ var mergeFallbacks = function(base, merged) {
 	return result;
 };
 var normalizeFallback = (fallback) => typeof fallback === "function" ? { default: fallback } : fallback ?? {};
-// ../node_modules/.pnpm/arktype@3.0.4/node_modules/arktype/out/chunk-VUJNVKL2.js
+// ../node_modules/.pnpm/arktype@3.0.5/node_modules/arktype/out/chunk-2R6MFT2X.js
 var rootApplyRuntime = {
 	Traversal: ArkTraversal,
 	TransformErrors,
@@ -4201,7 +4240,7 @@ var rootApplyParts = function(node, name, refOf) {
 		failurePath
 	];
 };
-// ../node_modules/.pnpm/arktype@3.0.4/node_modules/arktype/out/chunk-I5OQ4TRJ.js
+// ../node_modules/.pnpm/arktype@3.0.5/node_modules/arktype/out/chunk-44B56OD3.js
 var boundUnits = {
 	character: /* @__PURE__ */ Object.freeze({
 		singular: "character",
@@ -4244,7 +4283,7 @@ var preferBoundUnit = function(l, r) {
 	return sameBoundUnit(l, r) ? l : isCustomBoundUnit(l) ? isCustomBoundUnit(r) ? void 0 : l : isCustomBoundUnit(r) ? r : l && r ? void 0 : l ?? r;
 };
 var formatBoundCount = (rule, unit, fallback = `${rule}`) => unit ? `${rule} ${rule === 1 ? unit.singular : unit.plural}` : fallback;
-// ../node_modules/.pnpm/arktype@3.0.4/node_modules/arktype/out/chunk-43Q6XBMZ.js
+// ../node_modules/.pnpm/arktype@3.0.5/node_modules/arktype/out/chunk-FDZMQYET.js
 var Disjoint = class Disjoint extends Array {
 	static init(kind, l, r, ctx) {
 		return new Disjoint({
@@ -5642,8 +5681,15 @@ var PredicateNode = class extends BaseConstraint {
 			js.return(`!!${condition} || !${js.error(this)}`);
 			return;
 		}
-		js.initErrCount();
 		const label = this.meta.label;
+		if (label === void 0 && js.applyPredicate) {
+			const call = js.applyPredicate(js.ref(this.predicate), this.says ? JSON.stringify(this.says) : void 0, this);
+			if (call !== void 0) {
+				js.return(call);
+				return;
+			}
+		}
+		js.initErrCount();
 		if (label !== void 0) js.const("lbl", "ctx.lbl").line(`ctx.lbl = ${JSON.stringify(label)}`).const("valid", condition).line("ctx.lbl = lbl");
 		js.if(`!${label === void 0 ? condition : "valid"} && ctx.errN === errN`, () => js.return(`!${js.error(this)}`));
 		js.return("!ctx.failFast || ctx.errN === errN");
@@ -6192,6 +6238,8 @@ var BaseProp = class extends BaseConstraint {
 			return !!basis?.isBasis() && !(basis.is("unit") && basis.unit === void 0);
 		})) {
 			if (js.trav === "Apply") {
+				const enumHolds = js.requiredEnumHolds?.(this, key);
+				if (enumHolds !== void 0) return enumHolds;
 				const condition = isDecidedByAllows(this.value) && this.value.jsCond?.(js, value);
 				const site = condition && js.failingSiteOf?.(this);
 				const fails2 = this.value.isBasis() ? `!${js.error(this, key)}` : site ? `!${js.failsSite(site, "data", key)}` : `!${js.failsIn(`${condition && js.failingApplyOf?.(this.value) || js.traversal(this.value, "Apply")}, data, ${js.applied(key, value, js.site(this))}`)}`;
@@ -6202,7 +6250,7 @@ var BaseProp = class extends BaseConstraint {
 		}
 		const fails = js.keyFails(key, value, this.value);
 		if (fails === void 0) return;
-		return this.is("optional") ? `!(${key} in data) || !(${fails})` : js.trav === "Apply" ? `${key} in data ? !(${fails}) : !${js.error(this, key)}` : `${key} in data && !(${fails})`;
+		return this.is("optional") ? js.optionalKeyHolds(key, fails) : js.trav === "Apply" ? js.requiredKeyHolds(key, fails, js.error(this, key)) : `${key} in data && !(${fails})`;
 	}
 };
 var formatPropKey = function(key) {
@@ -7264,7 +7312,7 @@ var IntersectionNode = class extends BaseRoot {
 		};
 		const rejection = js.rejection(this);
 		if (js.shortest) checks();
-		else if (!sequence && rejection === "false" && this.children.every((child) => child.jsCond !== void 0)) js.return(this.children.map((child) => `(${js.condition(child)})`).join(" && ") || "true");
+		else if (!sequence && rejection === "false" && this.children.every((child) => child.jsCond !== void 0 || child.is("structure") || child.is("predicate"))) js.return(this.children.map((child) => child.is("predicate") ? `!!(${js.condition(child)})` : `(${js.condition(child)})`).join(" && ") || "true");
 		else js.block("for (;;)", checks).return(rejection);
 	}
 	/** writes its Apply: a failed basis or prestructural stops it, then its structure and predicates run in turn */
@@ -7832,6 +7880,13 @@ var UnionNode = class extends BaseRoot {
 		return conditions.join(" || ") || "false";
 	}
 	compile(js) {
+		if (js.trav === "Apply" && js.enumApply) {
+			const call = js.enumApply(this);
+			if (call !== void 0) {
+				js.return(call);
+				return;
+			}
+		}
 		const discriminant = this.discriminant;
 		if (!discriminant) return this.jsIndisc(js);
 		if (js.trav === "Allows" && discriminant.kind === "domain" && this.branches.length === 2) {
@@ -9125,10 +9180,12 @@ var StructureNode = class extends BaseConstraint {
 	jsDeclaredCopy(js, written) {
 		if (this.sequence || this.writesInto(js)) return js;
 		const copyKeys = () => {
+			const ownKeys = [];
 			for (const prop of this.inOrder) {
 				if (written?.includes(prop.key) || prop.key in Object.prototype) continue;
-				js.line(`${js.ref(keepOwn)}(out, data, ${js.serialize(prop.key)})`);
+				ownKeys.push(js.serialize(prop.key));
 			}
+			if (ownKeys.length) js.line(`${js.ref(keepOwn)}(out, data, ${ownKeys.join(", ")})`);
 			for (const prop of this.protoProps) js.if(`!Object.prototype.hasOwnProperty.call(out, ${js.serialize(prop.key)}) && Object.prototype.hasOwnProperty.call(data, ${js.serialize(prop.key)})`, () => js.line(jsSetOwnProp(js, "out", prop.key, `data${js.prop(prop.key)}`)));
 			return js;
 		};
@@ -11123,7 +11180,7 @@ var withPrefixedMeta = function(input) {
 		meta
 	} : input;
 };
-// ../node_modules/.pnpm/arktype@3.0.4/node_modules/arktype/out/chunk-FFN4EEKQ.js
+// ../node_modules/.pnpm/arktype@3.0.5/node_modules/arktype/out/chunk-JJY7VKO2.js
 var preferredUnitFor = (winnerUnit, otherUnit) => isCustomBoundUnit(winnerUnit) ? winnerUnit : isCustomBoundUnit(otherUnit) ? otherUnit : winnerUnit ?? otherUnit;
 var withPreferredUnit = function(winner, other, ctx) {
 	const target = winner;
@@ -16780,7 +16837,7 @@ var tsGenericDefinitions = {
 	Required
 };
 var writeUnresolvedFilterMessage = (operator) => `${operator} can't filter a type still being defined`;
-// ../node_modules/.pnpm/arktype@3.0.4/node_modules/arktype/out/chunk-KDAWJKUC.js
+// ../node_modules/.pnpm/arktype@3.0.5/node_modules/arktype/out/chunk-WW2QUSZ6.js
 var epoch$1 = "an integer representing a safe Unix timestamp";
 var keywordPhrases = {
 	"Array.index": "an array index",
@@ -16849,7 +16906,7 @@ var keywordMeta = (alias) => ({
 	description: nounOf(alias),
 	keyword: alias
 });
-// ../node_modules/.pnpm/arktype@3.0.4/node_modules/arktype/out/chunk-7PAHCETI.js
+// ../node_modules/.pnpm/arktype@3.0.5/node_modules/arktype/out/chunk-CPJIISNB.js
 var MergeHkt = class extends Hkt {
 	description = "merge an object's properties onto another like `Merge(User, { isAdmin: \"true\" })`";
 };
@@ -16983,7 +17040,7 @@ var stringDate = keywordModule({
 	epoch
 }, { name: "string.date" });
 var email = function() {
-	return regexStringNode(/^[\w%'+-]+(?:\.[\w%'+-]+)*@[\dA-Za-z](?:[\dA-Za-z-]*[\dA-Za-z])?(?:\.[\dA-Za-z](?:[\dA-Za-z-]*[\dA-Za-z])?)*\.[A-Za-z]{2,}$/, "string.email", { format: "email" });
+	return regexStringNode(/^[\w%'+-]+(?:\.[\w%'+-]+)*@(?:[\dA-Za-z]+(?:-+[\dA-Za-z]+)*\.)+?[A-Za-z]{2,}$/, "string.email", { format: "email" });
 };
 var ip = keywordModule({
 	root: [
@@ -17337,7 +17394,7 @@ ark.generic;
 ark.schema;
 ark.define;
 ark.declare;
-// ../node_modules/.pnpm/arktype@3.0.4/node_modules/arktype/out/chunk-XDZZK6WA.js
+// ../node_modules/.pnpm/arktype@3.0.5/node_modules/arktype/out/chunk-XDZZK6WA.js
 var createRegex = (src, flags) => new RegExp(src, flags);
 Object.assign(createRegex, { as: createRegex });
 // ../schemas/libraries/arktype/download/index.ts
