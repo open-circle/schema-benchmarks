@@ -1,4 +1,4 @@
-// ../schemas/libraries/@ark/aot/compiled/chunk-UIGQOKSA-VNw8FFj1.mjs
+// ../schemas/libraries/@ark/aot/compiled/chunk-JYKYYBCH-DCmfuqDL.mjs
 var includes = (array, element) => array.includes(element);
 var hasDomain = (data, kind) => domainOf(data) === kind;
 var domainOf = (data) => {
@@ -45,7 +45,9 @@ var ownEntriesOf = (o, opts) => {
 };
 var hasOwn = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
 var defineProperties = ((base, merged) => Object.defineProperties(base, Object.getOwnPropertyDescriptors(merged)));
-var defineValue = (o, k, value) => Object.defineProperty(o, k, {
+var defineProperty = /* @__PURE__ */ (() => Object.defineProperty)();
+var setPrototypeOf = /* @__PURE__ */ (() => Object.setPrototypeOf)();
+var defineValue = (o, k, value) => defineProperty(o, k, {
 	value,
 	writable: true,
 	enumerable: true,
@@ -290,7 +292,14 @@ var runtimeConfig = {
 var fixConfig = (() => {
 	Object.freeze(runtimeConfig);
 });
-var failsKey = (ctx, data, key, code, expected, missing = expected) => ctx._k((value, ctx2) => !ctx2._e(value, code, expected), data, key, missing);
+var failsKey = (ctx, data, key, code, expected, missing = expected) => {
+	const path = ctx._p ?? ctx.path;
+	path.push(key);
+	const value = data[key];
+	const stops = value === void 0 && !(key in data) ? ctx._e(data, "required", missing) : ctx._e(value, code, expected);
+	path.pop();
+	return stops;
+};
 var Issues = class ArkIssues {
 	constructor() {
 		this._ = [];
@@ -312,14 +321,15 @@ var Issues = class ArkIssues {
 		});
 		text?.(this._[this._.length - 1]);
 	}
-	_k(apply, data, key, ...missing) {
+	_k(apply, data, key, expected, message, text) {
 		this._p.push(key);
-		const stops = missing.length && !(key in data) ? this._e(data, "required", ...missing) : !apply(data[key], this);
+		const value = data[key];
+		const stops = value === void 0 && arguments.length > 3 && !(key in data) ? this._e(data, "required", expected, message, text) : !apply(value, this);
 		this._p.pop();
 		return stops;
 	}
 	get summary() {
-		return this._.map(issueLineOf).join("\n");
+		return this._.reduce((summary, issue, i) => summary + (i ? "\n" : "") + issueLineOf(issue), "");
 	}
 	summaryIn(locale) {
 		if (locale !== void 0) throw Error(typeof locale !== "object" || !locale || Array.isArray(locale) ? "Expected a Locale object" : "import \"arktype/i18n\" to write errors in locales other than en");
@@ -354,7 +364,7 @@ var issuesToJson = {
 };
 var serializableIssues = (issues) => {
 	for (const issue of issues) issue.message ??= messageOf(issue);
-	return issues.toJSON ? issues : Object.defineProperty(issues, "toJSON", issuesToJson);
+	return issues.toJSON ? issues : defineProperty(issues, "toJSON", issuesToJson);
 };
 var issuesOf = (apply, data, errors) => {
 	apply(data, errors);
@@ -364,9 +374,10 @@ var issuesOf = (apply, data, errors) => {
 var throwOnDefault = (errors) => errors.throw();
 var pathOf = (issue) => {
 	let path = "";
-	for (const k of issue.path) path += typeof k === "number" ? `[${k}]` : !/^[$_a-z][\w$]*$/i.test(String(k)) ? `[${JSON.stringify(k) ?? String(k)}]` : (path && ".") + String(k);
+	for (const k of issue.path) path += typeof k === "number" ? `[${k}]` : !identifierMatcher.test(String(k)) ? `[${JSON.stringify(k) ?? String(k)}]` : (path && ".") + String(k);
 	return path;
 };
+var identifierMatcher = /^[$_a-z][\w$]*$/i;
 var isLabeledIssue = (issue, message, defaultMessage) => {
 	if (issue._n !== void 0) return true;
 	const meta = issue.code === "required" ? issue.valueMeta : issue.meta;
@@ -377,14 +388,14 @@ var issueLineOf = (issue) => {
 	const defaultMessage = messageOf(issue);
 	const message = issue.message ?? defaultMessage;
 	const path = pathOf(issue);
-	return issue._l !== void 0 ? issue._l : isLabeledIssue(issue, message, defaultMessage) ? labeledPathOf(issue) + message : path ? path + (!(message === "is invalid" && issue.expected === "valid") && !message.startsWith(defaultMessage) ? ": " : " ") + message : message;
+	return issue._l !== void 0 ? issue._l : isLabeledIssue(issue, message, defaultMessage) ? labeledPathOf(issue) + message : path ? path + (message !== defaultMessage && !(message === "is invalid" && issue.expected === "valid") && !message.startsWith(defaultMessage) ? ": " : " ") + message : message;
 };
 var messageOf = (issue) => issue.expected !== void 0 ? "must be " + issue.expected + (issue.code === "required" ? " (was missing)" : "") : issue.code === "required" ? "is missing" : "is invalid";
 var ThrownIssues = /* @__PURE__ */ (() => class TraversalError extends Error {
 	constructor(errors) {
 		super(errors.summary);
 		this.name = "TraversalError";
-		Object.defineProperty(this, "arkErrors", { value: errors });
+		defineProperty(this, "arkErrors", { value: errors });
 	}
 })();
 var labeledPathOf = (issue) => {
@@ -404,20 +415,23 @@ var inContext = (context, run) => {
 };
 var withContextOf$1 = (t, context) => {
 	const standard = t["~standard"];
-	return Object.assign((data) => inContext(context, () => t(data)), {
+	const bound = Object.assign((data) => inContext(context, () => t(data)), {
 		assert: (data) => inContext(context, () => t.assert(data)),
-		allows: (data) => inContext(context, () => t.allows(data)),
-		"~standard": Object.defineProperties({}, {
+		allows: (data) => inContext(context, () => t.allows(data))
+	});
+	if (standard) Object.defineProperty(bound, "~standard", {
+		value: Object.defineProperties({}, {
 			...Object.getOwnPropertyDescriptors(standard),
 			validate: {
 				value: (value, options) => inContext(context, () => standard.validate(value, options)),
 				enumerable: true
 			}
-		})
+		}),
+		enumerable: true
 	});
+	return bound;
 };
 var freeze = /* @__PURE__ */ (() => Object.freeze)();
-var setPrototypeOf = /* @__PURE__ */ (() => Object.setPrototypeOf)();
 var Validator = class {
 	traverse(data, pipedFromCtx) {
 		return this(data, pipedFromCtx, null);
@@ -441,7 +455,7 @@ var withContextOf = (validator, context) => withContextOf$1(validator, context);
 var standardValidated = (validator, input, options) => {
 	const context = options?.libraryOptions?.context;
 	const out = context !== void 0 ? inContext(context, () => validator(input, void 0, null)) : validator(input, void 0, null);
-	return out instanceof Issues ? Object.defineProperty(Object.defineProperty({ issues: out.issues }, "_s", {
+	return out instanceof Issues ? defineProperty(defineProperty({ issues: out.issues }, "_s", {
 		value: () => out.summary,
 		writable: true
 	}), "message", failureMessage) : { value: out };
@@ -535,10 +549,8 @@ var unreadOf = (Ctx) => {
 };
 var unreadCallErrors = (apply, data, args, onFail, Ctx = Issues) => {
 	const errors = new (unreadOf(Ctx))(data, 0, apply);
-	if (args.length) {
-		if (args[0]) return args[0].piped(errors);
-		if (args[1] !== void 0) onFail = args[1];
-	}
+	if (args[0]) return args[0].piped(errors);
+	if (args[1] !== void 0) onFail = args[1];
 	return onFail ? onFail(errors) : errors;
 };
 var emptyMeta = /* @__PURE__ */ freeze({});
@@ -582,7 +594,7 @@ var deepFreeze = (value) => {
 	return value;
 };
 // ../schemas/libraries/@ark/aot/compiled/index.mjs
-var plainUrl = /^[Hh][Tt]{2}[Pp][Ss]?:\/\/(?:[\dA-Za-z]+(?:-[\dA-Za-z]+)*\.)*[A-Za-z]+(?::\d{1,4})?(?:[#/?]|$)/;
+var plainUrl = /^https?:\/\/[a-z]+(?:\.[a-z]+)*(?:[#/?]|$)/;
 var isParsableUrl = ((s) => plainUrl.test(s) || s.includes(":") && URL.canParse(s));
 const intersection1j56g0c1nt7rlc = [function(data, ctx) {
 	return typeof data === "string" && data.length <= 100 && data.length >= 1;
@@ -592,44 +604,39 @@ const intersection1j56g0c1nt7rlc = [function(data, ctx) {
 	if (!(data.length >= 1) && ctx._e(data, "minLength", "non-empty")) return false;
 	return true;
 }];
-const intersectiont9aj8a1jh80fl = /* @__PURE__ */ (({ 0: intersection1j56g0c1nt7rlcAllows, 1: intersection1j56g0c1nt7rlcApply }, { 0: intersection1rkch9808xkkqnAllows, 1: intersection1rkch9808xkkqnApply }, intersectiont9aj8a1jh80flR0) => {
-	const intersectiont9aj8a1jh80flAllows = function(data, ctx) {
+const intersectionxowcvx18313e4 = /* @__PURE__ */ (({ 0: intersection1j56g0c1nt7rlcAllows, 1: intersection1j56g0c1nt7rlcApply }, { 0: intersectionj80sd91l9lkx2Allows, 1: intersectionj80sd91l9lkx2Apply }, intersectionxowcvx18313e4R0) => {
+	const intersectionxowcvx18313e4Allows = function(data, ctx) {
 		switch (data) {
 			case null:
 			case void 0: break;
 			default:
 				data.id;
-				if ((data instanceof Object || Object(data) === data) && Number.isFinite(data.id) && Number.isFinite(data.size) && intersection1j56g0c1nt7rlcAllows(data.title) && (data.type === "jpg" || data.type === "png") && intersection1rkch9808xkkqnAllows(data.url) && data.created instanceof Date && intersectiont9aj8a1jh80flR0(data.created)) return true;
+				if ((data instanceof Object || Object(data) === data) && Number.isFinite(data.id) && Number.isFinite(data.size) && intersection1j56g0c1nt7rlcAllows(data.title) && (data.type === "jpg" || data.type === "png") && intersectionj80sd91l9lkx2Allows(data.url) && data.created instanceof Date && intersectionxowcvx18313e4R0(data.created)) return true;
 		}
 		return false;
 	};
-	const intersectiont9aj8a1jh80flApply = function(data, ctx) {
+	const intersectionxowcvx18313e4Apply = function(data, ctx) {
 		if (!(data instanceof Object || Object(data) === data)) return !ctx._e(data, "domain", "an object");
-		return (Number.isFinite(data.id) || !failsKey(ctx, data, "id", "domain", "a number")) && (data.created instanceof Date && intersectiont9aj8a1jh80flR0(data.created) || !failsKey(ctx, data, "created", "proto", "a Date")) && !ctx._k(intersection1j56g0c1nt7rlcApply, data, "title", "a string") && (data.type === "jpg" || data.type === "png" || !failsKey(ctx, data, "type", "discriminant", "\"jpg\" or \"png\"")) && (Number.isFinite(data.size) || !failsKey(ctx, data, "size", "domain", "a number")) && !ctx._k(intersection1rkch9808xkkqnApply, data, "url", "a string");
+		return (Number.isFinite(data.id) || !failsKey(ctx, data, "id", "domain", "a number")) && (data.created instanceof Date && intersectionxowcvx18313e4R0(data.created) || !failsKey(ctx, data, "created", "proto", "a Date")) && !ctx._k(intersection1j56g0c1nt7rlcApply, data, "title", "a string") && (data.type === "jpg" || data.type === "png" || !failsKey(ctx, data, "type", "discriminant", "\"jpg\" or \"png\"")) && (Number.isFinite(data.size) || !failsKey(ctx, data, "size", "domain", "a number")) && !ctx._k(intersectionj80sd91l9lkx2Apply, data, "url", "a string");
 	};
-	return [intersectiont9aj8a1jh80flAllows, intersectiont9aj8a1jh80flApply];
-})(intersection1j56g0c1nt7rlc, /* @__PURE__ */ ((intersection1rkch9808xkkqnR1) => {
-	const intersection1rkch9808xkkqnAllows = function(data, ctx) {
-		for (;;) {
-			if (!(typeof data === "string")) break;
-			if (!predicateodokjt184f7scAllows(data)) break;
-			return true;
-		}
-		return false;
+	return [intersectionxowcvx18313e4Allows, intersectionxowcvx18313e4Apply];
+})(intersection1j56g0c1nt7rlc, /* @__PURE__ */ ((intersectionj80sd91l9lkx2R1) => {
+	const intersectionj80sd91l9lkx2Allows = function(data, ctx) {
+		return typeof data === "string" && !!predicateodokjt184f7scAllows(data);
 	};
-	const intersection1rkch9808xkkqnApply = function(data, ctx) {
+	const intersectionj80sd91l9lkx2Apply = function(data, ctx) {
 		if (!(typeof data === "string")) return !ctx._e(data, "domain", "a string");
 		return predicateodokjt184f7scApply(data, ctx);
 	};
 	const predicateodokjt184f7scAllows = function(data, ctx) {
-		return intersection1rkch9808xkkqnR1(data, ctx);
+		return intersectionj80sd91l9lkx2R1(data, ctx);
 	};
 	const predicateodokjt184f7scApply = function(data, ctx) {
-		return !!intersection1rkch9808xkkqnR1(data, ctx) || !ctx._e(data, "predicate", "a URL string");
+		return !!intersectionj80sd91l9lkx2R1(data, ctx) || !ctx._e(data, "predicate", "a URL string");
 	};
-	return [intersection1rkch9808xkkqnAllows, intersection1rkch9808xkkqnApply];
+	return [intersectionj80sd91l9lkx2Allows, intersectionj80sd91l9lkx2Apply];
 })(isParsableUrl), isValidDate);
-const apply1jdwk3d07u1v4j = (({ 0: allows, 1: apply }, onFail) => {
+const applyukg6xx0unhtp1 = (({ 0: allows, 1: apply }, onFail) => {
 	return (data, ...args) => allows(data) ? data : unreadCallErrors(apply, data, args, onFail);
 });
 const intersectionx3frvc0joxv09 = [function(data, ctx) {
@@ -648,40 +655,40 @@ const intersection1r2qc71gmo1b8 = [function(data, ctx) {
 	if (!(data.length >= 1) && ctx._e(data, "minLength", "non-empty")) return false;
 	return true;
 }];
-const intersectionahhcr218r3k6f = /* @__PURE__ */ (({ 0: intersectiont9aj8a1jh80flAllows, 1: intersectiont9aj8a1jh80flApply }) => {
-	const intersectionahhcr218r3k6fAllows = function(data, ctx) {
+const intersectionmstfyv0stnktq = /* @__PURE__ */ (({ 0: intersectionxowcvx18313e4Allows, 1: intersectionxowcvx18313e4Apply }) => {
+	const intersectionmstfyv0stnktqAllows = function(data, ctx) {
 		for (;;) {
 			if (!Array.isArray(data)) break;
-			for (let i = 0; i < data.length; i++) if (!intersectiont9aj8a1jh80flAllows(data[i])) return false;
+			for (let i = 0; i < data.length; i++) if (!intersectionxowcvx18313e4Allows(data[i])) return false;
 			return true;
 		}
 		return false;
 	};
-	const intersectionahhcr218r3k6fApply = function(data, ctx) {
+	const intersectionmstfyv0stnktqApply = function(data, ctx) {
 		if (!Array.isArray(data)) return !ctx._e(data, "proto", "an array");
-		for (let i = 0; i < data.length; i++) if (ctx._k(intersectiont9aj8a1jh80flApply, data, i)) return false;
+		for (let i = 0; i < data.length; i++) if (ctx._k(intersectionxowcvx18313e4Apply, data, i)) return false;
 		return true;
 	};
-	return [intersectionahhcr218r3k6fAllows, intersectionahhcr218r3k6fApply];
-})(intersectiont9aj8a1jh80fl);
-const intersection1omst330oq0by3 = /* @__PURE__ */ (({ 0: intersectionx3frvc0joxv09Allows, 1: intersectionx3frvc0joxv09Apply }, { 0: intersection1j56g0c1nt7rlcAllows, 1: intersection1j56g0c1nt7rlcApply }, { 0: intersection1r2qc71gmo1b8Allows, 1: intersection1r2qc71gmo1b8Apply }, { 0: intersectionahhcr218r3k6fAllows, 1: intersectionahhcr218r3k6fApply }) => {
-	const intersection1omst330oq0by3Allows = function(data, ctx) {
+	return [intersectionmstfyv0stnktqAllows, intersectionmstfyv0stnktqApply];
+})(intersectionxowcvx18313e4);
+const intersection15r4niu1u96siu = /* @__PURE__ */ (({ 0: intersectionx3frvc0joxv09Allows, 1: intersectionx3frvc0joxv09Apply }, { 0: intersection1j56g0c1nt7rlcAllows, 1: intersection1j56g0c1nt7rlcApply }, { 0: intersection1r2qc71gmo1b8Allows, 1: intersection1r2qc71gmo1b8Apply }, { 0: intersectionmstfyv0stnktqAllows, 1: intersectionmstfyv0stnktqApply }) => {
+	const intersection15r4niu1u96siuAllows = function(data, ctx) {
 		switch (data) {
 			case null:
 			case void 0: break;
 			default:
 				data.id;
-				if ((data instanceof Object || Object(data) === data) && Number.isFinite(data.id) && intersectionx3frvc0joxv09Allows(data.stars) && intersection1j56g0c1nt7rlcAllows(data.title) && intersection1r2qc71gmo1b8Allows(data.text) && intersectionahhcr218r3k6fAllows(data.images)) return true;
+				if ((data instanceof Object || Object(data) === data) && Number.isFinite(data.id) && intersectionx3frvc0joxv09Allows(data.stars) && intersection1j56g0c1nt7rlcAllows(data.title) && intersection1r2qc71gmo1b8Allows(data.text) && intersectionmstfyv0stnktqAllows(data.images)) return true;
 		}
 		return false;
 	};
-	const intersection1omst330oq0by3Apply = function(data, ctx) {
+	const intersection15r4niu1u96siuApply = function(data, ctx) {
 		if (!(data instanceof Object || Object(data) === data)) return !ctx._e(data, "domain", "an object");
-		return (Number.isFinite(data.id) || !failsKey(ctx, data, "id", "domain", "a number")) && !ctx._k(intersectionx3frvc0joxv09Apply, data, "stars", "a number") && !ctx._k(intersection1j56g0c1nt7rlcApply, data, "title", "a string") && !ctx._k(intersection1r2qc71gmo1b8Apply, data, "text", "a string") && !ctx._k(intersectionahhcr218r3k6fApply, data, "images", "an array");
+		return (Number.isFinite(data.id) || !failsKey(ctx, data, "id", "domain", "a number")) && !ctx._k(intersectionx3frvc0joxv09Apply, data, "stars", "a number") && !ctx._k(intersection1j56g0c1nt7rlcApply, data, "title", "a string") && !ctx._k(intersection1r2qc71gmo1b8Apply, data, "text", "a string") && !ctx._k(intersectionmstfyv0stnktqApply, data, "images", "an array");
 	};
-	return [intersection1omst330oq0by3Allows, intersection1omst330oq0by3Apply];
-})(intersectionx3frvc0joxv09, intersection1j56g0c1nt7rlc, intersection1r2qc71gmo1b8, intersectionahhcr218r3k6f);
-const apply1lytzb81sbihub = (({ 0: allows, 1: apply }, onFail) => {
+	return [intersection15r4niu1u96siuAllows, intersection15r4niu1u96siuApply];
+})(intersectionx3frvc0joxv09, intersection1j56g0c1nt7rlc, intersection1r2qc71gmo1b8, intersectionmstfyv0stnktq);
+const apply2a67is01gaz21 = (({ 0: allows, 1: apply }, onFail) => {
 	return (data, ...args) => allows(data) ? data : unreadCallErrors(apply, data, args, onFail);
 });
 const intersection16ndv6r04vcw8a = [function(data, ctx) {
@@ -726,22 +733,22 @@ const intersection1ruaa221f5kl1y = [function(data, ctx) {
 	if (!(data.length >= 1) && ctx._e(data, "minLength", "non-empty")) return false;
 	return true;
 }];
-const intersection1arwjc51sd19gy = /* @__PURE__ */ (({ 0: intersection16ndv6r04vcw8aAllows, 1: intersection16ndv6r04vcw8aApply }, { 0: union1p4ax8x0vzpnoqAllows, 1: union1p4ax8x0vzpnoqApply }, { 0: intersectioniop12g1croezsAllows, 1: intersectioniop12g1croezsApply }, { 0: intersection1j56g0c1nt7rlcAllows, 1: intersection1j56g0c1nt7rlcApply }, { 0: intersection1ruaa221f5kl1yAllows, 1: intersection1ruaa221f5kl1yApply }, { 0: intersectionrbpxvy1kdiyvzAllows, 1: intersectionrbpxvy1kdiyvzApply }, { 0: intersection14d9y6n0uxxhu8Allows, 1: intersection14d9y6n0uxxhu8Apply }, { 0: intersectionahhcr218r3k6fAllows, 1: intersectionahhcr218r3k6fApply }, { 0: intersection16mvaaw1x24rmhAllows, 1: intersection16mvaaw1x24rmhApply }, intersection1arwjc51sd19gyR0) => {
-	const intersection1arwjc51sd19gyAllows = function(data, ctx) {
+const intersection10gcor80ta04rv = /* @__PURE__ */ (({ 0: intersection16ndv6r04vcw8aAllows, 1: intersection16ndv6r04vcw8aApply }, { 0: union1p4ax8x0vzpnoqAllows, 1: union1p4ax8x0vzpnoqApply }, { 0: intersectioniop12g1croezsAllows, 1: intersectioniop12g1croezsApply }, { 0: intersection1j56g0c1nt7rlcAllows, 1: intersection1j56g0c1nt7rlcApply }, { 0: intersection1ruaa221f5kl1yAllows, 1: intersection1ruaa221f5kl1yApply }, { 0: intersectionrbpxvy1kdiyvzAllows, 1: intersectionrbpxvy1kdiyvzApply }, { 0: intersection14d9y6n0uxxhu8Allows, 1: intersection14d9y6n0uxxhu8Apply }, { 0: intersectionmstfyv0stnktqAllows, 1: intersectionmstfyv0stnktqApply }, { 0: intersection3gije51dmr7i7Allows, 1: intersection3gije51dmr7i7Apply }, intersection10gcor80ta04rvR0) => {
+	const intersection10gcor80ta04rvAllows = function(data, ctx) {
 		switch (data) {
 			case null:
 			case void 0: break;
 			default:
 				data.id;
-				if ((data instanceof Object || Object(data) === data) && Number.isFinite(data.id) && intersection16ndv6r04vcw8aAllows(data.price) && union1p4ax8x0vzpnoqAllows(data.discount) && intersectioniop12g1croezsAllows(data.quantity) && intersection1j56g0c1nt7rlcAllows(data.title) && intersection1ruaa221f5kl1yAllows(data.brand) && intersectionrbpxvy1kdiyvzAllows(data.description) && data.created instanceof Date && intersection1arwjc51sd19gyR0(data.created) && intersection14d9y6n0uxxhu8Allows(data.tags) && intersectionahhcr218r3k6fAllows(data.images) && intersection16mvaaw1x24rmhAllows(data.ratings)) return true;
+				if ((data instanceof Object || Object(data) === data) && Number.isFinite(data.id) && intersection16ndv6r04vcw8aAllows(data.price) && union1p4ax8x0vzpnoqAllows(data.discount) && intersectioniop12g1croezsAllows(data.quantity) && intersection1j56g0c1nt7rlcAllows(data.title) && intersection1ruaa221f5kl1yAllows(data.brand) && intersectionrbpxvy1kdiyvzAllows(data.description) && data.created instanceof Date && intersection10gcor80ta04rvR0(data.created) && intersection14d9y6n0uxxhu8Allows(data.tags) && intersectionmstfyv0stnktqAllows(data.images) && intersection3gije51dmr7i7Allows(data.ratings)) return true;
 		}
 		return false;
 	};
-	const intersection1arwjc51sd19gyApply = function(data, ctx) {
+	const intersection10gcor80ta04rvApply = function(data, ctx) {
 		if (!(data instanceof Object || Object(data) === data)) return !ctx._e(data, "domain", "an object");
-		return (Number.isFinite(data.id) || !failsKey(ctx, data, "id", "domain", "a number")) && (data.created instanceof Date && intersection1arwjc51sd19gyR0(data.created) || !failsKey(ctx, data, "created", "proto", "a Date")) && !ctx._k(intersection1j56g0c1nt7rlcApply, data, "title", "a string") && !ctx._k(intersection1ruaa221f5kl1yApply, data, "brand", "a string") && !ctx._k(intersectionrbpxvy1kdiyvzApply, data, "description", "a string") && !ctx._k(intersection16ndv6r04vcw8aApply, data, "price", "a number") && !ctx._k(union1p4ax8x0vzpnoqApply, data, "discount", "a number or null") && !ctx._k(intersectioniop12g1croezsApply, data, "quantity", "a number") && !ctx._k(intersection14d9y6n0uxxhu8Apply, data, "tags", "an array") && !ctx._k(intersectionahhcr218r3k6fApply, data, "images", "an array") && !ctx._k(intersection16mvaaw1x24rmhApply, data, "ratings", "an array");
+		return (Number.isFinite(data.id) || !failsKey(ctx, data, "id", "domain", "a number")) && (data.created instanceof Date && intersection10gcor80ta04rvR0(data.created) || !failsKey(ctx, data, "created", "proto", "a Date")) && !ctx._k(intersection1j56g0c1nt7rlcApply, data, "title", "a string") && !ctx._k(intersection1ruaa221f5kl1yApply, data, "brand", "a string") && !ctx._k(intersectionrbpxvy1kdiyvzApply, data, "description", "a string") && !ctx._k(intersection16ndv6r04vcw8aApply, data, "price", "a number") && !ctx._k(union1p4ax8x0vzpnoqApply, data, "discount", "a number or null") && !ctx._k(intersectioniop12g1croezsApply, data, "quantity", "a number") && !ctx._k(intersection14d9y6n0uxxhu8Apply, data, "tags", "an array") && !ctx._k(intersectionmstfyv0stnktqApply, data, "images", "an array") && !ctx._k(intersection3gije51dmr7i7Apply, data, "ratings", "an array");
 	};
-	return [intersection1arwjc51sd19gyAllows, intersection1arwjc51sd19gyApply];
+	return [intersection10gcor80ta04rvAllows, intersection10gcor80ta04rvApply];
 })(intersection16ndv6r04vcw8a, union1p4ax8x0vzpnoq, intersectioniop12g1croezs, intersection1j56g0c1nt7rlc, intersection1ruaa221f5kl1y, [function(data, ctx) {
 	return typeof data === "string" && data.length <= 500 && data.length >= 1;
 }, function(data, ctx) {
@@ -764,23 +771,23 @@ const intersection1arwjc51sd19gy = /* @__PURE__ */ (({ 0: intersection16ndv6r04v
 		return true;
 	};
 	return [intersection14d9y6n0uxxhu8Allows, intersection14d9y6n0uxxhu8Apply];
-})(intersection1ruaa221f5kl1y), intersectionahhcr218r3k6f, /* @__PURE__ */ (({ 0: intersection1omst330oq0by3Allows, 1: intersection1omst330oq0by3Apply }) => {
-	const intersection16mvaaw1x24rmhAllows = function(data, ctx) {
+})(intersection1ruaa221f5kl1y), intersectionmstfyv0stnktq, /* @__PURE__ */ (({ 0: intersection15r4niu1u96siuAllows, 1: intersection15r4niu1u96siuApply }) => {
+	const intersection3gije51dmr7i7Allows = function(data, ctx) {
 		for (;;) {
 			if (!Array.isArray(data)) break;
-			for (let i = 0; i < data.length; i++) if (!intersection1omst330oq0by3Allows(data[i])) return false;
+			for (let i = 0; i < data.length; i++) if (!intersection15r4niu1u96siuAllows(data[i])) return false;
 			return true;
 		}
 		return false;
 	};
-	const intersection16mvaaw1x24rmhApply = function(data, ctx) {
+	const intersection3gije51dmr7i7Apply = function(data, ctx) {
 		if (!Array.isArray(data)) return !ctx._e(data, "proto", "an array");
-		for (let i = 0; i < data.length; i++) if (ctx._k(intersection1omst330oq0by3Apply, data, i)) return false;
+		for (let i = 0; i < data.length; i++) if (ctx._k(intersection15r4niu1u96siuApply, data, i)) return false;
 		return true;
 	};
-	return [intersection16mvaaw1x24rmhAllows, intersection16mvaaw1x24rmhApply];
-})(intersection1omst330oq0by3), isValidDate);
-const applyiyvy171teemcr = (({ 0: allows, 1: apply }, onFail) => {
+	return [intersection3gije51dmr7i7Allows, intersection3gije51dmr7i7Apply];
+})(intersection15r4niu1u96siu), isValidDate);
+const apply3vtgd1cyeart = (({ 0: allows, 1: apply }, onFail) => {
 	return (data, ...args) => allows(data) ? data : unreadCallErrors(apply, data, args, onFail);
 });
 const expressionvyg7tg07xv9os = (() => {
@@ -1119,13 +1126,13 @@ var created2;
 const get0 = (() => {
 	return created0 === void 0 ? created0 = (() => {
 		fixConfig();
-		return interned("1wiaprt1aifdfl", () => createValidatorWith(apply1jdwk3d07u1v4j, intersectiont9aj8a1jh80fl, "y1kp830r"));
+		return interned("i4zf2q1qm25g1", () => createValidatorWith(applyukg6xx0unhtp1, intersectionxowcvx18313e4, "1u1etut0"));
 	})() : created0;
 });
 const get1 = (() => {
 	return created1 === void 0 ? created1 = (() => {
 		fixConfig();
-		return interned("vxpfkj1r91udk", () => createValidatorWith(apply1lytzb81sbihub, intersection1omst330oq0by3, "1uckp1i0"));
+		return interned("zs4yb90nspeqm", () => createValidatorWith(apply2a67is01gaz21, intersection15r4niu1u96siu, "i0c2yx0k"));
 	})() : created1;
 });
 const get2 = (() => {
@@ -1407,7 +1414,7 @@ const get2 = (() => {
 				"required": schema54ixc908w0qu2()
 			};
 		};
-		return interned("1m9dd0d04yedvm", () => createValidatorWith(applyiyvy171teemcr, intersection1arwjc51sd19gy, "1sapq4k0", {
+		return interned("ztn1yk1ywqp34", () => createValidatorWith(apply3vtgd1cyeart, intersection10gcor80ta04rv, "6qjajc18", {
 			meta: emptyMeta,
 			expression: expressionxh1qi613kmxag(),
 			description: description11yosge1fpjwt6(),
