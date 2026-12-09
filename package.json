@@ -24,7 +24,7 @@
     "e2e": "vpr -r e2e"
   },
   "devDependencies": {
-    "@tanstack/eslint-plugin-query": "^5.108.6",
+    "@tanstack/eslint-plugin-query": "^5.108.7",
     "@tanstack/eslint-plugin-router": "^1.163.0",
     "@types/node": "catalog:",
     "eslint-plugin-depend": "^1.5.0",
