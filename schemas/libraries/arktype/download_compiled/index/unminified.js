@@ -1,4 +1,4 @@
-// ../node_modules/.pnpm/arktype@3.0.5/node_modules/arktype/out/chunk-I2TIH2SO.js
+// ../node_modules/.pnpm/arktype@3.0.6/node_modules/arktype/out/chunk-I2TIH2SO.js
 var liftArray = (data) => Array.isArray(data) ? data : [data];
 var spliterate = (arr, predicate) => {
 	const result = [[], []];
@@ -638,7 +638,7 @@ var pathAt = (path, key) => {
 	if (key !== void 0) path.pop();
 	return copy;
 };
-// ../node_modules/.pnpm/arktype@3.0.5/node_modules/arktype/out/chunk-4W4DOITL.js
+// ../node_modules/.pnpm/arktype@3.0.6/node_modules/arktype/out/chunk-4W4DOITL.js
 var InternalFnParser = class extends Callable {
 	constructor($) {
 		const parse = (...signature) => {
@@ -712,7 +712,7 @@ var hasTopLevelUnion = (expression) => {
 };
 var badFnReturnTypeMessage = `":" must be followed by exactly one return type e.g:
 fn("string", ":", "number")(s => s.length)`;
-// ../node_modules/.pnpm/arktype@3.0.5/node_modules/arktype/out/chunk-TACLEIDM.js
+// ../node_modules/.pnpm/arktype@3.0.6/node_modules/arktype/out/chunk-TACLEIDM.js
 var capitalize$1 = (s) => s.length === 0 ? s : s[0].toUpperCase() + s.slice(1);
 var whitespaceChars = {
 	" ": 1,
@@ -745,7 +745,7 @@ var editsBetween = (a, b) => {
 	}
 	return Math.min(last[b.length], 3);
 };
-// ../node_modules/.pnpm/arktype@3.0.5/node_modules/arktype/out/chunk-MPRKTPZ3.js
+// ../node_modules/.pnpm/arktype@3.0.6/node_modules/arktype/out/chunk-MPRKTPZ3.js
 var Hkt = class {
 	constructor() {}
 };
@@ -890,7 +890,7 @@ var Scanner = class {
 };
 var writeUnmatchedGroupCloseMessage = (char, unscanned) => `Unmatched ${char}${unscanned === "" ? "" : ` before ${unscanned}`}`;
 var writeUnclosedGroupMessage = (missingChar) => `Missing ${missingChar}`;
-// ../node_modules/.pnpm/arktype@3.0.5/node_modules/arktype/out/chunk-BXZ62CDO.js
+// ../node_modules/.pnpm/arktype@3.0.6/node_modules/arktype/out/chunk-BXZ62CDO.js
 var isHexCode = (code) => code - 48 >>> 0 < 10 || (code | 32) - 97 >>> 0 < 6;
 var uuidMatcher = /^(?:[\dA-Fa-f]{8}-[\dA-Fa-f]{4}-[1-8][\dA-Fa-f]{3}-[89ABab][\dA-Fa-f]{3}-[\dA-Fa-f]{12}|0{8}-(?:0{4}-){3}0{12}|[Ff]{8}-(?:[Ff]{4}-){3}[Ff]{12})$/;
 var uuidWrittenOut = /^(?:[\dA-Fa-f][\dA-Fa-f][\dA-Fa-f][\dA-Fa-f][\dA-Fa-f][\dA-Fa-f][\dA-Fa-f][\dA-Fa-f]-[\dA-Fa-f][\dA-Fa-f][\dA-Fa-f][\dA-Fa-f]-[1-8][\dA-Fa-f][\dA-Fa-f][\dA-Fa-f]-[89ABab][\dA-Fa-f][\dA-Fa-f][\dA-Fa-f]-[\dA-Fa-f][\dA-Fa-f][\dA-Fa-f][\dA-Fa-f][\dA-Fa-f][\dA-Fa-f][\dA-Fa-f][\dA-Fa-f][\dA-Fa-f][\dA-Fa-f][\dA-Fa-f][\dA-Fa-f]|0{8}-(?:0{4}-){3}0{12}|[Ff]{8}-(?:[Ff]{4}-){3}[Ff]{12})$/;
@@ -999,7 +999,7 @@ var isIso8601Date = (s) => {
 	}
 	return day <= (month === 4 || month === 6 || month === 9 || month === 11 ? 30 : 31);
 };
-// ../node_modules/.pnpm/arktype@3.0.5/node_modules/arktype/out/chunk-QY4RAVSO.js
+// ../node_modules/.pnpm/arktype@3.0.6/node_modules/arktype/out/chunk-QY4RAVSO.js
 var keywordError = (alias, description) => ({
 	code: "predicate",
 	description,
@@ -1247,12 +1247,12 @@ var parseFormData = (data) => {
 	else result[k] = v;
 	return result;
 };
-// ../node_modules/.pnpm/arktype@3.0.5/node_modules/arktype/out/chunk-CPC4RXSI.js
+// ../node_modules/.pnpm/arktype@3.0.6/node_modules/arktype/out/chunk-CPC4RXSI.js
 var arrayIndexSource = `^(?:0|[1-9]\\d*)$`;
 var arrayIndexMatcher = /* @__PURE__ */ new RegExp(arrayIndexSource);
 var maxArrayLength = 0xffffffff;
 var arrayPathKeyOf = (k) => typeof k === "string" && `${k >>> 0}` === k && +k < 0xffffffff ? +k : k;
-// ../node_modules/.pnpm/arktype@3.0.5/node_modules/arktype/out/chunk-SHSFO6WA.js
+// ../node_modules/.pnpm/arktype@3.0.6/node_modules/arktype/out/chunk-SHSFO6WA.js
 var defineLazily = (o, k, thunk, isFinal) => {
 	let result = unset;
 	Object.defineProperty(o, k, {
@@ -1269,7 +1269,7 @@ var defineLazily = (o, k, thunk, isFinal) => {
 		configurable: true
 	});
 };
-// ../node_modules/.pnpm/arktype@3.0.5/node_modules/arktype/out/chunk-Q4BMBJIB.js
+// ../node_modules/.pnpm/arktype@3.0.6/node_modules/arktype/out/chunk-Q4BMBJIB.js
 var ToJsonSchemaError = class extends Error {
 	name = "ToJsonSchemaError";
 	code;
@@ -1358,14 +1358,14 @@ var writeNullableJsonSchema = (schema, isUnion, target) => {
 	if (target === "openapi-3.0" && typeof schema.type === "string") return Object.assign(schema, { nullable: true }, "enum" in schema && { enum: [...schema.enum, null] });
 	return { anyOf: [...isUnion && "anyOf" in schema ? schema.anyOf : [schema], target === "openapi-3.0" ? openApiNull() : { type: "null" }] };
 };
-// ../node_modules/.pnpm/arktype@3.0.5/node_modules/arktype/out/chunk-3SH2BQ4T.js
+// ../node_modules/.pnpm/arktype@3.0.6/node_modules/arktype/out/chunk-3SH2BQ4T.js
 var listPattern = (or, and) => (items, type) => {
 	const pattern = type === "or" ? or : and;
 	if (items.length < 2) return items[0] ?? "";
 	if (items.length === 2) return `${items[0]}${pattern.two}${items[1]}`;
 	return `${items.slice(0, -1).join(pattern.middle)}${pattern.end}${items[items.length - 1]}`;
 };
-// ../node_modules/.pnpm/arktype@3.0.5/node_modules/arktype/out/chunk-IGNPJLSR.js
+// ../node_modules/.pnpm/arktype@3.0.6/node_modules/arktype/out/chunk-IGNPJLSR.js
 var Stamp = class {
 	constructor(o) {
 		return o;
@@ -2605,7 +2605,7 @@ var computeDefaultValueMorph = (key, value, defaultInput, node = value, isThunkI
 	};
 };
 var registry = {
-	version: "3.0.5",
+	version: "3.0.6",
 	FileConstructor,
 	inPlace: void 0,
 	errorModes: void 0,
@@ -2686,7 +2686,7 @@ var WeakCache = class {
 		return this.refs.size;
 	}
 };
-// ../node_modules/.pnpm/arktype@3.0.5/node_modules/arktype/out/chunk-G46KIF6M.js
+// ../node_modules/.pnpm/arktype@3.0.6/node_modules/arktype/out/chunk-S2PPTGG6.js
 var errorWriters = {
 	actual: printKind,
 	message: writeMessage
@@ -3561,7 +3561,7 @@ var ambientResolver = {};
 var reference = (name) => `${registryName}.${name}`;
 var registeredReference = (value) => reference(register(value));
 var namedReference = (value) => reference(nameOf(value));
-// ../node_modules/.pnpm/arktype@3.0.5/node_modules/arktype/out/chunk-MU7KPACF.js
+// ../node_modules/.pnpm/arktype@3.0.6/node_modules/arktype/out/chunk-SIMKNG67.js
 var writeErrorBuilder = function(context) {
 	let body = "error.data = data\nerror.path = path\n";
 	for (const k in context) {
@@ -3930,7 +3930,7 @@ var isPredicate = (node) => node.is("predicate");
 var isDecidedByAllows = (node) => !node.hasMorph && !node.allowsCtx && !node.selectReferences(isPredicate).length;
 var isRefinedBasis = (node) => node.is("intersection") && node.basis !== null && node.children.length === 2 && node.preStruct.length === 1;
 var isRefinedPattern = (node) => isRefinedBasis(node) && node.preStruct[0].is("pattern");
-// ../node_modules/.pnpm/arktype@3.0.5/node_modules/arktype/out/chunk-Y3UR64SD.js
+// ../node_modules/.pnpm/arktype@3.0.6/node_modules/arktype/out/chunk-ETRPZMRT.js
 var basisKinds = [
 	"unit",
 	"proto",
@@ -4180,7 +4180,7 @@ var mergeFallbacks = function(base, merged) {
 	return result;
 };
 var normalizeFallback = (fallback) => typeof fallback === "function" ? { default: fallback } : fallback ?? {};
-// ../node_modules/.pnpm/arktype@3.0.5/node_modules/arktype/out/chunk-2R6MFT2X.js
+// ../node_modules/.pnpm/arktype@3.0.6/node_modules/arktype/out/chunk-O2VKWIDH.js
 var rootApplyRuntime = {
 	Traversal: ArkTraversal,
 	TransformErrors,
@@ -4240,7 +4240,7 @@ var rootApplyParts = function(node, name, refOf) {
 		failurePath
 	];
 };
-// ../node_modules/.pnpm/arktype@3.0.5/node_modules/arktype/out/chunk-44B56OD3.js
+// ../node_modules/.pnpm/arktype@3.0.6/node_modules/arktype/out/chunk-44B56OD3.js
 var boundUnits = {
 	character: /* @__PURE__ */ Object.freeze({
 		singular: "character",
@@ -4283,7 +4283,7 @@ var preferBoundUnit = function(l, r) {
 	return sameBoundUnit(l, r) ? l : isCustomBoundUnit(l) ? isCustomBoundUnit(r) ? void 0 : l : isCustomBoundUnit(r) ? r : l && r ? void 0 : l ?? r;
 };
 var formatBoundCount = (rule, unit, fallback = `${rule}`) => unit ? `${rule} ${rule === 1 ? unit.singular : unit.plural}` : fallback;
-// ../node_modules/.pnpm/arktype@3.0.5/node_modules/arktype/out/chunk-FDZMQYET.js
+// ../node_modules/.pnpm/arktype@3.0.6/node_modules/arktype/out/chunk-PLAS57ZV.js
 var Disjoint = class Disjoint extends Array {
 	static init(kind, l, r, ctx) {
 		return new Disjoint({
@@ -5127,6 +5127,263 @@ var BaseNode = class BaseNode extends Callable {
 		if (selector.where) nodes = nodes.filter(selector.where);
 		return NodeSelector.applyMethod[selector.method ?? "filter"](nodes, this, selector);
 	}
+	/** path key pushed while folding or transforming this node's subtree */
+	get foldPathKey() {}
+	/** folds this node bottom-up into an arbitrary output type `result` */
+	fold(mapper, opts) {
+		const throughAliases = opts?.throughAliases ?? isResolutionFinal();
+		const throughMorphs = opts?.throughMorphs ?? true;
+		const beforeOpt = opts?.before;
+		if (!beforeOpt && !this.children.length && this.kind !== "morph" && this.kind !== "alias" && this.foldPathKey === void 0) {
+			const leafCtx = {
+				root: this,
+				node: this,
+				path: emptyPath,
+				throughAliases,
+				throughMorphs,
+				fold: (node2) => node2.fold(mapper, opts)
+			};
+			return invokeFoldMapper(mapper, this, {
+				...this.inner,
+				meta: this.meta
+			}, leafCtx);
+		}
+		const path = [];
+		const memo = opts?.memoize ? /* @__PURE__ */ new Map() : void 0;
+		const onCycleOpt = opts?.onCycle;
+		const foldCtx = {
+			root: this,
+			node: this,
+			path,
+			throughAliases,
+			throughMorphs,
+			fold: (node2) => {
+				if (node2.hasAlias && !driver.activeDepth) enableCycleTracking();
+				return node2._fold(driver);
+			}
+		};
+		const driver = {
+			path,
+			seen: void 0,
+			activeDepth: void 0,
+			depth: 0,
+			lowlink: Number.POSITIVE_INFINITY,
+			memo,
+			cyclicMemo: void 0,
+			sccStack: void 0,
+			throughAliases,
+			throughMorphs,
+			preserveUnvisitedPiped: false,
+			omittedMorphRoot: void 0,
+			before: beforeOpt ? (node2) => {
+				const prevNode = foldCtx.node;
+				foldCtx.node = node2;
+				try {
+					return beforeOpt(node2, () => {
+						try {
+							return node2._foldNode(driver);
+						} finally {
+							foldCtx.node = node2;
+						}
+					}, foldCtx);
+				} finally {
+					foldCtx.node = prevNode;
+				}
+			} : void 0,
+			onCycle: void 0,
+			onAlias: void 0,
+			visit: createFoldVisitor(mapper, foldCtx)
+		};
+		const enableCycleTracking = () => {
+			const activeDepth = /* @__PURE__ */ new Map();
+			driver.activeDepth = activeDepth;
+			if (memo) {
+				driver.cyclicMemo = /* @__PURE__ */ new Map();
+				driver.sccStack = [];
+			}
+			const onCycle = (node2) => {
+				if (onCycleOpt) {
+					const prevNode = foldCtx.node;
+					foldCtx.node = node2;
+					try {
+						return onCycleOpt(node2, foldCtx);
+					} finally {
+						foldCtx.node = prevNode;
+					}
+				}
+				return throwParseError(writeCyclicFoldMessage(node2.expression));
+			};
+			driver.onCycle = onCycle;
+			driver.onAlias = (alias) => {
+				const resolution = alias.resolution;
+				const hitDepth = activeDepth.get(resolution.id);
+				if (hitDepth !== void 0) {
+					if (hitDepth < driver.lowlink) driver.lowlink = hitDepth;
+					return onCycle(alias);
+				}
+				return resolution._fold(driver);
+			};
+		};
+		if (this.hasAlias) enableCycleTracking();
+		return this._fold(driver);
+	}
+	/** shared recursive traversal engine backing both `fold` and `transform` */
+	_fold(driver) {
+		const pathKey = this.foldPathKey;
+		if (pathKey === void 0) return this._foldAtPath(driver);
+		driver.path.push(pathKey);
+		try {
+			return this._foldAtPath(driver);
+		} finally {
+			driver.path.pop();
+		}
+	}
+	_foldAtPath(driver) {
+		if (driver.memo?.has(this.id)) return driver.memo.get(this.id);
+		if (driver.seen) {
+			const resolved = driver.seen[this.id]?.();
+			if (resolved !== void 0) return resolved;
+			return driver.before ? driver.before(this) : this._foldNode(driver);
+		}
+		const activeDepth = driver.activeDepth;
+		if (!activeDepth) {
+			const out2 = driver.before ? driver.before(this) : this._foldNode(driver);
+			if (driver.memo && out2 !== omitFoldChild) driver.memo.set(this.id, out2);
+			return out2;
+		}
+		const cyclicEntry = driver.cyclicMemo?.get(this.id);
+		if (cyclicEntry && !hasActiveDep(activeDepth, cyclicEntry.deps)) return cyclicEntry.value;
+		const hitDepth = activeDepth.get(this.id);
+		if (hitDepth !== void 0) {
+			if (hitDepth < driver.lowlink) driver.lowlink = hitDepth;
+			return driver.onCycle(this);
+		}
+		const memoizeThis = driver.memo !== void 0 && !(this.is("alias") && driver.throughAliases);
+		const prevLowlink = driver.lowlink;
+		const entryDepth = memoizeThis ? driver.depth + 1 : 0;
+		const sccMark = memoizeThis ? driver.sccStack.length : 0;
+		if (memoizeThis) driver.lowlink = Number.POSITIVE_INFINITY;
+		const out = driver.before ? driver.before(this) : this._foldNode(driver);
+		if (memoizeThis) {
+			const childLowlink = driver.lowlink;
+			const sccStack = driver.sccStack;
+			if (childLowlink === Number.POSITIVE_INFINITY) {
+				if (out !== omitFoldChild) driver.memo.set(this.id, out);
+				sccStack.length = sccMark;
+				driver.lowlink = prevLowlink;
+			} else if (childLowlink >= entryDepth) {
+				if (out !== omitFoldChild) driver.cyclicMemo.set(this.id, {
+					value: out,
+					deps: new Set(sccStack.slice(sccMark))
+				});
+				sccStack.length = sccMark;
+				driver.lowlink = prevLowlink;
+			} else driver.lowlink = childLowlink < prevLowlink ? childLowlink : prevLowlink;
+		}
+		return out;
+	}
+	_foldNode(driver) {
+		if (this.is("alias") && driver.throughAliases) return driver.onAlias(this);
+		if (!this.children.length && this.kind !== "morph" && this.kind !== "alias") return driver.visit(this, {
+			...this.inner,
+			meta: this.meta
+		});
+		if (driver.seen) {
+			const prev = driver.seen[this.id];
+			let result;
+			driver.seen[this.id] = () => result;
+			try {
+				const mapped = this._mapChildren(driver);
+				const next = driver.visit(this, mapped);
+				if (next !== omitFoldChild) result = next;
+				return next;
+			} finally {
+				if (prev) driver.seen[this.id] = prev;
+				else delete driver.seen[this.id];
+			}
+		}
+		const activeDepth = driver.activeDepth;
+		if (!activeDepth) {
+			const mapped = this._mapChildren(driver);
+			return driver.visit(this, mapped);
+		}
+		const prevDepth = activeDepth.get(this.id);
+		const myDepth = ++driver.depth;
+		activeDepth.set(this.id, myDepth);
+		driver.sccStack?.push(this.id);
+		try {
+			const mapped = this._mapChildren(driver);
+			return driver.visit(this, mapped);
+		} finally {
+			driver.depth--;
+			if (prevDepth !== void 0) activeDepth.set(this.id, prevDepth);
+			else activeDepth.delete(this.id);
+		}
+	}
+	/** its inner with each child folded through `driver`, omitted children dropped */
+	_mapChildren(driver) {
+		const mapped = {};
+		const inner = this.inner;
+		const keys = this.impl.keys;
+		for (const k in inner) {
+			const v = inner[k];
+			if (!keys[k].child) {
+				mapped[k] = v;
+				continue;
+			}
+			if (k === "morphs") {
+				mapped[k] = this._mapMorphs(driver);
+				continue;
+			}
+			const children = v;
+			if (!isArray(children)) {
+				const mappedChild = children._fold(driver);
+				if (mappedChild !== omitFoldChild) mapped[k] = mappedChild;
+				continue;
+			}
+			const len = children.length;
+			if (len === 0) {
+				mapped[k] = v;
+				continue;
+			}
+			const mappedList = [];
+			if (k === "defaultables") {
+				const defaultables = v;
+				for (let i = 0; i < len; i++) {
+					const entry = defaultables[i];
+					const mappedElement = entry[0]._fold(driver);
+					if (mappedElement !== omitFoldChild) mappedList.push([mappedElement, entry[1]]);
+				}
+			} else for (let i = 0; i < len; i++) {
+				const mappedChild = children[i]._fold(driver);
+				if (mappedChild !== omitFoldChild) mappedList.push(mappedChild);
+			}
+			if (mappedList.length) mapped[k] = mappedList;
+		}
+		mapped.meta = this.meta;
+		return mapped;
+	}
+	/** maps a morph's head and (when `throughMorphs` is set) piped roots */
+	_mapMorphs(driver) {
+		const { head, piped } = this;
+		const mappedHead = head ? head._fold(driver) : omitFoldChild;
+		let mappedPiped;
+		if (driver.throughMorphs) {
+			mappedPiped = [];
+			for (let i = 0; i < piped.length; i++) {
+				const step = piped[i];
+				if (hasArkKind(step, "root")) {
+					const mappedStep = step._fold(driver);
+					if (mappedStep !== omitFoldChild) mappedPiped.push(mappedStep);
+					else if (driver.omittedMorphRoot !== void 0) mappedPiped.push(driver.omittedMorphRoot);
+				} else mappedPiped.push(step);
+			}
+		} else if (driver.preserveUnvisitedPiped) mappedPiped = piped;
+		else mappedPiped = piped.filter((step) => !hasArkKind(step, "root"));
+		if (mappedHead !== omitFoldChild) return [mappedHead, ...mappedPiped];
+		if (head && driver.omittedMorphRoot !== void 0 && hasArkKind(mappedPiped[0], "root")) return [driver.omittedMorphRoot, ...mappedPiped];
+		return mappedPiped;
+	}
 	transform(mapper, opts) {
 		const ctx = this._tfContext(opts);
 		if (!ctx.throughAliases) return this._tf(mapper, ctx);
@@ -5172,74 +5429,47 @@ ${ctx.synth[id].name}`)}`;
 	}
 	/** transforms it and the nodes it holds with mapper, returning null to remove it */
 	_tf(mapper, ctx) {
-		const $ = ctx.bindScope ?? this.$;
-		const seen = ctx.seen[this.id];
-		const transformedResolution = seen?.();
-		if (transformedResolution) return transformedResolution;
-		if (ctx.shouldTf?.(this, ctx) === false) return this;
-		if (this.is("alias") && ctx.throughAliases) {
-			const resolution = this.resolution;
-			if (!ctx.seen[resolution.id]) {
-				const transformed2 = resolution._tf(mapper, ctx);
-				if (!transformed2) return transformed2;
-				ctx.seen[resolution.id] = () => transformed2;
-			}
-			ctx.synth[resolution.id] ??= this.$.openSynthetic(ctx.names?.[resolution.id] ?? (resolution.id === ctx.root.id ? void 0 : this.expression));
-			return this.$.lazilyResolve(ctx.seen[resolution.id], ctx.synth[resolution.id].id);
-		}
-		let transformedNode;
-		ctx.seen[this.id] = () => transformedNode;
-		try {
-			if (this.is("structure") && this.handlesUndeclared !== ctx.undeclaredHandling) ctx = {
-				...ctx,
-				undeclaredHandling: this.handlesUndeclared
-			};
-			const innerWithTransformedChildren = this._tfChildren(mapper, ctx);
-			const innerWithMeta = Object.assign(innerWithTransformedChildren, { meta: this.meta });
-			let transformedInner = !ctx.selected || ctx.selected.includes(this) || ctx.selected.some((node2) => node2.id === this.id) && (!ctx.selectedWhere || ctx.selectedWhere(this)) ? mapper(this.kind, innerWithMeta, ctx) : innerWithMeta;
-			if (transformedInner === null) return null;
-			if (isNode(transformedInner)) return transformedNode = transformedInner;
-			const transformedKeys = Object.keys(transformedInner);
-			if ((transformedKeys.length === 0 || transformedKeys.length === 1 && transformedKeys[0] === "meta") && !isEmptyObject(this.inner)) return null;
-			if (this.hasKindIn("required", "optional", "index") && !("value" in transformedInner)) {
-				if (!ctx.undeclaredHandling) return null;
-				transformedInner = {
-					...transformedInner,
-					value: $ark.kw.unknown
-				};
-			}
-			return transformedNode = $.node(this.kind, transformedInner, ctx.parseOptions);
-		} finally {
-			if (seen) ctx.seen[this.id] = seen;
-			else delete ctx.seen[this.id];
-		}
-	}
-	/** its inner with each child transformed, a child the mapper removed left out */
-	_tfChildren(mapper, ctx) {
-		return flatMorph(this.inner, (k, v) => {
-			if (!this.impl.keys[k].child) return [k, v];
-			if (k === "morphs") {
-				const { head, piped } = this;
-				const transformedHead = head?._tf(mapper, ctx);
-				const transformedPiped = ctx.throughMorphs ? piped.map((step) => hasArkKind(step, "root") ? step._tf(mapper, ctx) ?? $ark.kw.unknown : step) : piped;
-				if (transformedHead) return [k, [transformedHead, ...transformedPiped]];
-				return [k, hasArkKind(transformedPiped[0], "root") ? [$ark.kw.unknown, ...transformedPiped] : transformedPiped];
-			}
-			const children = v;
-			if (!isArray(children)) {
-				const transformed3 = children._tf(mapper, ctx);
-				return transformed3 ? [k, transformed3] : [];
-			}
-			if (children.length === 0) return [k, v];
-			const transformed2 = children.flatMap((n) => {
-				if (isArray(n)) {
-					const transformedElement = n[0]._tf(mapper, ctx);
-					return transformedElement ? [[transformedElement, n[1]]] : [];
+		const driver = {
+			path: ctx.path,
+			seen: ctx.seen,
+			activeDepth: void 0,
+			depth: 0,
+			lowlink: Number.POSITIVE_INFINITY,
+			memo: void 0,
+			cyclicMemo: void 0,
+			sccStack: void 0,
+			throughAliases: ctx.throughAliases,
+			throughMorphs: ctx.throughMorphs ?? false,
+			preserveUnvisitedPiped: true,
+			omittedMorphRoot: $ark.kw.unknown,
+			before: (node2) => {
+				if (ctx.shouldTf?.(node2, ctx) === false) return node2;
+				if (node2.is("structure") && node2.handlesUndeclared !== ctx.undeclaredHandling) {
+					const prev = ctx.undeclaredHandling;
+					ctx.undeclaredHandling = node2.handlesUndeclared;
+					try {
+						return node2._foldNode(driver);
+					} finally {
+						ctx.undeclaredHandling = prev;
+					}
 				}
-				return n._tf(mapper, ctx) ?? [];
-			});
-			return transformed2.length ? [k, transformed2] : [];
-		});
+				return node2._foldNode(driver);
+			},
+			onCycle: void 0,
+			onAlias: (alias) => {
+				const resolution = alias.resolution;
+				if (!ctx.seen[resolution.id]) {
+					const transformed2 = resolution._fold(driver);
+					if (transformed2 === omitFoldChild) return omitFoldChild;
+					ctx.seen[resolution.id] = () => transformed2;
+				}
+				ctx.synth[resolution.id] ??= alias.$.openSynthetic(ctx.names?.[resolution.id] ?? (resolution.id === ctx.root.id ? void 0 : alias.expression));
+				return alias.$.lazilyResolve(ctx.seen[resolution.id], ctx.synth[resolution.id].id);
+			},
+			visit: (node2, innerWithMeta) => finalizeTransformNode(node2, innerWithMeta, mapper, ctx)
+		};
+		const result = this._fold(driver);
+		return result === omitFoldChild ? null : result;
 	}
 	/** a copy with meta applied to the references a selector picks */
 	configureRefs(meta, selector = "references") {
@@ -5533,6 +5763,72 @@ var uniqueFlatRefs = function(refs) {
 	});
 };
 var appendUniqueNodes = (existing, refs) => appendUnique(existing, refs, { isEqual: (l, r) => l.equals(r) });
+var omitFoldChild = Symbol("omitFoldChild");
+var emptyPath = Object.freeze([]);
+var writeCyclicFoldMessage = (expression) => `Cyclic node '${expression}' cannot be folded without an 'onCycle' handler`;
+var writeMissingFoldHandlerMessage = (kind) => `Missing fold handler for node kind '${kind}'`;
+var invokeFoldMapper = function(mapper, node2, inner, ctx) {
+	if (typeof mapper === "function") return mapper({
+		kind: node2.kind,
+		inner,
+		node: node2
+	}, ctx);
+	const handlers = mapper;
+	const handler = handlers[node2.kind] ?? handlers.default;
+	if (!handler) return throwParseError(writeMissingFoldHandlerMessage(node2.kind));
+	return handler(inner, ctx);
+};
+var createFoldVisitor = function(mapper, foldCtx) {
+	if (typeof mapper === "function") return (node2, inner) => {
+		const prevNode = foldCtx.node;
+		foldCtx.node = node2;
+		const res = mapper({
+			kind: node2.kind,
+			inner,
+			node: node2
+		}, foldCtx);
+		foldCtx.node = prevNode;
+		return res;
+	};
+	const handlers = mapper;
+	const defaultHandler = handlers.default;
+	return (node2, inner) => {
+		const handler = handlers[node2.kind] ?? defaultHandler;
+		if (!handler) return throwParseError(writeMissingFoldHandlerMessage(node2.kind));
+		const prevNode = foldCtx.node;
+		foldCtx.node = node2;
+		const res = handler(inner, foldCtx);
+		foldCtx.node = prevNode;
+		return res;
+	};
+};
+var finalizeTransformNode = function(node2, innerWithMeta, mapper, ctx) {
+	const $ = ctx.bindScope ?? node2.$;
+	const selected = !ctx.selected || ctx.selected.includes(node2) || ctx.selected.some((s) => s.id === node2.id) && (!ctx.selectedWhere || ctx.selectedWhere(node2));
+	let transformedInner;
+	if (!selected) transformedInner = innerWithMeta;
+	else if (typeof mapper === "function") transformedInner = mapper(node2.kind, innerWithMeta, ctx);
+	else {
+		const handler = mapper[node2.kind];
+		transformedInner = handler ? handler(innerWithMeta, ctx) : innerWithMeta;
+	}
+	if (transformedInner === null) return omitFoldChild;
+	if (isNode(transformedInner)) return transformedInner;
+	const transformedKeys = Object.keys(transformedInner);
+	if ((transformedKeys.length === 0 || transformedKeys.length === 1 && transformedKeys[0] === "meta") && !isEmptyObject(node2.inner)) return omitFoldChild;
+	if (node2.hasKindIn("required", "optional", "index") && !("value" in transformedInner)) {
+		if (!ctx.undeclaredHandling) return omitFoldChild;
+		transformedInner = {
+			...transformedInner,
+			value: $ark.kw.unknown
+		};
+	}
+	return $.node(node2.kind, transformedInner, ctx.parseOptions);
+};
+var hasActiveDep = (activeDepth, deps) => {
+	for (const id of activeDepth.keys()) if (deps.has(id)) return true;
+	return false;
+};
 var rootApplyRuntimeOf = (config) => config.errors === "all" ? rootApplyRuntime : $ark.errorModes[config.errors];
 var compileRootApply = function(node2) {
 	return new DynamicFunction(...rootApplyParams, writeRootApply(node2, node2.id))(node2, node2.$.cfg, ...Object.values(rootApplyRuntimeOf(node2.$.cfg)));
@@ -6175,11 +6471,8 @@ var BaseProp = class extends BaseConstraint {
 		this.c.flatRefs = flatRefsAt(this.key, this.value);
 		this.c.flatMorphs = [];
 	}
-	_tf(mapper, ctx) {
-		ctx.path.push(this.key);
-		const result = super._tf(mapper, ctx);
-		ctx.path.pop();
-		return result;
+	get foldPathKey() {
+		return this.key;
 	}
 	sameInner(r) {
 		if (this.key !== r.key) return false;
@@ -6656,10 +6949,10 @@ var BaseRoot = class BaseRoot extends BaseNode {
 	onUndeclaredKey(cfg) {
 		const rule = typeof cfg === "string" ? cfg : cfg.rule;
 		const deep = typeof cfg === "string" ? false : cfg.deep;
-		return this.$.fin(this.transform((kind, inner) => kind === "structure" ? {
+		return this.$.fin(this.transform({ structure: (inner) => ({
 			...inner,
 			undeclared: rule
-		} : inner, deep ? { throughMorphs: true } : { shouldTf: (node2) => !includes(structuralKinds, node2.kind) }));
+		}) }, deep ? { throughMorphs: true } : { shouldTf: (node2) => !includes(structuralKinds, node2.kind) }));
 	}
 	/** whether the morphs of `r` are the same as its own */
 	sameMorphs(r) {
@@ -6769,16 +7062,16 @@ var withoutDefaults = function(node2) {
 		const cached2 = withoutDefaultsCache.get(node2);
 		if (cached2 !== void 0) return cached2;
 	}
-	const result = reachesDefault(node2) ? node2.transform((kind, inner) => {
-		if (kind === "optional" && "default" in inner) return omit(inner, { default: 1 });
-		if (kind === "sequence" && inner.defaultables) {
+	const result = reachesDefault(node2) ? node2.transform({
+		optional: (inner) => "default" in inner ? omit(inner, { default: 1 }) : inner,
+		sequence: (inner) => {
+			if (!inner.defaultables) return inner;
 			const { defaultables, optionals, ...rest } = inner;
 			return {
 				...rest,
 				optionals: [...defaultables.map(([element]) => element), ...optionals ?? []]
 			};
 		}
-		return inner;
 	}, { shouldTf: (n) => n.alters || n.is("optional") && n.hasDef() || final && n.tfs }) : node2;
 	if (cacheable) withoutDefaultsCache.set(node2, result);
 	return result;
@@ -8151,11 +8444,8 @@ var IndexNode = class extends BaseConstraint {
 		const isArray2 = Array.isArray(data);
 		for (const entry of stringAndSymbolicEntriesOf(data)) if (this.allowsKey(entry[0], ctx)) travKey(isArray2 ? arrayPathKeyOf(entry[0]) : entry[0], () => applyValue(this.value, entry[1], ctx), ctx);
 	}
-	_tf(mapper, ctx) {
-		ctx.path.push(this.signature);
-		const result = super._tf(mapper, ctx);
-		ctx.path.pop();
-		return result;
+	get foldPathKey() {
+		return this.signature;
 	}
 	compile() {}
 };
@@ -8516,11 +8806,8 @@ var SequenceNode = class extends BaseConstraint {
 		if (reaches(variadic)) js.for(`i < ${postfix.length ? "firstPostfixIndex" : "data.length"}`, () => compileElement("i", variadic), this.leading.length);
 		for (const [i, node2] of postfix.entries()) if (reaches(node2)) compileElement(`firstPostfixIndex + ${i}`, node2);
 	}
-	_tf(mapper, ctx) {
-		ctx.path.push($ark.kw.nonNegativeIntegerString.internal);
-		const result = super._tf(mapper, ctx);
-		ctx.path.pop();
-		return result;
+	get foldPathKey() {
+		return $ark.kw.nonNegativeIntegerString.internal;
 	}
 	get expression() {
 		return this.description;
@@ -11180,7 +11467,7 @@ var withPrefixedMeta = function(input) {
 		meta
 	} : input;
 };
-// ../node_modules/.pnpm/arktype@3.0.5/node_modules/arktype/out/chunk-JJY7VKO2.js
+// ../node_modules/.pnpm/arktype@3.0.6/node_modules/arktype/out/chunk-YQFD6VPC.js
 var preferredUnitFor = (winnerUnit, otherUnit) => isCustomBoundUnit(winnerUnit) ? winnerUnit : isCustomBoundUnit(otherUnit) ? otherUnit : winnerUnit ?? otherUnit;
 var withPreferredUnit = function(winner, other, ctx) {
 	const target = winner;
@@ -12992,13 +13279,9 @@ var pruneDiscriminant = function(discriminantBranch, discriminantCtx) {
 			return discriminantBranch.$.node("intersection", nextInner);
 		}
 	}
-	return discriminantBranch.transform((nodeKind, inner) => {
-		if (nodeKind === "unit") return null;
-		if (nodeKind === "domain") {
-			const { domain: domain2, numberAllowsNaN, numberAllowsInfinity } = inner;
-			if (domain2 !== "number" || numberAllowsNaN && numberAllowsInfinity) return null;
-		}
-		return inner;
+	return discriminantBranch.transform({
+		unit: () => null,
+		domain: (inner) => inner.domain !== "number" || inner.numberAllowsNaN && inner.numberAllowsInfinity ? null : inner
 	}, { shouldTf: (node2, ctx) => {
 		if (ctx.path.length > path.length) return false;
 		for (let i = 0; i < ctx.path.length; i++) if (ctx.path[i] !== path[i]) return false;
@@ -16837,7 +17120,7 @@ var tsGenericDefinitions = {
 	Required
 };
 var writeUnresolvedFilterMessage = (operator) => `${operator} can't filter a type still being defined`;
-// ../node_modules/.pnpm/arktype@3.0.5/node_modules/arktype/out/chunk-WW2QUSZ6.js
+// ../node_modules/.pnpm/arktype@3.0.6/node_modules/arktype/out/chunk-4FHESDAF.js
 var epoch$1 = "an integer representing a safe Unix timestamp";
 var keywordPhrases = {
 	"Array.index": "an array index",
@@ -16906,7 +17189,7 @@ var keywordMeta = (alias) => ({
 	description: nounOf(alias),
 	keyword: alias
 });
-// ../node_modules/.pnpm/arktype@3.0.5/node_modules/arktype/out/chunk-CPJIISNB.js
+// ../node_modules/.pnpm/arktype@3.0.6/node_modules/arktype/out/chunk-TSH2NTBZ.js
 var MergeHkt = class extends Hkt {
 	description = "merge an object's properties onto another like `Merge(User, { isAdmin: \"true\" })`";
 };
@@ -17394,7 +17677,7 @@ ark.generic;
 ark.schema;
 ark.define;
 ark.declare;
-// ../node_modules/.pnpm/arktype@3.0.5/node_modules/arktype/out/chunk-XDZZK6WA.js
+// ../node_modules/.pnpm/arktype@3.0.6/node_modules/arktype/out/chunk-XDZZK6WA.js
 var createRegex = (src, flags) => new RegExp(src, flags);
 Object.assign(createRegex, { as: createRegex });
 // ../schemas/libraries/arktype/download/index.ts

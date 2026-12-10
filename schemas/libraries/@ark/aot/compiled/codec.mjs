@@ -1,4 +1,4 @@
-import { C as fixConfig, S as pipeApplied, T as baseNameOf, a as createValidatorWith, b as addErrors, c as fallbackThrower, f as internedTable, g as type, h as throwJsonSchemaError, i as callingRootApply, l as freeze, m as replayedJsonSchema, n as assign, o as deepFreeze, p as receiverOf, r as bakedStandardJsonSchema, s as emptyMeta, t as applyNodeErrors, u as intern, w as runtimeConfig, y as Traversal } from "./chunk-JYKYYBCH-DCmfuqDL.mjs";
+import { _ as throwOnDefault, a as intern, c as receiverOf, g as pipeApplied, i as holdHoles, l as standardValidated, m as addErrors, n as assign, p as Traversal, r as freeze, s as internedTable, t as applyNodeErrors, u as type, v as fixConfig, y as runtimeConfig } from "./chunk-52ZDHHN2-Btvf9qoJ.mjs";
 // \0~arktype/domain1mu881r0ab445z
 const domain1mu881r0ab445z = [function(data, ctx) {
 	return typeof data === "bigint";
@@ -49,18 +49,6 @@ const localzl1nvi0e7d86j = ({ 0: domainwf1rf311hsq3lAllows, 1: domainwf1rf311hsq
 		morph1undq4r1i1yt4rTransform
 	];
 };
-// \0~arktype/expression6s43py1ajk3lh
-const expression6s43py1ajk3lh = (() => {
-	return "(In: string) => To<bigint>";
-});
-// \0~arktype/schemad6i26c0xdzgq3
-const schemad6i26c0xdzgq3 = () => {
-	return {
-		"code": "domain",
-		"base": {},
-		"domain": "bigint"
-	};
-};
 // \0~arktype/apply106evgj07p5a3x
 const apply106evgj07p5a3x = ((node, allows = node.allows, tTransform = node.tTransform) => {
 	return function RootApply(data, onFail) {
@@ -69,6 +57,19 @@ const apply106evgj07p5a3x = ((node, allows = node.allows, tTransform = node.tTra
 		const result = tTransform(data, ctx);
 		return ctx.hasError() ? ctx.fin(onFail) : result;
 	};
+});
+// \0~arktype/create1tpje961xmuq44
+const create1tpje961xmuq44 = ((make, parts, id, holes = [], configuredOnFail = runtimeConfig.onFail) => {
+	const rootApply = make(parts);
+	const validator = (data, pipedFromCtx, onFail = configuredOnFail) => rootApply(data, pipedFromCtx ? (errors) => pipedFromCtx.piped(errors) : onFail);
+	validator.assert = freeze((data, pipedFromCtx) => validator(data, pipedFromCtx, throwOnDefault));
+	validator.allows = freeze(parts.allows);
+	validator["~standard"] = freeze({
+		vendor: "arktype",
+		version: 1,
+		validate: freeze((input, options) => standardValidated(validator, input, options))
+	});
+	return holdHoles(freeze(validator), id, holes);
 });
 // \0~arktype/receive109kunr1eh46md
 const receive109kunr1eh46md = /* @__PURE__ */ receiverOf("1bv1vc81", "`bigintStringCodec`");
@@ -102,72 +103,11 @@ const local1dxw9dp1nkqkb0 = ({ 0: domain1mu881r0ab445zAllows, 1: domain1mu881r0a
 		morphqiy00c1yso0jjTransform
 	];
 };
-// \0~arktype/expression26rchq0akarlk
-const expression26rchq0akarlk = (() => {
-	return "(In: bigint) => To<string>";
-});
-// \0~arktype/rz210p1yyqriz
+// \0~arktype/1wvbhn313f9zvc
 const factory0 = ((p0, p1) => {
 	fixConfig();
-	return intern(internedTable("t3kv9j1t9vly1"), [p0, p1], () => {
+	return intern(internedTable("13jcf3j127zjuc"), [p0, p1], () => {
 		const shape0 = {};
-		const json0 = deepFreeze({
-			"inverse": "$ark." + baseNameOf(p1),
-			"morphs": [
-				"string",
-				"$ark." + baseNameOf(p0),
-				"bigint"
-			]
-		});
-		const jsonSchema0 = fallbackThrower("domain", "Can't convert \"domain\" to JSON Schema. Configure fallback.domain to write it:\n");
-		const jsonSchema1 = fallbackThrower("morph", "Can't convert \"morph\" to JSON Schema. Configure fallback.morph to write it:\n");
-		const jsonSchema2 = () => ({
-			"$schema": "https://json-schema.org/draft/2020-12/schema",
-			"type": "string"
-		});
-		const jsonSchema3 = () => ({
-			"$schema": "http://json-schema.org/draft-07/schema#",
-			"type": "string"
-		});
-		const jsonSchema4 = () => ({ "type": "string" });
-		const jsonSchema5 = () => ({ "$schema": "https://json-schema.org/draft/2020-12/schema" });
-		const jsonSchema6 = () => ({ "$schema": "http://json-schema.org/draft-07/schema#" });
-		const jsonSchema7 = () => ({});
-		const jsonSchema8 = () => throwJsonSchemaError("domain", "Can't convert \"domain\" to JSON Schema. Configure fallback.domain to write it:\n{\n    code: \"domain\",\n    base: {},\n    domain: \"bigint\"\n}", {
-			"code": "domain",
-			"base": {},
-			"domain": "bigint"
-		});
-		const jsonSchema9 = (f) => {
-			"use strict";
-			return {
-				"$schema": "https://json-schema.org/draft/2020-12/schema",
-				...f("morph", {
-					"code": "morph",
-					"base": { "type": "string" },
-					"out": f("domain", schemad6i26c0xdzgq3(), jsonSchema0)
-				}, jsonSchema1)
-			};
-		};
-		const jsonSchema10 = (f) => {
-			"use strict";
-			return {
-				"$schema": "http://json-schema.org/draft-07/schema#",
-				...f("morph", {
-					"code": "morph",
-					"base": { "type": "string" },
-					"out": f("domain", schemad6i26c0xdzgq3(), jsonSchema0)
-				}, jsonSchema1)
-			};
-		};
-		const jsonSchema11 = (f) => {
-			"use strict";
-			return { ...f("morph", {
-				"code": "morph",
-				"base": { "type": "string" },
-				"out": f("domain", schemad6i26c0xdzgq3(), jsonSchema0)
-			}, jsonSchema1) };
-		};
 		const traversals0 = localzl1nvi0e7d86j(domainwf1rf311hsq3l, p0, type.errors, addErrors, pipeApplied, domain1mu881r0ab445zNode);
 		freeze(assign(shape0, {
 			tfs: true,
@@ -175,96 +115,14 @@ const factory0 = ((p0, p1) => {
 			tTransform: traversals0[2],
 			allows: traversals0[0]
 		}));
-		return createValidatorWith(callingRootApply, [shape0.allows, apply106evgj07p5a3x(shape0)], "1bv1vc81", {
-			meta: emptyMeta,
-			expression: expression6s43py1ajk3lh(),
-			description: "a morph from a string to a bigint",
-			json: json0,
-			toJSON: freeze(() => json0),
-			toJsonSchema: replayedJsonSchema(jsonSchema8, [
-				jsonSchema8,
-				jsonSchema8,
-				jsonSchema8
-			], [
-				jsonSchema9,
-				jsonSchema10,
-				jsonSchema11,
-				jsonSchema9
-			]),
-			"~standard": { jsonSchema: bakedStandardJsonSchema([
-				jsonSchema2,
-				jsonSchema3,
-				jsonSchema4
-			], [
-				jsonSchema5,
-				jsonSchema6,
-				jsonSchema7
-			]) }
-		}, [p0, p1]);
+		return create1tpje961xmuq44(apply106evgj07p5a3x, shape0, "1bv1vc81", [p0, p1]);
 	});
 });
 const factory1 = ((p0) => {
 	fixConfig();
 	const holes0 = receive109kunr1eh46md(p0);
-	return intern(internedTable("1aeu9bq0jwigcd"), [holes0[1], holes0[0]], () => {
+	return intern(internedTable("sknvk400qadx3"), [holes0[1], holes0[0]], () => {
 		const shape0 = {};
-		const json0 = deepFreeze({
-			"inverse": "$ark." + baseNameOf(holes0[0]),
-			"morphs": [
-				"bigint",
-				"$ark." + baseNameOf(holes0[1]),
-				"string"
-			]
-		});
-		const jsonSchema0 = fallbackThrower("domain", "Can't convert \"domain\" to JSON Schema. Configure fallback.domain to write it:\n");
-		const jsonSchema1 = fallbackThrower("morph", "Can't convert \"morph\" to JSON Schema. Configure fallback.morph to write it:\n");
-		const jsonSchema2 = () => ({ "$schema": "https://json-schema.org/draft/2020-12/schema" });
-		const jsonSchema3 = () => ({ "$schema": "http://json-schema.org/draft-07/schema#" });
-		const jsonSchema4 = () => ({});
-		const jsonSchema5 = () => ({
-			"$schema": "https://json-schema.org/draft/2020-12/schema",
-			"type": "string"
-		});
-		const jsonSchema6 = () => ({
-			"$schema": "http://json-schema.org/draft-07/schema#",
-			"type": "string"
-		});
-		const jsonSchema7 = () => ({ "type": "string" });
-		const jsonSchema8 = () => throwJsonSchemaError("domain", "Can't convert \"domain\" to JSON Schema. Configure fallback.domain to write it:\n{\n    code: \"domain\",\n    base: {},\n    domain: \"bigint\"\n}", {
-			"code": "domain",
-			"base": {},
-			"domain": "bigint"
-		});
-		const jsonSchema9 = (f) => {
-			"use strict";
-			return {
-				"$schema": "https://json-schema.org/draft/2020-12/schema",
-				...f("morph", {
-					"code": "morph",
-					"base": f("domain", schemad6i26c0xdzgq3(), jsonSchema0),
-					"out": { "type": "string" }
-				}, jsonSchema1)
-			};
-		};
-		const jsonSchema10 = (f) => {
-			"use strict";
-			return {
-				"$schema": "http://json-schema.org/draft-07/schema#",
-				...f("morph", {
-					"code": "morph",
-					"base": f("domain", schemad6i26c0xdzgq3(), jsonSchema0),
-					"out": { "type": "string" }
-				}, jsonSchema1)
-			};
-		};
-		const jsonSchema11 = (f) => {
-			"use strict";
-			return { ...f("morph", {
-				"code": "morph",
-				"base": f("domain", schemad6i26c0xdzgq3(), jsonSchema0),
-				"out": { "type": "string" }
-			}, jsonSchema1) };
-		};
 		const traversals0 = local1dxw9dp1nkqkb0(domain1mu881r0ab445z, holes0[1], type.errors, addErrors, pipeApplied, domainwf1rf311hsq3lNode);
 		freeze(assign(shape0, {
 			tfs: true,
@@ -272,32 +130,7 @@ const factory1 = ((p0) => {
 			tTransform: traversals0[2],
 			allows: traversals0[0]
 		}));
-		return createValidatorWith(callingRootApply, [shape0.allows, apply106evgj07p5a3x(shape0)], "1av722b1", {
-			meta: emptyMeta,
-			expression: expression26rchq0akarlk(),
-			description: "a morph from a bigint to a string",
-			json: json0,
-			toJSON: freeze(() => json0),
-			toJsonSchema: replayedJsonSchema(jsonSchema8, [
-				jsonSchema8,
-				jsonSchema8,
-				jsonSchema8
-			], [
-				jsonSchema9,
-				jsonSchema10,
-				jsonSchema11,
-				jsonSchema9
-			]),
-			"~standard": { jsonSchema: bakedStandardJsonSchema([
-				jsonSchema2,
-				jsonSchema3,
-				jsonSchema4
-			], [
-				jsonSchema5,
-				jsonSchema6,
-				jsonSchema7
-			]) }
-		}, [holes0[1], holes0[0]]);
+		return create1tpje961xmuq44(apply106evgj07p5a3x, shape0, "1av722b1", [holes0[1], holes0[0]]);
 	});
 });
 // libraries/@ark/aot/codec.ts
