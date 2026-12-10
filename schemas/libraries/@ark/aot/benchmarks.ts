@@ -6,6 +6,14 @@ import { assertNotReached, defineBenchmarks } from "#src";
 import { bigintStringCodec, bigintStringCodecEncoder } from "./compiled/codec.mjs";
 import { ArkErrors, schema } from "./compiled/index.mjs";
 import {
+  bigintStringCodec as introspectableBigintStringCodec,
+  bigintStringCodecEncoder as introspectableBigintStringCodecEncoder,
+} from "./compiled/introspectable/codec.mjs";
+import {
+  schema as introspectableSchema,
+  ArkErrors as introspectableArkErrors,
+} from "./compiled/introspectable/index.mjs";
+import {
   bigintStringCodec as smallestBigintStringCodec,
   bigintStringCodecEncoder as smallestBigintStringCodecEncoder,
 } from "./compiled/smallest/codec.mjs";
@@ -34,6 +42,13 @@ export default defineBenchmarks({
       snippet: ts`schema.allows(data)`,
       note: "smallest",
     },
+    {
+      run(data) {
+        return introspectableSchema.allows(data);
+      },
+      snippet: ts`schema.allows(data)`,
+      note: "introspectable",
+    },
   ],
   parsing: {
     abortEarly: [
@@ -53,6 +68,15 @@ export default defineBenchmarks({
         getData: (result) => (result instanceof smallestArkErrors ? undefined : result),
         snippet: ts`schema(data)`,
         note: "smallest",
+      },
+      {
+        run(data) {
+          return introspectableSchema(data);
+        },
+        validateResult: (result) => !(result instanceof introspectableArkErrors),
+        getData: (result) => (result instanceof introspectableArkErrors ? undefined : result),
+        snippet: ts`schema(data)`,
+        note: "introspectable",
       },
     ],
     allErrors: [
@@ -83,10 +107,24 @@ export default defineBenchmarks({
       `,
         note: "smallest",
       },
+      {
+        run(data) {
+          const result = introspectableSchema(data);
+          if (result instanceof introspectableArkErrors) void result.issues;
+          return result;
+        },
+        validateResult: (result) => !(result instanceof introspectableArkErrors),
+        getData: (result) => (result instanceof introspectableArkErrors ? undefined : result),
+        snippet: ts`
+      const result = schema(data);
+      if (result instanceof ArkErrors) result.issues;
+      `,
+        note: "introspectable",
+      },
     ],
   },
   standard: {
-    allErrors: { schema },
+    allErrors: [{ schema }, { schema: introspectableSchema, note: "introspectable" }],
   },
   stack: {
     throw: (data) => {
@@ -153,6 +191,35 @@ export default defineBenchmarks({
       },
       acceptsUnknown: true,
       note: "smallest",
+    },
+    {
+      encode: {
+        run: (data) => introspectableBigintStringCodecEncoder.assert(data),
+        snippet: ts`
+          // setup-start
+          const bigintStringCodec = codec("string", "bigint", {
+            decode: (value) => BigInt(value),
+            encode: (value) => value.toString(),
+          });
+          const bigintStringCodecEncoder = bigintStringCodec.encode;
+          // setup-end
+          bigintStringCodecEncoder.assert(data)
+        `,
+      },
+      decode: {
+        run: (data) => introspectableBigintStringCodec.assert(data),
+        snippet: ts`
+          // setup-start
+          const bigintStringCodec = codec("string", "bigint", {
+            decode: (value) => BigInt(value),
+            encode: (value) => value.toString(),
+          });
+          // setup-end
+          bigintStringCodec.assert(data)
+        `,
+      },
+      acceptsUnknown: true,
+      note: "introspectable",
     },
   ],
 });
