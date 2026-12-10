@@ -1,4 +1,4 @@
-// ../node_modules/.pnpm/@railway-ts+pipelines@0.8.1_typescript@7.0.2/node_modules/@railway-ts/pipelines/dist/option-BwSKfXch.mjs
+// ../node_modules/.pnpm/@railway-ts+pipelines@0.9.0_typescript@7.0.2/node_modules/@railway-ts/pipelines/dist/option-BwSKfXch.mjs
 /**
 * Symbol used to identify Result objects.
 *
@@ -75,7 +75,7 @@ function isOk(result) {
 function isErr(result) {
 	return !result.ok;
 }
-// ../node_modules/.pnpm/@railway-ts+pipelines@0.8.1_typescript@7.0.2/node_modules/@railway-ts/pipelines/dist/schema/index.mjs
+// ../node_modules/.pnpm/@railway-ts+pipelines@0.9.0_typescript@7.0.2/node_modules/@railway-ts/pipelines/dist/schema/index.mjs
 /** From the global registry, so a second copy of the package still reads the parts another copy set. */
 const PARTS = Symbol.for("@railway-ts/pipelines/parts");
 /** What every validator that checks one value says: this one frozen object. */
@@ -83,27 +83,73 @@ const VALUE = Object.freeze({ kind: "value" });
 const isObject = (value) => typeof value === "object" && value !== null;
 /** Whether a member is a validator. What it returns is checked where it is called. */
 const isPart = (value) => typeof value === "function";
-/** Whether something is a validator that takes any value, as an object's field does. */
-const isFieldPart = (value) => isPart(value);
-/** Whether a member is a list. Its entries are checked by {@link namesValidators}. */
+/** Whether a member is a list. Its entries are read by {@link listOf}. */
 const isListOf = (value) => Array.isArray(value);
-/** Whether a member is a record. Its entries are checked by {@link namesValidators}. */
+/** Whether a member is a record. Its entries are read by {@link recordOf}. */
 const isRecordOf = (value) => isObject(value);
 /**
-* A frozen shallow copy of a list of validators, or `false` when an entry of the list is no validator. The list is read
-* as `union` reads it when it runs: the entry at each index from 0 up, each read once, and the length before each. No
-* method of the list is called, so a list with an iterator or an `entries` of its own is copied by its indexes. The
-* copy stops at the first entry that is no validator, a hole included, and no index after it is read: such a list says
-* nothing, however long it is. The validators are kept as they are.
+* Spends `cost` of a budget, or nothing when there is none: whether the read may go on. A budget that can't pay is
+* spent whole, so no later read goes on either.
 */
-const frozenList = (list) => {
-	const copy = [];
-	for (let index = 0; index < list.length; index += 1) {
-		const entry = Reflect.get(list, index);
+const spend = (budget, cost) => {
+	if (budget === void 0) return true;
+	if (budget.left >= cost) {
+		budget.left -= cost;
+		return true;
+	}
+	budget.left = 0;
+	return false;
+};
+/**
+* The budget of the {@link partsOf} call under way, for the getter it runs ({@link markAsked}) to read by. `partsOf`
+* puts its own here for the whole call, as it reads the key and the parts it finds there, and puts back what was
+* here as the call ends, so a call made from a getter in a list reads by its own budget, and the call around it by its
+* own again.
+*/
+let budgetNow;
+/**
+* For each list read at an ask of parts found under the key as a value, the frozen copy that ask made of it. A
+* WeakMap, so a copy lives as long as its list does.
+*/
+const listsSaid = /* @__PURE__ */ new WeakMap();
+/**
+* A list of validators read as its combinator reads it when it runs: the entry at each index from 0 up, each read
+* once, and the length as `lengthRead` says. No method of the list is called, so a list with an iterator or an
+* `entries` of its own is read by its indexes. A frozen copy, or `false` when an entry is no validator, a hole
+* included: no index after it is read, and such a list says nothing, however long it is. So it is `false` when the
+* budget can't pay for the next index ({@link PartsBudget}).
+*
+* When every entry read is the one the last ask read at its index, and the list is as long as it was, the copy that
+* ask made is returned: freezing a list costs more than reading it on some engines. Otherwise the copy is a new one,
+* and the entries that matched are taken from the last copy, so no entry is read twice. The copy is kept where `keep`
+* says ({@link Keep}).
+*/
+const listOf = (list, lengthRead, keep, budget) => {
+	let said;
+	if (keep === true) said = listsSaid.get(list);
+	else said = keep.list;
+	const last = isListOf(said) ? said : void 0;
+	const lengthAtStart = lengthRead === "once" ? list.length : void 0;
+	let copy;
+	let index = 0;
+	for (; index < (lengthAtStart ?? list.length); index += 1) {
+		if (!spend(budget, 1)) return false;
+		const entry = list[index];
 		if (!isPart(entry)) return false;
+		if (copy === void 0) {
+			if (last !== void 0 && index < last.length && last[index] === entry) continue;
+			copy = last?.slice(0, index) ?? [];
+		}
 		copy.push(entry);
 	}
-	return isListOf(copy) && Object.freeze(copy);
+	if (copy === void 0) {
+		if (last?.length === index) return last;
+		copy = last?.slice(0, index) ?? [];
+	}
+	const fresh = Object.freeze(copy);
+	if (keep === true) listsSaid.set(list, fresh);
+	else keep.list = fresh;
+	return fresh;
 };
 /**
 * A record with no prototype, to copy validators into: a key it doesn't hold reads as undefined however it is spelled,
@@ -114,113 +160,62 @@ const bareRecord = () => {
 	return isRecordOf(bare) ? bare : {};
 };
 /**
-* A frozen shallow copy of a record of validators, with no prototype ({@link bareRecord}). It holds the record's own
-* enumerable keys, each entry read once and kept as it is.
+* For each record read at an ask of parts found under the key as a value, what it gave then ({@link RecordSaid}), as
+* {@link listsSaid} keeps a list's copy.
 */
-const frozenRecord = (record) => Object.freeze(Object.assign(bareRecord(), record));
+const recordsSaid = /* @__PURE__ */ new WeakMap();
 /**
-* What a getter of a record gives now, or nothing when it throws. For asking, which throws nothing: a getter that
-* names a schema that isn't there yet throws, and so may any getter. An error it throws is not lost to the schema,
-* which reads the getter itself when it runs.
+* A record of validators read as `object()` and `discriminatedUnion()` read it when they run: the keys `Object.keys`
+* gives, each entry read once with the record as its receiver, so a getter runs. An entry they skip, which is one that
+* is `undefined`, `null` or otherwise falsy, is left out. A frozen copy with no prototype ({@link bareRecord}), or
+* `false` when an entry is something else that is no validator, or when the budget can't pay for every key
+* ({@link PartsBudget}), and then no entry is read.
+*
+* When the keys kept and their entries are the ones the last ask read, in the same order, the copy that ask made is
+* returned, as {@link listOf} returns its last copy. They are compared with the entries that ask kept beside its copy,
+* so the copy itself isn't read. The copy is kept where `keep` says ({@link Keep}).
 */
-const tried = (record, key) => {
-	try {
-		return Reflect.get(record, key);
-	} catch {
-		return;
+const recordOf = (record, keep, budget) => {
+	let said;
+	if (keep === true) said = recordsSaid.get(record);
+	else said = keep.record;
+	const lastEntries = said !== void 0 && isListOf(said.entries) ? said.entries : void 0;
+	const lastCopy = said !== void 0 && isRecordOf(said.copy) ? said.copy : void 0;
+	let entries;
+	let kept = 0;
+	const keys = Object.keys(record);
+	if (!spend(budget, keys.length)) return false;
+	for (const key of keys) {
+		const entry = record[key];
+		if (!entry) continue;
+		if (!isPart(entry)) return false;
+		if (entries === void 0) {
+			const last = lastEntries !== void 0 && kept < lastEntries.length ? lastEntries[kept] : void 0;
+			if (last?.[0] === key && last[1] === entry) {
+				kept += 1;
+				continue;
+			}
+			entries = lastEntries?.slice(0, kept) ?? [];
+		}
+		entries.push([key, entry]);
+		kept += 1;
 	}
-};
-/**
-* The validator said for a key of a record that is a getter. A getter is read when the schema is used, never as it is
-* built: it may name a schema that isn't there yet, build a schema each time it is read, or keep the one it built, and
-* each of those goes wrong when it is read too early. So the key holds this validator, which stands for whatever the
-* getter gives, and reads the getter with the record as its receiver, as the schema does:
-*
-* - Called, it runs the validator the getter gives then, as the schema does each time it runs. While the getter gives
-*   no validator, it throws a `TypeError`.
-* - Asked what it says, it says what the validator the getter gives then says ({@link partsOf}), and nothing while the
-*   getter throws or gives none. It holds a getter of its own under the parts key for that, where every other
-*   validator holds its parts.
-*
-* So what is said below such a key is not fixed when the schema is built, and it can lead back to the schema.
-*/
-const standIn = (record, key) => Object.defineProperty((value, ...[path]) => {
-	const entry = Reflect.get(record, key);
-	if (!isFieldPart(entry)) throw new TypeError(`The getter of ${String(key)} gives no validator`);
-	return entry(value, path);
-}, PARTS, { get: () => partsOf(tried(record, key)) });
-/**
-* Whether `object()` and `discriminatedUnion()` say a record as it is given: no key of its own is a getter or holds an
-* entry they skip, and none is a symbol. Almost every record is one. No getter of the record is run to find out: a key
-* is asked for the value it holds, and a getter holds none. (A Proxy answers that from its own traps.)
-*/
-const runsAsGiven = (record) => Object.getOwnPropertySymbols(record).length === 0 && Object.keys(record).every((key) => Boolean(Object.getOwnPropertyDescriptor(record, key)?.value));
-/**
-* A frozen copy of a record as `object()` and `discriminatedUnion()` run it, with no prototype ({@link bareRecord}). It
-* holds the record's own enumerable keys, each data entry read once. A key that is a getter holds a {@link standIn}:
-* the getter isn't run. An entry they skip when they run, which is one that is `undefined`, `null` or otherwise falsy,
-* is left out. So what they say names the validators they run.
-*
-* A record they say as it is given ({@link runsAsGiven}) is copied as any other is, by {@link frozenRecord}, which is
-* one call. The walk below gives the same copy of such a record that is no Proxy, more slowly. A key that is a symbol
-* is no field or variant: the walk keeps it as `frozenRecord` does, whatever it holds, but for its getter, which isn't
-* run either.
-*/
-const frozenRunRecord = (record) => {
-	if (runsAsGiven(record)) return frozenRecord(record);
+	if (entries === void 0) {
+		if (lastCopy !== void 0 && lastEntries?.length === kept) return lastCopy;
+		entries = lastEntries?.slice(0, kept) ?? [];
+	}
 	const copy = bareRecord();
-	for (const key of Reflect.ownKeys(record)) {
-		const described = Reflect.getOwnPropertyDescriptor(record, key);
-		if (described?.enumerable !== true) continue;
-		const entry = described.get === void 0 ? Reflect.get(record, key) : standIn(record, key);
-		if (entry || typeof key === "symbol") Reflect.set(copy, key, entry);
-	}
-	return Object.freeze(copy);
-};
-/**
-* The parts {@link bodyOf} read, frozen, with each list in them a frozen shallow copy, and each record the copy
-* `copyRecord` makes. `value` is always {@link VALUE}. `false` when a list in them has an entry that is no validator
-* ({@link frozenList}); the entries of a record are checked on its copy, by {@link namesValidators}. A kind added to or
-* taken from {@link SchemaParts} fails to compile here until it is covered.
-*/
-const frozen = (parts, copyRecord) => {
-	switch (parts.kind) {
-		case "object": return Object.freeze({
-			...parts,
-			fields: copyRecord(parts.fields)
-		});
-		case "tuple": {
-			const items = frozenList(parts.items);
-			return items && Object.freeze({
-				...parts,
-				items
-			});
-		}
-		case "union": {
-			const members = frozenList(parts.members);
-			return members && Object.freeze({
-				...parts,
-				members
-			});
-		}
-		case "discriminatedUnion": return Object.freeze({
-			...parts,
-			variants: copyRecord(parts.variants)
-		});
-		case "chain": {
-			const steps = frozenList(parts.steps);
-			return steps && Object.freeze({
-				...parts,
-				steps
-			});
-		}
-		case "array":
-		case "required":
-		case "optional":
-		case "emptyAsOptional":
-		case "wrapper": return Object.freeze({ ...parts });
-		case "value": return VALUE;
-	}
+	for (const [key, entry] of entries) copy[key] = entry;
+	const fresh = Object.freeze(copy);
+	if (keep === true) recordsSaid.set(record, {
+		entries,
+		copy: fresh
+	});
+	else keep.record = {
+		entries,
+		copy: fresh
+	};
+	return fresh;
 };
 /**
 * Every kind this copy of the package knows. A kind added to or taken from {@link SchemaParts} fails to compile here.
@@ -242,11 +237,19 @@ const isKind = (kind) => Object.hasOwn(KINDS, kind);
 /** What is under a key of a body. The parts sit under a global key, so a body can hold anything. */
 const read = (body, key) => Reflect.get(body, key);
 /**
+* What is under an optional member's key of a body: read once, wherever it lives, as {@link read} reads, but while
+* `Object.prototype` holds the key, only as the body's own. A value planted there would be the member of every body
+* that lacks its own, so then nothing else is read: no prototype of the body is looked at, and a getter planted there
+* never runs. `Object.prototype` has no prototype and can't be given one, so `in` there asks only for its own keys, and
+* runs no getter.
+*/
+const readOptional = (body, key) => key in Object.prototype && !Object.hasOwn(body, key) ? void 0 : read(body, key);
+/**
 * The parts of `kind` a body says: the kind and that kind's members, each read once, wherever it lives on the body (an
-* inherited member or a getter counts), and nothing else. False when a member isn't the container its kind's parts
-* must have. It doesn't read the entries of a list or a record: {@link namesValidators} checks them on the copy
-* {@link mark} keeps and on what {@link partsOf} reads. A kind added to or taken from {@link SchemaParts} fails to
-* compile here until its members are read.
+* inherited member or a getter counts, but an optional member whose key `Object.prototype` holds counts only as the
+* body's own: {@link readOptional}), and nothing else. False when a member isn't the container its kind's parts must
+* have. It doesn't read the entries of a list or a record: {@link answerOf} reads them. A kind added to or taken from
+* {@link SchemaParts} fails to compile here until its members are read.
 */
 const bodyOf = (kind, body) => {
 	switch (kind) {
@@ -261,7 +264,7 @@ const bodyOf = (kind, body) => {
 		}
 		case "array": {
 			const item = read(body, "item");
-			const length = read(body, "length");
+			const length = readOptional(body, "length");
 			if (!isPart(item)) return false;
 			return length === void 0 ? {
 				kind,
@@ -315,40 +318,6 @@ const bodyOf = (kind, body) => {
 		case "value": return VALUE;
 	}
 };
-/** Whether every entry of a list, read by index from 0 up to its length, is a validator. A hole is none. */
-const isPartAtEveryIndex = (list) => {
-	for (let index = 0; index < list.length; index += 1) if (!isPart(Reflect.get(list, index))) return false;
-	return true;
-};
-/**
-* Whether every entry under one of a record's own enumerable string keys is a validator: the entries `Object.values`
-* reads, each once. No other key is looked at: one the record inherits, one it doesn't enumerate, or a symbol.
-*/
-const isPartUnderEveryKey = (record) => {
-	for (const entry of Object.values(record)) if (!isPart(entry)) return false;
-	return true;
-};
-/**
-* Whether parts name validators only: every entry of the list or the record their kind holds (`fields`, `items`,
-* `members`, `variants`, `steps`) is a validator. Parts of the other kinds hold one validator or none, which
-* {@link bodyOf} has checked. A kind added to or taken from {@link SchemaParts} fails to compile here until it is
-* covered.
-*/
-const namesValidators = (parts) => {
-	switch (parts.kind) {
-		case "object": return isPartUnderEveryKey(parts.fields);
-		case "tuple": return isPartAtEveryIndex(parts.items);
-		case "union": return isPartAtEveryIndex(parts.members);
-		case "discriminatedUnion": return isPartUnderEveryKey(parts.variants);
-		case "chain": return isPartAtEveryIndex(parts.steps);
-		case "array":
-		case "required":
-		case "optional":
-		case "emptyAsOptional":
-		case "wrapper":
-		case "value": return true;
-	}
-};
 /**
 * The parts something says, when they are parts of a kind this copy knows, with the body that kind has ({@link bodyOf}):
 * the kind and its members, as read, and nothing else. Undefined otherwise.
@@ -360,51 +329,85 @@ const readParts = (value) => {
 	return bodyOf(kind, value) || void 0;
 };
 /**
-* Whether something is parts of a kind this copy knows, with the body that kind has, that name validators only. The
-* entries checked are those of the list or the record {@link readParts} read, so no member is read twice.
+* The answer a validator gives for the parts {@link bodyOf} read: frozen, with each list in them read by {@link listOf}
+* and each record by {@link recordOf}, their copies kept where `keep` says, each entry spent from `budget`. `value` is
+* always {@link VALUE}. `false` when a list or a record in them has an entry that is no validator. A kind added to or
+* taken from {@link SchemaParts} fails to compile here until it is covered.
 */
-const isParts = (value) => {
-	const said = readParts(value);
-	return said !== void 0 && namesValidators(said);
-};
-/**
-* Records on a validator a frozen copy of the parts it is given, its records copied by `copyRecord`. It reads the parts
-* with {@link readParts}, so what is recorded is what {@link partsOf} reads back, and nothing of a list or a record is
-* read unless the parts can be: the copy then reads each entry once, a list up to its first entry that is no validator,
-* and it is the copy's entries that {@link namesValidators} checks. Given parts that can't be read, `undefined` among
-* them, or whose list or record has an entry that is no validator, it records nothing and returns the validator as it
-* is, so the validator says nothing. An error thrown by the list or the record as it is read, or by a getter of the
-* parts, reaches the caller.
-*/
-const marked = (validator, parts, copyRecord) => {
-	const said = readParts(parts);
-	if (said === void 0) return validator;
-	const copy = frozen(said, copyRecord);
-	if (copy === false || !namesValidators(copy)) return validator;
-	return Object.defineProperty(validator, PARTS, { value: copy });
-};
-/**
-* What a combinator records on the function it has just built ({@link marked}). A combinator builds whatever it is
-* given, as it did before a validator said anything: when reading its list or its record throws (a getter at an index
-* that names a schema that isn't there yet, a Proxy whose trap throws), the validator says nothing, and the error comes
-* when the validator runs and reads them again.
-*/
-const markedByCombinator = (validator, parts, copyRecord) => {
-	try {
-		return marked(validator, parts, copyRecord);
-	} catch {
-		return validator;
+const answerOf = (parts, keep, budget) => {
+	switch (parts.kind) {
+		case "object": {
+			const fields = recordOf(parts.fields, keep, budget);
+			return fields && Object.freeze({
+				kind: parts.kind,
+				fields,
+				strict: parts.strict
+			});
+		}
+		case "tuple": {
+			const items = listOf(parts.items, "once", keep, budget);
+			return items && Object.freeze({
+				kind: parts.kind,
+				items
+			});
+		}
+		case "union": {
+			const members = listOf(parts.members, "each", keep, budget);
+			return members && Object.freeze({
+				kind: parts.kind,
+				members
+			});
+		}
+		case "discriminatedUnion": {
+			const variants = recordOf(parts.variants, keep, budget);
+			return variants && Object.freeze({
+				kind: parts.kind,
+				field: parts.field,
+				variants
+			});
+		}
+		case "chain": {
+			const steps = listOf(parts.steps, "each", keep, budget);
+			return steps && Object.freeze({
+				kind: parts.kind,
+				steps
+			});
+		}
+		case "array":
+		case "required":
+		case "optional":
+		case "emptyAsOptional":
+		case "wrapper": return Object.freeze(parts);
+		case "value": return VALUE;
 	}
 };
 /**
-* Records what a validator says about itself, on the validator. For the function a combinator of this package has just
-* built, and for nothing else: a validator is marked once, as it is built, so what it says never changes, and it can
-* only name validators that were there before it. What it keeps is a frozen copy of the parts ({@link marked}), so a
-* list or a record changed afterwards changes nothing. Given parts that can't be read, or whose list or record has an
-* entry that is no validator, which the types reject, or can't be read without an error, the validator says nothing
-* ({@link markedByCombinator}). Given `undefined`, it records nothing: that is for a combinator that says something
-* for some of its arguments and nothing for others, as `literal()` says nothing for an object. One that never says
-* anything returns its function unmarked.
+* What parts say, read now: the kind and its members ({@link readParts}), then each list and record in them
+* ({@link answerOf}). Undefined when they aren't parts of a kind this copy knows with that kind's body, when a list or
+* a record in them holds something that is no validator, when `budget` can't pay for reading them
+* ({@link PartsBudget}), or when reading them throws. It throws nothing. The copies it makes of a list or a record are
+* kept where `keep` says ({@link Keep}).
+*/
+const answerNow = (parts, keep, budget) => {
+	try {
+		const said = readParts(parts);
+		return said && answerOf(said, keep, budget) || void 0;
+	} catch {
+		return;
+	}
+};
+/**
+* Records what a validator says about itself, on the validator, read as it is built: for a combinator of this package,
+* on the function it has just built, when its parts hold no list or record. That is a validator that checks one value,
+* which says {@link VALUE}, and one whose parts hold the one validator it runs: `required()`, `optional()`,
+* `emptyAsOptional()`, `array()` and `tupleOf()`. A combinator whose parts hold a list or a record reads them when
+* asked ({@link markAsked}). {@link partsOf} reads what `mark` records again at each ask, as it reads any parts it
+* finds under the key as a value.
+*
+* Given parts that can't be read, such as a wrapper of something that is no validator, which the types reject, the
+* validator says nothing. Given `undefined`, it records nothing: that is for a combinator that says something for some
+* of its arguments and nothing for others, as `literal()` says nothing for an object. One that never says anything
+* returns its function unmarked.
 *
 * The function is written where it is passed, never assigned to a name first: a function assigned to a `const` takes
 * that name, and a validator has none.
@@ -415,47 +418,36 @@ const markedByCombinator = (validator, parts, copyRecord) => {
 * @param parts - What it says, or `undefined` when it says nothing
 * @returns The same function
 */
-const mark = (validator, parts) => markedByCombinator(validator, parts, frozenRecord);
+const mark = (validator, parts) => {
+	const answer = parts === VALUE ? VALUE : answerNow(parts, true);
+	return answer === void 0 ? validator : Object.defineProperty(validator, PARTS, { value: answer });
+};
 /**
-* As {@link mark}, for `object()` and `discriminatedUnion()`, which read their record again each time they run. The
-* copy kept here runs no getter of the record: it says a getter's key with a validator that runs what the getter gives
-* when it is called, and says what the getter gives when it is asked. It leaves out an entry that is `undefined`,
-* `null` or otherwise falsy, which the two skip when they run. So what they say names the validators they run. The
-* record they were given is left as it was.
+* Records where a validator reads what it says, on the validator, and reads nothing as it is built. For a combinator
+* whose parts hold a list or a record: `object()`, `discriminatedUnion()`, `union()` and `tuple()`, which read the
+* record or the list their caller holds again each time they run, `chain()` and `chainAsync()`, whose list of steps
+* is their own, so it is copied once, at the first ask, and never as they are built, and {@link withParts}. Each time
+* the validator is asked ({@link partsOf}), the parts are read again, as {@link answerNow} reads them, so what it says
+* is what it runs then: a list or a record changed afterwards is said as it is then, a getter in it runs then, and
+* while reading throws, the validator says nothing. The validator keeps what its last ask said of its list or its
+* record ({@link Memo}), for its next ask to return while what it reads there is the same.
+*
+* Not part of the package's API: {@link withParts} is.
 *
 * @param validator - The function the combinator just built
-* @param parts - What it says, its record as the combinator was given it
+* @param parts - What it says, its list or its record as the combinator was given it
 * @returns The same function
 */
-const markSkipping = (validator, parts) => markedByCombinator(validator, parts, frozenRunRecord);
-function withParts(validator, parts) {
-	return marked((value, ...[path]) => validator(value, path), parts, frozenRecord);
-}
-/**
-* What a validator says about itself, or undefined when it says nothing. It reads the parts only when the validator
-* holds them as its own: a function that inherits them, from its prototype or from `Function.prototype`, says nothing.
-* It returns the parts the validator holds, the same object, when they are parts of a kind this copy knows, with the
-* body that kind has, that name validators only: parts whose list or record has an entry that is no validator say
-* nothing.
-*
-* The validator `object()` and `discriminatedUnion()` say for a key that is a getter holds no parts of its own. Asked,
-* it reads the getter and answers with the parts of the validator the getter gives then, so the answer can differ from
-* one call to the next, and it is undefined while the getter throws or gives no validator.
-*
-* @example
-* const user = object({ name: required(string()) });
-* const parts = partsOf(user);
-* // { kind: 'object', fields: { name }, strict: true }: each field is a validator of its own
-* if (parts?.kind === 'object') parts.fields['name']?.('Ada'); // ok('Ada')
-*
-* @param validator - Any validator
-* @returns Its parts, or undefined
-*/
-const partsOf = (validator) => {
-	if (typeof validator !== "function" || !Object.hasOwn(validator, PARTS)) return void 0;
-	const said = Reflect.get(validator, PARTS);
-	return isParts(said) ? said : void 0;
+const markAsked = (validator, parts) => {
+	let memo;
+	return Object.defineProperty(validator, PARTS, { get: () => answerNow(parts, memo ??= {
+		list: void 0,
+		record: void 0
+	}, budgetNow) });
 };
+function withParts(validator, parts) {
+	return markAsked((value, ...[path]) => validator(value, path), parts);
+}
 /**
 * The type tag of an object, as `Object.prototype.toString` gives it, such as `[object Date]`. Reading it reads the
 * object's `Symbol.toStringTag`, which runs a getter or a Proxy's `get` trap: where that throws, the tag is
@@ -526,6 +518,33 @@ const setKey = (target, key, value) => {
 	});
 	else target[key] = value;
 };
+/**
+* Whether a key is a field of a record: one of its own enumerable keys, which are the keys `Object.keys` gives. A key
+* the record inherits, or holds and doesn't enumerate, is none. `object()` and `discriminatedUnion()` count the keys of
+* their record by it when they run, and say the same keys (`partsOf`).
+*
+* Not part of the package's API, as {@link isObjectRecord} and {@link isPlainObject} are.
+*
+* @param record - The record
+* @param key - The key
+*/
+const isOwnField = (record, key) => Object.prototype.propertyIsEnumerable.call(record, key);
+/**
+* The keys of a value that are no field of a record ({@link isOwnField}), in the order `Object.keys` gives them. The
+* record is looked at only when the value has a key. Where the record holds no key of its own, but for a symbol, beyond
+* the keys `Object.keys` gave for it, `Object.hasOwn` answers what `isOwnField` does, faster, so it is asked instead.
+*
+* Not part of the package's API.
+*
+* @param value - The value whose keys are looked at
+* @param record - The record whose fields they are checked against
+* @param fields - The keys `Object.keys` gave for the record
+*/
+const keysNotFieldsOf = (value, record, fields) => {
+	const keys = Object.keys(value);
+	if (keys.length === 0) return keys;
+	return Object.getOwnPropertyNames(record).length === fields.length ? keys.filter((key) => !Object.hasOwn(record, key)) : keys.filter((key) => !isOwnField(record, key));
+};
 let _abortEarly = false;
 /** @internal */
 function _getAbortEarly() {
@@ -542,7 +561,7 @@ function _withAbortEarly(enabled, fn) {
 	}
 }
 function object(schema, { strict = true } = {}) {
-	return markSkipping((obj, parentPath = []) => {
+	return markAsked((obj, parentPath = []) => {
 		if (!isObjectRecord(obj)) return err([{
 			path: parentPath,
 			message: "Expected an object"
@@ -550,8 +569,9 @@ function object(schema, { strict = true } = {}) {
 		const abortEarly = _getAbortEarly();
 		const allErrors = [];
 		const validatedObj = {};
+		const fields = Object.keys(schema);
 		if (strict !== false) {
-			const extraKeys = Object.keys(obj).filter((key) => !Object.hasOwn(schema, key));
+			const extraKeys = keysNotFieldsOf(obj, schema, fields);
 			if (extraKeys.length > 0) {
 				if (abortEarly) return err([{
 					path: [...parentPath, extraKeys[0]],
@@ -565,8 +585,7 @@ function object(schema, { strict = true } = {}) {
 		}
 		if (abortEarly && allErrors.length > 0) return err(allErrors);
 		const pendingResults = [];
-		for (const key in schema) {
-			if (!Object.hasOwn(schema, key)) continue;
+		for (const key of fields) {
 			const validator = schema[key];
 			if (!validator) continue;
 			if (abortEarly && allErrors.length > 0) break;
@@ -643,7 +662,7 @@ function nullable(message = "Must be null") {
 * @returns A combined validator that applies all validators in sequence
 */
 function chain(...validators) {
-	return mark((value, path = []) => {
+	return markAsked((value, path = []) => {
 		let result = ok(value);
 		for (const validator of validators) {
 			if (isErr(result)) return result;
@@ -901,7 +920,7 @@ function union(validators, options) {
 			message: `${errorPrefix}: ${error.message}`
 		})) : reported);
 	};
-	return mark((value, parentPath = []) => {
+	return markAsked((value, parentPath = []) => {
 		if (validators.length === 0) return buildError([[{
 			path: parentPath,
 			message: "No validators provided to union"
