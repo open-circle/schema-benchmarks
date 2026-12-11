@@ -193,8 +193,8 @@ catalogs:
       specifier: ^0.82.0
       version: 0.82.0
     '@ttsc/unplugin':
-      specifier: 0.39.3
-      version: 0.39.3
+      specifier: 0.39.5
+      version: 0.39.5
     '@types/react':
       specifier: ^19.3.3
       version: 19.3.3
@@ -232,8 +232,8 @@ catalogs:
       specifier: ^19.3.1
       version: 19.3.1
     ttsc:
-      specifier: 0.39.3
-      version: 0.39.3
+      specifier: 0.39.5
+      version: 0.39.5
     typebox:
       specifier: ^1.4.8
       version: 1.4.8
@@ -284,8 +284,8 @@ importers:
         specifier: ^2.12.2
         version: 2.12.2(eslint@10.16.0(jiti@2.7.0)(supports-color@7.2.0))
       knip:
-        specifier: ^6.54.0
-        version: 6.54.0
+        specifier: ^6.55.0
+        version: 6.55.0
       playwright:
         specifier: 'catalog:'
         version: 1.65.2
@@ -318,7 +318,7 @@ importers:
         version: link:../utils
       '@ttsc/unplugin':
         specifier: 'catalog:'
-        version: 0.39.3(ttsc@0.39.3(typescript@7.0.2))
+        version: 0.39.5(ttsc@0.39.5(typescript@7.0.2))
       gzip-size:
         specifier: ^7.0.0
         version: 7.0.0
@@ -330,7 +330,7 @@ importers:
         version: 6.2.5
       ttsc:
         specifier: 'catalog:'
-        version: 0.39.3(typescript@7.0.2)
+        version: 0.39.5(typescript@7.0.2)
       typebox:
         specifier: 'catalog:'
         version: 1.4.8
@@ -376,8 +376,8 @@ importers:
         specifier: ^8.0.1
         version: 8.0.1
       tar:
-        specifier: ^8.1.5
-        version: 8.1.5
+        specifier: ^8.1.7
+        version: 8.1.7
       typescript:
         specifier: 'catalog:'
         version: 7.0.2
@@ -403,8 +403,8 @@ importers:
         specifier: ^4.1.8
         version: 4.1.8
       '@earendil-works/pi-schema':
-        specifier: ^1.8.0
-        version: 1.8.0
+        specifier: ^1.9.0
+        version: 1.9.0
       '@mionjs/run-types':
         specifier: ^0.20.0
         version: 0.20.0
@@ -415,8 +415,8 @@ importers:
         specifier: jsr:^1.9.7
         version: '@jsr/paseri__paseri@1.9.7'
       '@railway-ts/pipelines':
-        specifier: ^0.9.0
-        version: 0.9.0(typescript@7.0.2)
+        specifier: ^0.10.0
+        version: 0.10.0(typescript@7.0.2)
       '@remix-run/data-schema':
         specifier: ^1.0.2
         version: 1.0.2
@@ -497,7 +497,7 @@ importers:
         version: 1.4.8
       typia:
         specifier: ^15.5.0
-        version: 15.5.0(ttsc@0.39.3(typescript@7.0.2))
+        version: 15.5.0(ttsc@0.39.5(typescript@7.0.2))
       valibot:
         specifier: 'catalog:'
         version: 1.6.0(typescript@7.0.2)
@@ -525,7 +525,7 @@ importers:
         version: 0.20.0(@mionjs/bin-compiler@0.20.0)(@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.1.2)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsrs@7.1.0-beta.tsrs7)(typescript@7.0.2)(yaml@2.9.1))(esbuild@0.28.2)(rollup@4.62.2)
       '@ttsc/unplugin':
         specifier: 'catalog:'
-        version: 0.39.3(ttsc@0.39.3(typescript@7.0.2))
+        version: 0.39.5(ttsc@0.39.5(typescript@7.0.2))
       '@types/node':
         specifier: ^26
         version: 26.1.2
@@ -534,7 +534,7 @@ importers:
         version: 5.1.2(@vitest/browser@5.1.2)(vitest@5.1.2)
       ttsc:
         specifier: 'catalog:'
-        version: 0.39.3(typescript@7.0.2)
+        version: 0.39.5(typescript@7.0.2)
       typescript:
         specifier: 'catalog:'
         version: 7.0.2
@@ -730,7 +730,7 @@ importers:
         version: 3.1.1(rollup@4.62.2)(supports-color@7.2.0)
       '@netlify/vite-plugin-tanstack-start':
         specifier: ^1.4.0
-        version: 1.4.0(@tanstack/react-start@1.170.1(@types/react@19.3.3)(@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.1.2)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsrs@7.1.0-beta.tsrs7)(typescript@7.0.2)(yaml@2.9.1))(esbuild@0.28.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rollup@4.62.2)(supports-color@7.2.0))(@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.1.2)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsrs@7.1.0-beta.tsrs7)(typescript@7.0.2)(yaml@2.9.1))(rollup@4.62.2)(srvx@1.0.8)(supports-color@7.2.0)
+        version: 1.4.0(@tanstack/react-start@1.170.1(@types/react@19.3.3)(@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.1.2)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsrs@7.1.0-beta.tsrs7)(typescript@7.0.2)(yaml@2.9.1))(esbuild@0.28.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rollup@4.62.2)(supports-color@7.2.0))(@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.1.2)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsrs@7.1.0-beta.tsrs7)(typescript@7.0.2)(yaml@2.9.1))(rollup@4.62.2)(srvx@1.0.9)(supports-color@7.2.0)
       '@playwright/test':
         specifier: ^1.65.2
         version: 1.65.2
@@ -843,8 +843,8 @@ importers:
         specifier: ^6.0.0
         version: 6.0.0
       srvx:
-        specifier: ^1.0.8
-        version: 1.0.8
+        specifier: ^1.0.9
+        version: 1.0.9
       storybook:
         specifier: 11.0.3
         version: 11.0.3(@types/react@19.3.3)(prettier@3.9.6)(react@19.3.1)
@@ -1543,8 +1543,8 @@ packages:
     resolution: {integrity: sha512-v6oD9Ukp+N7V4n6p5I/+mM5fIohSfkrDSGlFm5w/pYmchvbk+sMIHsLxrFJ5Lnujewj1BzWL0K84d88lwZAMQA==}
     engines: {node: '>=18'}
 
-  '@earendil-works/pi-schema@1.8.0':
-    resolution: {integrity: sha512-RMqRvlbCUIhTDBd9Jlqpyr2Yn07cDncq0CGGeworZP3Ic/MvEspEnK6zbu+KtCzIO5jfVJ3JJqDFICUXOi7QYg==}
+  '@earendil-works/pi-schema@1.9.0':
+    resolution: {integrity: sha512-KKYboNWHuV0X47B5vSI+/L5Z00xvw+Qv/GEMX+LwzDhPyZSA2uViW5Up8w9iNn6qysmcPkvsSF9owNOWMNpojw==}
     engines: {node: '>=22.19.0'}
 
   '@electric-sql/pglite@0.3.16':
@@ -3954,8 +3954,8 @@ packages:
   '@polka/url@1.0.0-next.29':
     resolution: {integrity: sha512-wwQAWhWSuHaag8c4q/KN/vCoeOJYshAIvMQwD4GpSb3OiZklFfvAgmj0VCBBImRpuF/aFgIRzllXlVX93Jevww==}
 
-  '@railway-ts/pipelines@0.9.0':
-    resolution: {integrity: sha512-44olSfnAmGWP+to9yndDjFkGQTZ22oZLiEewDuUdcc090grfKdbByFjlNz8wYuKHgXFVAGztKgM9B0kgi2jrpQ==}
+  '@railway-ts/pipelines@0.10.0':
+    resolution: {integrity: sha512-sMuE3VE/UvN97YxH5KvG2XDPM80YreUwQqaGc+vfJv0La51BcwiraqrNyU75DeZkf5kodRgrQud+j7fZbhe5dQ==}
     engines: {node: '>=22.12'}
     peerDependencies:
       typescript: '>=6.0'
@@ -4794,43 +4794,43 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@ttsc/darwin-arm64@0.39.3':
-    resolution: {integrity: sha512-6KNv/hxhRE47HMqruiv1uoKDY7gGH1OlftNRtxlJR4yltt9UcneK6SaFZi5D63yL3vJUd3mjKDeF4oiqcvOrMw==}
+  '@ttsc/darwin-arm64@0.39.5':
+    resolution: {integrity: sha512-jO7AyPGoZFBCzEHa5Xs6Bmde81/Knjyido7vwhEu8TVEYM0IP6VRMtVdu/8vujACTdFBiGY89KdrLl+ivj3sdQ==}
     cpu: [arm64]
     os: [darwin]
 
-  '@ttsc/darwin-x64@0.39.3':
-    resolution: {integrity: sha512-PXx+oGUYSqr4m5xoFaZNJ/1JehAc7nKhUlu7OSR8HW7d+ksCDbKi7mcSbQE56d5qYXsrZ0qCzvyy1IBRvyKgzw==}
+  '@ttsc/darwin-x64@0.39.5':
+    resolution: {integrity: sha512-LgRhH5nuB6b14gBZZlZd0MZBn5W14lBh0H/GpxKRE1aO+3vO18yt97NMrvPAnZbrSE+d7frPZCDe21P4bHfvIg==}
     cpu: [x64]
     os: [darwin]
 
-  '@ttsc/linux-arm64@0.39.3':
-    resolution: {integrity: sha512-v2Z68j21hJKaemYBevy3Ac3nbq7VdvxWzAv8p+RsYzvPSX3/WQISifGbGDbyGcrQR3H9BkI9mIsz88x1dYP5yw==}
+  '@ttsc/linux-arm64@0.39.5':
+    resolution: {integrity: sha512-DFw+QuR3VAugj2ZlWFFfPlSEMq/byYB6XVGzS4fJx3IH2l+Q6sN6gJPcTpLKivaj5B+HeAjApy3IH/KsIF7q2Q==}
     cpu: [arm64]
     os: [linux]
 
-  '@ttsc/linux-arm@0.39.3':
-    resolution: {integrity: sha512-S4FVh2CtzUuhgrl7vklR5tq12aVCX95Ul/hqhIZA7oSggUkf4fsn21qvDe9mmtJVR9bnCRHi1TQnnLt/0QhyFw==}
+  '@ttsc/linux-arm@0.39.5':
+    resolution: {integrity: sha512-0qZbQD7jRP6qMr/NJ4ePycDS8VQGKVYGBBHDTbdA18kDQCUowgI8Jde6Ca5lgDQXTE+kZ1fpfSavHLz4jvIDig==}
     cpu: [arm]
     os: [linux]
 
-  '@ttsc/linux-x64@0.39.3':
-    resolution: {integrity: sha512-pmZEsI9XMxQ7raoDEJZFdfpPkK/XBRtlM3EbtAVgN2z6jK34dZKBMIVqxsEfdejEosSIjL3sRBF/sNPMD/d6AA==}
+  '@ttsc/linux-x64@0.39.5':
+    resolution: {integrity: sha512-QkTyvTccj0aUf5WRQ9lD5oOA2j+IuTbBNsgUTSS2SeCqDF6ofwFhRoEHJI+8L8Te0MBKgqP5EsmNrblpOeiSjg==}
     cpu: [x64]
     os: [linux]
 
-  '@ttsc/unplugin@0.39.3':
-    resolution: {integrity: sha512-2A6ArQXmgxL2lb2Ck+ycTMvEFC0EnLi4UZM/J6D2kbV8acfOMPPuNaKQBn8f7dQh49v2ZoP3POQJ3yo1CkVl1A==}
+  '@ttsc/unplugin@0.39.5':
+    resolution: {integrity: sha512-adQjVI+q6IBlgC70Qc0t4W5NtKBJmEQnJfRHd3f3xJJ1t8YkUd15YDSOphvnCfBKQ1BOqbL8tW7ASi4Rh0gx2g==}
     peerDependencies:
-      ttsc: ^0.39.3
+      ttsc: ^0.39.5
 
-  '@ttsc/win32-arm64@0.39.3':
-    resolution: {integrity: sha512-s0yToPeo0Icxq3+Jbl/qodQ0diQzFAS/dY4aUEvfrIAblxA53ffNttkOuAX3vEA1UvofrFF0Uu21Vjnrf6GZGQ==}
+  '@ttsc/win32-arm64@0.39.5':
+    resolution: {integrity: sha512-3O1sVdhiCwqImkG1J49VRdWsgS30n1myJj+78CDV666jY+smSK8vaL5Lj/UUEoDCWiyY+8g1jSorUlJJejI6sg==}
     cpu: [arm64]
     os: [win32]
 
-  '@ttsc/win32-x64@0.39.3':
-    resolution: {integrity: sha512-G+k0ZhCiuiS7kR0jwMk2560fQEd82UhRsnP4M3Tyeqmb3QHmBy6d/8CvaTuPfG8MC4rH9q9RggXiYFs2DbHqZA==}
+  '@ttsc/win32-x64@0.39.5':
+    resolution: {integrity: sha512-kmZ2q8zAnd+HiSfsEU7LfaNm3ulOHX2jIyFD3Xm7FzZRDXhu0DXwQDpwdPUGL+jdg4CKGjnhordcWuEvpXya2A==}
     cpu: [x64]
     os: [win32]
 
@@ -7505,8 +7505,8 @@ packages:
     resolution: {integrity: sha512-dcS1ul+9tmeD95T+x28/ehLgd9mENa3LsvDTtzm3vyBEO7RPptvAD+t44WVXaUjTBRcrpFeFlC8WCruUR456hw==}
     engines: {node: '>=0.10.0'}
 
-  knip@6.54.0:
-    resolution: {integrity: sha512-RRTgdAqE2ejZCX/6MnYhL6Id/orW4ZFPawukRbO6NKcuTyxBWnw2t8JOX2PfIhf+N2cBOGlMmochxVLJl1GMlg==}
+  knip@6.55.0:
+    resolution: {integrity: sha512-in9W70/o85y4Ogy060DARmwvzVkvqfurrVX0yOyOFyMV2qlqVXIAt9GumiG5pIH1WfK5ZjUZllLNQ253N5HxXQ==}
     engines: {node: ^20.19.0 || >=22.12.0}
     hasBin: true
 
@@ -8929,8 +8929,8 @@ packages:
   spdx-license-ids@3.0.23:
     resolution: {integrity: sha512-CWLcCCH7VLu13TgOH+r8p1O/Znwhqv/dbb6lqWy67G+pT1kHmeD/+V36AVb/vq8QMIQwVShJ6Ssl5FPh0fuSdw==}
 
-  srvx@1.0.8:
-    resolution: {integrity: sha512-ngFS/J6St4PJfHRHGjr78xkPPtbyXtdMOLNE4x/XZunEK3OhV7aGUWMHf9WTUEy6wm1U0W4okkd82ZFFWRVQTw==}
+  srvx@1.0.9:
+    resolution: {integrity: sha512-F3Wi32GRJltb2BV7lhLlja8ppkQAFjFLWDCyDvQsRv2kmirPZv92Zju5llHtpN8hroj+9DFkY+5vyHc6lnHMDQ==}
     engines: {node: '>=20.16.0'}
     hasBin: true
 
@@ -9095,8 +9095,8 @@ packages:
     resolution: {integrity: sha512-to/OxuCk5DeVONcjjODT7aeoRq5NIPPlfPc0tNML+wLlnf6u5BcJz97Uukv3pT3jzorkFhUevylkAiBr+ZmV2w==}
     engines: {node: '>=18'}
 
-  tar@8.1.5:
-    resolution: {integrity: sha512-59kJNNa8gqGzB/R+qFijxZx6HY0ItDoEutkEG9BY00b4vbJ9F3QdP4jLg9LkP6sG0fPSBL9wVSCrEhFRHEbjaA==}
+  tar@8.1.7:
+    resolution: {integrity: sha512-3UV/00hTZUoslA2syKZQlFlQwxNwy40Qcy3YCKBV3dOCkhbseSsF3GtTRXoFAoJXFtfm7QrBM0nkfj0CQED+AQ==}
     engines: {node: '>=22'}
 
   teex@1.0.1:
@@ -9210,8 +9210,8 @@ packages:
     engines: {node: '>=16.20.0'}
     hasBin: true
 
-  ttsc@0.39.3:
-    resolution: {integrity: sha512-zVpKWoQdfJf130T57VPbq2ddMcjgwjDMhbECsPrwN0YKRnQTCzUFe4474oWr1SPPGX1AqU272XZ1DIZ28KzYEw==}
+  ttsc@0.39.5:
+    resolution: {integrity: sha512-988DkvqVHAfNF3AhN0eUUQ670HbHmOEJ447n8l/fYdWVmiBU1DhdMjlwtxCWXBZbMenKtvybxJ33KzU/A0sn2g==}
     engines: {node: '>=22.15.0'}
     hasBin: true
     peerDependencies:
@@ -10809,7 +10809,7 @@ snapshots:
       gonzales-pe: 4.3.0
       node-source-walk: 7.0.2
 
-  '@earendil-works/pi-schema@1.8.0': {}
+  '@earendil-works/pi-schema@1.9.0': {}
 
   '@electric-sql/pglite@0.3.16': {}
 
@@ -11637,7 +11637,7 @@ snapshots:
       parse-gitignore: 2.0.0
       semver: 7.8.5
 
-  '@netlify/dev@5.0.2(rollup@4.62.2)(srvx@1.0.8)(supports-color@7.2.0)':
+  '@netlify/dev@5.0.2(rollup@4.62.2)(srvx@1.0.9)(supports-color@7.2.0)':
     dependencies:
       '@netlify/ai': 1.0.0
       '@netlify/blobs': 11.0.2(supports-color@7.2.0)
@@ -11647,7 +11647,7 @@ snapshots:
       '@netlify/edge-functions-dev': 2.0.1
       '@netlify/functions-dev': 2.0.2(rollup@4.62.2)(supports-color@7.2.0)
       '@netlify/headers': 3.0.1
-      '@netlify/images': 2.0.1(@netlify/blobs@11.0.2(supports-color@7.2.0))(srvx@1.0.8)
+      '@netlify/images': 2.0.1(@netlify/blobs@11.0.2(supports-color@7.2.0))(srvx@1.0.9)
       '@netlify/redirects': 4.0.1
       '@netlify/runtime': 5.0.2(supports-color@7.2.0)
       '@netlify/static': 4.0.0
@@ -11751,9 +11751,9 @@ snapshots:
     dependencies:
       '@netlify/headers-parser': 10.1.1
 
-  '@netlify/images@2.0.1(@netlify/blobs@11.0.2(supports-color@7.2.0))(srvx@1.0.8)':
+  '@netlify/images@2.0.1(@netlify/blobs@11.0.2(supports-color@7.2.0))(srvx@1.0.9)':
     dependencies:
-      ipx: 3.1.1(@netlify/blobs@11.0.2(supports-color@7.2.0))(srvx@1.0.8)
+      ipx: 3.1.1(@netlify/blobs@11.0.2(supports-color@7.2.0))(srvx@1.0.9)
     transitivePeerDependencies:
       - '@azure/app-configuration'
       - '@azure/cosmos'
@@ -11825,9 +11825,9 @@ snapshots:
 
   '@netlify/types@3.0.0': {}
 
-  '@netlify/vite-plugin-tanstack-start@1.4.0(@tanstack/react-start@1.170.1(@types/react@19.3.3)(@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.1.2)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsrs@7.1.0-beta.tsrs7)(typescript@7.0.2)(yaml@2.9.1))(esbuild@0.28.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rollup@4.62.2)(supports-color@7.2.0))(@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.1.2)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsrs@7.1.0-beta.tsrs7)(typescript@7.0.2)(yaml@2.9.1))(rollup@4.62.2)(srvx@1.0.8)(supports-color@7.2.0)':
+  '@netlify/vite-plugin-tanstack-start@1.4.0(@tanstack/react-start@1.170.1(@types/react@19.3.3)(@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.1.2)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsrs@7.1.0-beta.tsrs7)(typescript@7.0.2)(yaml@2.9.1))(esbuild@0.28.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rollup@4.62.2)(supports-color@7.2.0))(@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.1.2)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsrs@7.1.0-beta.tsrs7)(typescript@7.0.2)(yaml@2.9.1))(rollup@4.62.2)(srvx@1.0.9)(supports-color@7.2.0)':
     dependencies:
-      '@netlify/vite-plugin': 3.2.0(@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.1.2)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsrs@7.1.0-beta.tsrs7)(typescript@7.0.2)(yaml@2.9.1))(rollup@4.62.2)(srvx@1.0.8)(supports-color@7.2.0)
+      '@netlify/vite-plugin': 3.2.0(@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.1.2)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsrs@7.1.0-beta.tsrs7)(typescript@7.0.2)(yaml@2.9.1))(rollup@4.62.2)(srvx@1.0.9)(supports-color@7.2.0)
       vite: '@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.1.2)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsrs@7.1.0-beta.tsrs7)(typescript@7.0.2)(yaml@2.9.1)'
     optionalDependencies:
       '@tanstack/react-start': 1.170.1(@types/react@19.3.3)(@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.1.2)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsrs@7.1.0-beta.tsrs7)(typescript@7.0.2)(yaml@2.9.1))(esbuild@0.28.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rollup@4.62.2)(supports-color@7.2.0)
@@ -11860,9 +11860,9 @@ snapshots:
       - supports-color
       - uploadthing
 
-  '@netlify/vite-plugin@3.2.0(@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.1.2)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsrs@7.1.0-beta.tsrs7)(typescript@7.0.2)(yaml@2.9.1))(rollup@4.62.2)(srvx@1.0.8)(supports-color@7.2.0)':
+  '@netlify/vite-plugin@3.2.0(@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.1.2)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsrs@7.1.0-beta.tsrs7)(typescript@7.0.2)(yaml@2.9.1))(rollup@4.62.2)(srvx@1.0.9)(supports-color@7.2.0)':
     dependencies:
-      '@netlify/dev': 5.0.2(rollup@4.62.2)(srvx@1.0.8)(supports-color@7.2.0)
+      '@netlify/dev': 5.0.2(rollup@4.62.2)(srvx@1.0.9)(supports-color@7.2.0)
       '@netlify/dev-utils': 6.0.1
       dedent: 1.7.2
       vite: '@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.1.2)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsrs@7.1.0-beta.tsrs7)(typescript@7.0.2)(yaml@2.9.1)'
@@ -12642,7 +12642,7 @@ snapshots:
 
   '@polka/url@1.0.0-next.29': {}
 
-  '@railway-ts/pipelines@0.9.0(typescript@7.0.2)':
+  '@railway-ts/pipelines@0.10.0(typescript@7.0.2)':
     optionalDependencies:
       typescript: 7.0.2
 
@@ -13370,7 +13370,7 @@ snapshots:
       picomatch: 4.0.7
       seroval: 1.6.12
       source-map: 0.7.6
-      srvx: 1.0.8
+      srvx: 1.0.9
       tinyglobby: 0.2.17
       ufo: 1.6.4
       vitefu: 1.1.3(@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.1.2)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsrs@7.1.0-beta.tsrs7)(typescript@7.0.2)(yaml@2.9.1))
@@ -13459,32 +13459,32 @@ snapshots:
   '@tsrs/win32-x64@7.1.0-beta.tsrs7':
     optional: true
 
-  '@ttsc/darwin-arm64@0.39.3':
+  '@ttsc/darwin-arm64@0.39.5':
     optional: true
 
-  '@ttsc/darwin-x64@0.39.3':
+  '@ttsc/darwin-x64@0.39.5':
     optional: true
 
-  '@ttsc/linux-arm64@0.39.3':
+  '@ttsc/linux-arm64@0.39.5':
     optional: true
 
-  '@ttsc/linux-arm@0.39.3':
+  '@ttsc/linux-arm@0.39.5':
     optional: true
 
-  '@ttsc/linux-x64@0.39.3':
+  '@ttsc/linux-x64@0.39.5':
     optional: true
 
-  '@ttsc/unplugin@0.39.3(ttsc@0.39.3(typescript@7.0.2))':
+  '@ttsc/unplugin@0.39.5(ttsc@0.39.5(typescript@7.0.2))':
     dependencies:
-      ttsc: 0.39.3(typescript@7.0.2)
+      ttsc: 0.39.5(typescript@7.0.2)
       unplugin: 2.3.11
     optionalDependencies:
       fsevents: 2.3.3
 
-  '@ttsc/win32-arm64@0.39.3':
+  '@ttsc/win32-arm64@0.39.5':
     optional: true
 
-  '@ttsc/win32-x64@0.39.3':
+  '@ttsc/win32-x64@0.39.5':
     optional: true
 
   '@tybys/wasm-util@0.10.3':
@@ -14674,9 +14674,9 @@ snapshots:
     dependencies:
       uncrypto: 0.1.3
 
-  crossws@0.4.10(srvx@1.0.8):
+  crossws@0.4.10(srvx@1.0.9):
     optionalDependencies:
-      srvx: 1.0.8
+      srvx: 1.0.9
 
   crypto-random-string@2.0.0: {}
 
@@ -16059,7 +16059,7 @@ snapshots:
     dependencies:
       fp-ts: 2.16.11
 
-  ipx@3.1.1(@netlify/blobs@11.0.2(supports-color@7.2.0))(srvx@1.0.8):
+  ipx@3.1.1(@netlify/blobs@11.0.2(supports-color@7.2.0))(srvx@1.0.9):
     dependencies:
       '@fastify/accept-negotiator': 2.0.1
       citty: 0.1.6
@@ -16069,7 +16069,7 @@ snapshots:
       etag: 1.8.1
       h3: 1.15.11
       image-meta: 0.2.2
-      listhen: 1.10.1(srvx@1.0.8)
+      listhen: 1.10.1(srvx@1.0.9)
       ofetch: 1.5.1
       pathe: 2.0.3
       sharp: 0.34.5
@@ -16382,7 +16382,7 @@ snapshots:
 
   kind-of@6.0.3: {}
 
-  knip@6.54.0:
+  knip@6.55.0:
     dependencies:
       formatly: 0.12.3
       get-tsconfig: 4.14.6
@@ -16475,12 +16475,12 @@ snapshots:
 
   lines-and-columns@1.2.4: {}
 
-  listhen@1.10.1(srvx@1.0.8):
+  listhen@1.10.1(srvx@1.0.9):
     dependencies:
       '@parcel/watcher-wasm': 2.6.0
       citty: 0.2.2
       consola: 3.4.2
-      crossws: 0.4.10(srvx@1.0.8)
+      crossws: 0.4.10(srvx@1.0.9)
       defu: 6.1.7
       get-port-please: 3.2.0
       h3: 1.15.11
@@ -18249,7 +18249,7 @@ snapshots:
 
   spdx-license-ids@3.0.23: {}
 
-  srvx@1.0.8: {}
+  srvx@1.0.9: {}
 
   stack-trace@0.0.10: {}
 
@@ -18451,7 +18451,7 @@ snapshots:
       minizlib: 3.1.0
       yallist: 5.0.0
 
-  tar@8.1.5: {}
+  tar@8.1.7: {}
 
   teex@1.0.1:
     dependencies:
@@ -18558,19 +18558,19 @@ snapshots:
       '@tsrs/win32-arm64': 7.1.0-beta.tsrs7
       '@tsrs/win32-x64': 7.1.0-beta.tsrs7
 
-  ttsc@0.39.3(typescript@7.0.2):
+  ttsc@0.39.5(typescript@7.0.2):
     dependencies:
       acorn: 8.16.0
       cjs-module-lexer: 2.2.1
       typescript: 7.0.2
     optionalDependencies:
-      '@ttsc/darwin-arm64': 0.39.3
-      '@ttsc/darwin-x64': 0.39.3
-      '@ttsc/linux-arm': 0.39.3
-      '@ttsc/linux-arm64': 0.39.3
-      '@ttsc/linux-x64': 0.39.3
-      '@ttsc/win32-arm64': 0.39.3
-      '@ttsc/win32-x64': 0.39.3
+      '@ttsc/darwin-arm64': 0.39.5
+      '@ttsc/darwin-x64': 0.39.5
+      '@ttsc/linux-arm': 0.39.5
+      '@ttsc/linux-arm64': 0.39.5
+      '@ttsc/linux-x64': 0.39.5
+      '@ttsc/win32-arm64': 0.39.5
+      '@ttsc/win32-x64': 0.39.5
       fsevents: 2.3.3
 
   type-check@0.4.0:
@@ -18649,13 +18649,13 @@ snapshots:
       '@typescript/typescript-win32-arm64': 7.0.2
       '@typescript/typescript-win32-x64': 7.0.2
 
-  typia@15.5.0(ttsc@0.39.3(typescript@7.0.2)):
+  typia@15.5.0(ttsc@0.39.5(typescript@7.0.2)):
     dependencies:
       '@typia/interface': 15.5.0
       '@typia/utils': 15.5.0
       randexp: 0.5.3
     optionalDependencies:
-      ttsc: 0.39.3(typescript@7.0.2)
+      ttsc: 0.39.5(typescript@7.0.2)
 
   ufo@1.6.4: {}
 
