@@ -444,11 +444,11 @@ const copyProperties = (dst, src) => {
 	globalThis.Object.defineProperties(dst, globalThis.Object.getOwnPropertyDescriptors(src));
 };
 // ../node_modules/.pnpm/runtypes@7.0.5/node_modules/runtypes/esm/Runtype.js
-var __classPrivateFieldGet = function(receiver, state, kind, f) {
+var __classPrivateFieldGet = (0, function(receiver, state, kind, f) {
 	if (kind === "a" && !f) throw new TypeError("Private accessor was defined without a getter");
 	if (typeof state === "function" ? receiver !== state || !f : !state.has(receiver)) throw new TypeError("Cannot read private member from an object whose class did not declare it");
 	return kind === "m" ? f : kind === "a" ? f.call(receiver) : f ? f.value : state.get(receiver);
-};
+});
 var _a;
 var _Runtype_createInnerValidate;
 var _b;

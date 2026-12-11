@@ -131,7 +131,7 @@ var __extends = (function() {
 		d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
 	};
 })();
-var __assign = function() {
+var __assign = (0, function() {
 	__assign = Object.assign || function(t) {
 		for (var s, i = 1, n = arguments.length; i < n; i++) {
 			s = arguments[i];
@@ -140,7 +140,7 @@ var __assign = function() {
 		return t;
 	};
 	return __assign.apply(this, arguments);
-};
+});
 /**
 * @category Decode error
 * @since 1.0.0
