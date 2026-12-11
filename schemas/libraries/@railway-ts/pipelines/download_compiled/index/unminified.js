@@ -1,4 +1,4 @@
-// ../node_modules/.pnpm/@railway-ts+pipelines@0.9.0_typescript@7.0.2/node_modules/@railway-ts/pipelines/dist/option-BwSKfXch.mjs
+// ../node_modules/.pnpm/@railway-ts+pipelines@0.10.0_typescript@7.0.2/node_modules/@railway-ts/pipelines/dist/option-BwSKfXch.mjs
 /**
 * Symbol used to identify Result objects.
 *
@@ -75,11 +75,25 @@ function isOk(result) {
 function isErr(result) {
 	return !result.ok;
 }
-// ../node_modules/.pnpm/@railway-ts+pipelines@0.9.0_typescript@7.0.2/node_modules/@railway-ts/pipelines/dist/schema/index.mjs
+// ../node_modules/.pnpm/@railway-ts+pipelines@0.10.0_typescript@7.0.2/node_modules/@railway-ts/pipelines/dist/schema/index.mjs
 /** From the global registry, so a second copy of the package still reads the parts another copy set. */
 const PARTS = Symbol.for("@railway-ts/pipelines/parts");
 /** What every validator that checks one value says: this one frozen object. */
-const VALUE = Object.freeze({ kind: "value" });
+const VALUE = /* @__PURE__ */ Object.freeze({ kind: "value" });
+/**
+* Records on a validator that checks one value, as it is built, that it says {@link VALUE}. It reaches nothing else of
+* this module, so a bundle that imports only such validators leaves out what reads parts. Other parts are recorded by
+* {@link mark} and {@link markAsked}; a validator that says nothing, such as `literal()` of an object, isn't marked.
+*
+* The function is never written as the value of a `const`: a function written so takes the `const`'s name, and a
+* validator has none.
+*
+* Not part of the package's API: {@link withParts} is.
+*
+* @param validator - The function the combinator just built
+* @returns The same function
+*/
+const markValue = (validator) => Object.defineProperty(validator, PARTS, { value: VALUE });
 const isObject = (value) => typeof value === "object" && value !== null;
 /** Whether a member is a validator. What it returns is checked where it is called. */
 const isPart = (value) => typeof value === "function";
@@ -398,16 +412,14 @@ const answerNow = (parts, keep, budget) => {
 };
 /**
 * Records what a validator says about itself, on the validator, read as it is built: for a combinator of this package,
-* on the function it has just built, when its parts hold no list or record. That is a validator that checks one value,
-* which says {@link VALUE}, and one whose parts hold the one validator it runs: `required()`, `optional()`,
-* `emptyAsOptional()`, `array()` and `tupleOf()`. A combinator whose parts hold a list or a record reads them when
-* asked ({@link markAsked}). {@link partsOf} reads what `mark` records again at each ask, as it reads any parts it
+* on the function it has just built, when its parts hold the one validator it runs and no list or record: `required()`,
+* `optional()`, `emptyAsOptional()`, `array()` and `tupleOf()`. A validator that checks one value says {@link VALUE},
+* recorded by {@link markValue}. A combinator whose parts hold a list or a record reads them when asked
+* ({@link markAsked}). {@link partsOf} reads what `mark` records again at each ask, as it reads any parts it
 * finds under the key as a value.
 *
 * Given parts that can't be read, such as a wrapper of something that is no validator, which the types reject, the
-* validator says nothing. Given `undefined`, it records nothing: that is for a combinator that says something for some
-* of its arguments and nothing for others, as `literal()` says nothing for an object. One that never says anything
-* returns its function unmarked.
+* validator says nothing. A combinator that never says anything returns its function unmarked.
 *
 * The function is written where it is passed, never assigned to a name first: a function assigned to a `const` takes
 * that name, and a validator has none.
@@ -415,11 +427,11 @@ const answerNow = (parts, keep, budget) => {
 * Not part of the package's API: {@link withParts} is.
 *
 * @param validator - The function the combinator just built
-* @param parts - What it says, or `undefined` when it says nothing
+* @param parts - What it says
 * @returns The same function
 */
 const mark = (validator, parts) => {
-	const answer = parts === VALUE ? VALUE : answerNow(parts, true);
+	const answer = answerNow(parts, true);
 	return answer === void 0 ? validator : Object.defineProperty(validator, PARTS, { value: answer });
 };
 /**
@@ -445,9 +457,6 @@ const markAsked = (validator, parts) => {
 		record: void 0
 	}, budgetNow) });
 };
-function withParts(validator, parts) {
-	return markAsked((value, ...[path]) => validator(value, path), parts);
-}
 /**
 * The type tag of an object, as `Object.prototype.toString` gives it, such as `[object Date]`. Reading it reads the
 * object's `Symbol.toStringTag`, which runs a getter or a Proxy's `get` trap: where that throws, the tag is
@@ -641,13 +650,13 @@ function required(validator, message = "Field is required") {
 * @returns A validator that ensures the value is exactly null
 */
 function nullable(message = "Must be null") {
-	return mark((value, path = []) => {
+	return markValue((value, path = []) => {
 		if (value !== null) return err([{
 			path,
 			message
 		}]);
 		return ok(null);
-	}, VALUE);
+	});
 }
 /**
 * Combine multiple validators into a single validator, applying them in sequence.
@@ -680,6 +689,300 @@ function validate(value, validator, pathOrOptions = [], maybeOptions) {
 	if ((Array.isArray(pathOrOptions) ? maybeOptions : pathOrOptions)?.abortEarly) return _withAbortEarly(true, () => validator(value, path));
 	return validator(value, path);
 }
+function array(itemValidator) {
+	return mark((value, parentPath = []) => {
+		if (!Array.isArray(value)) return err([{
+			path: parentPath,
+			message: "Expected an array"
+		}]);
+		const abortEarly = _getAbortEarly();
+		const allErrors = [];
+		const validatedItems = Array.from({ length: value.length });
+		const pendingResults = [];
+		for (let i = 0; i < value.length; i += 1) {
+			if (abortEarly && allErrors.length > 0) break;
+			const result = itemValidator(value[i], [...parentPath, i.toString()]);
+			if (result instanceof Promise) {
+				if (abortEarly && allErrors.length > 0) continue;
+				const index = i;
+				pendingResults.push(result.then((r) => {
+					if (isOk(r)) validatedItems[index] = r.value;
+					else allErrors.push(...r.error);
+				}));
+			} else if (isOk(result)) validatedItems[i] = result.value;
+			else {
+				allErrors.push(...result.error);
+				if (abortEarly) break;
+			}
+		}
+		if (pendingResults.length > 0) return Promise.all(pendingResults).then(() => {
+			if (allErrors.length > 0) return err(allErrors);
+			return ok(validatedItems);
+		});
+		if (allErrors.length > 0) return err(allErrors);
+		return ok(validatedItems);
+	}, {
+		kind: "array",
+		item: itemValidator
+	});
+}
+/**
+* Create a validator that ensures a value is a string and one of the allowed enum values.
+*
+* @example
+* const validate = stringEnum(['admin', 'user']);
+* validate('admin'); // ok("admin")
+* validate(42);      // err([{ path: [], message: 'Value must be a string' }])
+* validate('other'); // err([{ path: [], message: 'Value must be one of: admin, user' }])
+*
+* @param allowedValues - Array of acceptable string enum values
+* @param message - Custom error message
+* @returns A validator that checks if a value is a string and in the allowed list
+*/
+function stringEnum(allowedValues, message = `Value must be one of: ${allowedValues.join(", ")}`) {
+	return markValue((value, path = []) => {
+		if (typeof value !== "string") return err([{
+			path,
+			message: "Value must be a string"
+		}]);
+		if (!allowedValues.includes(value)) return err([{
+			path,
+			message
+		}]);
+		return ok(value);
+	});
+}
+/**
+* Create a validator that ensures a value is a number and not NaN.
+*
+* @example
+* const validate = number();
+* validate(25);           // ok(25)
+* validate('not a number'); // err([{ path: [], message: 'Must be a number' }])
+*
+* @param message - Custom error message
+* @returns A validator that checks if a value is a number
+*/
+function number(message = "Must be a number") {
+	return markValue((value, path = []) => {
+		if (typeof value !== "number" || Number.isNaN(value)) return err([{
+			path,
+			message
+		}]);
+		return ok(value);
+	});
+}
+/**
+* Create a validator that ensures a number is at least a minimum value.
+*
+* @example
+* const validate = min(18);
+* validate(21); // ok(21)
+* validate(16); // err([{ path: [], message: 'Must be at least 18' }])
+*
+* @param value - The minimum value (inclusive)
+* @param message - Custom error message
+* @returns A validator that checks if a number is at least the minimum
+*/
+function min(value, message = `Must be at least ${value}`) {
+	return (input, path = []) => {
+		if (input < value) return err([{
+			path,
+			message
+		}]);
+		return ok(input);
+	};
+}
+/**
+* Create a validator that ensures a number is at most a maximum value.
+*
+* @example
+* const validate = max(100);
+* validate(75);  // ok(75)
+* validate(150); // err([{ path: [], message: 'Must be at most 100' }])
+*
+* @param value - The maximum value (inclusive)
+* @param message - Custom error message
+* @returns A validator that checks if a number is at most the maximum
+*/
+function max(value, message = `Must be at most ${value}`) {
+	return (input, path = []) => {
+		if (input > value) return err([{
+			path,
+			message
+		}]);
+		return ok(input);
+	};
+}
+/**
+* The constructor of the dates `make` gives, found through the date it gives: the constructor of the last prototype on
+* its chain that holds a `getTime` of its own, when that constructor's prototype is that prototype. So a subclass of
+* `Date` leads to `Date`, one that overrides `getTime` included, and so does the real date a clock fake written as a
+* plain function gives; a replacement that wraps a date, as timezone-mock's does, leads to itself. A root object, one
+* whose own prototype is `null`, such as `Object.prototype`, is no date's prototype, so a `getTime` set on it leads
+* nowhere. `undefined` when `make` throws, or gives anything else.
+*
+* Not part of the package's API.
+*
+* @param make - Makes a date, as `() => new Date(0)` does
+* @returns The constructor of the date it made, or `undefined`
+*/
+const dateConstructorOf = (make) => {
+	try {
+		const made = make();
+		if (typeof made !== "object" || made === null) return void 0;
+		let found;
+		let prototype = Reflect.getPrototypeOf(made);
+		while (prototype !== null) {
+			const above = Reflect.getPrototypeOf(prototype);
+			if (above !== null && Object.hasOwn(prototype, "getTime")) found = prototype;
+			prototype = above;
+		}
+		if (found === void 0) return void 0;
+		const constructor = Reflect.get(found, "constructor");
+		return isConstructorOf(constructor, found) ? constructor : void 0;
+	} catch {
+		return;
+	}
+};
+/** Whether `value` is a function whose `prototype` is `prototype`: a `Date` when that prototype is a date's. */
+const isConstructorOf = (value, prototype) => typeof value === "function" && Reflect.get(value, "prototype") === prototype;
+/** Whether a value can be called as a method. */
+const isMethod = (value) => typeof value === "function";
+/** What reads time where the `Date` in effect makes no date: it throws for anything, as a date's does for what is none. */
+const readsNoTime = () => {
+	throw new TypeError("The Date in effect makes no date");
+};
+/**
+* The `valueOf` the prototype of a `Date` holds: a date's time, as `getTime` gives it, with the same check. One that
+* throws for anything when that prototype holds no `valueOf`.
+*
+* Not part of the package's API.
+*
+* @param DateOfDates - The `Date` whose prototype holds it
+* @returns Its `valueOf`
+*/
+const valueOfDates = (DateOfDates) => {
+	try {
+		const valueOf = Reflect.get(DateOfDates.prototype, "valueOf");
+		return isMethod(valueOf) ? valueOf : readsNoTime;
+	} catch {
+		return readsNoTime;
+	}
+};
+/**
+* The constructor of the dates `inEffect` makes, found through its `prototype`, without calling it: a subclass of `Date`
+* leads to `Date`, and a replacement that wraps a date of its own, as timezone-mock's does, to itself. `undefined` when
+* that prototype holds no date's `getTime`, as a plain function's or a spy's doesn't.
+*/
+const throughPrototype = (inEffect) => dateConstructorOf(() => {
+	const prototype = typeof inEffect === "function" ? Reflect.get(inEffect, "prototype") : void 0;
+	return typeof prototype === "object" && prototype !== null ? Object.create(prototype) : void 0;
+});
+/** The {@link Dates} of a `Date` whose dates `Make` makes, with the `valueOf` their prototype holds now. */
+const datesOf = (inEffect, Make) => ({
+	inEffect,
+	Make,
+	read: Make === void 0 ? readsNoTime : valueOfDates(Make)
+});
+/**
+* The global `Date` as it is now, or `undefined` in a realm that has none, where naming `Date` throws a
+* `ReferenceError`.
+*/
+const globalDate = () => typeof Date === "undefined" ? void 0 : Date;
+/**
+* The {@link Dates} of `inEffect`, the `Date` in effect as this module loads: found through its prototype, or, when
+* that holds none, as under a clock fake written as a plain function and installed before, through the date it makes,
+* the one call this module makes to learn what a `Date` is. Its `valueOf` is taken now, so a mock of
+* `Date.prototype.valueOf` set after this module loads changes nothing; one set before is the `valueOf` taken. In a
+* realm with no `Date`, the module still loads, and nothing is a date.
+*
+* Not part of the package's API.
+*
+* @param inEffect - The global `Date` as the module loads, or `undefined` where there is none
+* @returns Its dates
+*/
+const datesAtLoad = (inEffect) => datesOf(inEffect, throughPrototype(inEffect) ?? dateConstructorOf(() => typeof inEffect === "function" ? Reflect.construct(inEffect, [0]) : void 0));
+/** The {@link Dates} of the `Date` in effect as this module loaded. */
+const loaded = /* @__PURE__ */ datesAtLoad(globalDate());
+/** The {@link Dates} of the `Date` in effect last seen. */
+let lastSeen = loaded;
+/**
+* The dates of the global `Date` as it is at this call, found again through its `prototype` each time it is another
+* than the last seen, without calling it. So the `Date` in effect decides what a date is. With `Date` as the realm
+* gives it, a `Date` of any realm is one, read with the `valueOf` taken as this module loaded, which runs none of a
+* value's own code. A test double that replaces `Date` with a subclass, as Jest's, Vitest's and Sinon's clock fakes
+* are, leads to the same `Date`, and one whose prototype holds no date, a plain function or a spy, to the dates found
+* as this module loaded: whatever it does when called, no check calls it but one against now ({@link nowTime}), so a
+* one-shot implementation is left to the code under test until then. A replacement that wraps a date of its own, such
+* as timezone-mock's, makes what is a date while it is in effect, read with the `valueOf` its prototype held when it
+* came into effect. Installed before this module loads or after, a double stops counting once it is removed.
+*
+* Not part of the package's API.
+*/
+const datesInEffect = () => {
+	const inEffect = globalDate();
+	if (lastSeen.inEffect === inEffect) return lastSeen;
+	const Make = throughPrototype(inEffect);
+	lastSeen = Make === void 0 || Make === loaded.Make ? {
+		...loaded,
+		inEffect
+	} : datesOf(inEffect, Make);
+	return lastSeen;
+};
+/**
+* The time `valueOf` gives a value, or `undefined` when it gives none: for what is no object, for what it throws for,
+* and for what it gives anything other than a number for.
+*
+* Not part of the package's API.
+*
+* @param valueOf - What reads the time ({@link valueOfDates})
+* @param value - The value to read
+* @returns The time, or `undefined`
+*/
+const timeReadWith = (valueOf, value) => {
+	if (typeof value !== "object" || value === null) return void 0;
+	try {
+		const time = valueOf.call(value);
+		return typeof time === "number" ? time : void 0;
+	} catch {
+		return;
+	}
+};
+/**
+* Whether a value is a `Date`, valid or not, as the `Date` in effect makes them. With `Date` as the realm gives it,
+* that is a `Date` of any realm, such as an iframe or `node:vm` makes, told without running the value's own code; a
+* value that only inherits from `Date.prototype`, such as `Object.create(Date.prototype)`, is none. Under a test double
+* that replaces `Date`, it is what the double makes: a real date for a clock fake that makes them, as Jest's, Vitest's
+* and Sinon's do, and the double's own date for one that wraps a date, as timezone-mock does, told with that date's
+* `valueOf`. `date()` and `parseDate()` tell a `Date` with it, and so does `@railway-ts/use-form`.
+*
+* @example
+* isDate(new Date());             // true
+* isDate(new Date('nope'));       // true: an invalid date is a Date
+* isDate('2023-06-15');           // false
+*
+* @param value - The value to check
+* @returns Whether the value is a `Date`
+*/
+const isDate = (value) => timeReadWith(datesInEffect().read, value) !== void 0;
+/**
+* The time of a `Date` ({@link isDate}), as its `getTime()` gives it, or `NaN` for an invalid date and for anything that
+* is no `Date`. It reads with the `valueOf` of the dates the `Date` in effect makes: `Date.prototype.valueOf`, which
+* runs none of the value's own code, so a subclass whose `getTime` says another time is read by the time it holds, and
+* a mock of `Date.prototype.getTime` changes nothing. A mock of `Date.prototype.valueOf` set after the schema module
+* loads changes nothing either; one set before is the `valueOf` it reads with. The date validators read every time
+* with it.
+*
+* @example
+* timeOf(new Date('2023-06-15T00:00:00Z')); // 1686787200000
+* timeOf(new Date('nope'));                 // NaN
+* timeOf(1686787200000);                    // NaN: a number is no Date
+*
+* @param value - The value to read
+* @returns The date's time in milliseconds since the epoch, or `NaN`
+*/
+const timeOf = (value) => timeReadWith(datesInEffect().read, value) ?? NaN;
 /**
 * Create a validator that ensures a value is a string.
 *
@@ -692,13 +995,13 @@ function validate(value, validator, pathOrOptions = [], maybeOptions) {
 * @returns A validator that checks if a value is a string
 */
 function string(message = "Must be a string") {
-	return mark((value, path = []) => {
+	return markValue((value, path = []) => {
 		if (typeof value !== "string") return err([{
 			path,
 			message
 		}]);
 		return ok(value);
-	}, VALUE);
+	});
 }
 /**
 * Create a validator that ensures a string's length is at least a minimum value.
@@ -766,129 +1069,11 @@ function url(message = "Invalid URL format") {
 		}
 	};
 }
-function array(itemValidator) {
-	return mark((value, parentPath = []) => {
-		if (!Array.isArray(value)) return err([{
-			path: parentPath,
-			message: "Expected an array"
-		}]);
-		const abortEarly = _getAbortEarly();
-		const allErrors = [];
-		const validatedItems = Array.from({ length: value.length });
-		const pendingResults = [];
-		for (let i = 0; i < value.length; i += 1) {
-			if (abortEarly && allErrors.length > 0) break;
-			const result = itemValidator(value[i], [...parentPath, i.toString()]);
-			if (result instanceof Promise) {
-				if (abortEarly && allErrors.length > 0) continue;
-				const index = i;
-				pendingResults.push(result.then((r) => {
-					if (isOk(r)) validatedItems[index] = r.value;
-					else allErrors.push(...r.error);
-				}));
-			} else if (isOk(result)) validatedItems[i] = result.value;
-			else {
-				allErrors.push(...result.error);
-				if (abortEarly) break;
-			}
-		}
-		if (pendingResults.length > 0) return Promise.all(pendingResults).then(() => {
-			if (allErrors.length > 0) return err(allErrors);
-			return ok(validatedItems);
-		});
-		if (allErrors.length > 0) return err(allErrors);
-		return ok(validatedItems);
-	}, {
-		kind: "array",
-		item: itemValidator
-	});
-}
-/**
-* Create a validator that ensures a value is a string and one of the allowed enum values.
-*
-* @example
-* const validate = stringEnum(['admin', 'user']);
-* validate('admin'); // ok("admin")
-* validate(42);      // err([{ path: [], message: 'Value must be a string' }])
-* validate('other'); // err([{ path: [], message: 'Value must be one of: admin, user' }])
-*
-* @param allowedValues - Array of acceptable string enum values
-* @param message - Custom error message
-* @returns A validator that checks if a value is a string and in the allowed list
-*/
-function stringEnum(allowedValues, message = `Value must be one of: ${allowedValues.join(", ")}`) {
-	return withParts(chain(string("Value must be a string"), (value, path = []) => {
-		if (!allowedValues.includes(value)) return err([{
-			path,
-			message
-		}]);
-		return ok(value);
-	}), VALUE);
-}
-/**
-* Create a validator that ensures a value is a number and not NaN.
-*
-* @example
-* const validate = number();
-* validate(25);           // ok(25)
-* validate('not a number'); // err([{ path: [], message: 'Must be a number' }])
-*
-* @param message - Custom error message
-* @returns A validator that checks if a value is a number
-*/
-function number(message = "Must be a number") {
-	return mark((value, path = []) => {
-		if (typeof value !== "number" || Number.isNaN(value)) return err([{
-			path,
-			message
-		}]);
-		return ok(value);
-	}, VALUE);
-}
-/**
-* Create a validator that ensures a number is at least a minimum value.
-*
-* @example
-* const validate = min(18);
-* validate(21); // ok(21)
-* validate(16); // err([{ path: [], message: 'Must be at least 18' }])
-*
-* @param value - The minimum value (inclusive)
-* @param message - Custom error message
-* @returns A validator that checks if a number is at least the minimum
-*/
-function min(value, message = `Must be at least ${value}`) {
-	return (input, path = []) => {
-		if (input < value) return err([{
-			path,
-			message
-		}]);
-		return ok(input);
-	};
-}
-/**
-* Create a validator that ensures a number is at most a maximum value.
-*
-* @example
-* const validate = max(100);
-* validate(75);  // ok(75)
-* validate(150); // err([{ path: [], message: 'Must be at most 100' }])
-*
-* @param value - The maximum value (inclusive)
-* @param message - Custom error message
-* @returns A validator that checks if a number is at most the maximum
-*/
-function max(value, message = `Must be at most ${value}`) {
-	return (input, path = []) => {
-		if (input > value) return err([{
-			path,
-			message
-		}]);
-		return ok(input);
-	};
-}
 /**
 * Create a validator that ensures a value is a valid Date object.
+*
+* A `Date` from another realm is one, and its time is read without running the value's own code. Under a test double
+* that replaces `Date`, what it makes is a date ({@link isDate}).
 *
 * @example
 * const validate = date();
@@ -899,17 +1084,17 @@ function max(value, message = `Must be at most ${value}`) {
 * @returns A validator that checks if value is a valid Date
 */
 function date(message = "Must be a Date object") {
-	return mark((value, path = []) => {
-		if (!(value instanceof Date)) return err([{
+	return markValue((value, path = []) => {
+		if (!isDate(value)) return err([{
 			path,
 			message
 		}]);
-		if (Number.isNaN(value.getTime())) return err([{
+		if (Number.isNaN(timeOf(value))) return err([{
 			path,
 			message: "Invalid Date"
 		}]);
 		return ok(value);
-	}, VALUE);
+	});
 }
 function union(validators, options) {
 	const { collectAllErrors = true, errorPrefix } = options || {};

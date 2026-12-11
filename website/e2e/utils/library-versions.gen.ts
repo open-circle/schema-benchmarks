@@ -4,11 +4,11 @@
 export const libraryVersions = {
   "@ark/aot": "3.0.6",
   "@cfworker/json-schema": "4.1.8",
-  "@earendil-works/pi-schema": "1.8.0",
+  "@earendil-works/pi-schema": "1.9.0",
   "@mionjs/run-types": "0.20.0",
   "@paseri/compiler": "0.7.7",
   "@paseri/paseri": "1.9.7",
-  "@railway-ts/pipelines": "0.9.0",
+  "@railway-ts/pipelines": "0.10.0",
   "@remix-run/data-schema": "1.0.2",
   "@sapphire/shapeshift": "6.0.1",
   ajv: "8.20.0",
