@@ -34,27 +34,22 @@ catalog:
   typescript: 7.0.2
   "up-fetch": "^2.6.3"
   valibot: ^1.6.0
-  vite: npm:@voidzero-dev/vite-plus-core@8.4.0
+  vite: npm:@voidzero-dev/vite-plus-core@8.4.2000
   vitest: 5.1.2
-  vite-plus: 1.9.0
+  vite-plus: 1.10.0
 minimumReleaseAgeExcludePrune: true
 overrides:
   "@opentelemetry/api": ^1.9.1
   "@types/node": ^26
   msw: ^3.0.2
-  rolldown: 1.3.4
+  rolldown: 1.4.0
   vite@*: "catalog:"
   vitest@*: "catalog:"
 update:
   githubActions: true
-peerDependencyRules:
-  allowAny:
-    - vitest
-  allowedVersions:
-    vitest: "*"
 permissions:
   "@mionjs/run-types":
-    skills: [rt-enrich-types, runtypes-friendly-text, runtypes-mock-data]
+    skills: [ rt-enrich-types, runtypes-friendly-text, runtypes-mock-data ]
   "@tanstack/charts":
     skills:
       [
@@ -68,14 +63,14 @@ permissions:
         extend-tanstack-charts,
         prepare-chart-data,
         ship-accessible-charts,
-        update-and-animate-charts,
+        update-and-animate-charts
       ]
   "@tanstack/devtools-vite":
     skills: true
   "@tanstack/react-router":
-    skills: [router-query, react-router]
+    skills: [ router-query, react-router ]
   "@tanstack/react-start":
-    skills: [react-start]
+    skills: [ react-start ]
   arktype:
     skills: true
   up-fetch:
