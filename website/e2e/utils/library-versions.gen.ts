@@ -17,6 +17,7 @@ export const libraryVersions = {
   decoders: "2.13.0",
   effect: "4.2.1",
   "io-ts": "2.2.22",
+  "is-kit": "1.17.2",
   joi: "18.3.2",
   jsonschema: "1.5.0",
   runtypes: "7.0.5",
