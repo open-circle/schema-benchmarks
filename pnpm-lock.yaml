@@ -471,6 +471,9 @@ importers:
       io-ts-types:
         specifier: ^0.5.19
         version: 0.5.19(fp-ts@2.16.11)(io-ts@2.2.22(fp-ts@2.16.11))(monocle-ts@2.3.13(fp-ts@2.16.11))(newtype-ts@0.3.5(fp-ts@2.16.11)(monocle-ts@2.3.13(fp-ts@2.16.11)))
+      is-kit:
+        specifier: 1.17.2
+        version: 1.17.2
       joi:
         specifier: ^18.3.2
         version: 18.3.2
@@ -7272,6 +7275,11 @@ packages:
 
   is-hexadecimal@2.0.1:
     resolution: {integrity: sha512-DgZQp241c8oO6cA1SbTEWiXeoxV42vlcJxgH+B3hi1AiqqKruZR3ZGF8In3fj4+/y/7rHvlOZLZtgJ/4ttYGZg==}
+
+  is-kit@1.17.2:
+    resolution: {integrity: sha512-1o3p/OPs9KjGLX7h1LTwosfCeIJ0fF5zwq1LH4BD66eRyH+3DAcDHpjrtTvOyLdjup9ymyAcQZnXPwNm29Rvgw==}
+    engines: {node: '>=22'}
+    hasBin: true
 
   is-map@2.0.3:
     resolution: {integrity: sha512-1Qed0/Hr2m+YqxnM09CjA2d/i6YZNfF6R2oRAOj36eUdS6qIV/huPJNSEpKbupewFs+ZsJlxsjjPbc0/afW6Lw==}
@@ -16161,6 +16169,8 @@ snapshots:
       is-extglob: 2.1.1
 
   is-hexadecimal@2.0.1: {}
+
+  is-kit@1.17.2: {}
 
   is-map@2.0.3: {}
 
