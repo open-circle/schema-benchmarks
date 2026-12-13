@@ -5,6 +5,7 @@ import type {
 } from "@schema-benchmarks/json-schema-tests/types";
 import type { MaybeArray, MaybePromise } from "@schema-benchmarks/utils";
 import type { StandardJSONSchemaV1, StandardSchemaV1 } from "@standard-schema/spec";
+import type { Immutable } from "mutative";
 import * as v from "valibot";
 
 import type { ProductData } from "./data.ts";
@@ -44,7 +45,7 @@ export interface StandardSchemaBenchmarkConfig extends Omit<
   BaseBenchmarkConfig,
   "throws" | "snippet"
 > {
-  schema: StandardSchemaV1<unknown, ProductData>;
+  schema: StandardSchemaV1<unknown, Immutable<ProductData>>;
   /**
    * Provide if the schema needs an adapter to become a standard schema.
    * @example
