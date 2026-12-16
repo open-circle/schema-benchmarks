@@ -1,4 +1,4 @@
-// ../node_modules/.pnpm/arktype@3.0.6/node_modules/arktype/out/chunk-I2TIH2SO.js
+// ../node_modules/.pnpm/arktype@3.0.8/node_modules/arktype/out/chunk-XMSEXUB7.js
 var liftArray = (data) => Array.isArray(data) ? data : [data];
 var spliterate = (arr, predicate) => {
 	const result = [[], []];
@@ -235,12 +235,12 @@ var stringAndSymbolicEntriesOf = (o) => [...Object.entries(o), ...Object.getOwnP
 var defineProperties = ((base, merged) => Object.defineProperties(base, Object.getOwnPropertyDescriptors(merged)));
 var defineProperty = /* @__PURE__ */ (() => Object.defineProperty)();
 var setPrototypeOf = /* @__PURE__ */ (() => Object.setPrototypeOf)();
-var defineValue = (o, k, value) => defineProperty(o, k, {
+var defineValue = (o, k, value) => (defineProperty(o, k, {
 	value,
 	writable: true,
 	enumerable: true,
 	configurable: true
-});
+}), value);
 var withAlphabetizedKeys = (o) => {
 	const keys = Object.keys(o).sort();
 	const result = {};
@@ -349,13 +349,23 @@ var timeOf = (date) => {
 		return;
 	}
 };
-var isValidDate = (date) => {
+var getTimeOk = (date) => {
 	try {
-		return !Number.isNaN(date.getTime === dateGetTime ? date.getTime() : dateGetTime.call(date));
+		const t = date.getTime();
+		return t === t;
 	} catch {
 		return false;
 	}
 };
+var isValidDateFallback = (date) => {
+	try {
+		const t = dateGetTime.call(date);
+		return t === t;
+	} catch {
+		return false;
+	}
+};
+var isValidDate = (date) => date.getTime === dateGetTime ? getTimeOk(date) : isValidDateFallback(date);
 var writeInvalidDateMessage = (source) => `Date literal '${source}' must be an ISO date like 2025-01-01, an ISO date-time with Z or an offset like 2025-01-01T12:00Z, or epoch milliseconds`;
 var tryParseDate = (source, errorOnFail) => {
 	const isoParts = isoInstantMatcher.exec(source);
@@ -638,7 +648,7 @@ var pathAt = (path, key) => {
 	if (key !== void 0) path.pop();
 	return copy;
 };
-// ../node_modules/.pnpm/arktype@3.0.6/node_modules/arktype/out/chunk-4W4DOITL.js
+// ../node_modules/.pnpm/arktype@3.0.8/node_modules/arktype/out/chunk-5ELWZIU6.js
 var InternalFnParser = class extends Callable {
 	constructor($) {
 		const parse = (...signature) => {
@@ -712,7 +722,7 @@ var hasTopLevelUnion = (expression) => {
 };
 var badFnReturnTypeMessage = `":" must be followed by exactly one return type e.g:
 fn("string", ":", "number")(s => s.length)`;
-// ../node_modules/.pnpm/arktype@3.0.6/node_modules/arktype/out/chunk-TACLEIDM.js
+// ../node_modules/.pnpm/arktype@3.0.8/node_modules/arktype/out/chunk-TACLEIDM.js
 var capitalize$1 = (s) => s.length === 0 ? s : s[0].toUpperCase() + s.slice(1);
 var whitespaceChars = {
 	" ": 1,
@@ -745,7 +755,7 @@ var editsBetween = (a, b) => {
 	}
 	return Math.min(last[b.length], 3);
 };
-// ../node_modules/.pnpm/arktype@3.0.6/node_modules/arktype/out/chunk-MPRKTPZ3.js
+// ../node_modules/.pnpm/arktype@3.0.8/node_modules/arktype/out/chunk-MPRKTPZ3.js
 var Hkt = class {
 	constructor() {}
 };
@@ -890,11 +900,14 @@ var Scanner = class {
 };
 var writeUnmatchedGroupCloseMessage = (char, unscanned) => `Unmatched ${char}${unscanned === "" ? "" : ` before ${unscanned}`}`;
 var writeUnclosedGroupMessage = (missingChar) => `Missing ${missingChar}`;
-// ../node_modules/.pnpm/arktype@3.0.6/node_modules/arktype/out/chunk-BXZ62CDO.js
+// ../node_modules/.pnpm/arktype@3.0.8/node_modules/arktype/out/chunk-TTFBRO6H.js
 var isHexCode = (code) => code - 48 >>> 0 < 10 || (code | 32) - 97 >>> 0 < 6;
 var uuidMatcher = /^(?:[\dA-Fa-f]{8}-[\dA-Fa-f]{4}-[1-8][\dA-Fa-f]{3}-[89ABab][\dA-Fa-f]{3}-[\dA-Fa-f]{12}|0{8}-(?:0{4}-){3}0{12}|[Ff]{8}-(?:[Ff]{4}-){3}[Ff]{12})$/;
 var uuidWrittenOut = /^(?:[\dA-Fa-f][\dA-Fa-f][\dA-Fa-f][\dA-Fa-f][\dA-Fa-f][\dA-Fa-f][\dA-Fa-f][\dA-Fa-f]-[\dA-Fa-f][\dA-Fa-f][\dA-Fa-f][\dA-Fa-f]-[1-8][\dA-Fa-f][\dA-Fa-f][\dA-Fa-f]-[89ABab][\dA-Fa-f][\dA-Fa-f][\dA-Fa-f]-[\dA-Fa-f][\dA-Fa-f][\dA-Fa-f][\dA-Fa-f][\dA-Fa-f][\dA-Fa-f][\dA-Fa-f][\dA-Fa-f][\dA-Fa-f][\dA-Fa-f][\dA-Fa-f][\dA-Fa-f]|0{8}-(?:0{4}-){3}0{12}|[Ff]{8}-(?:[Ff]{4}-){3}[Ff]{12})$/;
+var uuidMainCompact = /^[\da-f]{3}[\da-f]{3}[\da-f]{2}-[\da-f]{3}[\da-f]-[1-8][\da-f]{3}-[89ab][\da-f]{3}-[\da-f]{3}[\da-f]{3}[\da-f]{3}[\da-f]{3}$/i;
+var uuidSentinelCompact = /^([0f])\1{7}-(?:\1{4}-){3}\1{12}$/i;
 var isUuid = (s) => s.length === 36 && uuidWrittenOut.test(s);
+var isUuidCompact = (s) => s.length === 36 && (uuidMainCompact.test(s) || uuidSentinelCompact.test(s));
 var ipv4Matcher = /^((?:(?:[1-9]|1\d|2[0-4])?\d|25[0-5])\.){3}(?:(?:[1-9]|1\d|2[0-4])?\d|25[0-5])$/;
 var ipv4SegmentEnd = (s, i, length) => {
 	const first = s.charCodeAt(i++) - 48;
@@ -915,7 +928,37 @@ var ipv4AddressEnd = (s, i, length) => {
 	return i;
 };
 var isIpv4 = (s) => ipv4AddressEnd(s, 0, s.length) === s.length;
+var isIpv4Compact = (s) => {
+	const len = s.length;
+	if (len < 7 || len > 15) return false;
+	let i = 0;
+	let c;
+	for (let seg = 4; seg--;) {
+		if (i && s.charCodeAt(i++) !== 46) return false;
+		let v = s.charCodeAt(i++) - 48;
+		if (!(v >= 0 && v <= 9)) return false;
+		if (v) {
+			while ((c = s.charCodeAt(i) - 48) >= 0 && c <= 9) {
+				v = v * 10 + c;
+				i++;
+			}
+			if (v > 255) return false;
+		}
+	}
+	return i === len;
+};
 var ipv6Matcher = /^(?:(?:(?:[\dA-Fa-f]{1,4}:){6}|::(?:[\dA-Fa-f]{1,4}:){0,5}|[\dA-Fa-f]{1,4}::(?:[\dA-Fa-f]{1,4}:){0,4}|([\dA-Fa-f]{1,4}:){2}:([\dA-Fa-f]{1,4}:){0,3}|([\dA-Fa-f]{1,4}:){3}:([\dA-Fa-f]{1,4}:){0,2}|(?:[\dA-Fa-f]{1,4}:){4}:([\dA-Fa-f]{1,4}:)?|(?:[\dA-Fa-f]{1,4}:){5}:)(?:[\dA-Fa-f]{1,4}:[\dA-Fa-f]{1,4}|((?:(?:[1-9]|1\d|2[0-4])?\d|25[0-5])\.){3}(?:(?:[1-9]|1\d|2[0-4])?\d|25[0-5]))|(?:([\dA-Fa-f]{1,4}:){1,6}|:):[\dA-Fa-f]{0,4}|(?:[\dA-Fa-f]{1,4}:){7}:)(%[\d.A-Za-z]+)?$/;
+var v6CompactPattern = /^(?:(?:[\da-f]{1,4}:){7}[\da-f]{1,4}|(?!(?:[\da-f]+:+){7}[\da-f])(?:(?:[\da-f]{1,4}:){1,7}|:):(?:(?:[\da-f]{1,4}:){0,6}[\da-f]{1,4})?)(?:%[\d.a-z]+)?$/i;
+var isIpv6Compact = (s) => {
+	const h = s.charCodeAt(0) | 32;
+	if (h < 48 || h > 58 && h < 97 || h > 102) return false;
+	if (v6CompactPattern.test(s)) return true;
+	if (!s.includes(".")) return false;
+	const p = s.indexOf("%");
+	const addr = ~p ? s.slice(0, p) : s;
+	const colon = addr.lastIndexOf(":") + 1;
+	return !!colon && isIpv4Compact(addr.slice(colon)) && v6CompactPattern.test(addr.slice(0, colon) + "0:0" + (~p ? s.slice(p) : ""));
+};
 var isZoneFrom = (s, i, length) => {
 	if (i === length) return false;
 	while (i < length) {
@@ -958,24 +1001,28 @@ var isIpv6 = (s) => {
 	return (isCompressed ? segments < 8 : segments === 8) && (end === length || isZoneFrom(s, end + 1, length));
 };
 var iso8601Matcher = /^(?:[+-]?(?:\d{4}(?:-(?:(?:0[1-9]|1[0-2])(?:-(?:0[1-9]|1\d|2[0-8]))?|(?:0[13-9]|1[0-2])-(?:29|30)|(?:0[13578]|1[02])-31)|(?:(?:0[1-9]|1[0-2])(?:0[1-9]|1\d|2[0-8])|(?:0[13-9]|1[0-2])(?:29|30)|(?:0[13578]|1[02])31)|-?(?:W(?:0[1-9]|[1-4]\d|5[0-2])(?:-?[1-7])?|00[1-9]|0[1-9]\d|[12]\d\d|3(?:[0-5]\d|6[0-5])))?|(?:\d\d(?:0[48]|[2468][048]|[13579][26])|(?:[02468][048]|[13579][26])00)(?:-02-29|0229|-?366))|\+?(?:(?:[02468][048]|[13579][26])(?:0[49]|15|2[06]|3[27]|4[38]|54|6[05]|7[16]|8[28]|9[39])|(?:[02468][159]|[13579][37])(?:05|1[16]|2[28]|3[39]|44|5[06]|6[17]|7[28]|8[49]|95)|(?:[02468][26]|[13579][048])(?:0[17]|1[28]|2[49]|35|4[06]|5[27]|6[38]|74|8[05]|9[16])|(?:[02468][37]|[13579][159])(?:[27]0|[38]1|[49]2|[05]3|[16]4|25|[37]6|87|[049]8|59))-?W53(?:-?[1-7])?)(?:T(?:(?:[01]\d|2[0-3])(?:(?::[0-5]\d){1,2}|(?:[0-5]\d){1,2})?(?:[,.]\d+)?|24(?::00(?::00)?|00(?:00)?)(?:[,.]0+)?)(?:[Zz]|[+-](?:[01]\d|2[0-3])(?::?[0-5]\d)?)?)?$/;
-var iso8601Structure = /^([+-])?(\d{4})(?:-(\d\d)(?:-(\d\d))?|(\d\d)(\d\d)|-?(?:W(\d\d)(?:-?[1-7])?|(\d{3})))?(?:T(?:(?:[01]\d|2[0-3])(?:(?::[0-5]\d){1,2}|(?:[0-5]\d){1,2})?(?:[,.]\d+)?|24(?::00(?::00)?|00(?:00)?)(?:[,.]0+)?)(?:[Zz]|[+-](?:[01]\d|2[0-3])(?::?[0-5]\d)?)?)?$/;
-var isoYearEndDay = (y) => (y + (y >> 2) - (y / 100 | 0) + (y / 400 | 0)) % 7;
+var iso8601Structure = /^[+-]?(\d{4})(?:-(\d\d)(?:-(\d\d))?|(\d\d)(\d\d)|-?(?:W(\d\d)(?:-?[1-7])?|(\d{3})))?(?:T(?:(?:[01]\d|2[0-3])(?:(?::[0-5]\d){1,2}|(?:[0-5]\d){1,2})?(?:[,.]\d+)?|24(?::00(?::00)?|00(?:00)?)(?:[,.]0+)?)(?:[Zz]|[+-](?:[01]\d|2[0-3])(?::?[0-5]\d)?)?)?$/;
+var commonIso8601Subset = /^\d{4}-(?!00|1[3-9])[01]\d-(?!00|29)[0-2]\d(?:T(?!2[4-9])[0-2]\d:[0-5]\d:[0-5]\d(?:\.\d+)?Z?)?$/;
+var startsIso8601 = (s) => {
+	const code = s.charCodeAt(0);
+	return isDigitCode(code) || code === 43 || code === 45;
+};
 var isIso8601Compact = (s) => {
+	const c = s.charCodeAt(0);
+	if (!(c > 47 && c < 58 || c === 43 || c === 45)) return false;
+	if (commonIso8601Subset.test(s)) return true;
 	const m = iso8601Structure.exec(s);
 	if (!m) return false;
-	const y = +m[2];
-	const leap = +(!(y & 3) && (y % 100 > 0 || !(y % 400)));
-	const mo = +(m[3] || m[5]);
-	const d = +(m[4] || m[6]);
-	const w = +m[7];
-	const ord = +m[8];
-	return !(mo < 1 || mo > 12 || d < 1 || d > (mo === 2 ? 28 + leap : 30 + ((mo ^ mo >> 3) & 1)) || w < 1 || w > 53 || w === 53 && (m[1] === "-" || isoYearEndDay(y) !== 4 && (!y || isoYearEndDay(y - 1) !== 3)) || ord < 1 || ord > 365 + leap);
+	const y = +m[1];
+	const mo = +(m[2] || m[4]);
+	const d = +(m[3] || m[5]);
+	const w = +m[6];
+	const ord = +m[7];
+	const leap = +!(y & (y % 100 ? 3 : 15));
+	return !(mo < 1 || mo > 12 || d < 1 || d > (mo - 2 ? 30 | mo + (mo >> 3) & 1 : 28 + leap) || w < 1 || w > 52 && (w > 53 || c === 45 || (y + (y >> 2) - (y / 100 | 0) + (y / 400 | 0)) % 7 - 4 >>> 0 > leap) || ord < 1 || ord > 365 + leap);
 };
 var commonIso8601 = /^\d\d\d\d-(?:0[1-9]|1[0-2])-(?:1\d|0[1-9]|2[0-8])(?:T(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:[,.]\d+)?(?:[Zz]|[+-](?:[01]\d|2[0-3]):[0-5]\d)?)?$/;
-var isIso8601 = (s) => {
-	const code = s.charCodeAt(0);
-	return (isDigitCode(code) || code === 43 || code === 45) && (commonIso8601.test(s) || isIso8601Compact(s));
-};
+var isIso8601 = (s) => startsIso8601(s) && (commonIso8601.test(s) || isIso8601Compact(s));
 var iso8601DateMatcher = /^(?:\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|02-(?:0[1-9]|1\d|2[0-8]))|(?:\d\d(?:0[48]|[2468][048]|[13579][26])|(?:[02468][048]|[13579][26])00)-02-29)$/;
 var isIso8601Date = (s) => {
 	if (s.length !== 10 || s.charCodeAt(4) !== 45 || s.charCodeAt(7) !== 45) return false;
@@ -999,7 +1046,59 @@ var isIso8601Date = (s) => {
 	}
 	return day <= (month === 4 || month === 6 || month === 9 || month === 11 ? 30 : 31);
 };
-// ../node_modules/.pnpm/arktype@3.0.6/node_modules/arktype/out/chunk-QY4RAVSO.js
+var emailMatcher = /^[\w%'+-]+(?:\.[\w%'+-]+)*@[\dA-Za-z]+(?:(?:\.|-+)[\dA-Za-z]+)*\.[A-Za-z]{2,}$/;
+var isEmail = (s) => {
+	const len = s.length;
+	if (len > 16) return emailMatcher.test(s);
+	if (len < 6) return false;
+	let i = 0;
+	let prevDot = 1;
+	let c;
+	while (i < len - 4) {
+		c = s.charCodeAt(i++);
+		if ((c | 32) - 97 >>> 0 < 26) {
+			prevDot = 0;
+			continue;
+		}
+		if (c === 64) {
+			if (prevDot) return false;
+			let ls = i;
+			let ok = 0;
+			while (i < len) {
+				c = s.charCodeAt(i++);
+				if ((c | 32) - 97 >>> 0 < 26) continue;
+				if (c === 46) {
+					if (i - 1 === ls || s.charCodeAt(i - 2) === 45) return false;
+					ls = i;
+					ok = 1;
+					continue;
+				}
+				if (c - 48 >>> 0 < 10) {
+					ok = 0;
+					continue;
+				}
+				if (c === 45 && i - 1 !== ls) {
+					ok = 0;
+					continue;
+				}
+				return false;
+			}
+			return ok === 1 && len - ls >= 2;
+		}
+		if (c === 46) {
+			if (prevDot) return false;
+			prevDot = 1;
+			continue;
+		}
+		if (c === 95 || c - 37 >>> 0 < 21 && 2095429 >>> c - 37 & 1) {
+			prevDot = 0;
+			continue;
+		}
+		return false;
+	}
+	return false;
+};
+// ../node_modules/.pnpm/arktype@3.0.8/node_modules/arktype/out/chunk-U7QTT2PT.js
 var keywordError = (alias, description) => ({
 	code: "predicate",
 	description,
@@ -1219,8 +1318,9 @@ var raisedErrorPhrases = {
 	"string.json.parse": jsonString,
 	"string.regex": regexPattern
 };
-var plainUrl = /^https?:\/\/[a-z]+(?:\.[a-z]+)*(?:[#/?]|$)/;
-var isParsableUrl = ((s) => plainUrl.test(s) || s.includes(":") && URL.canParse(s));
+var plainUrl = /^https?:\/\/[a-z]+(?:\.[a-z]+){0,2}(?:[#/?]|$)/;
+var isParsableUrlFallback = (s) => s.includes(":") && URL.canParse(s);
+var isParsableUrl = ((s) => plainUrl.test(s) || isParsableUrlFallback(s));
 var urlParseError = /* @__PURE__ */ keywordError("string.url.parse", "a URL string");
 var parseUrl = (s, ctx, says) => {
 	try {
@@ -1247,12 +1347,12 @@ var parseFormData = (data) => {
 	else result[k] = v;
 	return result;
 };
-// ../node_modules/.pnpm/arktype@3.0.6/node_modules/arktype/out/chunk-CPC4RXSI.js
+// ../node_modules/.pnpm/arktype@3.0.8/node_modules/arktype/out/chunk-CPC4RXSI.js
 var arrayIndexSource = `^(?:0|[1-9]\\d*)$`;
 var arrayIndexMatcher = /* @__PURE__ */ new RegExp(arrayIndexSource);
 var maxArrayLength = 0xffffffff;
 var arrayPathKeyOf = (k) => typeof k === "string" && `${k >>> 0}` === k && +k < 0xffffffff ? +k : k;
-// ../node_modules/.pnpm/arktype@3.0.6/node_modules/arktype/out/chunk-SHSFO6WA.js
+// ../node_modules/.pnpm/arktype@3.0.8/node_modules/arktype/out/chunk-RGDPXBC4.js
 var defineLazily = (o, k, thunk, isFinal) => {
 	let result = unset;
 	Object.defineProperty(o, k, {
@@ -1269,7 +1369,7 @@ var defineLazily = (o, k, thunk, isFinal) => {
 		configurable: true
 	});
 };
-// ../node_modules/.pnpm/arktype@3.0.6/node_modules/arktype/out/chunk-Q4BMBJIB.js
+// ../node_modules/.pnpm/arktype@3.0.8/node_modules/arktype/out/chunk-7CQALNXE.js
 var ToJsonSchemaError = class extends Error {
 	name = "ToJsonSchemaError";
 	code;
@@ -1358,14 +1458,14 @@ var writeNullableJsonSchema = (schema, isUnion, target) => {
 	if (target === "openapi-3.0" && typeof schema.type === "string") return Object.assign(schema, { nullable: true }, "enum" in schema && { enum: [...schema.enum, null] });
 	return { anyOf: [...isUnion && "anyOf" in schema ? schema.anyOf : [schema], target === "openapi-3.0" ? openApiNull() : { type: "null" }] };
 };
-// ../node_modules/.pnpm/arktype@3.0.6/node_modules/arktype/out/chunk-3SH2BQ4T.js
+// ../node_modules/.pnpm/arktype@3.0.8/node_modules/arktype/out/chunk-3SH2BQ4T.js
 var listPattern = (or, and) => (items, type) => {
 	const pattern = type === "or" ? or : and;
 	if (items.length < 2) return items[0] ?? "";
 	if (items.length === 2) return `${items[0]}${pattern.two}${items[1]}`;
 	return `${items.slice(0, -1).join(pattern.middle)}${pattern.end}${items[items.length - 1]}`;
 };
-// ../node_modules/.pnpm/arktype@3.0.6/node_modules/arktype/out/chunk-IGNPJLSR.js
+// ../node_modules/.pnpm/arktype@3.0.8/node_modules/arktype/out/chunk-RAUJETK2.js
 var Stamp = class {
 	constructor(o) {
 		return o;
@@ -1427,10 +1527,192 @@ var enInfo = /* @__PURE__ */ Object.freeze({
 	date: describeCollapsibleDate,
 	verbatim: (text) => text
 });
-var Issues = class ArkIssues {
+var copyPath = (p) => p.length === 0 ? [] : p.length === 1 ? [p[0]] : p.length === 2 ? [p[0], p[1]] : p.length === 3 ? [
+	p[0],
+	p[1],
+	p[2]
+] : p.slice();
+var emptyList = () => new Array();
+var addIssue = (list, path, data, code, expected, message, text, stop) => {
+	const issue = {
+		code,
+		path,
+		data,
+		expected,
+		message
+	};
+	list.push(issue);
+	text?.(issue);
+	return stop ? true : void 0;
+};
+var dotCache = /* @__PURE__ */ new Map();
+var indexSegs = [];
+var segOf = (k, dot) => {
+	if (typeof k === "number") return k >= 0 && k < 64 ? indexSegs[k] ??= `[${k}]` : `[${k}]`;
+	if (typeof k === "string") {
+		let s = dotCache.get(k);
+		if (s === void 0) {
+			s = identifierMatcher.test(k) ? "." + k : `[${JSON.stringify(k)}]`;
+			if (dotCache.size < 256) dotCache.set(k, s);
+		}
+		return dot ? s : s.charCodeAt(0) === 46 ? k : s;
+	}
+	return `[${String(k)}]`;
+};
+var tails = /* @__PURE__ */ new Map();
+var missingTails = /* @__PURE__ */ new Map();
+var tailOf = (issue) => {
+	const expected = issue.expected;
+	if (expected === void 0) return " " + messageOf(issue);
+	const cache = issue.code === "required" ? missingTails : tails;
+	let tail = cache.get(expected);
+	if (tail === void 0) {
+		tail = " " + messageOf(issue);
+		if (cache.size < 256) cache.set(expected, tail);
+	}
+	return tail;
+};
+var pathNode = (s) => ({
+	s,
+	i: void 0,
+	k: void 0,
+	c: void 0,
+	e: void 0,
+	r: false,
+	l: "",
+	n: ""
+});
+var rootPath = /* @__PURE__ */ pathNode("");
+var pathNodes = 0;
+var addPathNode = (node, k, top) => {
+	if (pathNodes >= 256) return;
+	let child;
+	if (typeof k === "string") {
+		if (node.k && node.k.length >= 32) return;
+		child = pathNode(top ? segOf(k, false) : node.s + segOf(k, true));
+		if (node.k) {
+			node.k.push(k);
+			node.c.push(child);
+		} else {
+			node.k = [k];
+			node.c = [child];
+		}
+	} else if (typeof k === "number" && k >= 0 && k < 64 && k % 1 === 0) {
+		child = pathNode(top ? segOf(k, false) : node.s + segOf(k, true));
+		(node.i ??= [])[k] = child;
+	} else return;
+	pathNodes++;
+	return child;
+};
+var pathNodeOf = (p) => {
+	let node = rootPath;
+	for (let j = 0; j < p.length; j++) {
+		const k = p[j];
+		let child;
+		if (typeof k === "string") {
+			const keys = node.k;
+			if (keys !== void 0) {
+				const n = keys.length;
+				let i = 0;
+				while (i < n && keys[i] !== k) i++;
+				if (i < n) child = node.c[i];
+			}
+		} else if (typeof k === "number" && node.i !== void 0 && k < node.i.length) child = node.i[k];
+		if (!child && !(child = addPathNode(node, k, j === 0))) return;
+		node = child;
+	}
+	return node;
+};
+var summaryLines = [];
+var unkeptLine = {
+	k: [],
+	e: void 0,
+	c: "predicate",
+	m: void 0,
+	b: void 0,
+	t: ""
+};
+var linesOf = (0, (issues) => {
+	let out = "";
+	let prev;
+	for (let idx = 0; idx < issues.length; idx++) {
+		const issue = issues[idx];
+		const p = issue.path;
+		const last = summaryLines[idx];
+		if (last !== void 0 && last.b === prev && last.e === issue.expected && last.c === issue.code && (last.m === void 0 ? issue.message === void 0 : last.m === issue.message) && last.k.length === p.length && issue._l === void 0 && issue._n === void 0) {
+			const k = last.k;
+			let j = 0;
+			for (; j < p.length; j++) {
+				const key = p[j];
+				if (typeof key === "number" ? key !== k[j] : k[j] !== key) break;
+			}
+			if (j === p.length) {
+				out = last.t;
+				prev = last;
+				continue;
+			}
+		}
+		if (issue._l !== void 0 || issue.message !== void 0) {
+			if (idx) out += "\n";
+			out += issueLineOf(issue);
+		} else if (p.length) {
+			const node = pathNodeOf(p);
+			if (node) {
+				const missing = issue.code === "required";
+				if (node.e === void 0 || node.e !== issue.expected || node.r !== missing) {
+					node.e = issue.expected;
+					node.r = missing;
+					node.l = node.s + tailOf(issue);
+					node.n = "\n" + node.l;
+				}
+				out += idx ? node.n : node.l;
+			} else {
+				if (idx) out += "\n";
+				out += segOf(p[0], false);
+				for (let i = 1; i < p.length; i++) out += segOf(p[i], true);
+				out += tailOf(issue);
+			}
+		} else {
+			if (idx) out += "\n";
+			out += messageOf(issue);
+		}
+		if (idx < 64 && prev !== unkeptLine && issue._l === void 0 && issue._n === void 0) summaryLines[idx] = prev = {
+			k: copyPath(p),
+			e: issue.expected,
+			c: issue.code,
+			m: issue.message,
+			b: prev,
+			t: out
+		};
+		else prev = unkeptLine;
+	}
+	return out;
+});
+var onlyLineOf = (issue) => {
+	const last = summaryLines[0];
+	if (last === void 0 || last.e !== issue.expected || last.c !== issue.code || last.m !== void 0 || issue.message !== void 0 || issue._l !== void 0 || issue._n !== void 0) return;
+	const p = issue.path;
+	const k = last.k;
+	if (k.length !== p.length) return;
+	for (let j = 0; j < p.length; j++) {
+		const key = p[j];
+		if (typeof key === "number" ? key !== k[j] : k[j] !== key) return;
+	}
+	return last.t;
+};
+var summaryOf = (issues) => issues.length === 1 && onlyLineOf(issues[0]) || linesOf(issues);
+var stopKey = Symbol.for("ark.s");
+var seeded = (Ctx) => {
+	return Ctx;
+};
+var Issues = /* @__PURE__ */ seeded(class ArkIssues {
 	constructor() {
-		this._ = [];
-		this._p = [];
+		this._ = emptyList();
+		this._p = emptyList();
+		this[stopKey] = 0;
+	}
+	get failFast() {
+		return this[stopKey] ? true : void 0;
 	}
 	get count() {
 		return this._.length;
@@ -1439,14 +1721,7 @@ var Issues = class ArkIssues {
 		return serializableIssues(this._);
 	}
 	_e(data, code, expected, message, text) {
-		this._.push({
-			code,
-			path: this._p.slice(),
-			data,
-			expected,
-			message
-		});
-		text?.(this._[this._.length - 1]);
+		return addIssue(this._, copyPath(this._p), data, code, expected, message, text, this[stopKey]);
 	}
 	_k(apply, data, key, expected, message, text) {
 		this._p.push(key);
@@ -1456,7 +1731,7 @@ var Issues = class ArkIssues {
 		return stops;
 	}
 	get summary() {
-		return this._.reduce((summary, issue, i) => summary + (i ? "\n" : "") + issueLineOf(issue), "");
+		return summaryOf(this._);
 	}
 	summaryIn(locale) {
 		if (locale !== void 0) throw Error(typeof locale !== "object" || !locale || Array.isArray(locale) ? "Expected a Locale object" : "import \"arktype/i18n\" to write errors in locales other than en");
@@ -1474,7 +1749,7 @@ var Issues = class ArkIssues {
 	toString() {
 		return this.summary;
 	}
-};
+});
 var jsonIssueOf$1 = (issue) => ({
 	code: issue.code,
 	path: issue.path.map((k) => typeof k === "symbol" ? String(k) : k),
@@ -1524,8 +1799,12 @@ var movedIssue = (issue, path) => notedAs(issue, {
 	message: issue.message
 });
 var pathOf = (issue) => {
-	let path = "";
-	for (const k of issue.path) path += typeof k === "number" ? `[${k}]` : !identifierMatcher.test(String(k)) ? `[${JSON.stringify(k) ?? String(k)}]` : (path && ".") + String(k);
+	const p = issue.path;
+	if (!p.length) return "";
+	const node = pathNodeOf(p);
+	if (node) return node.s;
+	let path = segOf(p[0], false);
+	for (let i = 1; i < p.length; i++) path += segOf(p[i], true);
 	return path;
 };
 var identifierMatcher = /^[$_a-z][\w$]*$/i;
@@ -1536,12 +1815,18 @@ var isLabeledIssue = (issue, message, defaultMessage) => {
 	return !("data" in issue) && (issue.expected !== void 0 || issue.code === "required") && message.length > defaultMessage.length + 1 && (message.endsWith(" " + defaultMessage) || message.includes(" " + defaultMessage + " "));
 };
 var issueLineOf = (issue) => {
-	const defaultMessage = messageOf(issue);
-	const message = issue.message ?? defaultMessage;
+	if (issue._l !== void 0) return issue._l;
 	const path = pathOf(issue);
-	return issue._l !== void 0 ? issue._l : isLabeledIssue(issue, message, defaultMessage) ? labeledPathOf(issue) + message : path ? path + (message !== defaultMessage && !(message === "is invalid" && issue.expected === "valid") && !message.startsWith(defaultMessage) ? ": " : " ") + message : message;
+	const msg = issue.message;
+	if (msg !== void 0) {
+		const defaultMessage = messageOf(issue);
+		if (isLabeledIssue(issue, msg, defaultMessage)) return labeledPathOf(issue) + msg;
+		if (path && !(msg === "is invalid" && issue.expected === "valid") && !msg.startsWith(defaultMessage)) return path + ": " + msg;
+	}
+	const message = msg ?? messageOf(issue);
+	return path ? path + " " + message : message;
 };
-var messageOf = (issue) => issue.expected !== void 0 ? "must be " + issue.expected + (issue.code === "required" ? " (was missing)" : "") : issue.code === "required" ? "is missing" : "is invalid";
+var messageOf = (issue) => issue.expected !== void 0 ? issue.code === "required" ? `must be ${issue.expected} (was missing)` : `must be ${issue.expected}` : issue.code === "required" ? "is missing" : "is invalid";
 var ThrownIssues = /* @__PURE__ */ (() => class TraversalError extends Error {
 	constructor(errors) {
 		super(errors.summary);
@@ -1589,7 +1874,8 @@ var inProgress = {
 	definitions: 0,
 	resolutions: 0,
 	ioReads: 0,
-	compositions: 0
+	compositions: 0,
+	cyclic: 0
 };
 var isResolutionFinal = () => !inProgress.definitions && !inProgress.resolutions;
 var isIoFinal = () => !inProgress.definitions && inProgress.resolutions === inProgress.ioReads;
@@ -1656,6 +1942,7 @@ var discardUnchecked = (passed) => {
 };
 var resolving = (resolve) => {
 	inProgress.resolutions++;
+	inProgress.cyclic++;
 	let result;
 	let resolved = false;
 	try {
@@ -1669,11 +1956,13 @@ var resolving = (resolve) => {
 };
 var leaveResolution = (resolved) => {
 	inProgress.resolutions--;
+	inProgress.cyclic--;
 	if (!resolved && isResolutionFinal()) discardUnchecked();
 };
 var defining = (define) => {
 	if (isResolutionFinal()) discardUnchecked();
 	inProgress.definitions++;
+	inProgress.cyclic++;
 	let defined = false;
 	try {
 		const result = define();
@@ -1681,6 +1970,7 @@ var defining = (define) => {
 		return result;
 	} finally {
 		inProgress.definitions--;
+		inProgress.cyclic--;
 		if (!defined && isResolutionFinal()) discardUnchecked();
 	}
 };
@@ -1772,6 +2062,11 @@ var copyOf = (data) => {
 	}
 	return data;
 };
+var setOwnValue = (out, k, value) => {
+	"use strict";
+	if (k in out && !hasOwn(out, k)) defineValue(out, k, value);
+	else out[k] = value;
+};
 var transformKept = (data, ctx, transforms, nodes) => {
 	if (transforms.length === 1) return transforms[0].call(nodes?.[0], data, ctx);
 	const outer = copiedInPlace;
@@ -1826,11 +2121,6 @@ var joinKept = (data, l, r) => {
 		for (const k of deletableKeysOf(l)) if (!hasOwn(r, k) && !isDeletableKeyOf(inPlace, k)) delete l[k];
 	}
 	return l;
-};
-var setOwnValue = (out, k, value) => {
-	"use strict";
-	if (k in out && !hasOwn(out, k)) defineValue(out, k, value);
-	else out[k] = value;
 };
 function keepOwn(out, data) {
 	for (let i = 2; i < arguments.length; i++) {
@@ -2286,8 +2576,368 @@ var rejects = (allows, value) => {
 	return true;
 };
 var minStickyLength = 16;
-var stickyCopies = /* @__PURE__ */ new WeakMap();
-var makeSticky = (pattern) => {
+var maxShortAsciiLength = 12;
+var minSwarLength = 256;
+var swarChunkBytes = 16380;
+var swarWasmChunkBytes = 65532;
+var swarSignMask = -0x7f7f7f80;
+var swarWasmBytes = /* @__PURE__ */ new Uint8Array([
+	0,
+	97,
+	115,
+	109,
+	1,
+	0,
+	0,
+	0,
+	1,
+	8,
+	1,
+	96,
+	3,
+	127,
+	127,
+	127,
+	1,
+	127,
+	3,
+	2,
+	1,
+	0,
+	5,
+	3,
+	1,
+	0,
+	1,
+	7,
+	9,
+	2,
+	1,
+	109,
+	2,
+	0,
+	1,
+	102,
+	0,
+	0,
+	10,
+	157,
+	2,
+	1,
+	154,
+	2,
+	2,
+	2,
+	127,
+	2,
+	123,
+	32,
+	1,
+	253,
+	15,
+	33,
+	5,
+	32,
+	2,
+	253,
+	15,
+	33,
+	6,
+	32,
+	0,
+	65,
+	128,
+	1,
+	79,
+	4,
+	64,
+	32,
+	0,
+	65,
+	255,
+	0,
+	107,
+	33,
+	4,
+	3,
+	64,
+	32,
+	3,
+	253,
+	0,
+	4,
+	0,
+	32,
+	5,
+	253,
+	113,
+	32,
+	6,
+	253,
+	40,
+	32,
+	3,
+	253,
+	0,
+	4,
+	16,
+	32,
+	5,
+	253,
+	113,
+	32,
+	6,
+	253,
+	40,
+	253,
+	80,
+	32,
+	3,
+	253,
+	0,
+	4,
+	32,
+	32,
+	5,
+	253,
+	113,
+	32,
+	6,
+	253,
+	40,
+	32,
+	3,
+	253,
+	0,
+	4,
+	48,
+	32,
+	5,
+	253,
+	113,
+	32,
+	6,
+	253,
+	40,
+	253,
+	80,
+	253,
+	80,
+	32,
+	3,
+	253,
+	0,
+	4,
+	64,
+	32,
+	5,
+	253,
+	113,
+	32,
+	6,
+	253,
+	40,
+	32,
+	3,
+	253,
+	0,
+	4,
+	80,
+	32,
+	5,
+	253,
+	113,
+	32,
+	6,
+	253,
+	40,
+	253,
+	80,
+	32,
+	3,
+	253,
+	0,
+	4,
+	96,
+	32,
+	5,
+	253,
+	113,
+	32,
+	6,
+	253,
+	40,
+	32,
+	3,
+	253,
+	0,
+	4,
+	112,
+	32,
+	5,
+	253,
+	113,
+	32,
+	6,
+	253,
+	40,
+	253,
+	80,
+	253,
+	80,
+	253,
+	80,
+	253,
+	83,
+	4,
+	64,
+	65,
+	0,
+	15,
+	11,
+	32,
+	3,
+	65,
+	128,
+	1,
+	106,
+	34,
+	3,
+	32,
+	4,
+	73,
+	13,
+	0,
+	11,
+	11,
+	32,
+	3,
+	65,
+	16,
+	106,
+	32,
+	0,
+	77,
+	4,
+	64,
+	32,
+	0,
+	65,
+	15,
+	107,
+	33,
+	4,
+	3,
+	64,
+	32,
+	3,
+	253,
+	0,
+	4,
+	0,
+	32,
+	5,
+	253,
+	113,
+	32,
+	6,
+	253,
+	40,
+	253,
+	83,
+	4,
+	64,
+	65,
+	0,
+	15,
+	11,
+	32,
+	3,
+	65,
+	16,
+	106,
+	34,
+	3,
+	32,
+	4,
+	73,
+	13,
+	0,
+	11,
+	11,
+	32,
+	3,
+	32,
+	0,
+	73,
+	4,
+	64,
+	3,
+	64,
+	32,
+	3,
+	45,
+	0,
+	0,
+	32,
+	1,
+	107,
+	32,
+	2,
+	75,
+	4,
+	64,
+	65,
+	0,
+	15,
+	11,
+	32,
+	3,
+	65,
+	1,
+	106,
+	34,
+	3,
+	32,
+	0,
+	73,
+	13,
+	0,
+	11,
+	11,
+	65,
+	1,
+	11
+]);
+var repeatedPlans = /* @__PURE__ */ new WeakMap();
+var asciiRangeOf = (atom, pattern) => {
+	if (pattern.ignoreCase) return;
+	if (atom === "\\d") return [48, 57];
+	if (atom.length === 1) {
+		if (atom === ".") return;
+		const c = atom.charCodeAt(0);
+		return c < 128 ? [c, c] : void 0;
+	}
+	if (!atom.startsWith("[") || !atom.endsWith("]") || atom[1] === "^") return;
+	for (let i = 1; i < atom.length - 1; i++) {
+		const c = atom.charCodeAt(i);
+		if (c >= 128) return;
+		if (c === 92) {
+			const next = atom[++i];
+			if (next !== "\\" && next !== "-" && next !== "]" && next !== "d") return;
+		}
+	}
+	const single = new RegExp(`^${atom}$`, pattern.flags);
+	let lo = -1;
+	let hi = -1;
+	for (let c = 0; c < 128; c++) if (single.test(String.fromCharCode(c))) {
+		if (lo === -1) lo = c;
+		else if (hi !== c - 1) return;
+		hi = c;
+	}
+	return lo !== -1 ? [lo, hi] : void 0;
+};
+var makeRepeatedPlan = (pattern) => {
 	const body = pattern.source.slice(1, -1);
 	const flags = `${pattern.flags}y`;
 	let atom;
@@ -2303,18 +2953,116 @@ var makeSticky = (pattern) => {
 		atom = body.slice(0, brace);
 		min = +body.slice(brace + 1, -2);
 	}
-	if (min > minStickyLength || pattern.unicode && min > 1 || atom.length > 32) return new RegExp(body, flags);
-	return new RegExp(`(?:${atom.repeat(16)})*${atom}*`, flags);
+	const sticky = min > minStickyLength || pattern.unicode && min > 1 || atom.length > 32 ? new RegExp(body, flags) : new RegExp(`(?:${atom.repeat(16)})*${atom}*`, flags);
+	const range = typeof TextEncoder === "function" ? asciiRangeOf(atom, pattern) : void 0;
+	const lo = range ? range[0] : -1;
+	const hi = range ? range[1] : -1;
+	return {
+		sticky,
+		min,
+		lo,
+		hi,
+		loM: lo >= 0 ? lo * 16843009 | 0 : 0,
+		hiM: hi >= 0 ? (127 - hi) * 16843009 | 0 : 0
+	};
 };
+var swarScan;
+var initSwarScan = () => {
+	const te = new TextEncoder();
+	const wasm = globalThis.WebAssembly;
+	if (wasm) try {
+		const exports = new wasm.Instance(new wasm.Module(swarWasmBytes)).exports;
+		const mem = new Uint8Array(exports.m.buffer);
+		const scanWasm = exports.f;
+		const scanWasmChunk = (s, len, lo, span) => te.encodeInto(s, mem).written === len && scanWasm(len, lo, span) === 1;
+		return swarScan = (s, len, lo, hi) => {
+			const span = hi - lo;
+			if (len <= swarWasmChunkBytes) return scanWasmChunk(s, len, lo, span);
+			for (let off = 0; off < len; off += swarWasmChunkBytes) {
+				const chunk = s.slice(off, off + swarWasmChunkBytes);
+				if (!scanWasmChunk(chunk, chunk.length, lo, span)) return false;
+			}
+			return true;
+		};
+	} catch {}
+	const buf = /* @__PURE__ */ new Uint8Array(16384);
+	const a = new Int32Array(buf.buffer);
+	const scanSwarChunk = (s, len, lo, hi, loM, hiM) => {
+		if (te.encodeInto(s, buf).written !== len) return false;
+		const n32 = len >> 2;
+		const end = n32 - 7;
+		let i = 0;
+		for (; i < end; i += 8) {
+			const w0 = a[i];
+			const w1 = a[i + 1];
+			const w2 = a[i + 2];
+			const w3 = a[i + 3];
+			const w4 = a[i + 4];
+			const w5 = a[i + 5];
+			const w6 = a[i + 6];
+			const w7 = a[i + 7];
+			const b0 = w0 - loM | w0 + hiM | (w1 - loM | w1 + hiM);
+			const b1 = w2 - loM | w2 + hiM | (w3 - loM | w3 + hiM);
+			const b2 = w4 - loM | w4 + hiM | (w5 - loM | w5 + hiM);
+			const b3 = w6 - loM | w6 + hiM | (w7 - loM | w7 + hiM);
+			if ((b0 | b1 | (b2 | b3)) & swarSignMask) return false;
+		}
+		for (; i < n32; i++) {
+			const w = a[i];
+			if ((w - loM | w + hiM) & swarSignMask) return false;
+		}
+		for (let j = n32 << 2; j < len; j++) {
+			const c = buf[j];
+			if (c < lo || c > hi) return false;
+		}
+		return true;
+	};
+	return swarScan = (s, len, lo, hi, loM, hiM) => {
+		if (len <= swarChunkBytes) return scanSwarChunk(s, len, lo, hi, loM, hiM);
+		for (let off = 0; off < len; off += swarChunkBytes) {
+			const chunk = s.slice(off, off + swarChunkBytes);
+			if (!scanSwarChunk(chunk, chunk.length, lo, hi, loM, hiM)) return false;
+		}
+		return true;
+	};
+};
+var matchesAsciiRangeSwar = (data, len, plan) => {
+	const { lo, hi, loM, hiM } = plan;
+	const c0 = data.charCodeAt(0);
+	if (c0 < lo || c0 > hi) return false;
+	return (swarScan ?? initSwarScan())(data, len, lo, hi, loM, hiM);
+};
+var lastRepeatedPat;
+var lastRepeatedPlan;
 var matchesRepeated = (pattern, data) => {
-	if (data.length < minStickyLength) return pattern.test(data);
-	let sticky = stickyCopies.get(pattern);
-	if (!sticky) {
-		sticky = makeSticky(pattern);
-		stickyCopies.set(pattern, sticky);
+	const len = data.length;
+	let plan;
+	if (pattern === lastRepeatedPat) plan = lastRepeatedPlan;
+	else {
+		plan = repeatedPlans.get(pattern);
+		if (!plan) {
+			plan = makeRepeatedPlan(pattern);
+			repeatedPlans.set(pattern, plan);
+		}
+		lastRepeatedPat = pattern;
+		lastRepeatedPlan = plan;
 	}
+	if (plan.lo >= 0) {
+		if (len < maxShortAsciiLength) {
+			if (len < plan.min) return false;
+			const { lo, hi } = plan;
+			for (let i = 0; i < len; i++) {
+				const c = data.charCodeAt(i);
+				if (c < lo || c > hi) return false;
+			}
+			return true;
+		}
+		if (len >= minSwarLength) return len >= plan.min && matchesAsciiRangeSwar(data, len, plan);
+	}
+	if (len < minStickyLength) return pattern.test(data);
+	const sticky = plan.sticky;
 	sticky.lastIndex = 0;
-	return sticky.test(data) && sticky.lastIndex === data.length;
+	return sticky.test(data) && sticky.lastIndex === len;
 };
 var addErrors = (ctx, errors) => {
 	if (errors === ctx._errors) return;
@@ -2471,6 +3219,11 @@ var continuationConfig;
 var aliasVisits = {
 	count: 0,
 	tracked: false,
+	cfg: void 0,
+	clear: () => {
+		aliasVisits.tracked = false;
+		continuation = void 0;
+	},
 	exceed: (data) => {
 		aliasVisits.count += 64;
 		if (aliasVisits.count > 1e3) {
@@ -2478,7 +3231,7 @@ var aliasVisits = {
 			return false;
 		}
 		aliasVisits.tracked = true;
-		return continuation ??= new InternalTraversal(data, continuationConfig);
+		return continuation ??= new InternalTraversal(data, continuationConfig ?? aliasVisits.cfg);
 	}
 };
 var untrackedBound = /* @__PURE__ */ noSuggest("untrackedBound");
@@ -2533,20 +3286,16 @@ var allowsUntracked = (node, data) => {
 	aliasVisits.count = 0;
 	continuation = void 0;
 	continuationConfig = node.$.cfg;
-	let allowed;
+	inProgress.cyclic++;
 	try {
-		allowed = node.tAllows(data, 0);
-	} catch (e) {
+		const allowed = node.tAllows(data, 0);
+		return aliasVisits.count > 1e3 ? void 0 : allowed;
+	} finally {
+		inProgress.cyclic--;
 		aliasVisits.count = outerVisits;
 		continuation = outerContinuation;
 		continuationConfig = outerConfig;
-		throw e;
 	}
-	const exceeded = aliasVisits.count > maxAliasVisits;
-	aliasVisits.count = outerVisits;
-	continuation = outerContinuation;
-	continuationConfig = outerConfig;
-	return exceeded ? void 0 : allowed;
 };
 var allowsAcyclic = (node, data) => {
 	if (inProgress.definitions || inProgress.resolutions || node.checksCtx) return;
@@ -2558,10 +3307,12 @@ var allowsAcyclic = (node, data) => {
 	aliasVisits.count = 0;
 	continuation = void 0;
 	continuationConfig = node.$.cfg;
+	inProgress.cyclic++;
 	try {
 		const allowed = node.tAllows(data, 0);
 		return aliasVisits.count > 1e3 || aliasVisits.tracked ? void 0 : allowed;
 	} finally {
+		inProgress.cyclic--;
 		aliasVisits.tracked ||= outerTracked;
 		aliasVisits.count = outerVisits;
 		continuation = outerContinuation;
@@ -2605,7 +3356,7 @@ var computeDefaultValueMorph = (key, value, defaultInput, node = value, isThunkI
 	};
 };
 var registry = {
-	version: "3.0.6",
+	version: "3.0.8",
 	FileConstructor,
 	inPlace: void 0,
 	errorModes: void 0,
@@ -2686,7 +3437,7 @@ var WeakCache = class {
 		return this.refs.size;
 	}
 };
-// ../node_modules/.pnpm/arktype@3.0.6/node_modules/arktype/out/chunk-S2PPTGG6.js
+// ../node_modules/.pnpm/arktype@3.0.8/node_modules/arktype/out/chunk-JTZQRDUE.js
 var errorWriters = {
 	actual: printKind,
 	message: writeMessage
@@ -3561,7 +4312,7 @@ var ambientResolver = {};
 var reference = (name) => `${registryName}.${name}`;
 var registeredReference = (value) => reference(register(value));
 var namedReference = (value) => reference(nameOf(value));
-// ../node_modules/.pnpm/arktype@3.0.6/node_modules/arktype/out/chunk-SIMKNG67.js
+// ../node_modules/.pnpm/arktype@3.0.8/node_modules/arktype/out/chunk-OHNMLHMK.js
 var writeErrorBuilder = function(context) {
 	let body = "error.data = data\nerror.path = path\n";
 	for (const k in context) {
@@ -3607,6 +4358,32 @@ var CompiledFunction = class extends CastableBase {
 	lines = [];
 	get body() {
 		return this.lines.join("");
+	}
+	/** how many lines it holds, to cut back to */
+	get mark() {
+		return this.lines.length;
+	}
+	/** what it wrote since mark */
+	since(mark) {
+		return this.lines.slice(mark).join("");
+	}
+	/** removes what it wrote since mark */
+	cut(mark) {
+		this.lines.length = mark;
+		return this;
+	}
+	/** removes the line written at index */
+	drop(index) {
+		this.lines.splice(index, 1);
+		return this;
+	}
+	/**
+	* drops the declaration of `_p` written at index, which reads the path
+	* its ctx is at, where nothing written since reads it: an Apply pushing
+	* no key onto it can be passed errors sharing an empty one (see pathFree)
+	*/
+	dropUnreadPath(index) {
+		return /\b_p\./.test(this.since(index + 1)) ? this : this.drop(index);
 	}
 	constructor(...args) {
 		super();
@@ -3664,6 +4441,9 @@ var CompiledFunction = class extends CastableBase {
 		return this.loop(`for (const k in ${object})`, body);
 	}
 	loopDepth = 0;
+	get checksKeysAllowsFirst() {
+		return false;
+	}
 	loop(prefix, body) {
 		this.loopDepth++;
 		this.block(prefix, body);
@@ -3695,6 +4475,17 @@ var compileLiteralPropAccess = function(key, optional = false) {
 var serializeLiteralKey = (key) => typeof key === "symbol" ? registeredReference(key) : JSON.stringify(key);
 var indexPropAccess = (key, optional = false) => `${optional ? "?." : ""}[${key}]`;
 var expectedOf = (meta, description) => typeof meta.expected === "string" ? meta.expected : description;
+var referenceCounts = /* @__PURE__ */ new WeakMap();
+var referenceCountsOf = function(root) {
+	let counts = referenceCounts.get(root);
+	if (!counts) {
+		counts = /* @__PURE__ */ Object.create(null);
+		const byId = root.byId;
+		for (const id in byId) for (const child of byId[id].children) counts[child.id] = (counts[child.id] ?? 0) + 1;
+		referenceCounts.set(root, counts);
+	}
+	return counts;
+};
 var NodeCompiler = class extends CompiledFunction {
 	trav;
 	/** whether the traversal it compiles takes `ctx` */
@@ -3702,11 +4493,72 @@ var NodeCompiler = class extends CompiledFunction {
 	refs;
 	/** whether the transform it compiles checks for errors a transformed child added */
 	checksErrs = false;
+	/**
+	* the keys the data of an Apply written inside its parent's is at, below
+	* the data of the function it's written in, as expressions: empty outside
+	* one. A failure inside writes them as its path's literal, where a call
+	* would push each onto its ctx's path and copy it
+	*/
+	relPath = [];
+	inlineLabels = [];
+	inlineCount = 0;
+	/** the node whose traversal this writes, where units write it */
+	root;
+	/** set where an Apply written inside its parent's wrote a failure it can't write at relPath */
+	inlineFails = false;
 	constructor(ctx) {
 		super("data", "ctx");
 		this.trav = ctx.kind;
 		this.needsCtx = ctx.needsCtx ?? true;
 		this.refs = ctx.refs;
+	}
+	return(expression = "") {
+		const label = this.inlineLabels[this.inlineLabels.length - 1];
+		if (label === void 0) return super.return(expression);
+		if (expression === true || expression === "true") return this.line(`break ${label}`);
+		if (expression === false || expression === "false") return this.line("return false");
+		return this.line(`if (!(${expression})) return false`).line(`break ${label}`);
+	}
+	/**
+	* writes node's Apply of `value`, at `key` below data, inside the Apply
+	* being written, where its compiler writes it there: returns whether it
+	* did. Its data is a const of the block it's written in, so the Apply's
+	* own reads of data read it
+	*/
+	inlineApply(node, value, key) {
+		if (!this.inlinesApply?.(node) || !this.root || referenceCountsOf(this.root)[node.id] !== 1) return false;
+		const mark = this.mark;
+		const n = ++this.inlineCount;
+		const priorFails = this.inlineFails;
+		this.inlineFails = false;
+		const literalKey = /^(?:"(?:[^"\\]|\\.)*"|\d+)$/.test(key);
+		if (!literalKey) this.const(`_k${n}`, key);
+		this.const(`_d${n}`, value);
+		this.relPath.push(literalKey ? key : `_k${n}`);
+		this.inlineLabels.push(`_l${n}`);
+		this.block(`_l${n}:`, () => {
+			this.const("data", `_d${n}`);
+			node.compile(this);
+			return this;
+		});
+		this.inlineLabels.pop();
+		this.relPath.pop();
+		const holds = !this.inlineFails && (this.holdsInlined?.(this.since(mark)) ?? false);
+		this.inlineFails = priorFails;
+		if (!holds) this.cut(mark);
+		return holds;
+	}
+	/** what pushes key, below relPath, onto the path its ctx is at */
+	pushPath(key) {
+		return `_p.push(${[...this.relPath, key].join(", ")})`;
+	}
+	/** what pops what pushPath pushed */
+	popPath() {
+		return Array.from({ length: this.relPath.length + 1 }, () => "_p.pop()").join("; ");
+	}
+	/** fails a required key data lacks, read as `value` */
+	failsMissing(key, value, expected) {
+		return `runtime.failsKeyRead(ctx, data, ${key}, ${value}, "required", ${expected})`;
 	}
 	/** an expression calling node's traversal, or a referenced one's by id */
 	inv(node, opts) {
@@ -3737,6 +4589,9 @@ var NodeCompiler = class extends CompiledFunction {
 		const base = `${this.nameOf(id)}${invokedKind}`;
 		return opts?.bind ? `${base}.bind(${opts?.bind})` : base;
 	}
+	get directKeyApply() {
+		return false;
+	}
 	nameOf(id) {
 		return id;
 	}
@@ -3760,17 +4615,20 @@ var NodeCompiler = class extends CompiledFunction {
 	site(node) {
 		return this.ref(node.failSite);
 	}
-	error(node, key, data = "data") {
-		return this.failsSite(this.site(node), data, key);
+	error(node, key, data = "data", value) {
+		return this.failsSite(this.site(node), data, key, value);
 	}
-	failsSite(site, data, key) {
+	failsSite(site, data, key, _value) {
 		return `ctx._at(${site}, ${data}${key === void 0 ? "" : `, ${key}`})`;
 	}
 	failsEither(condition, site, otherwise, data, key) {
 		return this.failsSite(`${condition} ? ${site} : ${otherwise}`, data, key);
 	}
-	failsIn(args) {
+	failsIn(args, _opts) {
 		return `ctx._in(${args})`;
+	}
+	passesIn(args, opts) {
+		return `!${this.failsIn(args, opts)}`;
 	}
 	applied(key, value, missing) {
 		return this.shortest || this.readsApplied ? missing === void 0 ? key : `${key}, ${missing}` : `${key}, ${missing ?? "void 0"}, ${value}`;
@@ -3824,12 +4682,15 @@ var NodeCompiler = class extends CompiledFunction {
 		}
 		if (node.hasMorph || node.hasAlias) return;
 		if (node.tfs && node.allowsCtx && node.checksCtx) return;
-		const checksAllowsFirst = node.tfs || (this.loopDepth > 0 || node.is("union") && !node.discriminant) && isDecidedByAllows(node);
+		const checksAllowsFirst = node.tfs || (this.loopDepth > 0 || this.checksKeysAllowsFirst && !node.is("union") || node.is("union") && !node.discriminant) && isDecidedByAllows(node);
 		const condition = node.is("union") && !checksAllowsFirst ? void 0 : node.jsCond?.(this, value);
 		if (condition !== void 0 && !node.is("union")) return `!(${condition}) && ${this.error(node, key)}`;
 		const allows = !checksAllowsFirst ? "" : isRefinedPattern(node) ? `${this.ref(rejects)}(${this.traversal(node, "Allows")}, ${value}) && ` : condition === void 0 ? `!${this.allows(node, value)} && ` : `!(${condition}) && `;
 		if (checksAllowsFirst && isRefinedBasis(node)) return `${allows}${this.failsEither(node.basis.jsCond(this, value), this.site(node.preStruct[0]), this.site(node.basis), "data", key)}`;
-		return `${allows}${this.failsIn(`${this.traversal(node, "Apply")}, ${this.data}, ${this.applied(key, value)}`)}`;
+		return `${allows}${this.failsIn(`${this.traversal(node, "Apply")}, ${this.data}, ${this.applied(key, value)}`, {
+			checked: !!checksAllowsFirst,
+			allows: checksAllowsFirst || node.allowsCtx ? void 0 : this.allows(node, value)
+		})}`;
 	}
 	applyKey(key, value, node) {
 		const apply = node.entersAlias && node.hasAlias ? `(${this.resolution(node, node.id, value)})` : this.inv(node, { arg: value });
@@ -3915,7 +4776,8 @@ var NodeCompiler = class extends CompiledFunction {
 		const condition = opts?.kind || this.trav === "Apply" && node.is("union") ? void 0 : node.jsCond?.(this, arg);
 		const fail = () => opts?.breaks ? this.line("break") : this.return(false);
 		if (condition === void 0) return this.if(`!${this.inv(node, opts)}`, fail);
-		return this.if(this.trav === "Allows" ? `!(${condition})` : `!(${condition}) && ${this.error(node, void 0, arg)}`, fail);
+		const negated = notJsCond(node, arg, condition);
+		return this.if(this.trav === "Allows" ? negated : `${negated} && ${this.error(node, void 0, arg)}`, fail);
 	}
 	checkLeaf(node) {
 		const condition = node.jsCond(this, this.data);
@@ -3925,12 +4787,26 @@ var NodeCompiler = class extends CompiledFunction {
 		return this.refToId(node.id, { kind });
 	}
 };
+var invertedLengthOps = {
+	">=": "<",
+	">": "<=",
+	"<=": ">",
+	"<": ">="
+};
+var notJsCond = function(node, arg, condition) {
+	if (node.is("minLength") || node.is("maxLength")) return `${arg}.length ${invertedLengthOps[node.comparator]} ${node.numRule}`;
+	return `!(${condition})`;
+};
 var returnsTransformErrors = (node) => node.hasMorph && !node.tfCtx;
 var isPredicate = (node) => node.is("predicate");
 var isDecidedByAllows = (node) => !node.hasMorph && !node.allowsCtx && !node.selectReferences(isPredicate).length;
 var isRefinedBasis = (node) => node.is("intersection") && node.basis !== null && node.children.length === 2 && node.preStruct.length === 1;
 var isRefinedPattern = (node) => isRefinedBasis(node) && node.preStruct[0].is("pattern");
-// ../node_modules/.pnpm/arktype@3.0.6/node_modules/arktype/out/chunk-ETRPZMRT.js
+var objectCondition = "(data instanceof Object || Object(data) === data)";
+var isSingleReadCond = function(node) {
+	return node.is("domain") ? node.domain !== "object" && !(node.domain === "number" && (node.numberAllowsNaN || node.numberAllowsInfinity)) : node.is("unit") ? !Number.isNaN(node.unit) && !(node.unit instanceof Date) : node.is("proto") ? node.proto !== Date : node.is("union") ? node.isBoolean && node.branches[0].is("unit") && node.branches[1].is("unit") : node.is("predicate") ? !node.allowsCtx && node.says === void 0 : !node.is("intersection") && !node.is("pattern") && node.jsCond !== void 0;
+};
+// ../node_modules/.pnpm/arktype@3.0.8/node_modules/arktype/out/chunk-6OLCUD6X.js
 var basisKinds = [
 	"unit",
 	"proto",
@@ -4180,7 +5056,7 @@ var mergeFallbacks = function(base, merged) {
 	return result;
 };
 var normalizeFallback = (fallback) => typeof fallback === "function" ? { default: fallback } : fallback ?? {};
-// ../node_modules/.pnpm/arktype@3.0.6/node_modules/arktype/out/chunk-O2VKWIDH.js
+// ../node_modules/.pnpm/arktype@3.0.8/node_modules/arktype/out/chunk-2JGNFE7J.js
 var rootApplyRuntime = {
 	Traversal: ArkTraversal,
 	TransformErrors,
@@ -4240,7 +5116,7 @@ var rootApplyParts = function(node, name, refOf) {
 		failurePath
 	];
 };
-// ../node_modules/.pnpm/arktype@3.0.6/node_modules/arktype/out/chunk-44B56OD3.js
+// ../node_modules/.pnpm/arktype@3.0.8/node_modules/arktype/out/chunk-32AOXFR3.js
 var boundUnits = {
 	character: /* @__PURE__ */ Object.freeze({
 		singular: "character",
@@ -4283,7 +5159,7 @@ var preferBoundUnit = function(l, r) {
 	return sameBoundUnit(l, r) ? l : isCustomBoundUnit(l) ? isCustomBoundUnit(r) ? void 0 : l : isCustomBoundUnit(r) ? r : l && r ? void 0 : l ?? r;
 };
 var formatBoundCount = (rule, unit, fallback = `${rule}`) => unit ? `${rule} ${rule === 1 ? unit.singular : unit.plural}` : fallback;
-// ../node_modules/.pnpm/arktype@3.0.6/node_modules/arktype/out/chunk-PLAS57ZV.js
+// ../node_modules/.pnpm/arktype@3.0.8/node_modules/arktype/out/chunk-WUB4DHJK.js
 var Disjoint = class Disjoint extends Array {
 	static init(kind, l, r, ctx) {
 		return new Disjoint({
@@ -5967,6 +6843,24 @@ var PredicateNode = class extends BaseConstraint {
 		if (label !== void 0) ctx.lbl = outer;
 		if (!valid && ctx.errN === errN) ctx.nodeError(this.errorCtx, data);
 	}
+	jsCond(js, data) {
+		if (js.trav !== "Allows" || this.allowsCtx || this.says !== void 0) return void 0;
+		return returnsReports.has(this.predicate) ? `${js.ref(this.predicate)}(${data}, ${js.ref(silentCtx)})` : `${js.ref(this.predicate)}(${data})`;
+	}
+	/**
+	* its Apply as an expression, where it's a keyword's check that says
+	* nothing: it reads nothing past data, so it's passed nothing else, and an
+	* Apply calling it reads no ctx but to fail. Such an Apply is written
+	* inside its parent's, where one passing ctx is called with its key pushed
+	* and popped around it (each image's url in an invalid product, issues
+	* product -7%). Not a callback a build proved reads only its argument:
+	* one reading no ctx lets its errors wait until they're read, and a
+	* callback reading state it doesn't own must run when it's called
+	*/
+	jsApplyExpression(js) {
+		if (this.says !== void 0 || !js.keywordChecks?.(this.predicate)) return;
+		return `!!${js.ref(this.predicate)}(data) || !${js.error(this)}`;
+	}
 	compile(js) {
 		const condition = `${js.ref(this.predicate)}(data, ctx${this.says ? `, ${JSON.stringify(this.says)}` : ""})`;
 		if (js.trav === "Allows") {
@@ -5974,7 +6868,7 @@ var PredicateNode = class extends BaseConstraint {
 			return;
 		}
 		if (js.addsNoIssues?.(this.predicate)) {
-			js.return(`!!${condition} || !${js.error(this)}`);
+			js.return(this.jsApplyExpression(js) ?? `!!${condition} || !${js.error(this)}`);
 			return;
 		}
 		const label = this.meta.label;
@@ -6340,6 +7234,7 @@ var implementation12 = implementNode({
 	defaults: { description: (node2) => `matched by ${node2.rule}` }
 });
 var testsByExpression = {
+	[`${emailMatcher}`]: isEmail,
 	[`${numericStringMatcher}`]: isNumericString,
 	[`${wellFormedIntegerMatcher}`]: isWellFormedInteger,
 	[`${uuidMatcher}`]: isUuid,
@@ -6348,7 +7243,12 @@ var testsByExpression = {
 	[`${iso8601Matcher}`]: isIso8601,
 	[`${iso8601DateMatcher}`]: isIso8601Date
 };
-var shortestTestsByExpression = { [`${iso8601Matcher}`]: isIso8601Compact };
+var shortestTestsByExpression = {
+	[`${iso8601Matcher}`]: isIso8601Compact,
+	[`${uuidMatcher}`]: isUuidCompact,
+	[`${ipv4Matcher}`]: isIpv4Compact,
+	[`${ipv6Matcher}`]: isIpv6Compact
+};
 var repeatedAtom = /^\^(?:\[(?:[^\\\]]|\\.)*]|\\[DSWdsw]|\\[^\dA-Za-z]|[^$()*+?[\\\]^{|}])(?:[*+]|{\d+,})\$$/;
 var isRepeatedAtom = (rule, flags) => (flags === void 0 || /^[disu]*$/.test(flags)) && repeatedAtom.test(rule);
 var escapesInRegexLiteral = {
@@ -6375,13 +7275,90 @@ var regexOf = (rule, flags) => {
 	}
 };
 var writeRegexLiteral = (rule, flags = "") => `/${rule.replace(/\\.|[\n\r/\u2028\u2029]/g, (token) => escapesInRegexLiteral[token] ?? token)}/${flags}`;
+var fixedAsciiCond = function(rule, flags, data) {
+	if (flags || !rule.startsWith("^") || !rule.endsWith("$")) return;
+	const body = rule.slice(1, -1);
+	if (!body.length) return;
+	const tests = [];
+	let i = 0;
+	const len = body.length;
+	while (i < len) {
+		let test;
+		const ch = body[i];
+		if (ch === "\\") {
+			if (++i >= len) return;
+			const esc = body[i++];
+			if (esc === "d") test = (e) => `(${e} - 48) >>> 0 < 10`;
+			else if ("-._/:\\+ ".includes(esc)) {
+				const code = esc.charCodeAt(0);
+				test = (e) => `${e} === ${code}`;
+			} else return;
+		} else if (ch === "[") {
+			const end = body.indexOf("]", i + 1);
+			if (end === -1 || end === i + 1 || body[i + 1] === "^") return;
+			const cls = body.slice(i + 1, end);
+			i = end + 1;
+			const parts = [];
+			let j = 0;
+			while (j < cls.length) {
+				if (cls[j] === "\\") {
+					if (++j >= cls.length) return;
+					const esc = cls[j++];
+					if (esc === "d") parts.push((e) => `(${e} - 48) >>> 0 < 10`);
+					else if ("-._/:\\".includes(esc)) {
+						const code = esc.charCodeAt(0);
+						parts.push((e) => `${e} === ${code}`);
+					} else return;
+					continue;
+				}
+				const c1 = cls.charCodeAt(j);
+				if (c1 >= 128) return;
+				if (j + 2 < cls.length && cls[j + 1] === "-" && cls[j + 2] !== "\\") {
+					const c2 = cls.charCodeAt(j + 2);
+					if (c2 >= 128 || c2 < c1) return;
+					const span = c2 - c1 + 1;
+					parts.push((e) => `(${e} - ${c1}) >>> 0 < ${span}`);
+					j += 3;
+				} else {
+					parts.push((e) => `${e} === ${c1}`);
+					j++;
+				}
+			}
+			if (!parts.length || parts.length > 3) return;
+			test = parts.length === 1 ? parts[0] : (e) => `(${parts.map((p) => p(e)).join(" || ")})`;
+		} else if ("^$.*+?(){}|".includes(ch)) return;
+		else {
+			const code = ch.charCodeAt(0);
+			if (code >= 128) return;
+			i++;
+			test = (e) => `${e} === ${code}`;
+		}
+		let count = 1;
+		if (i < len && body[i] === "{") {
+			const close = body.indexOf("}", i + 1);
+			if (close === -1) return;
+			const raw = body.slice(i + 1, close);
+			if (!/^\d+$/.test(raw)) return;
+			count = +raw;
+			if (count < 1 || count > 16) return;
+			i = close + 1;
+		}
+		if (i < len && "*+?".includes(body[i])) return;
+		if (tests.length + count > 16) return;
+		for (let k = 0; k < count; k++) tests.push(test);
+	}
+	if (!tests.length) return;
+	const checks = tests.map((t, idx) => t(`${data}.charCodeAt(${idx})`));
+	return `(${data}.length === ${tests.length} && ${checks.join(" && ")})`;
+};
 var PatternNode = class extends InternalPrimitiveConstraint {
 	constructor(...args) {
 		super(...args);
-		this.costly = true;
+		if (fixedAsciiCond(this.rule, this.flags, "_") === void 0) this.costly = true;
 	}
 	instance = regexOf(this.rule, this.flags);
 	tested = writtenOut(this.instance);
+	smallTested = this.tested.source.length <= this.instance.source.length + 16 ? this.tested : this.instance;
 	expression = writeRegexLiteral(this.rule, this.flags);
 	test = testsByExpression[`${this.instance}`];
 	shortestTest = shortestTestsByExpression[`${this.instance}`];
@@ -6394,7 +7371,11 @@ var PatternNode = class extends InternalPrimitiveConstraint {
 	jsCond(js, data) {
 		const test = js.shortest ? this.shortestTest : this.test;
 		if (test) return `${js.ref(test)}(${data})`;
-		const instance = js.ref(js.shortest ? this.instance : this.tested);
+		if (!js.shortest) {
+			const fixed = fixedAsciiCond(this.rule, this.flags, data);
+			if (fixed) return fixed;
+		}
+		const instance = js.ref(js.shortest ? this.smallTested : this.tested);
 		if (this.isRepeated) return `${js.ref(matchesRepeated)}(${instance}, ${data})`;
 		return this.resetsLastIndex ? `(${instance}.lastIndex = 0, ${instance}.test(${data}))` : `${instance}.test(${data})`;
 	}
@@ -6522,21 +7503,29 @@ var BaseProp = class extends BaseConstraint {
 		if (this.is("required")) js.else(() => js.trav === "Apply" ? js.if(js.error(this, key), () => js.return(false)) : js.return(false));
 		js.return(true);
 	}
-	jsExpression(js) {
-		const key = js.serialize(this.key);
-		const value = `data${js.prop(this.key)}`;
-		if (this.is("required") && (js.trav === "Allows" || !this.value.tfs && !this.value.entersAlias) && this.value.branches.every((branch) => {
+	/** whether a required property's value rejects undefined in Allows without an explicit `key in data` check */
+	get allowsWithoutKeyIn() {
+		return this.is("required") && this.value.branches.every((branch) => {
 			const input = branch.is("morph") ? branch.head : branch;
 			const basis = input?.is("intersection") ? input.basis : input;
 			return !!basis?.isBasis() && !(basis.is("unit") && basis.unit === void 0);
-		})) {
+		});
+	}
+	jsExpression(js) {
+		const key = js.serialize(this.key);
+		const value = `data${js.prop(this.key)}`;
+		if (this.allowsWithoutKeyIn && (js.trav === "Allows" || !this.value.tfs && !this.value.entersAlias)) {
 			if (js.trav === "Apply") {
 				const enumHolds = js.requiredEnumHolds?.(this, key);
 				if (enumHolds !== void 0) return enumHolds;
 				const condition = isDecidedByAllows(this.value) && this.value.jsCond?.(js, value);
 				const site = condition && js.failingSiteOf?.(this);
-				const fails2 = this.value.isBasis() ? `!${js.error(this, key)}` : site ? `!${js.failsSite(site, "data", key)}` : `!${js.failsIn(`${condition && js.failingApplyOf?.(this.value) || js.traversal(this.value, "Apply")}, data, ${js.applied(key, value, js.site(this))}`)}`;
-				return condition ? `${condition} || ${fails2}` : fails2;
+				const fails2 = this.value.isBasis() ? `!${js.error(this, key, "data", value)}` : site ? `!${js.failsSite(site, "data", key, value)}` : js.passesIn(`${condition && js.failingApplyOf?.(this.value) || js.traversal(this.value, "Apply")}, data, ${js.applied(key, value, js.site(this))}`, {
+					checked: !!condition,
+					allows: condition || this.value.allowsCtx ? void 0 : js.allows(this.value, value)
+				});
+				if (condition) return `${condition} || ${fails2}`;
+				return fails2;
 			}
 			if (this.value.allowsCtx && this.value.checksCtx) return;
 			return this.value.jsCond?.(js, value) ?? js.inv(this.value, { arg: value });
@@ -6545,6 +7534,167 @@ var BaseProp = class extends BaseConstraint {
 		if (fails === void 0) return;
 		return this.is("optional") ? js.optionalKeyHolds(key, fails) : js.trav === "Apply" ? js.requiredKeyHolds(key, fails, js.error(this, key)) : `${key} in data && !(${fails})`;
 	}
+};
+var argSlot = "\0@ark_v@\0";
+var bindArgRead = function(cond, varName, rawExpr) {
+	const idx = cond.indexOf(argSlot);
+	if (idx === -1) return cond;
+	const after = cond.slice(idx + argSlot.length).split(argSlot).join(varName);
+	return `${cond.slice(0, idx)}(${varName} = ${rawExpr})${after}`;
+};
+var compilePropsAllows = function({ js, props, read, initialConds = [], onBreak, onReturnFail }) {
+	const inlineCondOf = (val, arg) => val.jsAllowsCond?.(js, arg) ?? val.jsCond?.(js, arg);
+	let needsV = false;
+	let needsA = false;
+	const steps = props.map((prop) => {
+		const isRead = prop === read;
+		const rawExpr = isRead ? "_r" : `data${js.prop(prop.key)}`;
+		const val = prop.value;
+		const variadicSpec = val.is("intersection") ? val.inlinableVariadicAllows : void 0;
+		if (variadicSpec) {
+			if (!isRead) needsA = true;
+			return {
+				prop,
+				isRead,
+				rawExpr,
+				variadicSpec
+			};
+		}
+		if (val.allowsCtx && val.checksCtx) return {
+			prop,
+			isRead,
+			rawExpr
+		};
+		if (isRead) return {
+			prop,
+			isRead,
+			rawExpr,
+			inlineCond: inlineCondOf(val, "_r")
+		};
+		if (val.jsCond && isSingleReadCond(val) && !val.jsAllowsCond?.(js, argSlot)) return {
+			prop,
+			isRead,
+			rawExpr,
+			singleCond: val.jsCond(js, rawExpr)
+		};
+		const inlineCond = inlineCondOf(val, argSlot);
+		if (inlineCond !== void 0 && inlineCond.includes(argSlot)) needsV = true;
+		return {
+			prop,
+			isRead,
+			rawExpr,
+			inlineCond
+		};
+	});
+	const decls = [...needsV ? ["_v"] : [], ...needsA ? ["_a"] : []];
+	if (decls.length) js.line(`var ${decls.join(", ")}`);
+	const conds = [...initialConds];
+	const flushConds = () => {
+		if (!conds.length) return;
+		js.if(`!(${conds.join(" && ")})`, () => (onBreak(), js));
+		conds.length = 0;
+	};
+	const emitStatementsFor = ({ prop, isRead, rawExpr, variadicSpec, singleCond, inlineCond }) => {
+		const val = prop.value;
+		if (variadicSpec) {
+			const arrExpr = isRead ? rawExpr : "_a";
+			if (!isRead) js.set("_a", rawExpr);
+			compileVariadicAllowsLoop({
+				js,
+				arrExpr,
+				preConds: variadicSpec.preConds,
+				variadic: variadicSpec.variadic,
+				onArrFail: onBreak,
+				onElemFail: onReturnFail
+			});
+			return;
+		}
+		if (val.allowsCtx && val.checksCtx) {
+			js.if(`!${js.inv(prop)}`, () => (onBreak(), js));
+			return;
+		}
+		if (singleCond !== void 0) {
+			js.if(`!(${singleCond})`, () => (onBreak(), js));
+			return;
+		}
+		if (inlineCond !== void 0) {
+			const bound = isRead ? inlineCond : bindArgRead(inlineCond, "_v", rawExpr);
+			js.if(`!(${bound})`, () => (onBreak(), js));
+			return;
+		}
+		js.if(`!${js.inv(val, {
+			arg: rawExpr,
+			kind: "Allows"
+		})}`, () => (onBreak(), js));
+	};
+	for (const step of steps) {
+		const { prop, isRead, rawExpr, variadicSpec, singleCond, inlineCond } = step;
+		const val = prop.value;
+		if (prop.allowsWithoutKeyIn) {
+			if (variadicSpec) {
+				if (!isRead && !variadicSpec.preConds.length) {
+					conds.push(`Array.isArray(_a = ${rawExpr})`);
+					flushConds();
+					compileVariadicAllowsLoop({
+						js,
+						arrExpr: "_a",
+						preConds: variadicSpec.preConds,
+						variadic: variadicSpec.variadic,
+						onArrFail: onBreak,
+						onElemFail: onReturnFail,
+						skipIsArray: true
+					});
+				} else {
+					flushConds();
+					emitStatementsFor(step);
+				}
+				continue;
+			}
+			if (val.allowsCtx && val.checksCtx) {
+				conds.push(`(${js.inv(prop)})`);
+				continue;
+			}
+			if (isRead) {
+				conds.push(`(${inlineCond ?? js.inv(val, {
+					arg: "_r",
+					kind: "Allows"
+				})})`);
+				continue;
+			}
+			if (singleCond !== void 0) {
+				conds.push(`(${singleCond})`);
+				continue;
+			}
+			if (inlineCond !== void 0) {
+				conds.push(`(${bindArgRead(inlineCond, "_v", rawExpr)})`);
+				continue;
+			}
+			conds.push(`(${js.inv(val, {
+				arg: rawExpr,
+				kind: "Allows"
+			})})`);
+			continue;
+		}
+		if (!isRead && val.allowsCtx && val.checksCtx) {
+			conds.push(`(${js.inv(prop)})`);
+			continue;
+		}
+		if (!isRead && prop.is("optional") && singleCond !== void 0) {
+			const key2 = js.serialize(prop.key);
+			conds.push(`(!(${key2} in data) || (${singleCond}))`);
+			continue;
+		}
+		flushConds();
+		const key = js.serialize(prop.key);
+		if (prop.is("required")) {
+			js.if(`!(${key} in data)`, () => (onBreak(), js));
+			emitStatementsFor(step);
+		} else {
+			const present = () => (emitStatementsFor(step), js);
+			js.if(`${key} in data`, present);
+		}
+	}
+	return conds;
 };
 var formatPropKey = function(key) {
 	return key === "" || key.endsWith("?") || key.startsWith("[") && key.endsWith("]") || key === "+ (undeclared)" || key.includes(":") || key.includes(",") ? JSON.stringify(key) : key;
@@ -6653,6 +7803,357 @@ var inputErrors = function(node2, value) {
 var writeNonPrimitiveNonFunctionDefaultValueMessage = function(key) {
 	return `Non-primitive default ${key === null ? "" : typeof key === "number" ? `for value at [${key}] ` : `for ${printable(key)} `}must be specified as a function like () => ({my: 'object'})`;
 };
+var implementation14 = implementNode({
+	kind: "sequence",
+	ownErr: false,
+	bareKey: "variadic",
+	keys: {
+		prefix: {
+			child: true,
+			structural: true,
+			reduceIo: function(ioKind, inner, prefix) {
+				inner.prefix = [...prefix.map((node2) => ioOf(node2, ioKind)), ...inner.prefix ?? []];
+			}
+		},
+		optionals: {
+			child: true,
+			structural: true,
+			reduceIo: (ioKind, inner, optionals) => {
+				inner.optionals = append(inner.optionals, optionals.map((node2) => ioOf(node2, ioKind)));
+			}
+		},
+		defaultables: {
+			child: (defaultables) => defaultables.map((element) => element[0]),
+			structural: true,
+			serialize: (defaults) => defaults.map((element) => [element[0].bareJson, defaultValueSerializer(element[1])]),
+			reduceIo: function(ioKind, inner, defaultables, node2) {
+				if (ioKind === "in") {
+					inner.optionals = defaultables.map((d) => d[0]._in);
+					return;
+				}
+				inner.prefix = defaultables.map((d) => node2.requiredOf(d[0])._out);
+			}
+		},
+		variadic: {
+			child: true,
+			structural: true
+		},
+		minVariadicLength: {},
+		postfix: {
+			child: true,
+			structural: true
+		}
+	},
+	defaults: { description: function(node2) {
+		if (node2.isVariadicOnly) return `${elided(node2.variadic.nestedExpr)}[]`;
+		return `[${node2.tuple.map((element) => element.kind === "defaultables" ? `${elided(element.node.nestedExpr)} = ${printable(element.default, { ownDataOnly: true })}` : element.kind === "optionals" ? `${elided(element.node.nestedExpr)}?` : element.kind === "variadic" ? `...${elided(element.node.nestedExpr)}[]` : elided(element.node.expression)).join(", ")}]`;
+	} }
+});
+var SequenceNode = class extends BaseConstraint {
+	constructor(...args) {
+		super(...args);
+		this.costly = true;
+		if (this.$.cfg.sequence.description !== $ark.defaultConfig.sequence.description) this.description;
+		if (this.inner.postfix) {
+			if (!this.inner.variadic) throwParseError(postfixWithoutVariadicMessage);
+			if (this.inner.optionals || this.inner.defaultables) throwParseError(postfixAfterOptionalOrDefaultableMessage);
+		}
+		if (this.inner.minVariadicLength && !this.inner.variadic) throwParseError("minVariadicLength may not be specified without a variadic element");
+		if (!$ark.sets && (!this.inner.variadic || this.inner.prefix || this.inner.postfix || this.inner.minVariadicLength || this.isLoose && (this.inner.optionals || this.inner.defaultables))) throwParseError(missingSetEngineMessage);
+		if (this.inner.defaultables) for (const [node2, value] of this.inner.defaultables) assertDefaultValueAssignability(this.requiredOf(node2), value, null, this);
+		this.hasMorph ||= !!this.defaultables?.some(([, defaultValue]) => typeof defaultValue === "function");
+		this.ctxMorph ||= this.defMorphs.some((morph) => morph.length === 2);
+	}
+	get implied() {
+		return $ark.kw.Array.internal;
+	}
+	tuple = sequenceInnerToTuple(this.inner);
+	/** how many prefix elements it has */
+	preLen = this.prefix?.length ?? 0;
+	/** how many defaultable elements it has */
+	defLen = this.defaultables?.length ?? 0;
+	/** how many postfix elements it has */
+	postLen = this.postfix?.length ?? 0;
+	/** its defaultable and optional elements, in order */
+	maybes = [];
+	/** its elements before its variadic element, with their kinds */
+	leading = this.tuple.filter((el) => {
+		if (el.kind === "defaultables" || el.kind === "optionals") {
+			this.maybes.push(el.node);
+			return true;
+		}
+		return el.kind === "prefix";
+	});
+	/** its variadic element, if any, then its postfix elements */
+	trail = conflatenate(this.variadic && [this.variadic], this.postfix);
+	initFlat() {
+		this.c.flatRefs = uniqueFlatRefs([...this.leading.flatMap((element, i) => flatRefsAt(`${i}`, element.node)), ...this.trail.flatMap((element) => flatRefsAt($ark.kw.nonNegativeIntegerString.internal, element))]);
+		this.c.flatMorphs = [];
+	}
+	isVariadicOnly = this.leading.length + this.postLen === 0;
+	minVariadicLength = this.inner.minVariadicLength ?? 0;
+	minLength = this.preLen + this.minVariadicLength + this.postLen;
+	/** the minLength node its length implies, if any */
+	minNode = this.minLength === 0 ? null : this.$.node("minLength", { rule: this.minLength });
+	maxLength = this.variadic ? null : this.tuple.length;
+	/** the maxLength or exactLength node its length implies, if any */
+	maxNode = this.maxLength === null ? null : this.$.node("maxLength", { rule: this.maxLength });
+	impliedBy = this.minNode ? this.maxNode ? [this.minNode, this.maxNode] : [this.minNode] : this.maxNode ? [this.maxNode] : [];
+	/** whether its optional and defaultable elements allow undefined, without exactOptionalPropertyTypes */
+	get isLoose() {
+		return this.$.cfg.exactOptionalPropertyTypes === false;
+	}
+	/** whether its defaults replace undefined too, as they do without exactOptionalPropertyTypes */
+	get defaultsUndefined() {
+		return this.isLoose && this.defLen !== 0;
+	}
+	/**
+	* an optional or defaultable element where it's required, which without
+	* exactOptionalPropertyTypes drops the undefined it allowed, as TS's `-?`
+	* does
+	*/
+	requiredOf(element) {
+		return this.isLoose ? withoutUndefined$1(element) : element;
+	}
+	/** whether data has a value at `index`, a defaultable element's index, which its default leaves alone */
+	holdsElement(data, index) {
+		return index < data.length && !(this.defaultsUndefined && data[index] === void 0);
+	}
+	/** writes whether data has a value at `index`, which its default leaves alone if it's `defaultable` */
+	jsHoldsElement(defaultable, index) {
+		return defaultable && this.defaultsUndefined ? `${index} < data.length && data[${index}] !== undefined` : `${index} < data.length`;
+	}
+	/** the morphs writing its elements' defaults */
+	defMorphs = this.defaultables?.map(([node2, defaultValue], i) => computeDefaultValueMorph(this.preLen + i, this.requiredOf(node2), defaultValue)) ?? [];
+	optionalize() {
+		const { prefix, defaultables, ...inner } = this.inner;
+		if (!prefix) return this;
+		return this.$.node("sequence", {
+			...inner,
+			optionals: conflatenate(prefix, this.maybes)
+		});
+	}
+	require() {
+		const { defaultables, optionals, ...inner } = this.inner;
+		return this.$.node("sequence", {
+			...inner,
+			prefix: conflatenate(this.prefix, this.maybes.map((node2) => this.requiredOf(node2)))
+		});
+	}
+	/** the element that checks `data[index]` */
+	atIndex(data, index) {
+		if (index < this.leading.length) return this.tuple[index];
+		const firstPostfixIndex = data.length - this.postLen;
+		if (index >= firstPostfixIndex) return {
+			kind: "postfix",
+			node: this.postfix[index - firstPostfixIndex]
+		};
+		return {
+			kind: "variadic",
+			node: this.variadic ?? throwInternalError(`Unexpected attempt to access index ${index} on ${this}`)
+		};
+	}
+	tAllows(data, ctx) {
+		const variadic = this.variadic;
+		const hasCtx = typeof ctx === "object";
+		if (variadic && !this.leading.length && !this.postLen) {
+			if (!hasCtx) {
+				for (let i = 0; i < data.length; i++) if (!variadic.tAllows(data[i], ctx)) return false;
+				return true;
+			}
+			for (let i = 0; i < data.length; i++) {
+				ctx.path.push(i);
+				const ok = variadic.tAllows(data[i], ctx);
+				ctx.path.pop();
+				if (!ok) return false;
+			}
+			return true;
+		}
+		for (let i = 0; i < data.length; i++) {
+			const node2 = nodeAtIndex(this, data, i);
+			if (!hasCtx) {
+				if (!node2.tAllows(data[i], ctx)) return false;
+			} else {
+				ctx.path.push(i);
+				const ok = node2.tAllows(data[i], ctx);
+				ctx.path.pop();
+				if (!ok) return false;
+			}
+		}
+		return true;
+	}
+	tApply(data, ctx) {
+		const errN = ctx.errN;
+		const variadic = !this.leading.length && !this.postLen ? this.variadic : void 0;
+		for (let i = 0; i < data.length; i++) {
+			const node2 = variadic ?? nodeAtIndex(this, data, i);
+			ctx.path.push(i);
+			applyValue(node2, data[i], ctx);
+			ctx.path.pop();
+			if (ctx.failFast && ctx.errN > errN) return;
+		}
+	}
+	_element;
+	get element() {
+		return this._element ??= this.$.node("union", { branches: this.children });
+	}
+	tTransform(data, ctx) {
+		return this.tfElems(data, ctx, ctx.inPlace ? void 0 : copyOf);
+	}
+	/** transforms data's elements, into the copy before the first change or, without one, in place */
+	tfElems(data, ctx, copy) {
+		let out = data;
+		for (let i = 0; i < data.length; i++) {
+			const node2 = this.atIndex(data, i).node;
+			if (!node2.tfs) continue;
+			if (i >= this.preLen && i < this.preLen + this.defLen && !this.holdsElement(data, i)) continue;
+			const element = data[i];
+			const transformed2 = travKey(i, () => transform(ctx, node2, element), ctx);
+			if (Object.is(transformed2, element)) continue;
+			if (out === data && copy) out = copy(data);
+			out[i] = transformed2;
+		}
+		return out;
+	}
+	compile(js) {
+		if (js.trav === "Transform") return this.jsTf(js);
+		if (js.trav === "Apply" && js.directKeyApply) {
+			const declaresPath = js.mark;
+			js.const("_p", "ctx._p ?? ctx.path");
+			this.jsElements(js, (keyExpr, node2) => this.jsDirectApplyElement(js, keyExpr, node2));
+			js.dropUnreadPath(declaresPath);
+		} else {
+			let elVarIdx = 0;
+			this.jsElements(js, (keyExpr, node2) => {
+				if (js.trav === "Allows" && !js.shortest && !isRefinedPattern(node2) && !node2.allowsCtx && !node2.hasAlias) {
+					const elVar = `_e${elVarIdx++}`;
+					const allowsCond = node2.jsAllowsCond?.(js, elVar);
+					if (allowsCond !== void 0) return js.const(elVar, `data[${keyExpr}]`).if(`!(${allowsCond})`, () => js.return(false));
+				}
+				return js.travKey(keyExpr, `data[${keyExpr}]`, node2);
+			});
+		}
+		js.return(true);
+	}
+	jsDirectApplyElement(js, keyExpr, node2) {
+		const valExpr = `data[${keyExpr}]`;
+		if (node2.hasMorph || node2.hasAlias || node2.tfs && node2.allowsCtx && node2.checksCtx) return js.travKey(keyExpr, valExpr, node2);
+		const checksAllowsFirst = node2.tfs || (js.loopDepth > 0 || js.checksKeysAllowsFirst && !node2.is("union") || node2.is("union") && !node2.discriminant) && isDecidedByAllows(node2);
+		const cond = node2.is("union") && !checksAllowsFirst ? void 0 : node2.jsCond?.(js, valExpr);
+		if (cond !== void 0 && !node2.is("union")) return js.travKey(keyExpr, valExpr, node2);
+		if (checksAllowsFirst && isRefinedBasis(node2)) return js.travKey(keyExpr, valExpr, node2);
+		const apply = js.traversal(node2, "Apply");
+		const runApply = (arg) => js.line(js.pushPath(keyExpr)).if(`!${apply}(${arg}, ctx)`, () => js.line(js.popPath()).return(false)).line(js.popPath());
+		const elem = `_e${js.loopDepth}`;
+		const mark = js.mark;
+		if (js.const(elem, valExpr).inlineApply(node2, elem, keyExpr)) return js;
+		js.cut(mark);
+		if (!checksAllowsFirst) return runApply(valExpr);
+		js.const(elem, valExpr);
+		const guard = isRefinedPattern(node2) ? `${js.ref(rejects)}(${js.traversal(node2, "Allows")}, ${elem})` : cond === void 0 ? `!${js.allows(node2, elem)}` : `!(${node2.jsCond(js, elem)})`;
+		return js.if(guard, () => runApply(elem));
+	}
+	jsTf(js) {
+		js.initTf(this.children).let("out", "data");
+		this.jsElemTfs(js, js.inPlace ? void 0 : `${js.ref(copyOf)}(data)`);
+		js.retIfFailed().return("out");
+	}
+	/** writes the transforms of data's elements, into `copy` before the first change or, without one, in place */
+	jsElemTfs(js, copy) {
+		let i = 0;
+		this.jsElements(js, (keyExpr, node2) => {
+			const element = `element${i}`;
+			const transformed2 = `elementTf${i++}`;
+			return js.const(element, `data[${keyExpr}]`).tfKey(transformed2, element, [{ node: node2 }], {
+				keyExpr,
+				onChange: () => (copy ? js.if("out === data", () => js.set("out", copy)) : js).line(`out[${keyExpr}] = ${transformed2}`)
+			});
+		});
+		return js;
+	}
+	/** writes the checks of data's elements */
+	jsElements(js, compileElement) {
+		const reaches = (node2) => js.trav !== "Transform" || node2.tfs;
+		if (this.prefix) {
+			for (const [i, node2] of this.prefix.entries()) if (reaches(node2)) compileElement(`${i}`, node2);
+		}
+		for (const [i, node2] of this.maybes.entries()) {
+			const dataIndex = `${i + this.preLen}`;
+			if (js.trav === "Transform") {
+				if (node2.tfs) js.if(this.jsHoldsElement(i < this.defLen, dataIndex), () => compileElement(dataIndex, node2));
+				continue;
+			}
+			js.if(`${dataIndex} >= data.length`, () => js.return(true));
+			compileElement(dataIndex, node2);
+		}
+		const variadic = this.variadic;
+		const postfix = this.postfix ?? [];
+		if (!variadic || !reaches(variadic) && !postfix.some(reaches)) return;
+		if (postfix.length) js.const("firstPostfixIndex", `data.length - ${postfix.length}`);
+		if (reaches(variadic)) {
+			if (js.trav === "Allows" && !js.shortest && !postfix.length) js.loop(`for (let i = ${this.leading.length}, len = data.length; i < len; i++)`, () => compileElement("i", variadic));
+			else js.for(`i < ${postfix.length ? "firstPostfixIndex" : "data.length"}`, () => compileElement("i", variadic), this.leading.length);
+		}
+		for (const [i, node2] of postfix.entries()) if (reaches(node2)) compileElement(`firstPostfixIndex + ${i}`, node2);
+	}
+	get foldPathKey() {
+		return $ark.kw.nonNegativeIntegerString.internal;
+	}
+	get expression() {
+		return this.description;
+	}
+};
+var nodeAtIndex = function(seq, data, index) {
+	if (index < seq.leading.length) return seq.tuple[index].node;
+	const firstPostfixIndex = data.length - seq.postLen;
+	if (index >= firstPostfixIndex) return seq.postfix[index - firstPostfixIndex];
+	return seq.variadic ?? throwInternalError(`Unexpected attempt to access index ${index} on ${seq}`);
+};
+var compileVariadicAllowsLoop = function({ js, arrExpr, preConds, variadic, onArrFail, onElemFail, skipIsArray = false }) {
+	const arrConds = [...skipIsArray ? [] : [`Array.isArray(${arrExpr})`], ...preConds.map((c) => c.jsCond(js, arrExpr))].join(" && ");
+	if (arrConds) js.if(`!(${arrConds})`, () => (onArrFail(), js));
+	js.loop(`for (let i = 0, len = ${arrExpr}.length; i < len; i++)`, () => {
+		const elExpr = `${arrExpr}[i]`;
+		if (isSingleReadCond(variadic) && variadic.jsAllowsCond?.(js, "_e") === void 0) return js.if(`!(${variadic.jsCond(js, elExpr)})`, () => (onElemFail(), js));
+		const cond = variadic.jsAllowsCond?.(js, "_e") ?? variadic.jsCond?.(js, "_e");
+		if (cond !== void 0) return js.const("_e", elExpr).if(`!(${cond})`, () => (onElemFail(), js));
+		return js.if(`!${js.inv(variadic, {
+			arg: elExpr,
+			kind: "Allows"
+		})}`, () => (onElemFail(), js));
+	});
+};
+var Sequence = {
+	impl: implementation14,
+	Node: SequenceNode
+};
+var sequenceInnerToTuple = function(inner) {
+	const tuple = [];
+	if (inner.prefix) for (const node2 of inner.prefix) tuple.push({
+		kind: "prefix",
+		node: node2
+	});
+	if (inner.defaultables) for (const [node2, defaultValue] of inner.defaultables) tuple.push({
+		kind: "defaultables",
+		node: node2,
+		default: defaultValue
+	});
+	if (inner.optionals) for (const node2 of inner.optionals) tuple.push({
+		kind: "optionals",
+		node: node2
+	});
+	if (inner.variadic) tuple.push({
+		kind: "variadic",
+		node: inner.variadic
+	});
+	if (inner.postfix) for (const node2 of inner.postfix) tuple.push({
+		kind: "postfix",
+		node: node2
+	});
+	return tuple;
+};
+var postfixAfterOptionalOrDefaultableMessage = "A postfix required element cannot follow an optional or defaultable element";
+var postfixWithoutVariadicMessage = "A postfix element requires a variadic element";
 var BaseRoot = class BaseRoot extends BaseNode {
 	get [arkKind]() {
 		return "root";
@@ -6894,6 +8395,9 @@ var BaseRoot = class BaseRoot extends BaseNode {
 	get encode() {
 		return ($ark.encode ?? throwParseError(".encode requires import \"arktype/codecs\""))(this);
 	}
+	project(from, to) {
+		return ($ark.project ?? throwParseError(".project requires import \"arktype/graph\""))(this, from, to);
+	}
 	rawPipeOnce(morph) {
 		if (hasArkKind(morph, "root")) return this.toNode(isInstanceOf(morph, BaseRoot) ? morph.internal : this.$.parseDef(morph));
 		if (typeof morph !== "function") return throwParseError(writeInvalidPipeOperandMessage(morph));
@@ -7134,7 +8638,7 @@ var writeNonStructuralOperandMessage = (operation, operand) => `${operation} ope
 var writeInvalidMergeOperandMessage = (operand) => `merge operand must resolve to an object literal type (was ${operand})`;
 var writeInvalidPipeOperandMessage = (operand) => `pipe operand must be a function or Type (was ${printable(operand)}). To pipe to a definition, use .to() instead.`;
 var writeUnresolvableMessage = (token) => `'${token}' is unresolvable`;
-var implementation14 = implementNode({
+var implementation15 = implementNode({
 	kind: "alias",
 	ownErr: false,
 	bareKey: "reference",
@@ -7189,6 +8693,7 @@ var AliasNode = class extends BaseRoot {
 		const readsIo = isIoFinal() && (this.isIo || hasArkKind(nodesById.get(this.reference) ?? this.target, "root"));
 		resolvingAliases.push(this);
 		inProgress.resolutions++;
+		inProgress.cyclic++;
 		if (readsIo) inProgress.ioReads++;
 		let resolution;
 		let resolved = false;
@@ -7367,7 +8872,7 @@ var isResolvable = function(node2) {
 };
 var writeShallowCycleErrorMessage = (name, seen) => `Alias '${name}' has a shallow resolution cycle: ${[...seen, name].join("->")}`;
 var Alias = {
-	impl: implementation14,
+	impl: implementation15,
 	Node: AliasNode
 };
 var InternalBasis = class extends BaseRoot {
@@ -7390,7 +8895,7 @@ var InternalBasis = class extends BaseRoot {
 		js.checkLeaf(this);
 	}
 };
-var implementation15 = implementNode({
+var implementation16 = implementNode({
 	kind: "domain",
 	ownErr: true,
 	bareKey: "domain",
@@ -7430,7 +8935,7 @@ var DomainNode = class extends InternalBasis {
 	checksInf = this.domain === "number" && !this.numberAllowsInfinity;
 	tAllows = this.checksNaN && this.checksInf ? (data) => Number.isFinite(data) : this.checksNaN ? (data) => typeof data === "number" && !Number.isNaN(data) : this.checksInf ? (data) => typeof data === "number" && data !== Number.POSITIVE_INFINITY && data !== Number.NEGATIVE_INFINITY : (data) => domainOf(data) === this.domain;
 	jsCond(js, data) {
-		return this.domain === "object" ? js.trav === "Apply" ? `(${data} instanceof Object || Object(${data}) === ${data})` : `${data} !== null && (typeof ${data} === "object" || typeof ${data} === "function")` : this.checksNaN && this.checksInf ? `Number.isFinite(${data})` : `typeof ${data} === ${JSON.stringify(this.domain)}${this.checksNaN ? ` && !Number.isNaN(${data})` : this.checksInf ? ` && ${data} !== Infinity && ${data} !== -Infinity` : ""}`;
+		return this.domain === "object" ? js.fewestBytes ? `Object(${data}) === ${data}` : js.trav === "Apply" ? `(${data} instanceof Object || Object(${data}) === ${data})` : `${data} !== null && (typeof ${data} === "object" || typeof ${data} === "function")` : this.checksNaN && this.checksInf ? `Number.isFinite(${data})` : `typeof ${data} === ${JSON.stringify(this.domain)}${this.checksNaN ? ` && !Number.isNaN(${data})` : this.checksInf ? ` && ${data} !== Infinity && ${data} !== -Infinity` : ""}`;
 	}
 	expression = this.numberAllowsNaN || this.numberAllowsInfinity ? `number${this.numberAllowsNaN ? " | NaN" : ""}${this.numberAllowsInfinity ? " | Infinity | -Infinity" : ""}` : this.domain;
 	get nestedExpr() {
@@ -7442,13 +8947,13 @@ var DomainNode = class extends InternalBasis {
 	boundUnit = this.domain === "string" ? boundUnits.character : void 0;
 };
 var Domain = {
-	impl: implementation15,
+	impl: implementation16,
 	Node: DomainNode,
 	writeInvalidDomainMessage: (actual) => `domain must be a valid JS domain (was ${printable(actual)})`,
 	writeBadAllowNanMessage: (actual) => `numberAllowsNaN may only be specified with domain "number" (was ${actual})`,
 	writeBadAllowInfinityMessage: (actual) => `numberAllowsInfinity may only be specified with domain "number" (was ${actual})`
 };
-var implementation16 = implementNode({
+var implementation17 = implementNode({
 	kind: "intersection",
 	ownErr: false,
 	fixJson: ({ structure, ...rest }) => hasDomain(structure, "object") ? {
@@ -7579,6 +9084,35 @@ var IntersectionNode = class extends BaseRoot {
 		const structure = this.structure;
 		if (structure?.sequence && !this.inner.predicate && !this.tfs && !structure.sequence.hasAlias && Object.keys(structure.inner).length === 1) return structure.sequence;
 	}
+	/** checks whether this node's Allows can be emitted inline as a variadic array loop */
+	get inlinableVariadicAllows() {
+		const sequence = this.inlinedSequence;
+		if (!sequence?.isVariadicOnly || !sequence.variadic || this.hasAlias || this.allowsCtx || this.tfs || !this.preStruct.every((c) => c.jsCond !== void 0) || isRefinedPattern(sequence.variadic)) return void 0;
+		return {
+			preConds: this.preStruct,
+			variadic: sequence.variadic
+		};
+	}
+	get isBoundedNumber() {
+		const domain = this.inner.domain;
+		return domain?.domain === "number" && !domain.numberAllowsNaN && !domain.numberAllowsInfinity && (this.inner.divisor !== void 0 || this.inner.min !== void 0 && Number.isFinite(this.inner.min.numRule) && this.inner.max !== void 0 && Number.isFinite(this.inner.max.numRule));
+	}
+	childAllowsCond(js, child, data) {
+		if (child === this.basis && !js.shortest && this.isBoundedNumber) return `typeof ${data} === "number"`;
+		const cond = child.jsCond?.(js, data);
+		if (cond === void 0) return void 0;
+		return child.is("predicate") ? `!!(${cond})` : cond;
+	}
+	jsAllowsCond(js, data) {
+		if (js.trav !== "Allows" || js.shortest || this.structure || this.hasAlias || this.allowsCtx) return void 0;
+		const conds = [];
+		for (const child of this.children) {
+			const cond = this.childAllowsCond(js, child, data);
+			if (cond === void 0) return void 0;
+			conds.push(cond.includes("&&") || cond.includes("||") ? `(${cond})` : cond);
+		}
+		return conds.join(" && ") || "true";
+	}
 	compile(js) {
 		if (js.trav === "Allows") this.jsAllows(js);
 		else if (js.trav === "Transform") js.return(js.inv(this.structure));
@@ -7587,8 +9121,69 @@ var IntersectionNode = class extends BaseRoot {
 	/** writes its Allows: each child's check, a basis's folded into the first key read */
 	jsAllows(js) {
 		const read = this.inner.domain?.domain === "object" && !this.preStruct.length ? this.structure?.allowsProps[0] : void 0;
+		const rejection = js.rejection(this);
 		if (read && !js.shortest) {
-			js.block("switch (data)", () => js.line("case null: case undefined: break").line("default:").line(`data${js.prop(read.key)}`).if(this.children.map((child) => child === this.basis ? objectCondition : `(${js.condition(child)})`).join(" && "), () => js.return(true))).return(js.rejection(this));
+			const struct = this.structure;
+			const readBound = read.allowsWithoutKeyIn && (!isSingleReadCond(read.value) || read.value.jsAllowsCond?.(js, "_r") !== void 0) && !(read.value.allowsCtx && read.value.checksCtx);
+			const onBreak = () => js.line("break");
+			const onReturnFail = () => js.return(rejection);
+			if (this.children.length === 2 && struct.undeclared === "reject" && !struct.index && !struct.sequence && !struct.tfs && !(js.jsonInput && struct.countsKeys)) {
+				const [preProps, postProps] = splitStrictProps(struct.allowsProps, read);
+				js.block("switch (data)", () => {
+					js.line("case null: case undefined: break").line("default:");
+					if (readBound) js.line(`var _r = data${js.prop(read.key)}`);
+					else js.line(`data${js.prop(read.key)}`);
+					const preConds = compilePropsAllows({
+						js,
+						props: preProps,
+						read: readBound ? read : void 0,
+						initialConds: [objectCondition],
+						onBreak,
+						onReturnFail
+					});
+					const emitPost = () => {
+						js.forIn("data", () => {
+							const keys = struct.props.filter((p) => typeof p.key === "string").map((p) => `case ${js.serialize(p.key)}:`);
+							if (keys.length) js.block("switch (k)", () => js.line(`${keys.join(" ")} continue`));
+							return js.if("Object.prototype.hasOwnProperty.call(data, k)", () => js.return(false));
+						});
+						if (!postProps.length) return js.return(true);
+						const postConds = compilePropsAllows({
+							js,
+							props: postProps,
+							onBreak,
+							onReturnFail
+						});
+						return postConds.length ? js.if(postConds.join(" && "), () => js.return(true)) : js.return(true);
+					};
+					if (preConds.length) js.if(preConds.join(" && "), emitPost);
+					else emitPost();
+					return js;
+				}).return(rejection);
+				return;
+			}
+			if (!struct.index && !struct.sequence && !struct.undeclared) {
+				js.block("switch (data)", () => {
+					js.line("case null: case undefined: break").line("default:");
+					if (readBound) js.line(`var _r = data${js.prop(read.key)}`);
+					else js.line(`data${js.prop(read.key)}`);
+					const conds = compilePropsAllows({
+						js,
+						props: struct.allowsProps,
+						read: readBound ? read : void 0,
+						initialConds: [objectCondition],
+						onBreak,
+						onReturnFail
+					});
+					for (const pred of this.inner.predicate ?? []) {
+						const pCond = this.childAllowsCond(js, pred, js.data);
+						conds.push(pCond ?? `!!(${js.inv(pred)})`);
+					}
+					return conds.length ? js.if(conds.join(" && "), () => js.return(true)) : js.return(true);
+				}).return(rejection);
+				return;
+			}
+			js.block("switch (data)", () => js.line("case null: case undefined: break").line("default:").line(`data${js.prop(read.key)}`).if(this.children.map((child) => child === this.basis ? objectCondition : `(${js.condition(child)})`).join(" && "), () => js.return(true))).return(rejection);
 			return;
 		}
 		const sequence = this.inlinedSequence;
@@ -7598,14 +9193,17 @@ var IntersectionNode = class extends BaseRoot {
 					sequence.compile(js);
 					return js;
 				}
-				if (child !== this.basis || !read) js.check(child, { breaks: !js.shortest });
+				if (child !== this.basis || !read || js.fewestBytes) js.check(child, { breaks: !js.shortest && rejection !== "false" });
 				else js.rejectNullish(this).line(`data${js.prop(read.key)}`).if(`!${objectCondition}`, () => js.return(false));
 			}
 			return js.return(true);
 		};
-		const rejection = js.rejection(this);
 		if (js.shortest) checks();
-		else if (!sequence && rejection === "false" && this.children.every((child) => child.jsCond !== void 0 || child.is("structure") || child.is("predicate"))) js.return(this.children.map((child) => child.is("predicate") ? `!!(${js.condition(child)})` : `(${js.condition(child)})`).join(" && ") || "true");
+		else if (!sequence && rejection === "false" && this.children.every((child) => child.jsCond !== void 0 || child.is("structure") || child.is("predicate"))) js.return(this.children.map((child) => {
+			const cond = this.childAllowsCond(js, child, js.data);
+			return cond !== void 0 ? `(${cond})` : `(${js.condition(child)})`;
+		}).join(" && ") || "true");
+		else if (rejection === "false") checks();
 		else js.block("for (;;)", checks).return(rejection);
 	}
 	/** writes its Apply: a failed basis or prestructural stops it, then its structure and predicates run in turn */
@@ -7621,16 +9219,24 @@ var IntersectionNode = class extends BaseRoot {
 			js.if(`!(${condition})`, () => js.return(`!${js.error(basis)}`));
 		}
 		if (!structure && !predicates) {
+			if (preStruct.length === 1) {
+				const cond = preStruct[0].jsCond?.(js, "data");
+				if (cond !== void 0) {
+					js.return(`${cond} || !${js.error(preStruct[0])}`);
+					return;
+				}
+			}
 			for (const node2 of preStruct) js.check(node2);
 			js.return(true);
 			return;
 		}
 		const conditions = preStruct.map((node2) => node2.jsCond(js, "data"));
-		if (conditions.length === 1) js.if(`!(${conditions[0]})`, () => js.return(`!${js.error(preStruct[0])}`));
-		else if (conditions.length) js.if(`!(${conditions.map((c) => `(${c})`).join(" && ")})`, () => js.return(`!(${conditions.map((c, i) => `(!(${c}) && ${js.error(preStruct[i])})`).join(" || ")})`));
+		if (conditions.length === 1) js.if(notJsCond(preStruct[0], "data", conditions[0]), () => js.return(`!${js.error(preStruct[0])}`));
+		else if (conditions.length) js.if(`!(${conditions.map((c) => `(${c})`).join(" && ")})`, () => js.return(`!(${conditions.map((c, i) => `(${notJsCond(preStruct[i], "data", c)} && ${js.error(preStruct[i])})`).join(" || ")})`));
 		if (!predicates) {
 			const sequence = this.inlinedSequence;
 			if (sequence) sequence.compile(js);
+			else if (js.directKeyApply && structure && !structure.sharesTfs) structure.compileDirectApply(js);
 			else js.return(js.inv(structure));
 			return;
 		}
@@ -7640,12 +9246,20 @@ var IntersectionNode = class extends BaseRoot {
 			else js.if(`!${js.inv(structure)}`, () => js.return(false)).if("ctx.errN > errN", () => js.return(true));
 		}
 		for (const predicate of predicates.slice(0, -1)) js.if(`!${js.inv(predicate)}`, () => js.return(false)).if("ctx.errN > errN", () => js.return(true));
-		js.return(js.inv(predicates[predicates.length - 1]));
+		const last = predicates[predicates.length - 1];
+		js.return(last.jsApplyExpression(js) ?? js.inv(last));
 	}
 };
-var objectCondition = "(data instanceof Object || Object(data) === data)";
+var isUserCode = (node2) => node2.userCode;
+var isStructureNode = (node2) => node2.is("structure");
+var splitStrictProps = function(props, read) {
+	if (props.some((p) => p.value.selectReferences(isUserCode).length > 0)) return [[...props], []];
+	let split = props.length;
+	while (split > 1 && props[split - 1] !== read && props[split - 1].value.selectReferences(isStructureNode).length > 0) split--;
+	return [props.slice(0, split), props.slice(split)];
+};
 var Intersection = {
-	impl: implementation16,
+	impl: implementation17,
 	Node: IntersectionNode
 };
 var writeIntersectionExpression = function(node2) {
@@ -7705,7 +9319,7 @@ var writtenPrestructuralsOf = function(node2) {
 	const impliedMinLength = sequence.preLen + sequence.postLen;
 	return node2.preStruct.filter((n) => n.kind === "minLength" ? n.rule !== impliedMinLength : n.kind === "maxLength" ? n.rule !== sequence.maxLength : n.kind !== "exactLength" || impliedMinLength !== sequence.maxLength);
 };
-var implementation17 = implementNode({
+var implementation18 = implementNode({
 	kind: "morph",
 	ownErr: false,
 	keys: {
@@ -7865,10 +9479,10 @@ var MorphNode = class extends BaseRoot {
 	}
 };
 var Morph = {
-	impl: implementation17,
+	impl: implementation18,
 	Node: MorphNode
 };
-var implementation18 = implementNode({
+var implementation19 = implementNode({
 	kind: "proto",
 	ownErr: true,
 	bareKey: "proto",
@@ -7913,17 +9527,17 @@ var ProtoNode = class extends InternalBasis {
 	}
 	domain = "object";
 	get brief() {
-		return this.meta.keyword === void 0 && this.meta.expected === void 0 ? this.description : implementation18.defaults.description(this);
+		return this.meta.keyword === void 0 && this.meta.expected === void 0 ? this.description : implementation19.defaults.description(this);
 	}
 	boundUnit = this.isArrayProto ? boundUnits.item : void 0;
 };
 var Proto = {
-	impl: implementation18,
+	impl: implementation19,
 	Node: ProtoNode,
 	writeBadInvalidDateMessage: (actual) => `dateAllowsInvalid may only be specified with constructor Date (was ${functionNameOf(actual)})`,
 	writeInvalidSchemaMessage: (actual) => `instanceOf operand must be a function (was ${domainOf(actual)})`
 };
-var implementation19 = implementNode({
+var implementation20 = implementNode({
 	kind: "union",
 	ownErr: true,
 	bareKey: "branches",
@@ -8163,12 +9777,29 @@ var UnionNode = class extends BaseRoot {
 		return transformKept(data, ctx, allowing.map((branch) => branch.tTransform), allowing);
 	}
 	jsCond(js, data) {
+		if (this.isBoolean && this.branches[0].is("unit") && this.branches[1].is("unit")) return `typeof ${data} === "boolean"`;
 		if (this.branches.length > maxInlinedBranches) return;
 		const conditions = [];
 		for (const branch of this.branches) {
 			const condition = branch.jsCond?.(js, data);
 			if (condition === void 0) return;
 			conditions.push(condition.includes("&&") ? `(${condition})` : condition);
+		}
+		return conditions.join(" || ") || "false";
+	}
+	jsAllowsCond(js, data) {
+		if (js.trav !== "Allows" || js.shortest || this.hasAlias || this.checksCtx || this.allowsCtx) return void 0;
+		if (this.isBoolean && this.branches[0].is("unit") && this.branches[1].is("unit")) return `${data} === true || ${data} === false`;
+		const direct = this.jsCond(js, data);
+		if (direct !== void 0) return direct;
+		if (this.branches.length > maxInlinedBranches) return void 0;
+		if (this.discriminant && !(this.discriminant.kind === "domain" && this.branches.length === 2)) return void 0;
+		const branches = this.discriminant ? this.branches[1].is("unit") ? [this.branches[1], this.branches[0]] : this.branches : this.branches;
+		const conditions = [];
+		for (const branch of branches) {
+			const condition = branch.jsCond?.(js, data) ?? branch.jsAllowsCond?.(js, data);
+			if (condition === void 0) return void 0;
+			conditions.push(condition.includes("&&") || condition.includes("||") ? `(${condition})` : condition);
 		}
 		return conditions.join(" || ") || "false";
 	}
@@ -8192,6 +9823,7 @@ var UnionNode = class extends BaseRoot {
 		const ownEnumGuard = fallback ? `!${compileOwnEnumerablePath(js, discriminant.path)}` : void 0;
 		const fallbackAllows = fallback ? jsAllowsInBranch(js, fallback, { kind: "Allows" }) : void 0;
 		const written = [];
+		const caseBodies = /* @__PURE__ */ new Map();
 		for (const k in cases) {
 			const v = cases[k];
 			if (js.trav === "Transform" && (v === true || !v.tfs) && !("default" in cases)) continue;
@@ -8203,8 +9835,26 @@ var UnionNode = class extends BaseRoot {
 				if (fallback && k !== "default" && v !== true && (v.tfs || fallback.tfs)) caseResult = `(${ownEnumGuard} && !(${jsAllowsInBranch(js, v, { kind: "Allows" })}) && ${fallbackAllows}) ? ${fallback.tfs ? invokeTransform(js, fallback) : "data"} : ${caseTf}`;
 				else caseResult = caseTf;
 			} else if (v === true) caseResult = "true";
-			else if (js.trav !== "Apply") caseResult = fallback && k !== "default" ? `(${jsAllowsInBranch(js, v)}) || (${ownEnumGuard} && ${fallbackAllows})` : js.inv(v);
-			else if (k === "default") caseResult = js.defaultFails?.(this, v) ?? `${js.ref(this)}.applyDefault(data, ctx, ${value})`;
+			else if (js.trav !== "Apply") {
+				const isInlinableBranch = js.directKeyApply && !fallback && v.is("intersection") && !v.basis && !v.preStruct.length && !v.inner.predicate && !v.tfs && !v.hasAlias && v.structure && !v.structure.index && !v.structure.sequence && !v.structure.undeclared && v.structure.allowsProps.length > 0 && v.structure.allowsProps.length <= 4;
+				let inlineBranch;
+				if (isInlinableBranch) {
+					const props = v.structure.allowsProps;
+					if (discriminant.kind !== "domain" && props.some((p) => !p.allowsWithoutKeyIn || p.value.is("intersection") && (p.value.jsAllowsCond !== void 0 || p.value.inlinableVariadicAllows !== void 0) || p.value.is("union") && p.value.jsAllowsCond?.(js, "_") !== void 0 || p.value.jsCond !== void 0 && !isSingleReadCond(p.value))) {
+						caseBodies.set(written.length, (caseJs) => {
+							const rem = compilePropsAllows({
+								js: caseJs,
+								props,
+								onBreak: () => caseJs.return(false),
+								onReturnFail: () => caseJs.return(false)
+							});
+							return caseJs.return(rem.join(" && ") || "true");
+						});
+						inlineBranch = "";
+					} else inlineBranch = props.map((p) => `(${js.condition(p)})`).join(" && ");
+				}
+				caseResult = fallback && k !== "default" ? `(${jsAllowsInBranch(js, v)}) || (${ownEnumGuard} && ${fallbackAllows})` : inlineBranch ?? js.inv(v);
+			} else if (k === "default") caseResult = js.defaultFails?.(this, v) ?? `${js.ref(this)}.applyDefault(data, ctx, ${value})`;
 			else {
 				const applyCase = member ? js.applyMember(v, member) : js.inv(v);
 				caseResult = !fallback ? applyCase : member?.hasAlias ? `(${ownEnumGuard} && ${fallbackAllows}) || (${applyCase})` : `(${ownEnumGuard} && ${fallbackAllows}) || ${applyCase}`;
@@ -8220,6 +9870,22 @@ var UnionNode = class extends BaseRoot {
 				return;
 			}
 		}
+		if (caseBodies.size && discriminant.kind !== "domain") {
+			js.block(`switch (${value})`, () => {
+				for (const [i, [label, returned]] of written.entries()) {
+					const body = caseBodies.get(i);
+					if (body) {
+						js.block(`${label}:`, () => (body(js), js));
+						continue;
+					}
+					const next = written[i + 1];
+					const fallsThrough = !caseBodies.has(i + 1) && label !== "default" && next?.[0] !== "default" && next?.[1] === returned;
+					js.line(fallsThrough ? `${label}:` : `${label}: return ${returned}`);
+				}
+				return js;
+			}).return(otherwise);
+			return;
+		}
 		js.switch(discriminant.kind === "domain" ? compileDomainOf(value, written.map(([label]) => label)) : value, written, otherwise);
 	}
 	/** writes the check of branches no discriminant tells apart */
@@ -8233,6 +9899,15 @@ var UnionNode = class extends BaseRoot {
 			if (js.listedFails) js.return(js.listedFails(this));
 			else js.line(`${js.ref(errorFromUnion)}(ctx, errors, ${js.ref(this.meta)}, data)`).return("!ctx.failFast");
 		} else if (js.trav === "Allows") {
+			if (!js.shortest && !this.hasAlias && !this.allowsCtx && !this.checksCtx && branches.length >= 2 && branches.length <= maxInlinedBranches && branches.every(isSimpleObjectBranch)) {
+				const firstKey = branches[0].structure.allowsProps[0].key;
+				const branchExprs = branches.map((branch) => {
+					const conds = branch.structure.allowsProps.map((prop) => prop.value.jsCond(js, `data${js.prop(prop.key)}`));
+					return conds.length === 1 ? conds[0] : `(${conds.join(" && ")})`;
+				});
+				js.block("switch (data)", () => js.line("case null: case undefined: break").line("default:").line(`data${js.prop(firstKey)}`).if(`${objectCondition} && (${branchExprs.map((c) => `(${c})`).join(" || ")})`, () => js.return(true))).return(false);
+				return;
+			}
 			for (const branch of branches) js.if((branch.checksCtx ? void 0 : branch.jsCond?.(js, "data")) ?? jsAllowsInBranch(js, branch), () => js.return(true));
 			js.return(false);
 		} else {
@@ -8247,10 +9922,16 @@ var UnionNode = class extends BaseRoot {
 	}
 };
 var Union = {
-	impl: implementation19,
+	impl: implementation20,
 	Node: UnionNode
 };
 var maxInlinedBranches = 4;
+var isInlineUnionObjProp = function(prop) {
+	return prop.allowsWithoutKeyIn && typeof prop.key !== "symbol" && isSingleReadCond(prop.value) && (prop.value.is("domain") || prop.value.is("union") && prop.value.isBoolean || prop.value.is("unit") && typeof prop.value.unit !== "symbol");
+};
+var isSimpleObjectBranch = function(branch) {
+	return branch.is("intersection") && branch.inner.domain?.domain === "object" && !branch.preStruct.length && !branch.inner.predicate && !branch.tfs && !branch.hasAlias && !branch.allowsCtx && !!branch.structure && !branch.structure.index && !branch.structure.sequence && !branch.structure.undeclared && branch.structure.allowsProps.length > 0 && branch.structure.allowsProps.length <= 3 && branch.structure.allowsProps.every(isInlineUnionObjProp);
+};
 var noneJoined = /* @__PURE__ */ new Set();
 var joinedOf = function(node2) {
 	if (node2.ordered || !node2.alters || !$ark.sets) return noneJoined;
@@ -8365,7 +10046,7 @@ var serializeUnit = function(unit) {
 	const time = dateTimeOf(unit);
 	return time !== void 0 ? Number.isNaN(time) ? "Invalid Date" : unit.toISOString() : hasDomain(unit, "object") || typeof unit === "symbol" ? registeredReference(unit) : defaultValueSerializer(unit);
 };
-var implementation20 = implementNode({
+var implementation21 = implementNode({
 	kind: "unit",
 	ownErr: true,
 	keys: { unit: {
@@ -8397,10 +10078,10 @@ var UnitNode = class extends InternalBasis {
 	})();
 };
 var Unit = {
-	impl: implementation20,
+	impl: implementation21,
 	Node: UnitNode
 };
-var implementation21 = implementNode({
+var implementation22 = implementNode({
 	kind: "index",
 	ownErr: false,
 	stacks: true,
@@ -8450,12 +10131,12 @@ var IndexNode = class extends BaseConstraint {
 	compile() {}
 };
 var Index = {
-	impl: implementation21,
+	impl: implementation22,
 	Node: IndexNode
 };
 var writeEnumerableIndexBranches = (keys) => `Index keys ${keys.join(", ")} should be specified as named props.`;
 var writeInvalidPropertyKeyMessage = (indexSchema) => `Indexed key definition '${indexSchema}' must be a string or symbol`;
-var implementation22 = implementNode({
+var implementation23 = implementNode({
 	kind: "required",
 	ownErr: true,
 	stacks: true,
@@ -8476,7 +10157,7 @@ var RequiredNode = class extends BaseProp {
 	get errorCtx() {
 		return this._errorCtx ??= Object.freeze({
 			code: "required",
-			missingValueDescription: missingDescriptionOf(this.value),
+			missingValueDescription: missingValueDescriptionOf(this.value),
 			missing: missingValueOf(this.value),
 			valueMeta: this.value.is("union") ? metaLabeledAlike(this.value.meta, this.value.branches) : this.value.meta,
 			meta: this.meta
@@ -8496,17 +10177,17 @@ var RequiredNode = class extends BaseProp {
 	}
 };
 var Required$1 = {
-	impl: implementation22,
+	impl: implementation23,
 	Node: RequiredNode
 };
 var unknownValue = Object.freeze({ code: "intersection" });
-var missingDescriptionOf = function(value) {
+var missingValueDescriptionOf = function(value) {
 	const authored = authoredDescriptionOf(value.meta);
 	if (authored !== void 0) return authored;
-	if (value.is("union")) return value.distribute(missingDescriptionOf, describeBranches);
-	if (value.is("intersection")) return value.basis ? missingDescriptionOf(value.basis) : "present";
-	if (value.is("morph")) return value._in.meta.description !== void 0 && value._in.meta.expected === void 0 ? value._in.meta.description : missingDescriptionOf(value._in);
-	if (value.is("alias")) return isResolutionFinal() ? missingDescriptionOf(value.resolution) : "an object";
+	if (value.is("union")) return value.distribute(missingValueDescriptionOf, describeBranches);
+	if (value.is("intersection")) return value.basis ? missingValueDescriptionOf(value.basis) : "present";
+	if (value.is("morph")) return value._in.meta.description !== void 0 && value._in.meta.expected === void 0 ? value._in.meta.description : missingValueDescriptionOf(value._in);
+	if (value.is("alias")) return isResolutionFinal() ? missingValueDescriptionOf(value.resolution) : "an object";
 	return value.brief;
 };
 var missingValueOf = function(value) {
@@ -8549,307 +10230,6 @@ var missingValueOf = function(value) {
 	if (value.is("unit") && value.domain === "object" && authored === void 0) return missingValueOf($ark.kw.object);
 	return Object.freeze(value.errorCtx);
 };
-var implementation23 = implementNode({
-	kind: "sequence",
-	ownErr: false,
-	bareKey: "variadic",
-	keys: {
-		prefix: {
-			child: true,
-			structural: true,
-			reduceIo: function(ioKind, inner, prefix) {
-				inner.prefix = [...prefix.map((node2) => ioOf(node2, ioKind)), ...inner.prefix ?? []];
-			}
-		},
-		optionals: {
-			child: true,
-			structural: true,
-			reduceIo: (ioKind, inner, optionals) => {
-				inner.optionals = append(inner.optionals, optionals.map((node2) => ioOf(node2, ioKind)));
-			}
-		},
-		defaultables: {
-			child: (defaultables) => defaultables.map((element) => element[0]),
-			structural: true,
-			serialize: (defaults) => defaults.map((element) => [element[0].bareJson, defaultValueSerializer(element[1])]),
-			reduceIo: function(ioKind, inner, defaultables, node2) {
-				if (ioKind === "in") {
-					inner.optionals = defaultables.map((d) => d[0]._in);
-					return;
-				}
-				inner.prefix = defaultables.map((d) => node2.requiredOf(d[0])._out);
-			}
-		},
-		variadic: {
-			child: true,
-			structural: true
-		},
-		minVariadicLength: {},
-		postfix: {
-			child: true,
-			structural: true
-		}
-	},
-	defaults: { description: function(node2) {
-		if (node2.isVariadicOnly) return `${elided(node2.variadic.nestedExpr)}[]`;
-		return `[${node2.tuple.map((element) => element.kind === "defaultables" ? `${elided(element.node.nestedExpr)} = ${printable(element.default, { ownDataOnly: true })}` : element.kind === "optionals" ? `${elided(element.node.nestedExpr)}?` : element.kind === "variadic" ? `...${elided(element.node.nestedExpr)}[]` : elided(element.node.expression)).join(", ")}]`;
-	} }
-});
-var SequenceNode = class extends BaseConstraint {
-	constructor(...args) {
-		super(...args);
-		this.costly = true;
-		if (this.$.cfg.sequence.description !== $ark.defaultConfig.sequence.description) this.description;
-		if (this.inner.postfix) {
-			if (!this.inner.variadic) throwParseError(postfixWithoutVariadicMessage);
-			if (this.inner.optionals || this.inner.defaultables) throwParseError(postfixAfterOptionalOrDefaultableMessage);
-		}
-		if (this.inner.minVariadicLength && !this.inner.variadic) throwParseError("minVariadicLength may not be specified without a variadic element");
-		if (!$ark.sets && (!this.inner.variadic || this.inner.prefix || this.inner.postfix || this.inner.minVariadicLength || this.isLoose && (this.inner.optionals || this.inner.defaultables))) throwParseError(missingSetEngineMessage);
-		if (this.inner.defaultables) for (const [node2, value] of this.inner.defaultables) assertDefaultValueAssignability(this.requiredOf(node2), value, null, this);
-		this.hasMorph ||= !!this.defaultables?.some(([, defaultValue]) => typeof defaultValue === "function");
-		this.ctxMorph ||= this.defMorphs.some((morph) => morph.length === 2);
-	}
-	get implied() {
-		return $ark.kw.Array.internal;
-	}
-	tuple = sequenceInnerToTuple(this.inner);
-	/** how many prefix elements it has */
-	preLen = this.prefix?.length ?? 0;
-	/** how many defaultable elements it has */
-	defLen = this.defaultables?.length ?? 0;
-	/** how many postfix elements it has */
-	postLen = this.postfix?.length ?? 0;
-	/** its defaultable and optional elements, in order */
-	maybes = [];
-	/** its elements before its variadic element, with their kinds */
-	leading = this.tuple.filter((el) => {
-		if (el.kind === "defaultables" || el.kind === "optionals") {
-			this.maybes.push(el.node);
-			return true;
-		}
-		return el.kind === "prefix";
-	});
-	/** its variadic element, if any, then its postfix elements */
-	trail = conflatenate(this.variadic && [this.variadic], this.postfix);
-	initFlat() {
-		this.c.flatRefs = uniqueFlatRefs([...this.leading.flatMap((element, i) => flatRefsAt(`${i}`, element.node)), ...this.trail.flatMap((element) => flatRefsAt($ark.kw.nonNegativeIntegerString.internal, element))]);
-		this.c.flatMorphs = [];
-	}
-	isVariadicOnly = this.leading.length + this.postLen === 0;
-	minVariadicLength = this.inner.minVariadicLength ?? 0;
-	minLength = this.preLen + this.minVariadicLength + this.postLen;
-	/** the minLength node its length implies, if any */
-	minNode = this.minLength === 0 ? null : this.$.node("minLength", { rule: this.minLength });
-	maxLength = this.variadic ? null : this.tuple.length;
-	/** the maxLength or exactLength node its length implies, if any */
-	maxNode = this.maxLength === null ? null : this.$.node("maxLength", { rule: this.maxLength });
-	impliedBy = this.minNode ? this.maxNode ? [this.minNode, this.maxNode] : [this.minNode] : this.maxNode ? [this.maxNode] : [];
-	/** whether its optional and defaultable elements allow undefined, without exactOptionalPropertyTypes */
-	get isLoose() {
-		return this.$.cfg.exactOptionalPropertyTypes === false;
-	}
-	/** whether its defaults replace undefined too, as they do without exactOptionalPropertyTypes */
-	get defaultsUndefined() {
-		return this.isLoose && this.defLen !== 0;
-	}
-	/**
-	* an optional or defaultable element where it's required, which without
-	* exactOptionalPropertyTypes drops the undefined it allowed, as TS's `-?`
-	* does
-	*/
-	requiredOf(element) {
-		return this.isLoose ? withoutUndefined$1(element) : element;
-	}
-	/** whether data has a value at `index`, a defaultable element's index, which its default leaves alone */
-	holdsElement(data, index) {
-		return index < data.length && !(this.defaultsUndefined && data[index] === void 0);
-	}
-	/** writes whether data has a value at `index`, which its default leaves alone if it's `defaultable` */
-	jsHoldsElement(defaultable, index) {
-		return defaultable && this.defaultsUndefined ? `${index} < data.length && data[${index}] !== undefined` : `${index} < data.length`;
-	}
-	/** the morphs writing its elements' defaults */
-	defMorphs = this.defaultables?.map(([node2, defaultValue], i) => computeDefaultValueMorph(this.preLen + i, this.requiredOf(node2), defaultValue)) ?? [];
-	optionalize() {
-		const { prefix, defaultables, ...inner } = this.inner;
-		if (!prefix) return this;
-		return this.$.node("sequence", {
-			...inner,
-			optionals: conflatenate(prefix, this.maybes)
-		});
-	}
-	require() {
-		const { defaultables, optionals, ...inner } = this.inner;
-		return this.$.node("sequence", {
-			...inner,
-			prefix: conflatenate(this.prefix, this.maybes.map((node2) => this.requiredOf(node2)))
-		});
-	}
-	/** the element that checks `data[index]` */
-	atIndex(data, index) {
-		if (index < this.leading.length) return this.tuple[index];
-		const firstPostfixIndex = data.length - this.postLen;
-		if (index >= firstPostfixIndex) return {
-			kind: "postfix",
-			node: this.postfix[index - firstPostfixIndex]
-		};
-		return {
-			kind: "variadic",
-			node: this.variadic ?? throwInternalError(`Unexpected attempt to access index ${index} on ${this}`)
-		};
-	}
-	tAllows(data, ctx) {
-		const variadic = this.variadic;
-		const hasCtx = typeof ctx === "object";
-		if (variadic && !this.leading.length && !this.postLen) {
-			if (!hasCtx) {
-				for (let i = 0; i < data.length; i++) if (!variadic.tAllows(data[i], ctx)) return false;
-				return true;
-			}
-			for (let i = 0; i < data.length; i++) {
-				ctx.path.push(i);
-				const ok = variadic.tAllows(data[i], ctx);
-				ctx.path.pop();
-				if (!ok) return false;
-			}
-			return true;
-		}
-		for (let i = 0; i < data.length; i++) {
-			const node2 = nodeAtIndex(this, data, i);
-			if (!hasCtx) {
-				if (!node2.tAllows(data[i], ctx)) return false;
-			} else {
-				ctx.path.push(i);
-				const ok = node2.tAllows(data[i], ctx);
-				ctx.path.pop();
-				if (!ok) return false;
-			}
-		}
-		return true;
-	}
-	tApply(data, ctx) {
-		const errN = ctx.errN;
-		const variadic = !this.leading.length && !this.postLen ? this.variadic : void 0;
-		for (let i = 0; i < data.length; i++) {
-			const node2 = variadic ?? nodeAtIndex(this, data, i);
-			ctx.path.push(i);
-			applyValue(node2, data[i], ctx);
-			ctx.path.pop();
-			if (ctx.failFast && ctx.errN > errN) return;
-		}
-	}
-	_element;
-	get element() {
-		return this._element ??= this.$.node("union", { branches: this.children });
-	}
-	tTransform(data, ctx) {
-		return this.tfElems(data, ctx, ctx.inPlace ? void 0 : copyOf);
-	}
-	/** transforms data's elements, into the copy before the first change or, without one, in place */
-	tfElems(data, ctx, copy) {
-		let out = data;
-		for (let i = 0; i < data.length; i++) {
-			const node2 = this.atIndex(data, i).node;
-			if (!node2.tfs) continue;
-			if (i >= this.preLen && i < this.preLen + this.defLen && !this.holdsElement(data, i)) continue;
-			const element = data[i];
-			const transformed2 = travKey(i, () => transform(ctx, node2, element), ctx);
-			if (Object.is(transformed2, element)) continue;
-			if (out === data && copy) out = copy(data);
-			out[i] = transformed2;
-		}
-		return out;
-	}
-	compile(js) {
-		if (js.trav === "Transform") return this.jsTf(js);
-		this.jsElements(js, (keyExpr, node2) => js.travKey(keyExpr, `data[${keyExpr}]`, node2));
-		js.return(true);
-	}
-	jsTf(js) {
-		js.initTf(this.children).let("out", "data");
-		this.jsElemTfs(js, js.inPlace ? void 0 : `${js.ref(copyOf)}(data)`);
-		js.retIfFailed().return("out");
-	}
-	/** writes the transforms of data's elements, into `copy` before the first change or, without one, in place */
-	jsElemTfs(js, copy) {
-		let i = 0;
-		this.jsElements(js, (keyExpr, node2) => {
-			const element = `element${i}`;
-			const transformed2 = `elementTf${i++}`;
-			return js.const(element, `data[${keyExpr}]`).tfKey(transformed2, element, [{ node: node2 }], {
-				keyExpr,
-				onChange: () => (copy ? js.if("out === data", () => js.set("out", copy)) : js).line(`out[${keyExpr}] = ${transformed2}`)
-			});
-		});
-		return js;
-	}
-	/** writes the checks of data's elements */
-	jsElements(js, compileElement) {
-		const reaches = (node2) => js.trav !== "Transform" || node2.tfs;
-		if (this.prefix) {
-			for (const [i, node2] of this.prefix.entries()) if (reaches(node2)) compileElement(`${i}`, node2);
-		}
-		for (const [i, node2] of this.maybes.entries()) {
-			const dataIndex = `${i + this.preLen}`;
-			if (js.trav === "Transform") {
-				if (node2.tfs) js.if(this.jsHoldsElement(i < this.defLen, dataIndex), () => compileElement(dataIndex, node2));
-				continue;
-			}
-			js.if(`${dataIndex} >= data.length`, () => js.return(true));
-			compileElement(dataIndex, node2);
-		}
-		const variadic = this.variadic;
-		const postfix = this.postfix ?? [];
-		if (!variadic || !reaches(variadic) && !postfix.some(reaches)) return;
-		if (postfix.length) js.const("firstPostfixIndex", `data.length - ${postfix.length}`);
-		if (reaches(variadic)) js.for(`i < ${postfix.length ? "firstPostfixIndex" : "data.length"}`, () => compileElement("i", variadic), this.leading.length);
-		for (const [i, node2] of postfix.entries()) if (reaches(node2)) compileElement(`firstPostfixIndex + ${i}`, node2);
-	}
-	get foldPathKey() {
-		return $ark.kw.nonNegativeIntegerString.internal;
-	}
-	get expression() {
-		return this.description;
-	}
-};
-var nodeAtIndex = function(seq, data, index) {
-	if (index < seq.leading.length) return seq.tuple[index].node;
-	const firstPostfixIndex = data.length - seq.postLen;
-	if (index >= firstPostfixIndex) return seq.postfix[index - firstPostfixIndex];
-	return seq.variadic ?? throwInternalError(`Unexpected attempt to access index ${index} on ${seq}`);
-};
-var Sequence = {
-	impl: implementation23,
-	Node: SequenceNode
-};
-var sequenceInnerToTuple = function(inner) {
-	const tuple = [];
-	if (inner.prefix) for (const node2 of inner.prefix) tuple.push({
-		kind: "prefix",
-		node: node2
-	});
-	if (inner.defaultables) for (const [node2, defaultValue] of inner.defaultables) tuple.push({
-		kind: "defaultables",
-		node: node2,
-		default: defaultValue
-	});
-	if (inner.optionals) for (const node2 of inner.optionals) tuple.push({
-		kind: "optionals",
-		node: node2
-	});
-	if (inner.variadic) tuple.push({
-		kind: "variadic",
-		node: inner.variadic
-	});
-	if (inner.postfix) for (const node2 of inner.postfix) tuple.push({
-		kind: "postfix",
-		node: node2
-	});
-	return tuple;
-};
-var postfixAfterOptionalOrDefaultableMessage = "A postfix required element cannot follow an optional or defaultable element";
-var postfixWithoutVariadicMessage = "A postfix element requires a variadic element";
 var createStructuralWriter = function(childStringProp) {
 	return (node2) => {
 		if (node2.props.length || node2.index) {
@@ -8901,6 +10281,7 @@ var implementation24 = implementNode({
 	defaults: { description: structuralDescription }
 });
 var noSiblings = [];
+var rejectsUndeclared = (node2) => node2.is("intersection") && node2.structure?.undeclared === "reject";
 var reachesUserCode = function(root) {
 	const final = isResolutionFinal();
 	const reached = /* @__PURE__ */ new Set();
@@ -9352,6 +10733,112 @@ var StructureNode = class extends BaseConstraint {
 		}
 		return js.return(true);
 	}
+	/** writes a direct monomorphic Apply for speed builds, avoiding megamorphic ctx._k */
+	compileDirectApply(js) {
+		const props = this.propsOf(js);
+		const plans = [];
+		let needsDirect = false;
+		for (const prop of props) {
+			const expr = prop.jsExpression(js);
+			if (expr === void 0) {
+				plans.push({
+					kind: "fallback",
+					prop
+				});
+				continue;
+			}
+			const reqDirect = /^!ctx\._k\(([\w$]+), data, ("(?:[^"\\]|\\.)*"|[\w$]+), ("(?:[^"\\]|\\.)*")\)$/.exec(expr);
+			if (reqDirect) {
+				needsDirect = true;
+				plans.push({
+					kind: "reqDirect",
+					prop,
+					apply: reqDirect[1],
+					key: reqDirect[2],
+					expected: reqDirect[3]
+				});
+				continue;
+			}
+			const reqBy = /^!runtime\.reqKeyBy\(ctx, ([\w$]+), ([\w$]+), data, ("(?:[^"\\]|\\.)*"|[\w$]+), ("(?:[^"\\]|\\.)*")\)$/.exec(expr);
+			if (reqBy) {
+				needsDirect = true;
+				plans.push({
+					kind: "reqBy",
+					prop,
+					allows: reqBy[1],
+					apply: reqBy[2],
+					key: reqBy[3],
+					expected: reqBy[4]
+				});
+				continue;
+			}
+			const optBy = /^!runtime\.optKeyBy\(ctx, ([\w$]+), ([\w$]+), data, ("(?:[^"\\]|\\.)*"|[\w$]+)\)$/.exec(expr);
+			if (optBy) {
+				needsDirect = true;
+				plans.push({
+					kind: "opt",
+					prop,
+					allows: optBy[1],
+					apply: optBy[2],
+					key: optBy[3]
+				});
+				continue;
+			}
+			const opt = /^!runtime\.optKey\(ctx, ([\w$]+), data, ("(?:[^"\\]|\\.)*"|[\w$]+)\)$/.exec(expr);
+			if (opt) {
+				needsDirect = true;
+				plans.push({
+					kind: "opt",
+					prop,
+					apply: opt[1],
+					key: opt[2]
+				});
+				continue;
+			}
+			plans.push({
+				kind: "expr",
+				expr
+			});
+		}
+		if (!needsDirect && !this.sequence && !this.index && this.undeclared !== "reject" && plans.every((p) => p.kind === "expr")) {
+			const conj = plans.map((p) => `(${p.expr})`).join(" && ") || "true";
+			js.return(conj);
+			return;
+		}
+		const declaresPath = js.mark;
+		if (needsDirect) js.const("_p", "ctx._p ?? ctx.path").line("let _v");
+		const applies = (key, apply) => js.line(js.pushPath(key)).if(`!${apply}(_v, ctx)`, () => js.line(js.popPath()).return(false)).line(js.popPath());
+		const inlines = (plan) => plan.apply === js.traversal(plan.prop.value, "Apply") && js.inlineApply(plan.prop.value, "_v", plan.key);
+		for (const plan of plans) if (plan.kind === "expr") js.if(`!(${plan.expr})`, () => js.return(false));
+		else if (plan.kind === "reqDirect") {
+			const access = `data${js.prop(plan.prop.key)}`;
+			js.line(`_v = ${access}`);
+			js.if(`_v === undefined && !(${plan.key} in data)`, () => js.if(js.failsMissing(plan.key, "_v", plan.expected), () => js.return(false))).else(() => {
+				if (inlines(plan)) return js;
+				const run = () => applies(plan.key, plan.apply);
+				return js.checksKeysAllowsFirst && isDecidedByAllows(plan.prop.value) && !rejectsUndeclared(plan.prop.value) ? js.if(`!${js.traversal(plan.prop.value, "Allows")}(_v, ctx)`, run) : run();
+			});
+		} else if (plan.kind === "reqBy") {
+			const access = `data${js.prop(plan.prop.key)}`;
+			js.line(`_v = ${access}`);
+			js.if(`_v === undefined && !(${plan.key} in data)`, () => js.if(js.failsMissing(plan.key, "_v", plan.expected), () => js.return(false))).else(() => inlines(plan) ? js : js.if(`!${plan.allows}(_v, ctx)`, () => applies(plan.key, plan.apply)));
+		} else if (plan.kind === "opt") {
+			const access = `data${js.prop(plan.prop.key)}`;
+			js.line(`_v = ${access}`);
+			js.if(`_v !== undefined || ${plan.key} in data`, () => {
+				if (inlines(plan)) return js;
+				const run = () => applies(plan.key, plan.apply);
+				return plan.allows ? js.if(`!${plan.allows}(_v, ctx)`, run) : run();
+			});
+		} else js.check(plan.prop);
+		if (this.sequence) js.check(this.sequence);
+		if (this.index) {
+			js.const("keys", "Object.keys(data)").const("isArray", "Array.isArray(data)").for("i < keys.length", () => this.jsEntry(js.const("k", "keys[i]"), "string"));
+			if (this.indexSyms) js.loop("for (const k of Object.getOwnPropertySymbols(data))", () => this.jsEntry(js, "symbol"));
+		} else if (this.undeclared === "reject") js.forIn("data", () => this.jsEntry(js, "string"));
+		if (needsDirect) js.dropUnreadPath(declaresPath);
+		js.return(true);
+	}
 	get countsKeys() {
 		return !this.index && !this.sequence && this.props.every((prop) => typeof prop.key === "string" && !(prop.key in Object.prototype));
 	}
@@ -9434,7 +10921,7 @@ var StructureNode = class extends BaseConstraint {
 	}
 	/** writes the copy of a plain object missing every default, its only changes, once */
 	jsCopyOnce(js) {
-		if (this.hasMorph || this.undeclared === "delete" || js.inPlace) return js;
+		if (this.hasMorph || this.undeclared === "delete" || js.inPlace || js.shortest) return js;
 		const keys = this.defaultable.map((prop) => prop.key);
 		return js.if(`${keys.map((k) => `!(${js.serialize(k)} in data) && `).join("")}${this.jsShapeCheck(js)}Object.getPrototypeOf(data) === Object.prototype`, () => {
 			js.const("out", "{ ...data }");
@@ -9456,7 +10943,7 @@ var StructureNode = class extends BaseConstraint {
 	/** writes `out`, which a transform writes into: data at the first site and where it writes in place */
 	jsCopy(js, options) {
 		if (this.writesInto(js)) return js;
-		const copy = () => this.sequence ? this.jsCopyProps(js.set("out", `${js.ref(copyOf)}(data)`), "data", "out") : js.set("out", `${this.jsShapeCheck(js)}Object.getPrototypeOf(data) === Object.prototype ? { ...data } : ${js.ref(copyOf)}(data)`);
+		const copy = () => this.sequence ? this.jsCopyProps(js.set("out", `${js.ref(copyOf)}(data)`), "data", "out") : js.shortest ? js.set("out", `${js.ref(copyOf)}(data)`) : js.set("out", `${this.jsShapeCheck(js)}Object.getPrototypeOf(data) === Object.prototype ? { ...data } : ${js.ref(copyOf)}(data)`);
 		return options?.first ? copy() : js.if("out === data", copy);
 	}
 	/** writes the check of data's shape, reading a required key first; copyOf handles data without it */
@@ -9587,7 +11074,7 @@ var StructureNode = class extends BaseConstraint {
 		if (this.index) for (const node2 of this.index) js.if(js.allows(node2.signature, "k"), () => js.travKey(keyDomain === "string" ? jsArrayPathKey(js) : "k", "data[k]", node2.value));
 		if (this.undeclared === "reject" && keyDomain === "string") {
 			const isOwn = "Object.prototype.hasOwnProperty.call(data, k)";
-			const skipsInherited = !this.index && !this.sequence && js.trav === "Allows";
+			const skipsInherited = !this.index && !this.sequence;
 			if (skipsInherited) js.line(`if (!${isOwn}) continue`);
 			const props = this.props.filter((prop) => typeof prop.key === keyDomain);
 			if (props.length) compileDeclaredKeySwitch(js, props);
@@ -9705,7 +11192,7 @@ var getPossibleMorph = function(node2) {
 	return defaultableMorphsCache.set(cacheKey, $arkStructuralMorph);
 };
 var jsSetOwnProp = function(js, target, key, value, isPlain = false) {
-	return key === "__proto__" ? `Object.defineProperty(${target}, "__proto__", { value: ${value}, writable: true, enumerable: true, configurable: true })` : key in Object.prototype ? `${js.ref(setOwnValue)}(${target}, ${js.serialize(key)}, ${value})` : isPlain ? `${target}${js.prop(key)} = ${value}` : `Object.getPrototypeOf(${target}) === Object.prototype ? (${target}${js.prop(key)} = ${value}) : ${js.ref(setOwnValue)}(${target}, ${js.serialize(key)}, ${value})`;
+	return key === "__proto__" ? `Object.defineProperty(${target}, "__proto__", { value: ${value}, writable: true, enumerable: true, configurable: true })` : key in Object.prototype ? `${js.ref(setOwnValue)}(${target}, ${js.serialize(key)}, ${value})` : isPlain ? `${target}${js.prop(key)} = ${value}` : js.shortest ? `${js.ref(setOwnValue)}(${target}, ${js.serialize(key)}, ${value})` : `Object.getPrototypeOf(${target}) === Object.prototype ? (${target}${js.prop(key)} = ${value}) : ${js.ref(setOwnValue)}(${target}, ${js.serialize(key)}, ${value})`;
 };
 var compileDefault = function(js, node2, out, isPlain = false) {
 	if (hasPlainDefault(node2)) return js.line(jsSetOwnProp(js, out, node2.key, serializeDefault(js, node2.default), isPlain));
@@ -10607,6 +12094,7 @@ var transformedKinds = [
 var compilerOf = (link) => link.opts.compiler ?? TraversalCompiler;
 var declareTraversal = function(link, node2, kind) {
 	const js = new (compilerOf(link))(kind, link, kind !== "Transform" || node2.tfCtx).indent();
+	js.root = node2;
 	node2.compile(js);
 	const name = js.refToId(node2.id, { kind });
 	link.members.push([name, js.write("function")]);
@@ -11467,7 +12955,7 @@ var withPrefixedMeta = function(input) {
 		meta
 	} : input;
 };
-// ../node_modules/.pnpm/arktype@3.0.6/node_modules/arktype/out/chunk-YQFD6VPC.js
+// ../node_modules/.pnpm/arktype@3.0.8/node_modules/arktype/out/chunk-QZEMLHND.js
 var preferredUnitFor = (winnerUnit, otherUnit) => isCustomBoundUnit(winnerUnit) ? winnerUnit : isCustomBoundUnit(otherUnit) ? otherUnit : winnerUnit ?? otherUnit;
 var withPreferredUnit = function(winner, other, ctx) {
 	const target = winner;
@@ -11491,7 +12979,16 @@ var excludeFromBound = function(bound, notEqual2, ctx) {
 		...unit2 ? { unit: unit2 } : {}
 	})) : value > bound.numRule === (bound.limitKind === "upper") ? withPreferredUnit(bound, notEqual2, ctx) : null;
 };
-var pattern = { intersections: { pattern: () => null } };
+var pattern = {
+	reduce: (inner, $) => $ark.patterns?.reducePattern(inner, $),
+	intersections: {
+		pattern: (l, r, ctx) => $ark.patterns?.intersectPatterns(l, r, ctx) ?? null,
+		exactLength: (l, r) => $ark.patterns?.intersectLength(l, r) ?? null,
+		maxLength: (l, r) => $ark.patterns?.intersectLength(l, r) ?? null,
+		minLength: (l, r) => $ark.patterns?.intersectLength(l, r) ?? null,
+		notEqualLength: (l, r) => $ark.patterns?.intersectLength(l, r) ?? null
+	}
+};
 var divisor = {
 	reduce: (inner, $) => inner.rule < 0 ? $.node("divisor", { rule: -inner.rule }) : void 0,
 	intersections: {
@@ -11589,6 +13086,7 @@ var asOptionalDisjoint = (disjoint) => new Disjoint(...disjoint.map((entry) => (
 var intersectConstraints = function(s) {
 	const head = s.r.shift();
 	if (!head) {
+		if (s.kind === "intersection" && $ark.patterns && s.l.length >= 2) $ark.patterns.pruneRedundantPatterns(s.l);
 		let result = s.l.length === 0 && s.kind === "structure" && (!s.baseInner.undeclared || s.baseInner.undeclared === "ignore") ? $ark.kw.unknown.internal : s.l.length === 0 && s.kind === "intersection" && basisOf(s.baseInner) ? basisOf(s.baseInner) : s.ctx.$.node(s.kind, Object.assign(s.baseInner, unflattenConstraints(s.l)), { reduced: true });
 		if (s.roots.length && result.is("structure")) result = s.ctx.$.node("intersection", { structure: result });
 		for (const root of s.roots) {
@@ -11772,7 +13270,7 @@ var constrainIntersection = function(l, inner, $) {
 		pipe: false
 	});
 	if (result instanceof Disjoint) return result;
-	return $ark.sets.disjointOf?.(result) ?? (l.equals(result) && listsKeysAlike(l, result) && sameBoundUnits(l, result) ? l : result);
+	return disjointOf(result) ?? (l.equals(result) && listsKeysAlike(l, result) && sameBoundUnits(l, result) ? l : result);
 };
 var intersectIntersections = function(l, r, ctx, flatten = flattenConstraints) {
 	const baseInner = {};
@@ -11787,12 +13285,26 @@ var intersectIntersections = function(l, r, ctx, flatten = flattenConstraints) {
 		const disjoint = lBasis ? disjointFromImplied(rConstraints, lBasis, ctx)?.invert() : disjointFromImplied(lConstraints, rBasis, ctx);
 		if (disjoint) return disjoint;
 	}
+	const roots = [];
+	if ($ark.patterns) {
+		const isSingle = !lBasis && !lConstraints.length;
+		for (const constraints of [lConstraints, rConstraints]) for (let i = 0; i < constraints.length; i++) {
+			const c = constraints[i];
+			if (!c.is("pattern")) continue;
+			const root = $ark.patterns.reducePatternToRoot(c, ctx.$);
+			if (!root) continue;
+			constraints.splice(i--, 1);
+			if (root.isUnknown()) continue;
+			if (isSingle && root.isNever()) return root;
+			roots.push(root);
+		}
+	}
 	return intersectConstraints({
 		kind: "intersection",
 		baseInner,
 		l: lConstraints,
 		r: rConstraints,
-		roots: [],
+		roots,
 		ctx
 	});
 };
@@ -13748,7 +15260,8 @@ var setImplementationsByKind = {
 	sequence,
 	structure
 };
-var intersectionCache = /* @__PURE__ */ new WeakMap();
+var defaultIntersectionCache = /* @__PURE__ */ new WeakMap();
+var patternIntersectionCache = /* @__PURE__ */ new WeakMap();
 var checkedAsOf = 0;
 var intersectNodesRoot = (l, r, $) => intersectOrPipeNodes(l, r, {
 	$,
@@ -13760,11 +15273,14 @@ var pipeNodesRoot = (l, r, $) => intersectOrPipeNodes(l, r, {
 	invert: false,
 	pipe: true
 });
+var disjointOf = (node2) => $ark.sets.disjointOf?.(node2) ?? $ark.patterns?.disjointOf(node2);
 var intersectOrPipeNodes = (function(l, r, ctx) {
 	if (checkedAsOf !== uncheckedDiscards()) {
-		intersectionCache = /* @__PURE__ */ new WeakMap();
+		defaultIntersectionCache = /* @__PURE__ */ new WeakMap();
+		patternIntersectionCache = /* @__PURE__ */ new WeakMap();
 		checkedAsOf = uncheckedDiscards();
 	}
+	const intersectionCache = $ark.patterns ? patternIntersectionCache : defaultIntersectionCache;
 	let cacheByOperator = intersectionCache.get(ctx.$);
 	if (!cacheByOperator) intersectionCache.set(ctx.$, cacheByOperator = {
 		"&": /* @__PURE__ */ new WeakMap(),
@@ -13781,7 +15297,7 @@ var intersectOrPipeNodes = (function(l, r, ctx) {
 	const isPureIntersection = !ctx.pipe || !l.alters && !r.alters;
 	if (isPureIntersection && l.equals(r) && sameBoundUnits(l, r)) return l;
 	let result = isPureIntersection ? disjointInputsOf(l, r, ctx) ?? _intersectNodes(l, r, ctx) : l.hasKindIn(...rootKinds) ? _pipeNodes(l, r, ctx) : _intersectNodes(l, r, ctx);
-	if (isNode(result)) result = $ark.sets.disjointOf?.(result) ?? (l.equals(result) && listsKeysAlike(l, result) && sameBoundUnits(l, result) ? l : r.equals(result) && listsKeysAlike(r, result) && sameBoundUnits(r, result) ? r : result);
+	if (isNode(result)) result = disjointOf(result) ?? (l.equals(result) && listsKeysAlike(l, result) && sameBoundUnits(l, result) ? l : r.equals(result) && listsKeysAlike(r, result) && sameBoundUnits(r, result) ? r : result);
 	if (!cacheByR) cacheByL.set(l, cacheByR = /* @__PURE__ */ new WeakMap());
 	cacheByR.set(r, result);
 	$ark.reached?.store(mark, cacheByR, r);
@@ -14732,7 +16248,7 @@ var parseEnclosed = function(s, enclosing) {
 		s.root = s.ctx.$.node("intersection", {
 			domain: s.ctx.$.node("domain", { domain: "string" }),
 			pattern: [s.ctx.$.node("pattern", { rule: enclosed })]
-		}, { reduced: true });
+		}, $ark.patterns ? void 0 : { reduced: true });
 		if (enclosing === "x/") s.root = s.ctx.$.node("morph", {
 			morphs: [s.root, makeMorph(execMorph, regex)],
 			declaredOut: regexExecArray()
@@ -15838,7 +17354,7 @@ var parseObject = function(def, ctx) {
 		case "RegExp": return ctx.$.node("intersection", {
 			domain: ctx.$.node("domain", { domain: "string" }),
 			pattern: [ctx.$.node("pattern", constraintInputOf("pattern", def))]
-		}, { reduced: true });
+		}, $ark.patterns ? void 0 : { reduced: true });
 		case "Function": {
 			if (hasArkKind(def, "root")) return isInstanceOf(def, BaseRoot) ? def.internal : parseForeignRoot(def, ctx);
 			if (isStandardSchema(def)) return parseStandardSchema(def, ctx);
@@ -16203,7 +17719,7 @@ var scanUnion = function(def) {
 };
 var refinesString = (f) => !!f && f.pure && f.domains === stringBits && !f.values && !f.defaults;
 var andFacts = function(l, r) {
-	if ((l.min !== void 0 || l.max !== void 0) && (r.min !== void 0 || r.max !== void 0)) return;
+	if ($ark.patterns || (l.min !== void 0 || l.max !== void 0) && (r.min !== void 0 || r.max !== void 0)) return;
 	return {
 		key: `(${wrap(l)}&${wrap(r)})`,
 		domains: stringBits,
@@ -16226,8 +17742,9 @@ var patternFacts = (rule, flags) => ({
 	domains: stringBits,
 	pure: true
 });
-var regexFacts = (v) => Object.getPrototypeOf(v) === RegExp.prototype ? patternFacts(v.source, v.flags) : void 0;
+var regexFacts = (v) => !$ark.patterns && Object.getPrototypeOf(v) === RegExp.prototype ? patternFacts(v.source, v.flags) : void 0;
 var regexLiteralFacts = function(literal) {
+	if ($ark.patterns) return;
 	const rule = literal.slice(1, -1).replace(/\\./g, (escape) => escape === "\\/" ? "/" : escape);
 	new RegExp(rule);
 	return patternFacts(rule, "");
@@ -17120,7 +18637,7 @@ var tsGenericDefinitions = {
 	Required
 };
 var writeUnresolvedFilterMessage = (operator) => `${operator} can't filter a type still being defined`;
-// ../node_modules/.pnpm/arktype@3.0.6/node_modules/arktype/out/chunk-4FHESDAF.js
+// ../node_modules/.pnpm/arktype@3.0.8/node_modules/arktype/out/chunk-MKXB4L7I.js
 var epoch$1 = "an integer representing a safe Unix timestamp";
 var keywordPhrases = {
 	"Array.index": "an array index",
@@ -17189,7 +18706,7 @@ var keywordMeta = (alias) => ({
 	description: nounOf(alias),
 	keyword: alias
 });
-// ../node_modules/.pnpm/arktype@3.0.6/node_modules/arktype/out/chunk-TSH2NTBZ.js
+// ../node_modules/.pnpm/arktype@3.0.8/node_modules/arktype/out/chunk-QCVNSNIP.js
 var MergeHkt = class extends Hkt {
 	description = "merge an object's properties onto another like `Merge(User, { isAdmin: \"true\" })`";
 };
@@ -17322,9 +18839,7 @@ var stringDate = keywordModule({
 	}, { name: "string.date.iso" }),
 	epoch
 }, { name: "string.date" });
-var email = function() {
-	return regexStringNode(/^[\w%'+-]+(?:\.[\w%'+-]+)*@(?:[\dA-Za-z]+(?:-+[\dA-Za-z]+)*\.)+?[A-Za-z]{2,}$/, "string.email", { format: "email" });
-};
+var email = () => regexStringNode(emailMatcher, "string.email", { format: "email" });
 var ip = keywordModule({
 	root: [
 		"v4 | v6",
@@ -17677,7 +19192,7 @@ ark.generic;
 ark.schema;
 ark.define;
 ark.declare;
-// ../node_modules/.pnpm/arktype@3.0.6/node_modules/arktype/out/chunk-XDZZK6WA.js
+// ../node_modules/.pnpm/arktype@3.0.8/node_modules/arktype/out/chunk-XDZZK6WA.js
 var createRegex = (src, flags) => new RegExp(src, flags);
 Object.assign(createRegex, { as: createRegex });
 // ../schemas/libraries/arktype/download/index.ts
