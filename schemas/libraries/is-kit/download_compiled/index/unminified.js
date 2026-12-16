@@ -1,4 +1,4 @@
-// ../node_modules/.pnpm/is-kit@1.17.2/node_modules/is-kit/dist/index.mjs
+// ../node_modules/.pnpm/is-kit@1.18.0/node_modules/is-kit/dist/index.mjs
 function define(fn) {
 	return (value) => !!fn(value);
 }
@@ -99,10 +99,12 @@ function nullable(fn) {
 	return (value) => value === null || fn(value);
 }
 /**
-* Converts a boolean predicate into a refinement preserving the input type.
+* Exposes a boolean predicate as a two-sided refinement to its own input type.
+* The callback must satisfy both branches of the type predicate. Use
+* {@link constraint} if a value of type A can fail the test.
 *
 * @param fn Boolean-returning function over a value of type A.
-* @returns Refinement equivalent to the provided predicate.
+* @returns Refinement with input and successful type A.
 */
 const predicateToRefine = (fn) => (value) => fn(value);
 /**

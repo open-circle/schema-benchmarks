@@ -1,4 +1,16 @@
-// ../node_modules/.pnpm/@railway-ts+pipelines@0.12.0_typescript@7.0.2/node_modules/@railway-ts/pipelines/dist/option-BwSKfXch.mjs
+// ../node_modules/.pnpm/@railway-ts+pipelines@0.14.0_typescript@7.0.2/node_modules/@railway-ts/pipelines/dist/option-72ATnmlT.mjs
+/**
+* Whether an answer settles later: a value whose `then` is a function, as a `Promise` of any realm has, such as an
+* iframe's or `node:vm`'s, and as any other thenable has, such as a library's lazy query. This is
+* `@railway-ts/use-form`'s rule too. A `Result` or an `Option` has no `then`, so it is never one. `Promise.resolve`
+* turns one into a native promise of this realm.
+*
+* Not part of the package's API.
+*
+* @param answer - What a validator or a callback returned
+* @returns Whether it settles later
+*/
+const isPromiseLike = (answer) => (typeof answer === "object" || typeof answer === "function") && answer !== null && "then" in answer && typeof answer.then === "function";
 /**
 * Symbol used to identify Result objects.
 *
@@ -75,7 +87,7 @@ function isOk(result) {
 function isErr(result) {
 	return !result.ok;
 }
-// ../node_modules/.pnpm/@railway-ts+pipelines@0.12.0_typescript@7.0.2/node_modules/@railway-ts/pipelines/dist/schema/index.mjs
+// ../node_modules/.pnpm/@railway-ts+pipelines@0.14.0_typescript@7.0.2/node_modules/@railway-ts/pipelines/dist/schema/index.mjs
 /** From the global registry, so a second copy of the package still reads the parts another copy set. */
 const PARTS = Symbol.for("@railway-ts/pipelines/parts");
 /** What every validator that checks one value says: this one frozen object. */
@@ -509,6 +521,148 @@ const tagOf = (value) => {
 */
 const isObjectRecord = (value) => value !== null && typeof value === "object" && !Array.isArray(value) && tagOf(value) === "[object Object]" && !(typeof Blob !== "undefined" && value instanceof Blob);
 /**
+* The name a record gives itself, as `String` reads it when a default message names it. There is none for any other
+* object, for an empty name or a type tag such as `[object Object]`, or where telling a record or reading its name
+* throws: a revoked Proxy fails the record check, and an object without a prototype or with a `toString` that throws
+* fails `String`.
+*
+* @param value - The object a schema was given
+* @returns Its own name, or `undefined`
+*/
+const recordName = (value) => {
+	try {
+		if (!isObjectRecord(value)) return void 0;
+		const name = String(value);
+		return name === "" || name.startsWith("[object ") ? void 0 : name;
+	} catch {
+		return;
+	}
+};
+/**
+* How a default message names a value that a schema was given. It never throws.
+*
+* - A primitive, as `String` names it, between two `quote`s.
+* - A function, as `the expected function`, with no quotes. Its code never runs.
+* - A record ({@link isObjectRecord}) by its own name ({@link recordName}), between two `quote`s.
+* - Any other object, such as a list, a `Date`, a `URL`, an `Error` or a boxed primitive, and a record with no name,
+*   as `the expected object`, with no quotes.
+*
+* Not part of the package's API.
+*
+* @param value - The value the schema was given
+* @param quote - What a name the value gives is put between
+* @returns The value's name in a message
+*/
+const nameInMessage = (value, quote = "") => {
+	if (typeof value === "function") return "the expected function";
+	const name = typeof value === "object" && value !== null ? recordName(value) : String(value);
+	return name === void 0 ? "the expected object" : `${quote}${name}${quote}`;
+};
+/**
+* How a default message names the values of a list: each value once, as `includes` matches them, so `NaN` once and
+* `0` and `-0` as one value, named as the first of them; each as {@link nameInMessage} names it, joined by `, `. Two
+* objects are two values, though both may be named `the expected object`. It reads the list by its indexes, up to the
+* length it has when naming starts, as `join` does: a value whose own code adds to the list while it is named doesn't
+* make naming go on. A hole is named `undefined`, the value `includes` matches there.
+*
+* Not part of the package's API.
+*
+* @param values - The list the schema was given
+* @returns The names in a message
+*/
+const namesInMessage = (values) => {
+	const names = [];
+	const named = /* @__PURE__ */ new Set();
+	const { length } = values;
+	for (let i = 0; i < length; i += 1) {
+		const value = values[i];
+		if (named.has(value)) continue;
+		named.add(value);
+		names.push(nameInMessage(value));
+	}
+	return names.join(", ");
+};
+/**
+* The default message of a check that a value is one of a list's values, made when a value fails, from the list as it
+* is then: `Value must be one of: ` and its values, each once ({@link namesInMessage}), or `No value is allowed` for an
+* empty list. It never throws.
+*
+* Not part of the package's API.
+*
+* @param values - The list the check read
+* @returns The message
+*/
+const oneOfMessage = (values) => values.length === 0 ? "No value is allowed" : `Value must be one of: ${namesInMessage(values)}`;
+/**
+* Whether a value is a primitive, `null` included, whose name in a message can't change.
+*
+* Not part of the package's API.
+*
+* @param value - The value
+* @returns Whether it is a primitive
+*/
+const isPrimitive = (value) => value === null || typeof value !== "object" && typeof value !== "function";
+/**
+* Whether a list holds `named`, value by value, as {@link sameValueZero} matches them, and no more. It reads the list
+* by its indexes and makes nothing.
+*
+* Not part of the package's API.
+*
+* @param values - The list as it is now
+* @param named - The values a message was made from
+* @returns Whether the list holds the same values
+*/
+const holdsSame = (values, named) => {
+	const { length } = values;
+	if (length !== named.length) return false;
+	for (let i = 0; i < length; i += 1) {
+		const value = values[i];
+		const kept = named[i];
+		if (value !== kept && !(Number.isNaN(value) && Number.isNaN(kept))) return false;
+	}
+	return true;
+};
+/**
+* A copy of a list's values, read by its indexes, when every one is a primitive, or `undefined` when one is an object
+* or a function, whose name its own code gives and may give differently next time.
+*
+* Not part of the package's API.
+*
+* @param values - The list
+* @returns The copy, or `undefined`
+*/
+const primitivesOf = (values) => {
+	const copy = [];
+	const { length } = values;
+	for (let i = 0; i < length; i += 1) {
+		const value = values[i];
+		if (!isPrimitive(value)) return void 0;
+		copy.push(value);
+	}
+	return copy;
+};
+/**
+* One validator's default message for a list, made by `make` from the list as it is when a value fails, and given
+* again while a later failure finds the list holding the same values ({@link holdsSame}). It is kept only for a list
+* of primitives ({@link primitivesOf}): a list that holds an object is named at each failure. So a failing value costs
+* a pass through the list, not a new message, and failing values share one message, whatever the list's length.
+*
+* Not part of the package's API.
+*
+* @param make - Makes the message from the list
+* @returns The validator's message for a list
+*/
+const rememberedMessage = (make) => {
+	let named;
+	let message = "";
+	return (values) => {
+		if (named !== void 0 && holdsSame(values, named)) return message;
+		named = primitivesOf(values);
+		message = make(named ?? values);
+		return message;
+	};
+};
+/**
 * Writes `key` of an object as a key of its own. Assigning a key named `__proto__` sets the object's prototype and
 * writes no key, so that one is defined. Every other key is assigned, which is the fast way.
 *
@@ -600,9 +754,9 @@ function object(schema, { strict = true } = {}) {
 			if (abortEarly && allErrors.length > 0) break;
 			const present = Object.hasOwn(obj, key);
 			const result = validator(present ? obj[key] : void 0, [...parentPath, key]);
-			if (result instanceof Promise) {
+			if (isPromiseLike(result)) {
 				if (abortEarly && allErrors.length > 0) continue;
-				pendingResults.push(result.then((r) => {
+				pendingResults.push(Promise.resolve(result).then((r) => {
 					if (isOk(r)) {
 						if (present || r.value !== void 0) setKey(validatedObj, key, r.value);
 					} else allErrors.push(...r.error);
@@ -686,8 +840,8 @@ function chain(...validators) {
 }
 function validate(value, validator, pathOrOptions = [], maybeOptions) {
 	const path = Array.isArray(pathOrOptions) ? pathOrOptions : [];
-	if ((Array.isArray(pathOrOptions) ? maybeOptions : pathOrOptions)?.abortEarly) return _withAbortEarly(true, () => validator(value, path));
-	return validator(value, path);
+	const answer = (Array.isArray(pathOrOptions) ? maybeOptions : pathOrOptions)?.abortEarly ? _withAbortEarly(true, () => validator(value, path)) : validator(value, path);
+	return isPromiseLike(answer) ? Promise.resolve(answer) : answer;
 }
 function array(itemValidator) {
 	return mark((value, parentPath = []) => {
@@ -702,10 +856,10 @@ function array(itemValidator) {
 		for (let i = 0; i < value.length; i += 1) {
 			if (abortEarly && allErrors.length > 0) break;
 			const result = itemValidator(value[i], [...parentPath, i.toString()]);
-			if (result instanceof Promise) {
+			if (isPromiseLike(result)) {
 				if (abortEarly && allErrors.length > 0) continue;
 				const index = i;
-				pendingResults.push(result.then((r) => {
+				pendingResults.push(Promise.resolve(result).then((r) => {
 					if (isOk(r)) validatedItems[index] = r.value;
 					else allErrors.push(...r.error);
 				}));
@@ -727,30 +881,71 @@ function array(itemValidator) {
 	});
 }
 /**
+* Throws a `TypeError` that names the function, `name`, when `values` is no list. The types rule out anything but a
+* list, but a JavaScript caller can pass a string, whose `includes()` would match any substring of it.
+*/
+const checkList = (values, name) => {
+	if (!Array.isArray(values)) throw new TypeError(`${name}() takes a list of the allowed values`);
+};
+/**
+* Create a validator that ensures a value is one of the allowed values.
+*
+* Values compare as `includes` compares them: `NaN` matches `NaN`, and `0` and `-0` match each other. An object, a list
+* or a function matches by reference. The list is read each time the validator runs, so a value added to it afterwards
+* passes, and one taken out fails. The default message is made when a value fails, from the list as it is then, and
+* given again while a later failure finds the list holding the same primitives, so failing values share one message: it
+* names each allowed value once, as `includes` matches them, as `literal()` names it, without quotes, and a hole in the
+* list as `undefined`: `Value must be one of: pending, approved`. For an empty list it is `No value is allowed`.
+* Naming the values never throws, so a failing value always gets its message.
+*
+* @example
+* const validate = oneOf(['pending', 'approved', 'rejected']);
+* validate('approved'); // ok("approved")
+* validate('unknown');  // err([{ path: [], message: 'Value must be one of: pending, approved, rejected' }])
+*
+* @param allowedValues - Array of acceptable values
+* @param message - Custom error message
+* @returns A validator that checks if a value is in the allowed list
+* @throws {TypeError} When `allowedValues` is not a list
+*/
+function oneOf(allowedValues, message) {
+	checkList(allowedValues, "oneOf");
+	const messageOf = rememberedMessage(oneOfMessage);
+	return (value, path = []) => {
+		if (!allowedValues.includes(value)) return err([{
+			path,
+			message: message ?? messageOf(allowedValues)
+		}]);
+		return ok(value);
+	};
+}
+/**
 * Create a validator that ensures a value is a string and one of the allowed enum values.
+*
+* The list is read each time the validator runs, and the default message is made when a value fails, from the list as
+* it is then, as `oneOf()` makes it: each value once, or `No value is allowed` for an empty list.
 *
 * @example
 * const validate = stringEnum(['admin', 'user']);
 * validate('admin'); // ok("admin")
 * validate(42);      // err([{ path: [], message: 'Value must be a string' }])
 * validate('other'); // err([{ path: [], message: 'Value must be one of: admin, user' }])
+* stringEnum(['admin', 'user'], 'Pick a role')(42); // err([{ path: [], message: 'Pick a role' }])
 *
 * @param allowedValues - Array of acceptable string enum values
-* @param message - Custom error message
+* @param message - Custom error message, for every failure, a value that is no string included. When none is given, a
+* value that is no string fails with `'Value must be a string'`, and any other with `'Value must be one of: '` and the
+* allowed values.
 * @returns A validator that checks if a value is a string and in the allowed list
+* @throws {TypeError} When `allowedValues` is not a list
 */
-function stringEnum(allowedValues, message = `Value must be one of: ${allowedValues.join(", ")}`) {
-	return markValue((value, path = []) => {
-		if (typeof value !== "string") return err([{
-			path,
-			message: "Value must be a string"
-		}]);
-		if (!allowedValues.includes(value)) return err([{
-			path,
-			message
-		}]);
-		return ok(value);
-	});
+function stringEnum(allowedValues, message = void 0) {
+	checkList(allowedValues, "stringEnum");
+	const isAllowed = oneOf(allowedValues, message);
+	return markValue((value, path = []) => typeof value === "string" ? isAllowed(value, path) : err([{
+		path,
+		message: message ?? "Value must be a string"
+	}]));
 }
 /**
 * Create a validator that ensures a value is a number and not NaN.
@@ -966,13 +1161,16 @@ const timeReadWith = (valueOf, value) => {
 * @returns Whether the value is a `Date`
 */
 const isDate = (value) => timeReadWith(datesInEffect().read, value) !== void 0;
+/** The latest time a `Date` holds, and minus it the earliest: a real `Date` holds any other time as `NaN`. */
+const MAX_TIME = 864e13;
 /**
 * The time of a `Date` ({@link isDate}), as its `getTime()` gives it, or `NaN` for an invalid date and for anything that
-* is no `Date`. It reads with the `valueOf` of the dates the `Date` in effect makes: `Date.prototype.valueOf`, which
-* runs none of the value's own code, so a subclass whose `getTime` says another time is read by the time it holds, and
-* a mock of `Date.prototype.getTime` changes nothing. A mock of `Date.prototype.valueOf` set after the schema module
-* loads changes nothing either; one set before is the `valueOf` it reads with. The date validators read every time
-* with it.
+* is no `Date`. A time past what a `Date` holds, ±8.64e15 ms, is `NaN` too, as a real `Date` holds it, so a test double
+* that holds a time past it, such as `Infinity`, holds an invalid date. It reads with the `valueOf` of the dates the
+* `Date` in effect makes: `Date.prototype.valueOf`, which runs none of the value's own code, so a subclass whose
+* `getTime` says another time is read by the time it holds, and a mock of `Date.prototype.getTime` changes nothing. A
+* mock of `Date.prototype.valueOf` set after the schema module loads changes nothing either; one set before is the
+* `valueOf` it reads with. The date validators read every time with it.
 *
 * @example
 * timeOf(new Date('2023-06-15T00:00:00Z')); // 1686787200000
@@ -982,7 +1180,10 @@ const isDate = (value) => timeReadWith(datesInEffect().read, value) !== void 0;
 * @param value - The value to read
 * @returns The date's time in milliseconds since the epoch, or `NaN`
 */
-const timeOf = (value) => timeReadWith(datesInEffect().read, value) ?? NaN;
+const timeOf = (value) => {
+	const time = timeReadWith(datesInEffect().read, value) ?? NaN;
+	return Math.abs(time) <= MAX_TIME ? time : NaN;
+};
 /**
 * Create a validator that ensures a value is a string.
 *
@@ -1079,19 +1280,22 @@ function url(message = "Invalid URL format") {
 * const validate = date();
 * validate(new Date());      // ok(Date)
 * validate('not a date');    // err([{ path: [], message: 'Must be a Date object' }])
+* validate(new Date('nope')); // err([{ path: [], message: 'Invalid Date' }])
+* date('Pick a date')(new Date('nope')); // err([{ path: [], message: 'Pick a date' }])
 *
-* @param message - Custom error message
+* @param message - Custom error message, for every failure: a value that is no `Date` and an invalid date. When none is
+* given, the first fails with `'Must be a Date object'` and the second with `'Invalid Date'`.
 * @returns A validator that checks if value is a valid Date
 */
-function date(message = "Must be a Date object") {
+function date(message = void 0) {
 	return markValue((value, path = []) => {
 		if (!isDate(value)) return err([{
 			path,
-			message
+			message: message ?? "Must be a Date object"
 		}]);
 		if (Number.isNaN(timeOf(value))) return err([{
 			path,
-			message: "Invalid Date"
+			message: message ?? "Invalid Date"
 		}]);
 		return ok(value);
 	});
@@ -1113,7 +1317,7 @@ function union(validators, options) {
 		const allErrors = [];
 		for (let i = 0; i < validators.length; i++) {
 			const result = validators[i](value, parentPath);
-			if (result instanceof Promise) return (async () => {
+			if (isPromiseLike(result)) return (async () => {
 				for (let j = i; j < validators.length; j++) {
 					const r = await (j === i ? result : validators[j](value, parentPath));
 					if (isOk(r)) return r;
