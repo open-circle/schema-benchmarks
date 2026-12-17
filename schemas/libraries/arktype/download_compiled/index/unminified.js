@@ -1,4 +1,4 @@
-// ../node_modules/.pnpm/arktype@3.0.8/node_modules/arktype/out/chunk-XMSEXUB7.js
+// ../node_modules/.pnpm/arktype@3.0.10/node_modules/arktype/out/chunk-XMSEXUB7.js
 var liftArray = (data) => Array.isArray(data) ? data : [data];
 var spliterate = (arr, predicate) => {
 	const result = [[], []];
@@ -648,7 +648,7 @@ var pathAt = (path, key) => {
 	if (key !== void 0) path.pop();
 	return copy;
 };
-// ../node_modules/.pnpm/arktype@3.0.8/node_modules/arktype/out/chunk-5ELWZIU6.js
+// ../node_modules/.pnpm/arktype@3.0.10/node_modules/arktype/out/chunk-5ELWZIU6.js
 var InternalFnParser = class extends Callable {
 	constructor($) {
 		const parse = (...signature) => {
@@ -722,7 +722,7 @@ var hasTopLevelUnion = (expression) => {
 };
 var badFnReturnTypeMessage = `":" must be followed by exactly one return type e.g:
 fn("string", ":", "number")(s => s.length)`;
-// ../node_modules/.pnpm/arktype@3.0.8/node_modules/arktype/out/chunk-TACLEIDM.js
+// ../node_modules/.pnpm/arktype@3.0.10/node_modules/arktype/out/chunk-TACLEIDM.js
 var capitalize$1 = (s) => s.length === 0 ? s : s[0].toUpperCase() + s.slice(1);
 var whitespaceChars = {
 	" ": 1,
@@ -755,7 +755,7 @@ var editsBetween = (a, b) => {
 	}
 	return Math.min(last[b.length], 3);
 };
-// ../node_modules/.pnpm/arktype@3.0.8/node_modules/arktype/out/chunk-MPRKTPZ3.js
+// ../node_modules/.pnpm/arktype@3.0.10/node_modules/arktype/out/chunk-MPRKTPZ3.js
 var Hkt = class {
 	constructor() {}
 };
@@ -900,7 +900,7 @@ var Scanner = class {
 };
 var writeUnmatchedGroupCloseMessage = (char, unscanned) => `Unmatched ${char}${unscanned === "" ? "" : ` before ${unscanned}`}`;
 var writeUnclosedGroupMessage = (missingChar) => `Missing ${missingChar}`;
-// ../node_modules/.pnpm/arktype@3.0.8/node_modules/arktype/out/chunk-TTFBRO6H.js
+// ../node_modules/.pnpm/arktype@3.0.10/node_modules/arktype/out/chunk-TTFBRO6H.js
 var isHexCode = (code) => code - 48 >>> 0 < 10 || (code | 32) - 97 >>> 0 < 6;
 var uuidMatcher = /^(?:[\dA-Fa-f]{8}-[\dA-Fa-f]{4}-[1-8][\dA-Fa-f]{3}-[89ABab][\dA-Fa-f]{3}-[\dA-Fa-f]{12}|0{8}-(?:0{4}-){3}0{12}|[Ff]{8}-(?:[Ff]{4}-){3}[Ff]{12})$/;
 var uuidWrittenOut = /^(?:[\dA-Fa-f][\dA-Fa-f][\dA-Fa-f][\dA-Fa-f][\dA-Fa-f][\dA-Fa-f][\dA-Fa-f][\dA-Fa-f]-[\dA-Fa-f][\dA-Fa-f][\dA-Fa-f][\dA-Fa-f]-[1-8][\dA-Fa-f][\dA-Fa-f][\dA-Fa-f]-[89ABab][\dA-Fa-f][\dA-Fa-f][\dA-Fa-f]-[\dA-Fa-f][\dA-Fa-f][\dA-Fa-f][\dA-Fa-f][\dA-Fa-f][\dA-Fa-f][\dA-Fa-f][\dA-Fa-f][\dA-Fa-f][\dA-Fa-f][\dA-Fa-f][\dA-Fa-f]|0{8}-(?:0{4}-){3}0{12}|[Ff]{8}-(?:[Ff]{4}-){3}[Ff]{12})$/;
@@ -1098,7 +1098,7 @@ var isEmail = (s) => {
 	}
 	return false;
 };
-// ../node_modules/.pnpm/arktype@3.0.8/node_modules/arktype/out/chunk-U7QTT2PT.js
+// ../node_modules/.pnpm/arktype@3.0.10/node_modules/arktype/out/chunk-U7QTT2PT.js
 var keywordError = (alias, description) => ({
 	code: "predicate",
 	description,
@@ -1347,12 +1347,12 @@ var parseFormData = (data) => {
 	else result[k] = v;
 	return result;
 };
-// ../node_modules/.pnpm/arktype@3.0.8/node_modules/arktype/out/chunk-CPC4RXSI.js
+// ../node_modules/.pnpm/arktype@3.0.10/node_modules/arktype/out/chunk-CPC4RXSI.js
 var arrayIndexSource = `^(?:0|[1-9]\\d*)$`;
 var arrayIndexMatcher = /* @__PURE__ */ new RegExp(arrayIndexSource);
 var maxArrayLength = 0xffffffff;
 var arrayPathKeyOf = (k) => typeof k === "string" && `${k >>> 0}` === k && +k < 0xffffffff ? +k : k;
-// ../node_modules/.pnpm/arktype@3.0.8/node_modules/arktype/out/chunk-RGDPXBC4.js
+// ../node_modules/.pnpm/arktype@3.0.10/node_modules/arktype/out/chunk-RGDPXBC4.js
 var defineLazily = (o, k, thunk, isFinal) => {
 	let result = unset;
 	Object.defineProperty(o, k, {
@@ -1369,7 +1369,7 @@ var defineLazily = (o, k, thunk, isFinal) => {
 		configurable: true
 	});
 };
-// ../node_modules/.pnpm/arktype@3.0.8/node_modules/arktype/out/chunk-7CQALNXE.js
+// ../node_modules/.pnpm/arktype@3.0.10/node_modules/arktype/out/chunk-7CQALNXE.js
 var ToJsonSchemaError = class extends Error {
 	name = "ToJsonSchemaError";
 	code;
@@ -1458,14 +1458,14 @@ var writeNullableJsonSchema = (schema, isUnion, target) => {
 	if (target === "openapi-3.0" && typeof schema.type === "string") return Object.assign(schema, { nullable: true }, "enum" in schema && { enum: [...schema.enum, null] });
 	return { anyOf: [...isUnion && "anyOf" in schema ? schema.anyOf : [schema], target === "openapi-3.0" ? openApiNull() : { type: "null" }] };
 };
-// ../node_modules/.pnpm/arktype@3.0.8/node_modules/arktype/out/chunk-3SH2BQ4T.js
+// ../node_modules/.pnpm/arktype@3.0.10/node_modules/arktype/out/chunk-3SH2BQ4T.js
 var listPattern = (or, and) => (items, type) => {
 	const pattern = type === "or" ? or : and;
 	if (items.length < 2) return items[0] ?? "";
 	if (items.length === 2) return `${items[0]}${pattern.two}${items[1]}`;
 	return `${items.slice(0, -1).join(pattern.middle)}${pattern.end}${items[items.length - 1]}`;
 };
-// ../node_modules/.pnpm/arktype@3.0.8/node_modules/arktype/out/chunk-RAUJETK2.js
+// ../node_modules/.pnpm/arktype@3.0.10/node_modules/arktype/out/chunk-HQGIKRTX.js
 var Stamp = class {
 	constructor(o) {
 		return o;
@@ -1527,12 +1527,6 @@ var enInfo = /* @__PURE__ */ Object.freeze({
 	date: describeCollapsibleDate,
 	verbatim: (text) => text
 });
-var copyPath = (p) => p.length === 0 ? [] : p.length === 1 ? [p[0]] : p.length === 2 ? [p[0], p[1]] : p.length === 3 ? [
-	p[0],
-	p[1],
-	p[2]
-] : p.slice();
-var emptyList = () => new Array();
 var addIssue = (list, path, data, code, expected, message, text, stop) => {
 	const issue = {
 		code,
@@ -1545,170 +1539,13 @@ var addIssue = (list, path, data, code, expected, message, text, stop) => {
 	text?.(issue);
 	return stop ? true : void 0;
 };
-var dotCache = /* @__PURE__ */ new Map();
-var indexSegs = [];
-var segOf = (k, dot) => {
-	if (typeof k === "number") return k >= 0 && k < 64 ? indexSegs[k] ??= `[${k}]` : `[${k}]`;
-	if (typeof k === "string") {
-		let s = dotCache.get(k);
-		if (s === void 0) {
-			s = identifierMatcher.test(k) ? "." + k : `[${JSON.stringify(k)}]`;
-			if (dotCache.size < 256) dotCache.set(k, s);
-		}
-		return dot ? s : s.charCodeAt(0) === 46 ? k : s;
-	}
-	return `[${String(k)}]`;
-};
-var tails = /* @__PURE__ */ new Map();
-var missingTails = /* @__PURE__ */ new Map();
-var tailOf = (issue) => {
-	const expected = issue.expected;
-	if (expected === void 0) return " " + messageOf(issue);
-	const cache = issue.code === "required" ? missingTails : tails;
-	let tail = cache.get(expected);
-	if (tail === void 0) {
-		tail = " " + messageOf(issue);
-		if (cache.size < 256) cache.set(expected, tail);
-	}
-	return tail;
-};
-var pathNode = (s) => ({
-	s,
-	i: void 0,
-	k: void 0,
-	c: void 0,
-	e: void 0,
-	r: false,
-	l: "",
-	n: ""
-});
-var rootPath = /* @__PURE__ */ pathNode("");
-var pathNodes = 0;
-var addPathNode = (node, k, top) => {
-	if (pathNodes >= 256) return;
-	let child;
-	if (typeof k === "string") {
-		if (node.k && node.k.length >= 32) return;
-		child = pathNode(top ? segOf(k, false) : node.s + segOf(k, true));
-		if (node.k) {
-			node.k.push(k);
-			node.c.push(child);
-		} else {
-			node.k = [k];
-			node.c = [child];
-		}
-	} else if (typeof k === "number" && k >= 0 && k < 64 && k % 1 === 0) {
-		child = pathNode(top ? segOf(k, false) : node.s + segOf(k, true));
-		(node.i ??= [])[k] = child;
-	} else return;
-	pathNodes++;
-	return child;
-};
-var pathNodeOf = (p) => {
-	let node = rootPath;
-	for (let j = 0; j < p.length; j++) {
-		const k = p[j];
-		let child;
-		if (typeof k === "string") {
-			const keys = node.k;
-			if (keys !== void 0) {
-				const n = keys.length;
-				let i = 0;
-				while (i < n && keys[i] !== k) i++;
-				if (i < n) child = node.c[i];
-			}
-		} else if (typeof k === "number" && node.i !== void 0 && k < node.i.length) child = node.i[k];
-		if (!child && !(child = addPathNode(node, k, j === 0))) return;
-		node = child;
-	}
-	return node;
-};
-var summaryLines = [];
-var unkeptLine = {
-	k: [],
-	e: void 0,
-	c: "predicate",
-	m: void 0,
-	b: void 0,
-	t: ""
-};
-var linesOf = (0, (issues) => {
-	let out = "";
-	let prev;
-	for (let idx = 0; idx < issues.length; idx++) {
-		const issue = issues[idx];
-		const p = issue.path;
-		const last = summaryLines[idx];
-		if (last !== void 0 && last.b === prev && last.e === issue.expected && last.c === issue.code && (last.m === void 0 ? issue.message === void 0 : last.m === issue.message) && last.k.length === p.length && issue._l === void 0 && issue._n === void 0) {
-			const k = last.k;
-			let j = 0;
-			for (; j < p.length; j++) {
-				const key = p[j];
-				if (typeof key === "number" ? key !== k[j] : k[j] !== key) break;
-			}
-			if (j === p.length) {
-				out = last.t;
-				prev = last;
-				continue;
-			}
-		}
-		if (issue._l !== void 0 || issue.message !== void 0) {
-			if (idx) out += "\n";
-			out += issueLineOf(issue);
-		} else if (p.length) {
-			const node = pathNodeOf(p);
-			if (node) {
-				const missing = issue.code === "required";
-				if (node.e === void 0 || node.e !== issue.expected || node.r !== missing) {
-					node.e = issue.expected;
-					node.r = missing;
-					node.l = node.s + tailOf(issue);
-					node.n = "\n" + node.l;
-				}
-				out += idx ? node.n : node.l;
-			} else {
-				if (idx) out += "\n";
-				out += segOf(p[0], false);
-				for (let i = 1; i < p.length; i++) out += segOf(p[i], true);
-				out += tailOf(issue);
-			}
-		} else {
-			if (idx) out += "\n";
-			out += messageOf(issue);
-		}
-		if (idx < 64 && prev !== unkeptLine && issue._l === void 0 && issue._n === void 0) summaryLines[idx] = prev = {
-			k: copyPath(p),
-			e: issue.expected,
-			c: issue.code,
-			m: issue.message,
-			b: prev,
-			t: out
-		};
-		else prev = unkeptLine;
-	}
-	return out;
-});
-var onlyLineOf = (issue) => {
-	const last = summaryLines[0];
-	if (last === void 0 || last.e !== issue.expected || last.c !== issue.code || last.m !== void 0 || issue.message !== void 0 || issue._l !== void 0 || issue._n !== void 0) return;
-	const p = issue.path;
-	const k = last.k;
-	if (k.length !== p.length) return;
-	for (let j = 0; j < p.length; j++) {
-		const key = p[j];
-		if (typeof key === "number" ? key !== k[j] : k[j] !== key) return;
-	}
-	return last.t;
-};
-var summaryOf = (issues) => issues.length === 1 && onlyLineOf(issues[0]) || linesOf(issues);
+var segOf = (k, dot) => typeof k === "number" ? `[${k}]` : typeof k === "string" ? !identifierMatcher.test(k) ? `[${JSON.stringify(k)}]` : dot ? "." + k : k : `[${String(k)}]`;
+var summaryOf = (issues) => issues.map(issueLineOf).join("\n");
 var stopKey = Symbol.for("ark.s");
-var seeded = (Ctx) => {
-	return Ctx;
-};
-var Issues = /* @__PURE__ */ seeded(class ArkIssues {
+var Issues = class ArkIssues {
 	constructor() {
-		this._ = emptyList();
-		this._p = emptyList();
+		this._ = [];
+		this._p = [];
 		this[stopKey] = 0;
 	}
 	get failFast() {
@@ -1721,7 +1558,7 @@ var Issues = /* @__PURE__ */ seeded(class ArkIssues {
 		return serializableIssues(this._);
 	}
 	_e(data, code, expected, message, text) {
-		return addIssue(this._, copyPath(this._p), data, code, expected, message, text, this[stopKey]);
+		return addIssue(this._, this._p.slice(), data, code, expected, message, text, this[stopKey]);
 	}
 	_k(apply, data, key, expected, message, text) {
 		this._p.push(key);
@@ -1749,7 +1586,7 @@ var Issues = /* @__PURE__ */ seeded(class ArkIssues {
 	toString() {
 		return this.summary;
 	}
-});
+};
 var jsonIssueOf$1 = (issue) => ({
 	code: issue.code,
 	path: issue.path.map((k) => typeof k === "symbol" ? String(k) : k),
@@ -1801,8 +1638,6 @@ var movedIssue = (issue, path) => notedAs(issue, {
 var pathOf = (issue) => {
 	const p = issue.path;
 	if (!p.length) return "";
-	const node = pathNodeOf(p);
-	if (node) return node.s;
 	let path = segOf(p[0], false);
 	for (let i = 1; i < p.length; i++) path += segOf(p[i], true);
 	return path;
@@ -3356,7 +3191,7 @@ var computeDefaultValueMorph = (key, value, defaultInput, node = value, isThunkI
 	};
 };
 var registry = {
-	version: "3.0.8",
+	version: "3.0.10",
 	FileConstructor,
 	inPlace: void 0,
 	errorModes: void 0,
@@ -3437,7 +3272,7 @@ var WeakCache = class {
 		return this.refs.size;
 	}
 };
-// ../node_modules/.pnpm/arktype@3.0.8/node_modules/arktype/out/chunk-JTZQRDUE.js
+// ../node_modules/.pnpm/arktype@3.0.10/node_modules/arktype/out/chunk-L3WAM2RI.js
 var errorWriters = {
 	actual: printKind,
 	message: writeMessage
@@ -4312,7 +4147,7 @@ var ambientResolver = {};
 var reference = (name) => `${registryName}.${name}`;
 var registeredReference = (value) => reference(register(value));
 var namedReference = (value) => reference(nameOf(value));
-// ../node_modules/.pnpm/arktype@3.0.8/node_modules/arktype/out/chunk-OHNMLHMK.js
+// ../node_modules/.pnpm/arktype@3.0.10/node_modules/arktype/out/chunk-5OCY2QPA.js
 var writeErrorBuilder = function(context) {
 	let body = "error.data = data\nerror.path = path\n";
 	for (const k in context) {
@@ -4358,32 +4193,6 @@ var CompiledFunction = class extends CastableBase {
 	lines = [];
 	get body() {
 		return this.lines.join("");
-	}
-	/** how many lines it holds, to cut back to */
-	get mark() {
-		return this.lines.length;
-	}
-	/** what it wrote since mark */
-	since(mark) {
-		return this.lines.slice(mark).join("");
-	}
-	/** removes what it wrote since mark */
-	cut(mark) {
-		this.lines.length = mark;
-		return this;
-	}
-	/** removes the line written at index */
-	drop(index) {
-		this.lines.splice(index, 1);
-		return this;
-	}
-	/**
-	* drops the declaration of `_p` written at index, which reads the path
-	* its ctx is at, where nothing written since reads it: an Apply pushing
-	* no key onto it can be passed errors sharing an empty one (see pathFree)
-	*/
-	dropUnreadPath(index) {
-		return /\b_p\./.test(this.since(index + 1)) ? this : this.drop(index);
 	}
 	constructor(...args) {
 		super();
@@ -4441,9 +4250,6 @@ var CompiledFunction = class extends CastableBase {
 		return this.loop(`for (const k in ${object})`, body);
 	}
 	loopDepth = 0;
-	get checksKeysAllowsFirst() {
-		return false;
-	}
 	loop(prefix, body) {
 		this.loopDepth++;
 		this.block(prefix, body);
@@ -4475,17 +4281,6 @@ var compileLiteralPropAccess = function(key, optional = false) {
 var serializeLiteralKey = (key) => typeof key === "symbol" ? registeredReference(key) : JSON.stringify(key);
 var indexPropAccess = (key, optional = false) => `${optional ? "?." : ""}[${key}]`;
 var expectedOf = (meta, description) => typeof meta.expected === "string" ? meta.expected : description;
-var referenceCounts = /* @__PURE__ */ new WeakMap();
-var referenceCountsOf = function(root) {
-	let counts = referenceCounts.get(root);
-	if (!counts) {
-		counts = /* @__PURE__ */ Object.create(null);
-		const byId = root.byId;
-		for (const id in byId) for (const child of byId[id].children) counts[child.id] = (counts[child.id] ?? 0) + 1;
-		referenceCounts.set(root, counts);
-	}
-	return counts;
-};
 var NodeCompiler = class extends CompiledFunction {
 	trav;
 	/** whether the traversal it compiles takes `ctx` */
@@ -4493,72 +4288,13 @@ var NodeCompiler = class extends CompiledFunction {
 	refs;
 	/** whether the transform it compiles checks for errors a transformed child added */
 	checksErrs = false;
-	/**
-	* the keys the data of an Apply written inside its parent's is at, below
-	* the data of the function it's written in, as expressions: empty outside
-	* one. A failure inside writes them as its path's literal, where a call
-	* would push each onto its ctx's path and copy it
-	*/
-	relPath = [];
-	inlineLabels = [];
-	inlineCount = 0;
 	/** the node whose traversal this writes, where units write it */
 	root;
-	/** set where an Apply written inside its parent's wrote a failure it can't write at relPath */
-	inlineFails = false;
 	constructor(ctx) {
 		super("data", "ctx");
 		this.trav = ctx.kind;
 		this.needsCtx = ctx.needsCtx ?? true;
 		this.refs = ctx.refs;
-	}
-	return(expression = "") {
-		const label = this.inlineLabels[this.inlineLabels.length - 1];
-		if (label === void 0) return super.return(expression);
-		if (expression === true || expression === "true") return this.line(`break ${label}`);
-		if (expression === false || expression === "false") return this.line("return false");
-		return this.line(`if (!(${expression})) return false`).line(`break ${label}`);
-	}
-	/**
-	* writes node's Apply of `value`, at `key` below data, inside the Apply
-	* being written, where its compiler writes it there: returns whether it
-	* did. Its data is a const of the block it's written in, so the Apply's
-	* own reads of data read it
-	*/
-	inlineApply(node, value, key) {
-		if (!this.inlinesApply?.(node) || !this.root || referenceCountsOf(this.root)[node.id] !== 1) return false;
-		const mark = this.mark;
-		const n = ++this.inlineCount;
-		const priorFails = this.inlineFails;
-		this.inlineFails = false;
-		const literalKey = /^(?:"(?:[^"\\]|\\.)*"|\d+)$/.test(key);
-		if (!literalKey) this.const(`_k${n}`, key);
-		this.const(`_d${n}`, value);
-		this.relPath.push(literalKey ? key : `_k${n}`);
-		this.inlineLabels.push(`_l${n}`);
-		this.block(`_l${n}:`, () => {
-			this.const("data", `_d${n}`);
-			node.compile(this);
-			return this;
-		});
-		this.inlineLabels.pop();
-		this.relPath.pop();
-		const holds = !this.inlineFails && (this.holdsInlined?.(this.since(mark)) ?? false);
-		this.inlineFails = priorFails;
-		if (!holds) this.cut(mark);
-		return holds;
-	}
-	/** what pushes key, below relPath, onto the path its ctx is at */
-	pushPath(key) {
-		return `_p.push(${[...this.relPath, key].join(", ")})`;
-	}
-	/** what pops what pushPath pushed */
-	popPath() {
-		return Array.from({ length: this.relPath.length + 1 }, () => "_p.pop()").join("; ");
-	}
-	/** fails a required key data lacks, read as `value` */
-	failsMissing(key, value, expected) {
-		return `runtime.failsKeyRead(ctx, data, ${key}, ${value}, "required", ${expected})`;
 	}
 	/** an expression calling node's traversal, or a referenced one's by id */
 	inv(node, opts) {
@@ -4588,9 +4324,6 @@ var NodeCompiler = class extends CompiledFunction {
 		const invokedKind = opts?.kind ?? this.trav;
 		const base = `${this.nameOf(id)}${invokedKind}`;
 		return opts?.bind ? `${base}.bind(${opts?.bind})` : base;
-	}
-	get directKeyApply() {
-		return false;
 	}
 	nameOf(id) {
 		return id;
@@ -4682,7 +4415,7 @@ var NodeCompiler = class extends CompiledFunction {
 		}
 		if (node.hasMorph || node.hasAlias) return;
 		if (node.tfs && node.allowsCtx && node.checksCtx) return;
-		const checksAllowsFirst = node.tfs || (this.loopDepth > 0 || this.checksKeysAllowsFirst && !node.is("union") || node.is("union") && !node.discriminant) && isDecidedByAllows(node);
+		const checksAllowsFirst = node.tfs || (this.loopDepth > 0 || node.is("union") && !node.discriminant) && isDecidedByAllows(node);
 		const condition = node.is("union") && !checksAllowsFirst ? void 0 : node.jsCond?.(this, value);
 		if (condition !== void 0 && !node.is("union")) return `!(${condition}) && ${this.error(node, key)}`;
 		const allows = !checksAllowsFirst ? "" : isRefinedPattern(node) ? `${this.ref(rejects)}(${this.traversal(node, "Allows")}, ${value}) && ` : condition === void 0 ? `!${this.allows(node, value)} && ` : `!(${condition}) && `;
@@ -4806,7 +4539,7 @@ var objectCondition = "(data instanceof Object || Object(data) === data)";
 var isSingleReadCond = function(node) {
 	return node.is("domain") ? node.domain !== "object" && !(node.domain === "number" && (node.numberAllowsNaN || node.numberAllowsInfinity)) : node.is("unit") ? !Number.isNaN(node.unit) && !(node.unit instanceof Date) : node.is("proto") ? node.proto !== Date : node.is("union") ? node.isBoolean && node.branches[0].is("unit") && node.branches[1].is("unit") : node.is("predicate") ? !node.allowsCtx && node.says === void 0 : !node.is("intersection") && !node.is("pattern") && node.jsCond !== void 0;
 };
-// ../node_modules/.pnpm/arktype@3.0.8/node_modules/arktype/out/chunk-6OLCUD6X.js
+// ../node_modules/.pnpm/arktype@3.0.10/node_modules/arktype/out/chunk-6KVTYSPI.js
 var basisKinds = [
 	"unit",
 	"proto",
@@ -5056,7 +4789,7 @@ var mergeFallbacks = function(base, merged) {
 	return result;
 };
 var normalizeFallback = (fallback) => typeof fallback === "function" ? { default: fallback } : fallback ?? {};
-// ../node_modules/.pnpm/arktype@3.0.8/node_modules/arktype/out/chunk-2JGNFE7J.js
+// ../node_modules/.pnpm/arktype@3.0.10/node_modules/arktype/out/chunk-GCY6TVJB.js
 var rootApplyRuntime = {
 	Traversal: ArkTraversal,
 	TransformErrors,
@@ -5116,7 +4849,7 @@ var rootApplyParts = function(node, name, refOf) {
 		failurePath
 	];
 };
-// ../node_modules/.pnpm/arktype@3.0.8/node_modules/arktype/out/chunk-32AOXFR3.js
+// ../node_modules/.pnpm/arktype@3.0.10/node_modules/arktype/out/chunk-32AOXFR3.js
 var boundUnits = {
 	character: /* @__PURE__ */ Object.freeze({
 		singular: "character",
@@ -5159,7 +4892,7 @@ var preferBoundUnit = function(l, r) {
 	return sameBoundUnit(l, r) ? l : isCustomBoundUnit(l) ? isCustomBoundUnit(r) ? void 0 : l : isCustomBoundUnit(r) ? r : l && r ? void 0 : l ?? r;
 };
 var formatBoundCount = (rule, unit, fallback = `${rule}`) => unit ? `${rule} ${rule === 1 ? unit.singular : unit.plural}` : fallback;
-// ../node_modules/.pnpm/arktype@3.0.8/node_modules/arktype/out/chunk-WUB4DHJK.js
+// ../node_modules/.pnpm/arktype@3.0.10/node_modules/arktype/out/chunk-RVUBHZGS.js
 var Disjoint = class Disjoint extends Array {
 	static init(kind, l, r, ctx) {
 		return new Disjoint({
@@ -8017,41 +7750,16 @@ var SequenceNode = class extends BaseConstraint {
 	}
 	compile(js) {
 		if (js.trav === "Transform") return this.jsTf(js);
-		if (js.trav === "Apply" && js.directKeyApply) {
-			const declaresPath = js.mark;
-			js.const("_p", "ctx._p ?? ctx.path");
-			this.jsElements(js, (keyExpr, node2) => this.jsDirectApplyElement(js, keyExpr, node2));
-			js.dropUnreadPath(declaresPath);
-		} else {
-			let elVarIdx = 0;
-			this.jsElements(js, (keyExpr, node2) => {
-				if (js.trav === "Allows" && !js.shortest && !isRefinedPattern(node2) && !node2.allowsCtx && !node2.hasAlias) {
-					const elVar = `_e${elVarIdx++}`;
-					const allowsCond = node2.jsAllowsCond?.(js, elVar);
-					if (allowsCond !== void 0) return js.const(elVar, `data[${keyExpr}]`).if(`!(${allowsCond})`, () => js.return(false));
-				}
-				return js.travKey(keyExpr, `data[${keyExpr}]`, node2);
-			});
-		}
+		let elVarIdx = 0;
+		this.jsElements(js, (keyExpr, node2) => {
+			if (js.trav === "Allows" && !js.shortest && !isRefinedPattern(node2) && !node2.allowsCtx && !node2.hasAlias) {
+				const elVar = `_e${elVarIdx++}`;
+				const allowsCond = node2.jsAllowsCond?.(js, elVar);
+				if (allowsCond !== void 0) return js.const(elVar, `data[${keyExpr}]`).if(`!(${allowsCond})`, () => js.return(false));
+			}
+			return js.travKey(keyExpr, `data[${keyExpr}]`, node2);
+		});
 		js.return(true);
-	}
-	jsDirectApplyElement(js, keyExpr, node2) {
-		const valExpr = `data[${keyExpr}]`;
-		if (node2.hasMorph || node2.hasAlias || node2.tfs && node2.allowsCtx && node2.checksCtx) return js.travKey(keyExpr, valExpr, node2);
-		const checksAllowsFirst = node2.tfs || (js.loopDepth > 0 || js.checksKeysAllowsFirst && !node2.is("union") || node2.is("union") && !node2.discriminant) && isDecidedByAllows(node2);
-		const cond = node2.is("union") && !checksAllowsFirst ? void 0 : node2.jsCond?.(js, valExpr);
-		if (cond !== void 0 && !node2.is("union")) return js.travKey(keyExpr, valExpr, node2);
-		if (checksAllowsFirst && isRefinedBasis(node2)) return js.travKey(keyExpr, valExpr, node2);
-		const apply = js.traversal(node2, "Apply");
-		const runApply = (arg) => js.line(js.pushPath(keyExpr)).if(`!${apply}(${arg}, ctx)`, () => js.line(js.popPath()).return(false)).line(js.popPath());
-		const elem = `_e${js.loopDepth}`;
-		const mark = js.mark;
-		if (js.const(elem, valExpr).inlineApply(node2, elem, keyExpr)) return js;
-		js.cut(mark);
-		if (!checksAllowsFirst) return runApply(valExpr);
-		js.const(elem, valExpr);
-		const guard = isRefinedPattern(node2) ? `${js.ref(rejects)}(${js.traversal(node2, "Allows")}, ${elem})` : cond === void 0 ? `!${js.allows(node2, elem)}` : `!(${node2.jsCond(js, elem)})`;
-		return js.if(guard, () => runApply(elem));
 	}
 	jsTf(js) {
 		js.initTf(this.children).let("out", "data");
@@ -8935,7 +8643,7 @@ var DomainNode = class extends InternalBasis {
 	checksInf = this.domain === "number" && !this.numberAllowsInfinity;
 	tAllows = this.checksNaN && this.checksInf ? (data) => Number.isFinite(data) : this.checksNaN ? (data) => typeof data === "number" && !Number.isNaN(data) : this.checksInf ? (data) => typeof data === "number" && data !== Number.POSITIVE_INFINITY && data !== Number.NEGATIVE_INFINITY : (data) => domainOf(data) === this.domain;
 	jsCond(js, data) {
-		return this.domain === "object" ? js.fewestBytes ? `Object(${data}) === ${data}` : js.trav === "Apply" ? `(${data} instanceof Object || Object(${data}) === ${data})` : `${data} !== null && (typeof ${data} === "object" || typeof ${data} === "function")` : this.checksNaN && this.checksInf ? `Number.isFinite(${data})` : `typeof ${data} === ${JSON.stringify(this.domain)}${this.checksNaN ? ` && !Number.isNaN(${data})` : this.checksInf ? ` && ${data} !== Infinity && ${data} !== -Infinity` : ""}`;
+		return this.domain === "object" ? js.fewestBytes || js.trav === "Apply" ? `(${data} instanceof Object || Object(${data}) === ${data})` : `${data} !== null && (typeof ${data} === "object" || typeof ${data} === "function")` : this.checksNaN && this.checksInf ? `Number.isFinite(${data})` : `typeof ${data} === ${JSON.stringify(this.domain)}${this.checksNaN ? ` && !Number.isNaN(${data})` : this.checksInf ? ` && ${data} !== Infinity && ${data} !== -Infinity` : ""}`;
 	}
 	expression = this.numberAllowsNaN || this.numberAllowsInfinity ? `number${this.numberAllowsNaN ? " | NaN" : ""}${this.numberAllowsInfinity ? " | Infinity | -Infinity" : ""}` : this.domain;
 	get nestedExpr() {
@@ -9127,41 +8835,6 @@ var IntersectionNode = class extends BaseRoot {
 			const readBound = read.allowsWithoutKeyIn && (!isSingleReadCond(read.value) || read.value.jsAllowsCond?.(js, "_r") !== void 0) && !(read.value.allowsCtx && read.value.checksCtx);
 			const onBreak = () => js.line("break");
 			const onReturnFail = () => js.return(rejection);
-			if (this.children.length === 2 && struct.undeclared === "reject" && !struct.index && !struct.sequence && !struct.tfs && !(js.jsonInput && struct.countsKeys)) {
-				const [preProps, postProps] = splitStrictProps(struct.allowsProps, read);
-				js.block("switch (data)", () => {
-					js.line("case null: case undefined: break").line("default:");
-					if (readBound) js.line(`var _r = data${js.prop(read.key)}`);
-					else js.line(`data${js.prop(read.key)}`);
-					const preConds = compilePropsAllows({
-						js,
-						props: preProps,
-						read: readBound ? read : void 0,
-						initialConds: [objectCondition],
-						onBreak,
-						onReturnFail
-					});
-					const emitPost = () => {
-						js.forIn("data", () => {
-							const keys = struct.props.filter((p) => typeof p.key === "string").map((p) => `case ${js.serialize(p.key)}:`);
-							if (keys.length) js.block("switch (k)", () => js.line(`${keys.join(" ")} continue`));
-							return js.if("Object.prototype.hasOwnProperty.call(data, k)", () => js.return(false));
-						});
-						if (!postProps.length) return js.return(true);
-						const postConds = compilePropsAllows({
-							js,
-							props: postProps,
-							onBreak,
-							onReturnFail
-						});
-						return postConds.length ? js.if(postConds.join(" && "), () => js.return(true)) : js.return(true);
-					};
-					if (preConds.length) js.if(preConds.join(" && "), emitPost);
-					else emitPost();
-					return js;
-				}).return(rejection);
-				return;
-			}
 			if (!struct.index && !struct.sequence && !struct.undeclared) {
 				js.block("switch (data)", () => {
 					js.line("case null: case undefined: break").line("default:");
@@ -9236,7 +8909,6 @@ var IntersectionNode = class extends BaseRoot {
 		if (!predicates) {
 			const sequence = this.inlinedSequence;
 			if (sequence) sequence.compile(js);
-			else if (js.directKeyApply && structure && !structure.sharesTfs) structure.compileDirectApply(js);
 			else js.return(js.inv(structure));
 			return;
 		}
@@ -9249,14 +8921,6 @@ var IntersectionNode = class extends BaseRoot {
 		const last = predicates[predicates.length - 1];
 		js.return(last.jsApplyExpression(js) ?? js.inv(last));
 	}
-};
-var isUserCode = (node2) => node2.userCode;
-var isStructureNode = (node2) => node2.is("structure");
-var splitStrictProps = function(props, read) {
-	if (props.some((p) => p.value.selectReferences(isUserCode).length > 0)) return [[...props], []];
-	let split = props.length;
-	while (split > 1 && props[split - 1] !== read && props[split - 1].value.selectReferences(isStructureNode).length > 0) split--;
-	return [props.slice(0, split), props.slice(split)];
 };
 var Intersection = {
 	impl: implementation17,
@@ -9777,7 +9441,7 @@ var UnionNode = class extends BaseRoot {
 		return transformKept(data, ctx, allowing.map((branch) => branch.tTransform), allowing);
 	}
 	jsCond(js, data) {
-		if (this.isBoolean && this.branches[0].is("unit") && this.branches[1].is("unit")) return `typeof ${data} === "boolean"`;
+		if ((js.trav !== "Allows" || js.shortest) && this.isBoolean && this.branches[0].is("unit") && this.branches[1].is("unit")) return `typeof ${data} === "boolean"`;
 		if (this.branches.length > maxInlinedBranches) return;
 		const conditions = [];
 		for (const branch of this.branches) {
@@ -9836,7 +9500,7 @@ var UnionNode = class extends BaseRoot {
 				else caseResult = caseTf;
 			} else if (v === true) caseResult = "true";
 			else if (js.trav !== "Apply") {
-				const isInlinableBranch = js.directKeyApply && !fallback && v.is("intersection") && !v.basis && !v.preStruct.length && !v.inner.predicate && !v.tfs && !v.hasAlias && v.structure && !v.structure.index && !v.structure.sequence && !v.structure.undeclared && v.structure.allowsProps.length > 0 && v.structure.allowsProps.length <= 4;
+				const isInlinableBranch = !js.shortest && !fallback && v.is("intersection") && !v.basis && !v.preStruct.length && !v.inner.predicate && !v.tfs && !v.hasAlias && v.structure && !v.structure.index && !v.structure.sequence && !v.structure.undeclared && v.structure.allowsProps.length > 0 && v.structure.allowsProps.length <= 4;
 				let inlineBranch;
 				if (isInlinableBranch) {
 					const props = v.structure.allowsProps;
@@ -10281,7 +9945,6 @@ var implementation24 = implementNode({
 	defaults: { description: structuralDescription }
 });
 var noSiblings = [];
-var rejectsUndeclared = (node2) => node2.is("intersection") && node2.structure?.undeclared === "reject";
 var reachesUserCode = function(root) {
 	const final = isResolutionFinal();
 	const reached = /* @__PURE__ */ new Set();
@@ -10733,112 +10396,6 @@ var StructureNode = class extends BaseConstraint {
 		}
 		return js.return(true);
 	}
-	/** writes a direct monomorphic Apply for speed builds, avoiding megamorphic ctx._k */
-	compileDirectApply(js) {
-		const props = this.propsOf(js);
-		const plans = [];
-		let needsDirect = false;
-		for (const prop of props) {
-			const expr = prop.jsExpression(js);
-			if (expr === void 0) {
-				plans.push({
-					kind: "fallback",
-					prop
-				});
-				continue;
-			}
-			const reqDirect = /^!ctx\._k\(([\w$]+), data, ("(?:[^"\\]|\\.)*"|[\w$]+), ("(?:[^"\\]|\\.)*")\)$/.exec(expr);
-			if (reqDirect) {
-				needsDirect = true;
-				plans.push({
-					kind: "reqDirect",
-					prop,
-					apply: reqDirect[1],
-					key: reqDirect[2],
-					expected: reqDirect[3]
-				});
-				continue;
-			}
-			const reqBy = /^!runtime\.reqKeyBy\(ctx, ([\w$]+), ([\w$]+), data, ("(?:[^"\\]|\\.)*"|[\w$]+), ("(?:[^"\\]|\\.)*")\)$/.exec(expr);
-			if (reqBy) {
-				needsDirect = true;
-				plans.push({
-					kind: "reqBy",
-					prop,
-					allows: reqBy[1],
-					apply: reqBy[2],
-					key: reqBy[3],
-					expected: reqBy[4]
-				});
-				continue;
-			}
-			const optBy = /^!runtime\.optKeyBy\(ctx, ([\w$]+), ([\w$]+), data, ("(?:[^"\\]|\\.)*"|[\w$]+)\)$/.exec(expr);
-			if (optBy) {
-				needsDirect = true;
-				plans.push({
-					kind: "opt",
-					prop,
-					allows: optBy[1],
-					apply: optBy[2],
-					key: optBy[3]
-				});
-				continue;
-			}
-			const opt = /^!runtime\.optKey\(ctx, ([\w$]+), data, ("(?:[^"\\]|\\.)*"|[\w$]+)\)$/.exec(expr);
-			if (opt) {
-				needsDirect = true;
-				plans.push({
-					kind: "opt",
-					prop,
-					apply: opt[1],
-					key: opt[2]
-				});
-				continue;
-			}
-			plans.push({
-				kind: "expr",
-				expr
-			});
-		}
-		if (!needsDirect && !this.sequence && !this.index && this.undeclared !== "reject" && plans.every((p) => p.kind === "expr")) {
-			const conj = plans.map((p) => `(${p.expr})`).join(" && ") || "true";
-			js.return(conj);
-			return;
-		}
-		const declaresPath = js.mark;
-		if (needsDirect) js.const("_p", "ctx._p ?? ctx.path").line("let _v");
-		const applies = (key, apply) => js.line(js.pushPath(key)).if(`!${apply}(_v, ctx)`, () => js.line(js.popPath()).return(false)).line(js.popPath());
-		const inlines = (plan) => plan.apply === js.traversal(plan.prop.value, "Apply") && js.inlineApply(plan.prop.value, "_v", plan.key);
-		for (const plan of plans) if (plan.kind === "expr") js.if(`!(${plan.expr})`, () => js.return(false));
-		else if (plan.kind === "reqDirect") {
-			const access = `data${js.prop(plan.prop.key)}`;
-			js.line(`_v = ${access}`);
-			js.if(`_v === undefined && !(${plan.key} in data)`, () => js.if(js.failsMissing(plan.key, "_v", plan.expected), () => js.return(false))).else(() => {
-				if (inlines(plan)) return js;
-				const run = () => applies(plan.key, plan.apply);
-				return js.checksKeysAllowsFirst && isDecidedByAllows(plan.prop.value) && !rejectsUndeclared(plan.prop.value) ? js.if(`!${js.traversal(plan.prop.value, "Allows")}(_v, ctx)`, run) : run();
-			});
-		} else if (plan.kind === "reqBy") {
-			const access = `data${js.prop(plan.prop.key)}`;
-			js.line(`_v = ${access}`);
-			js.if(`_v === undefined && !(${plan.key} in data)`, () => js.if(js.failsMissing(plan.key, "_v", plan.expected), () => js.return(false))).else(() => inlines(plan) ? js : js.if(`!${plan.allows}(_v, ctx)`, () => applies(plan.key, plan.apply)));
-		} else if (plan.kind === "opt") {
-			const access = `data${js.prop(plan.prop.key)}`;
-			js.line(`_v = ${access}`);
-			js.if(`_v !== undefined || ${plan.key} in data`, () => {
-				if (inlines(plan)) return js;
-				const run = () => applies(plan.key, plan.apply);
-				return plan.allows ? js.if(`!${plan.allows}(_v, ctx)`, run) : run();
-			});
-		} else js.check(plan.prop);
-		if (this.sequence) js.check(this.sequence);
-		if (this.index) {
-			js.const("keys", "Object.keys(data)").const("isArray", "Array.isArray(data)").for("i < keys.length", () => this.jsEntry(js.const("k", "keys[i]"), "string"));
-			if (this.indexSyms) js.loop("for (const k of Object.getOwnPropertySymbols(data))", () => this.jsEntry(js, "symbol"));
-		} else if (this.undeclared === "reject") js.forIn("data", () => this.jsEntry(js, "string"));
-		if (needsDirect) js.dropUnreadPath(declaresPath);
-		js.return(true);
-	}
 	get countsKeys() {
 		return !this.index && !this.sequence && this.props.every((prop) => typeof prop.key === "string" && !(prop.key in Object.prototype));
 	}
@@ -11075,9 +10632,10 @@ var StructureNode = class extends BaseConstraint {
 		if (this.undeclared === "reject" && keyDomain === "string") {
 			const isOwn = "Object.prototype.hasOwnProperty.call(data, k)";
 			const skipsInherited = !this.index && !this.sequence;
-			if (skipsInherited) js.line(`if (!${isOwn}) continue`);
 			const props = this.props.filter((prop) => typeof prop.key === keyDomain);
+			if (skipsInherited && js.trav === "Allows") js.line(`if (!${isOwn}) continue`);
 			if (props.length) compileDeclaredKeySwitch(js, props);
+			if (skipsInherited && js.trav !== "Allows") js.line(`if (!${isOwn}) continue`);
 			const reject = () => js.trav === "Allows" ? js.return(false) : js.if(js.undeclaredFails?.(this) ?? js.error(this, "k"), () => js.return(false));
 			const declaresKey = this._jsDeclaresKey(js);
 			const conditions = declaresKey === "false" ? [] : [`!(${declaresKey})`];
@@ -12955,7 +12513,7 @@ var withPrefixedMeta = function(input) {
 		meta
 	} : input;
 };
-// ../node_modules/.pnpm/arktype@3.0.8/node_modules/arktype/out/chunk-QZEMLHND.js
+// ../node_modules/.pnpm/arktype@3.0.10/node_modules/arktype/out/chunk-JHLZSGOG.js
 var preferredUnitFor = (winnerUnit, otherUnit) => isCustomBoundUnit(winnerUnit) ? winnerUnit : isCustomBoundUnit(otherUnit) ? otherUnit : winnerUnit ?? otherUnit;
 var withPreferredUnit = function(winner, other, ctx) {
 	const target = winner;
@@ -18637,7 +18195,7 @@ var tsGenericDefinitions = {
 	Required
 };
 var writeUnresolvedFilterMessage = (operator) => `${operator} can't filter a type still being defined`;
-// ../node_modules/.pnpm/arktype@3.0.8/node_modules/arktype/out/chunk-MKXB4L7I.js
+// ../node_modules/.pnpm/arktype@3.0.10/node_modules/arktype/out/chunk-HK6UDGEJ.js
 var epoch$1 = "an integer representing a safe Unix timestamp";
 var keywordPhrases = {
 	"Array.index": "an array index",
@@ -18706,7 +18264,7 @@ var keywordMeta = (alias) => ({
 	description: nounOf(alias),
 	keyword: alias
 });
-// ../node_modules/.pnpm/arktype@3.0.8/node_modules/arktype/out/chunk-QCVNSNIP.js
+// ../node_modules/.pnpm/arktype@3.0.10/node_modules/arktype/out/chunk-LWJNUBQG.js
 var MergeHkt = class extends Hkt {
 	description = "merge an object's properties onto another like `Merge(User, { isAdmin: \"true\" })`";
 };
@@ -19192,7 +18750,7 @@ ark.generic;
 ark.schema;
 ark.define;
 ark.declare;
-// ../node_modules/.pnpm/arktype@3.0.8/node_modules/arktype/out/chunk-XDZZK6WA.js
+// ../node_modules/.pnpm/arktype@3.0.10/node_modules/arktype/out/chunk-XDZZK6WA.js
 var createRegex = (src, flags) => new RegExp(src, flags);
 Object.assign(createRegex, { as: createRegex });
 // ../schemas/libraries/arktype/download/index.ts
