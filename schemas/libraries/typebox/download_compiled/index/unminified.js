@@ -85,48 +85,6 @@ function IsMaxLength$2(value, maxLength) {
 function IsMinLength$2(value, minLength) {
 	return value.length >= minLength << 1 || value.length >= minLength && CodePointCount$1(value) >= minLength;
 }
-// ../node_modules/.pnpm/typebox@1.4.9/node_modules/typebox/build/guard/guard.mjs
-var guard_exports = /* @__PURE__ */ __exportAll({
-	CodePointCount: () => CodePointCount,
-	Counted: () => Counted,
-	Entries: () => Entries,
-	EntriesRegExp: () => EntriesRegExp,
-	Every: () => Every,
-	EveryAll: () => EveryAll,
-	GraphemeCount: () => GraphemeCount,
-	HasPropertyKey: () => HasPropertyKey,
-	IsArray: () => IsArray$1,
-	IsBigInt: () => IsBigInt$1,
-	IsBoolean: () => IsBoolean$2,
-	IsClassInstance: () => IsClassInstance,
-	IsConstructor: () => IsConstructor$1,
-	IsDeepEqual: () => IsDeepEqual,
-	IsEqual: () => IsEqual,
-	IsFunction: () => IsFunction$1,
-	IsGreaterEqualThan: () => IsGreaterEqualThan,
-	IsGreaterThan: () => IsGreaterThan,
-	IsInteger: () => IsInteger$1,
-	IsLessEqualThan: () => IsLessEqualThan,
-	IsLessThan: () => IsLessThan,
-	IsMaxLength: () => IsMaxLength$1,
-	IsMinLength: () => IsMinLength$1,
-	IsMultipleOf: () => IsMultipleOf$1,
-	IsNull: () => IsNull$1,
-	IsNumber: () => IsNumber$2,
-	IsObject: () => IsObject$1,
-	IsObjectNotArray: () => IsObjectNotArray,
-	IsString: () => IsString$2,
-	IsSymbol: () => IsSymbol$1,
-	IsUndefined: () => IsUndefined$1,
-	IsUnsafePropertyKey: () => IsUnsafePropertyKey,
-	IsValueLike: () => IsValueLike,
-	Keys: () => Keys$1,
-	ShiftLeft: () => ShiftLeft,
-	Some: () => Some,
-	SomeAll: () => SomeAll,
-	Symbols: () => Symbols,
-	Values: () => Values
-});
 /** Returns true if this value is an array */
 function IsArray$1(value) {
 	return Array.isArray(value);
@@ -334,7 +292,47 @@ function IsMap(value) {
 	return value instanceof globalThis.Map;
 }
 // ../node_modules/.pnpm/typebox@1.4.9/node_modules/typebox/build/guard/index.mjs
-var guard_default = guard_exports;
+var guard_default = /* @__PURE__ */ __exportAll({
+	CodePointCount: () => CodePointCount,
+	Counted: () => Counted,
+	Entries: () => Entries,
+	EntriesRegExp: () => EntriesRegExp,
+	Every: () => Every,
+	EveryAll: () => EveryAll,
+	GraphemeCount: () => GraphemeCount,
+	HasPropertyKey: () => HasPropertyKey,
+	IsArray: () => IsArray$1,
+	IsBigInt: () => IsBigInt$1,
+	IsBoolean: () => IsBoolean$2,
+	IsClassInstance: () => IsClassInstance,
+	IsConstructor: () => IsConstructor$1,
+	IsDeepEqual: () => IsDeepEqual,
+	IsEqual: () => IsEqual,
+	IsFunction: () => IsFunction$1,
+	IsGreaterEqualThan: () => IsGreaterEqualThan,
+	IsGreaterThan: () => IsGreaterThan,
+	IsInteger: () => IsInteger$1,
+	IsLessEqualThan: () => IsLessEqualThan,
+	IsLessThan: () => IsLessThan,
+	IsMaxLength: () => IsMaxLength$1,
+	IsMinLength: () => IsMinLength$1,
+	IsMultipleOf: () => IsMultipleOf$1,
+	IsNull: () => IsNull$1,
+	IsNumber: () => IsNumber$2,
+	IsObject: () => IsObject$1,
+	IsObjectNotArray: () => IsObjectNotArray,
+	IsString: () => IsString$2,
+	IsSymbol: () => IsSymbol$1,
+	IsUndefined: () => IsUndefined$1,
+	IsUnsafePropertyKey: () => IsUnsafePropertyKey,
+	IsValueLike: () => IsValueLike,
+	Keys: () => Keys$1,
+	ShiftLeft: () => ShiftLeft,
+	Some: () => Some,
+	SomeAll: () => SomeAll,
+	Symbols: () => Symbols,
+	Values: () => Values
+});
 // ../node_modules/.pnpm/typebox@1.4.9/node_modules/typebox/build/system/settings/settings.mjs
 const settings = {
 	immutableTypes: false,
