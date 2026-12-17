@@ -565,8 +565,6 @@ function IsRefinement(value) {
 function IsRefine$1(value) {
 	return IsSchema$1(value) && HasPropertyKey(value, "~refine") && IsArray(value["~refine"]) && Every(value["~refine"], 0, (value) => IsRefinement(value));
 }
-// ../node_modules/.pnpm/typebox@1.4.9/node_modules/typebox/build/type/types/integer.mjs
-const IntegerPattern = "-?(?:0|[1-9][0-9]*)";
 // ../node_modules/.pnpm/typebox@1.4.9/node_modules/typebox/build/type/types/null.mjs
 /** Creates a Null type. */
 function Null(options) {
@@ -588,7 +586,7 @@ function Union(anyOf, options = {}) {
 	return Create({ "~kind": "Union" }, { anyOf }, options);
 }
 // ../node_modules/.pnpm/typebox@1.4.9/node_modules/typebox/build/type/types/record.mjs
-const IntegerKey = `^${IntegerPattern}$`;
+const IntegerKey = `^-?(?:0|[1-9][0-9]*)$`;
 // ../node_modules/.pnpm/typebox@1.4.9/node_modules/typebox/build/type/script/token/internal/char.mjs
 function Range(start, end) {
 	return Array.from({ length: end - start + 1 }, (_, i) => String.fromCharCode(start + i));
