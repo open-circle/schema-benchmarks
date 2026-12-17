@@ -1,5 +1,5 @@
-import { S as isValidDate, a as failsWith, b as runtimeConfig, f as standardValidated, h as Issues, i as failsKeyWith, l as interned, m as unreadErrors, o as freeze, r as failsIn, s as holdHoles, v as fixConfig, x as throwOnDefault } from "./chunk-6PTB7GHJ-7495f965.mjs";
-// ../node_modules/.pnpm/arktype@3.0.8/node_modules/arktype/out/chunk-U7QTT2PT.js
+import { S as isValidDate, a as failsWith, b as runtimeConfig, f as standardValidated, h as Issues, i as failsKeyWith, l as interned, m as unreadErrors, o as freeze, r as failsIn, s as holdHoles, v as fixConfig, x as throwOnDefault } from "./chunk-27ISFCQQ-e25d7c58.mjs";
+// ../node_modules/.pnpm/arktype@3.0.10/node_modules/arktype/out/chunk-U7QTT2PT.js
 var plainUrl = /^https?:\/\/[a-z]+(?:\.[a-z]+){0,2}(?:[#/?]|$)/;
 var isParsableUrlFallback = (s) => s.includes(":") && URL.canParse(s);
 var isParsableUrl = ((s) => plainUrl.test(s) || isParsableUrlFallback(s));
@@ -17,7 +17,7 @@ const intersection12itr3j1y72oh9Allows = (data, ctx) => {
 };
 // \0~arktype/intersectionbjpydp1oi3uaf
 const intersectionbjpydp1oi3uafAllows = (data, ctx) => {
-	if (!(Object(data) === data)) return !failsWith(ctx, data, "domain", "an object");
+	if (!(data instanceof Object || Object(data) === data)) return !failsWith(ctx, data, "domain", "an object");
 	return (Number.isFinite(data.id) || !failsKeyWith(ctx, data, "id", "domain", "a number")) && (data.created instanceof Date && isValidDate(data.created) || !failsKeyWith(ctx, data, "created", "proto", "a Date")) && !failsIn(ctx, intersectionh9ugcf1xe49ckAllows, data, "title", "a string") && (data.type === "jpg" || data.type === "png" || !failsKeyWith(ctx, data, "type", "discriminant", "\"jpg\" or \"png\"")) && (Number.isFinite(data.size) || !failsKeyWith(ctx, data, "size", "domain", "a number")) && !failsIn(ctx, intersection12itr3j1y72oh9Allows, data, "url", "a string");
 };
 // \0~arktype/create8pj881mr0b14
@@ -54,7 +54,7 @@ const intersectionnssqt500seseqAllows = (data, ctx) => {
 };
 // \0~arktype/intersectionjrippk1cxcn9f
 const intersectionjrippk1cxcn9fAllows = (data, ctx) => {
-	if (!(Object(data) === data)) return !failsWith(ctx, data, "domain", "an object");
+	if (!(data instanceof Object || Object(data) === data)) return !failsWith(ctx, data, "domain", "an object");
 	return (Number.isFinite(data.id) || !failsKeyWith(ctx, data, "id", "domain", "a number")) && !failsIn(ctx, intersectionsmy7tv0q8bmupAllows, data, "stars", "a number") && !failsIn(ctx, intersectionh9ugcf1xe49ckAllows, data, "title", "a string") && !failsIn(ctx, intersection22ryq80d6bcj3Allows, data, "text", "a string") && !failsIn(ctx, intersectionnssqt500seseqAllows, data, "images", "an array");
 };
 // \0~arktype/intersection8texgi0d2pr8p
@@ -110,13 +110,13 @@ const intersection7vmz2f16ghxbuAllows = (data, ctx) => {
 };
 // \0~arktype/intersectiongui5od0uns180
 const intersectiongui5od0uns180Allows = (data, ctx) => {
-	if (!(Object(data) === data)) return !failsWith(ctx, data, "domain", "an object");
+	if (!(data instanceof Object || Object(data) === data)) return !failsWith(ctx, data, "domain", "an object");
 	return (Number.isFinite(data.id) || !failsKeyWith(ctx, data, "id", "domain", "a number")) && (data.created instanceof Date && isValidDate(data.created) || !failsKeyWith(ctx, data, "created", "proto", "a Date")) && !failsIn(ctx, intersectionh9ugcf1xe49ckAllows, data, "title", "a string") && !failsIn(ctx, intersection1w9cra51rbras4Allows, data, "brand", "a string") && !failsIn(ctx, intersectionwtu19s1uq1lkfAllows, data, "description", "a string") && !failsIn(ctx, intersection8texgi0d2pr8pAllows, data, "price", "a number") && !failsIn(ctx, unionfh7aom1uzn05tAllows, data, "discount", "a number or null") && !failsIn(ctx, intersection1dxoawi1ez5zr9Allows, data, "quantity", "a number") && !failsIn(ctx, intersection1lrtvi0gy9dt1Allows, data, "tags", "an array") && !failsIn(ctx, intersectionnssqt500seseqAllows, data, "images", "an array") && !failsIn(ctx, intersection7vmz2f16ghxbuAllows, data, "ratings", "an array");
 };
-// \0~arktype/1lg6d221fsuaar
+// \0~arktype/1syes4x0yhe8kd
 const created2 = /* @__PURE__ */ (() => {
 	fixConfig();
-	return interned("6do85o1mszxa5", () => create8pj881mr0b14(intersectiongui5od0uns180Allows, "aqxpf0y0"));
+	return interned("65h0zk0pj5w4g", () => create8pj881mr0b14(intersectiongui5od0uns180Allows, "1uk8jje0"));
 })();
 // libraries/arktype/index.ts
 function getArkTypeSchema() {

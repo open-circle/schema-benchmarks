@@ -2,17 +2,17 @@
 
 /** Installed library versions, read from the built benchmark configs. */
 export const libraryVersions = {
-  "@ark/aot": "3.0.8",
+  "@ark/aot": "3.0.10",
   "@cfworker/json-schema": "4.1.8",
   "@earendil-works/pi-schema": "1.10.0",
   "@mionjs/run-types": "0.20.0",
   "@paseri/compiler": "0.7.7",
   "@paseri/paseri": "1.9.7",
-  "@railway-ts/pipelines": "0.14.0",
+  "@railway-ts/pipelines": "0.15.0",
   "@remix-run/data-schema": "1.0.2",
   "@sapphire/shapeshift": "6.0.1",
   ajv: "8.20.0",
-  arktype: "3.0.8",
+  arktype: "3.0.10",
   "ata-validator": "1.66.2",
   decoders: "2.13.0",
   effect: "4.2.1",

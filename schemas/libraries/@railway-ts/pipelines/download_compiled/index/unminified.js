@@ -1,4 +1,4 @@
-// ../node_modules/.pnpm/@railway-ts+pipelines@0.14.0_typescript@7.0.2/node_modules/@railway-ts/pipelines/dist/option-72ATnmlT.mjs
+// ../node_modules/.pnpm/@railway-ts+pipelines@0.15.0_typescript@7.0.2/node_modules/@railway-ts/pipelines/dist/option-5BBNM_JZ.mjs
 /**
 * Whether an answer settles later: a value whose `then` is a function, as a `Promise` of any realm has, such as an
 * iframe's or `node:vm`'s, and as any other thenable has, such as a library's lazy query. This is
@@ -87,7 +87,7 @@ function isOk(result) {
 function isErr(result) {
 	return !result.ok;
 }
-// ../node_modules/.pnpm/@railway-ts+pipelines@0.14.0_typescript@7.0.2/node_modules/@railway-ts/pipelines/dist/schema/index.mjs
+// ../node_modules/.pnpm/@railway-ts+pipelines@0.15.0_typescript@7.0.2/node_modules/@railway-ts/pipelines/dist/schema/index.mjs
 /** From the global registry, so a second copy of the package still reads the parts another copy set. */
 const PARTS = Symbol.for("@railway-ts/pipelines/parts");
 /** What every validator that checks one value says: this one frozen object. */
