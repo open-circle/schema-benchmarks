@@ -1,4 +1,4 @@
-// ../node_modules/.pnpm/@railway-ts+pipelines@0.15.0_typescript@7.0.2/node_modules/@railway-ts/pipelines/dist/option-5BBNM_JZ.mjs
+// ../node_modules/.pnpm/@railway-ts+pipelines@0.16.0_typescript@7.0.2/node_modules/@railway-ts/pipelines/dist/option-DA5ojBZm.mjs
 /**
 * Whether an answer settles later: a value whose `then` is a function, as a `Promise` of any realm has, such as an
 * iframe's or `node:vm`'s, and as any other thenable has, such as a library's lazy query. This is
@@ -11,6 +11,33 @@
 * @returns Whether it settles later
 */
 const isPromiseLike = (answer) => (typeof answer === "object" || typeof answer === "function") && answer !== null && "then" in answer && typeof answer.then === "function";
+/**
+* Applies `onAnswer` to an answer now, or once it settles: an answer that settles later ({@link isPromiseLike}),
+* whatever thenable it is, becomes a native promise of this realm, and `onFail`, when given, handles its rejection. A
+* sync throw from `onAnswer` reaches the caller. This is `@railway-ts/use-form`'s `mapAnswer`.
+*
+* Not part of the package's API.
+*
+* @param answer - The answer, or a thenable of it
+* @param onAnswer - Maps the settled answer
+* @param onFail - Handles a rejection. Without it, the promise rejects.
+* @returns What `onAnswer` returned, or a native promise of it
+*/
+const mapAnswer = (answer, onAnswer, onFail) => isPromiseLike(answer) ? Promise.resolve(answer).then(onAnswer, onFail) : onAnswer(answer);
+/** Does nothing with a rejection's reason. */
+const ignore = () => {};
+/**
+* Marks each answer that settles later as handled, so that its rejection isn't reported as unhandled: for answers a
+* helper started and then abandoned, because a later one threw before it could wait for them. The throw is what the
+* caller gets.
+*
+* Not part of the package's API.
+*
+* @param answers - Answers a helper started, some of which may settle later
+*/
+const ignoreRejections = (answers) => {
+	for (const answer of answers) if (isPromiseLike(answer)) Promise.resolve(answer).catch(ignore);
+};
 /**
 * Symbol used to identify Result objects.
 *
@@ -71,23 +98,118 @@ function err(error) {
 function isOk(result) {
 	return result.ok;
 }
+// ../node_modules/.pnpm/@railway-ts+pipelines@0.16.0_typescript@7.0.2/node_modules/@railway-ts/pipelines/dist/schema/index.mjs
+let abortEarly = false;
+/** Whether validators may stop at the first failure now. */
+const getAbortEarly = () => abortEarly;
 /**
-* Type guard that checks if a Result is an Error variant.
+* Runs `fn` with the setting at `enabled`, and puts it back as it was when `fn` returns or throws.
 *
-* @example
-* const result: Result<number, string> = err("error");
-* if (isErr(result)) {
-*   // TypeScript knows result.error exists here
-*   console.log(result.error);
-* }
-*
-* @param result - The result to check
-* @returns A type predicate indicating if the result is an Error variant
+* @param enabled - The setting while `fn` runs
+* @param fn - What runs with it
+* @returns What `fn` returns
 */
-function isErr(result) {
-	return !result.ok;
-}
-// ../node_modules/.pnpm/@railway-ts+pipelines@0.15.0_typescript@7.0.2/node_modules/@railway-ts/pipelines/dist/schema/index.mjs
+const withAbortEarly = (enabled, fn) => {
+	const before = abortEarly;
+	abortEarly = enabled;
+	try {
+		return fn();
+	} finally {
+		abortEarly = before;
+	}
+};
+/**
+* Calls `validator(value, path)` with the setting at `enabled`, as {@link withAbortEarly} would, with no closure: for a
+* combinator that goes on after an `await` and calls one validator at a time.
+*
+* @param enabled - The setting while the validator runs, as it was when the combinator ran
+* @param validator - The validator to call
+* @param value - Its value
+* @param path - Its path
+* @returns What the validator answers
+*/
+const callWithAbortEarly = (enabled, validator, value, path) => {
+	const before = abortEarly;
+	abortEarly = enabled;
+	try {
+		return validator(value, path);
+	} finally {
+		abortEarly = before;
+	}
+};
+/**
+* Runs `then` once `answer` settles, with the setting as it is now: for a combinator that goes on after a step or a
+* predicate that answers later. A native promise of what `then` answers.
+*
+* @param answer - What answers later
+* @param then - What runs with its settled value
+* @returns A native promise of what `then` answers
+*/
+const afterAnswer = (answer, then) => {
+	const enabled = abortEarly;
+	return Promise.resolve(answer).then((settled) => withAbortEarly(enabled, () => then(settled)));
+};
+/**
+* What `run` gives for an index with no child, such as an `object()` field whose validator is missing, and what stands
+* in a later answer's place until it settles. Apart from every value a child can give, so a child that answers
+* `undefined`, or a promise of it, is read as a Result and throws, as it does before `first`.
+*
+* Not part of the package's API.
+*/
+const NO_ANSWER = Symbol("no answer");
+/**
+* Finishes a combinator's run from its first child that answers later, so that `object()`, `array()`, `tuple()` and
+* `tupleOf()` give the same answer whether a child is sync or async. Each runs its children in a loop of its own while
+* they answer now, and hands over here at the first that answers later: this runs the children after it, in order,
+* then waits for every answer from `first` on and takes them in order, so each passing child's value is kept in the
+* children's order and the errors come in that order too, after the ones found before `first`.
+*
+* With `abortEarly`, a child that fails now stops the loop: no later child starts. A child started before it, async
+* ones included, is still awaited, and its errors take their place in order. A child that throws ends the run with its
+* throw, and the answers started before it are marked handled, so their rejections aren't reported as unhandled.
+*
+* Not part of the package's API.
+*
+* @param first - The index of the first child that answered later
+* @param answer - What it answered
+* @param count - How many children there are
+* @param run - Runs the child at an index and gives its answer, or `NO_ANSWER` for an index with no child
+* @param take - Keeps a passing child's value
+* @param errors - The errors found before `first`, which come first
+* @param abortEarly - Whether a child that fails now stops the loop
+* @param output - The combinator's value, which `take` fills, given once every child passed
+* @returns A native promise of the combinator's answer
+*/
+const finishInOrder = (first, answer, count, run, take, errors, abortEarly, output) => {
+	const results = [NO_ANSWER];
+	const later = [answer];
+	const laterAt = [0];
+	try {
+		for (let i = first + 1; i < count; i += 1) {
+			const next = run(i);
+			if (next !== NO_ANSWER && isPromiseLike(next)) {
+				laterAt.push(results.length);
+				later.push(next);
+				results.push(NO_ANSWER);
+				continue;
+			}
+			results.push(next);
+			if (next !== NO_ANSWER && !next.ok && abortEarly) break;
+		}
+	} catch (error) {
+		ignoreRejections(later);
+		throw error;
+	}
+	return Promise.all(later).then((settled) => {
+		for (const [n, result] of settled.entries()) results[laterAt[n]] = result;
+		for (const [k, result] of results.entries()) {
+			if (result === NO_ANSWER) continue;
+			if (result.ok) take(first + k, result.value);
+			else errors.push(...result.error);
+		}
+		return errors.length > 0 ? err(errors) : ok(output);
+	});
+};
 /** From the global registry, so a second copy of the package still reads the parts another copy set. */
 const PARTS = Symbol.for("@railway-ts/pipelines/parts");
 /** What every validator that checks one value says: this one frozen object. */
@@ -708,28 +830,13 @@ const keysNotFieldsOf = (value, record, fields) => {
 	if (keys.length === 0) return keys;
 	return Object.getOwnPropertyNames(record).length === fields.length ? keys.filter((key) => !Object.hasOwn(record, key)) : keys.filter((key) => !isOwnField(record, key));
 };
-let _abortEarly = false;
-/** @internal */
-function _getAbortEarly() {
-	return _abortEarly;
-}
-/** @internal - Sets abortEarly for the duration of fn's synchronous execution */
-function _withAbortEarly(enabled, fn) {
-	const prev = _abortEarly;
-	_abortEarly = enabled;
-	try {
-		return fn();
-	} finally {
-		_abortEarly = prev;
-	}
-}
 function object(schema, { strict = true } = {}) {
 	return markAsked((obj, parentPath = []) => {
 		if (!isObjectRecord(obj)) return err([{
 			path: parentPath,
 			message: "Expected an object"
 		}]);
-		const abortEarly = _getAbortEarly();
+		const abortEarly = getAbortEarly();
 		const allErrors = [];
 		const validatedObj = {};
 		const fields = Object.keys(schema);
@@ -746,32 +853,32 @@ function object(schema, { strict = true } = {}) {
 				});
 			}
 		}
-		if (abortEarly && allErrors.length > 0) return err(allErrors);
-		const pendingResults = [];
-		for (const key of fields) {
+		for (let i = 0; i < fields.length; i += 1) {
+			const key = fields[i];
 			const validator = schema[key];
 			if (!validator) continue;
-			if (abortEarly && allErrors.length > 0) break;
 			const present = Object.hasOwn(obj, key);
 			const result = validator(present ? obj[key] : void 0, [...parentPath, key]);
 			if (isPromiseLike(result)) {
-				if (abortEarly && allErrors.length > 0) continue;
-				pendingResults.push(Promise.resolve(result).then((r) => {
-					if (isOk(r)) {
-						if (present || r.value !== void 0) setKey(validatedObj, key, r.value);
-					} else allErrors.push(...r.error);
-				}));
-			} else if (isOk(result)) {
+				const presentAt = [];
+				presentAt[i] = present;
+				return finishInOrder(i, result, fields.length, (j) => {
+					const nextKey = fields[j];
+					const next = schema[nextKey];
+					if (!next) return NO_ANSWER;
+					presentAt[j] = Object.hasOwn(obj, nextKey);
+					return next(presentAt[j] ? obj[nextKey] : void 0, [...parentPath, nextKey]);
+				}, (j, value) => {
+					if (presentAt[j] || value !== void 0) setKey(validatedObj, fields[j], value);
+				}, allErrors, abortEarly, validatedObj);
+			}
+			if (isOk(result)) {
 				if (present || result.value !== void 0) setKey(validatedObj, key, result.value);
 			} else {
 				allErrors.push(...result.error);
 				if (abortEarly) break;
 			}
 		}
-		if (pendingResults.length > 0) return Promise.all(pendingResults).then(() => {
-			if (allErrors.length > 0) return err(allErrors);
-			return ok(validatedObj);
-		});
 		if (allErrors.length > 0) return err(allErrors);
 		return ok(validatedObj);
 	}, {
@@ -812,9 +919,15 @@ function nullable(message = "Must be null") {
 		return ok(null);
 	});
 }
+/** A failing result cut to its first error, as `abortEarly` gives it. */
+const toFirstError = (result) => result.ok || result.error.length <= 1 ? result : err([result.error[0]]);
 /**
 * Combine multiple validators into a single validator, applying them in sequence.
 * Each validator's output feeds into the next. Short-circuits on first error.
+*
+* A step may answer later, as `object()` reads one: the chain waits for it and goes on with the next step, and its
+* answer is then a native promise of the `Result`. While each step answers now, the chain answers now. Use
+* {@link chainAsync} for a chain that always gives a promise.
 *
 * @example
 * const validate = chain(string(), nonEmpty(), minLength(8));
@@ -825,22 +938,33 @@ function nullable(message = "Must be null") {
 * @returns A combined validator that applies all validators in sequence
 */
 function chain(...validators) {
-	return markAsked((value, path = []) => {
-		let result = ok(value);
-		for (const validator of validators) {
-			if (isErr(result)) return result;
-			const nextResult = validator(result.value, path);
-			result = isErr(nextResult) ? nextResult : ok(nextResult.value);
-		}
-		return result;
-	}, {
+	return markAsked((value, path = []) => stepsFrom(validators, 0, value, path), {
 		kind: "chain",
 		steps: validators
 	});
 }
+/**
+* Runs a chain's steps from `next` on once `answer`, a step's answer that came later, settles, with `abortEarly` as it
+* was when that step ran. Outside {@link stepsFrom}'s loop, so a chain whose steps answer now makes no closure.
+*/
+const stepsAfter = (validators, next, answer, path) => afterAnswer(answer, (result) => result.ok ? stepsFrom(validators, next, result.value, path) : result);
+/**
+* Runs a chain's steps from `from` on, given `current`: now while each answers now, and once a step that answers later
+* settles, on from the step after it, with `abortEarly` set again as it was when that step ran.
+*/
+const stepsFrom = (validators, from, current, path) => {
+	for (let i = from; i < validators.length; i += 1) {
+		const answer = validators[i](current, path);
+		if (isPromiseLike(answer)) return stepsAfter(validators, i + 1, answer, path);
+		if (!answer.ok) return answer;
+		current = answer.value;
+	}
+	return ok(current);
+};
 function validate(value, validator, pathOrOptions = [], maybeOptions) {
 	const path = Array.isArray(pathOrOptions) ? pathOrOptions : [];
-	const answer = (Array.isArray(pathOrOptions) ? maybeOptions : pathOrOptions)?.abortEarly ? _withAbortEarly(true, () => validator(value, path)) : validator(value, path);
+	if ((Array.isArray(pathOrOptions) ? maybeOptions : pathOrOptions)?.abortEarly) return mapAnswer(withAbortEarly(true, () => validator(value, path)), toFirstError);
+	const answer = validator(value, path);
 	return isPromiseLike(answer) ? Promise.resolve(answer) : answer;
 }
 function array(itemValidator) {
@@ -849,30 +973,20 @@ function array(itemValidator) {
 			path: parentPath,
 			message: "Expected an array"
 		}]);
-		const abortEarly = _getAbortEarly();
+		const abortEarly = getAbortEarly();
 		const allErrors = [];
 		const validatedItems = Array.from({ length: value.length });
-		const pendingResults = [];
 		for (let i = 0; i < value.length; i += 1) {
-			if (abortEarly && allErrors.length > 0) break;
 			const result = itemValidator(value[i], [...parentPath, i.toString()]);
-			if (isPromiseLike(result)) {
-				if (abortEarly && allErrors.length > 0) continue;
-				const index = i;
-				pendingResults.push(Promise.resolve(result).then((r) => {
-					if (isOk(r)) validatedItems[index] = r.value;
-					else allErrors.push(...r.error);
-				}));
-			} else if (isOk(result)) validatedItems[i] = result.value;
+			if (isPromiseLike(result)) return finishInOrder(i, result, value.length, (j) => itemValidator(value[j], [...parentPath, j.toString()]), (j, item) => {
+				validatedItems[j] = item;
+			}, allErrors, abortEarly, validatedItems);
+			if (isOk(result)) validatedItems[i] = result.value;
 			else {
 				allErrors.push(...result.error);
 				if (abortEarly) break;
 			}
 		}
-		if (pendingResults.length > 0) return Promise.all(pendingResults).then(() => {
-			if (allErrors.length > 0) return err(allErrors);
-			return ok(validatedItems);
-		});
 		if (allErrors.length > 0) return err(allErrors);
 		return ok(validatedItems);
 	}, {
@@ -1317,14 +1431,17 @@ function union(validators, options) {
 		const allErrors = [];
 		for (let i = 0; i < validators.length; i++) {
 			const result = validators[i](value, parentPath);
-			if (isPromiseLike(result)) return (async () => {
-				for (let j = i; j < validators.length; j++) {
-					const r = await (j === i ? result : validators[j](value, parentPath));
-					if (isOk(r)) return r;
-					allErrors.push(r.error);
-				}
-				return buildError(allErrors);
-			})();
+			if (isPromiseLike(result)) {
+				const abortEarly = getAbortEarly();
+				return (async () => {
+					for (let j = i; j < validators.length; j++) {
+						const r = await (j === i ? result : callWithAbortEarly(abortEarly, validators[j], value, parentPath));
+						if (isOk(r)) return r;
+						allErrors.push(r.error);
+					}
+					return buildError(allErrors);
+				})();
+			}
 			if (isOk(result)) return result;
 			allErrors.push(result.error);
 		}

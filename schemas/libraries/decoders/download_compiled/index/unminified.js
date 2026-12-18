@@ -1,4 +1,4 @@
-// ../node_modules/.pnpm/decoders@2.13.0/node_modules/decoders/dist/index.js
+// ../node_modules/.pnpm/decoders@2.13.1/node_modules/decoders/dist/index.js
 var MAX_ERRORS = 3;
 // @__NO_SIDE_EFFECTS__
 function qty(n, unit) {
@@ -581,12 +581,16 @@ function constant(value) {
 	return /* @__PURE__ */ define((blob, ok2, err2) => blob === value ? ok2(value) : err2(`Must be ${typeof value === "symbol" ? String(value) : /* @__PURE__ */ quote(value)}`));
 }
 var url_re = /^[A-Za-z]{2,12}(?:[+][A-Za-z]{2,12})?:\/\/(?:[^@]*@)?[A-Za-z0-9.-]+(?::[0-9]{2,5})?(?:\/[-+~%/.,!$&'()*:;=@\w]*(?:\?[-+~%/.,!$&'()*:;=@?\w]*)?)?(?:#[^\s#]*)?$/;
-var string = /* @__PURE__ */ define((blob, ok2, err2) => /* @__PURE__ */ isString(blob) ? ok2(blob) : err2("Must be string"));
-// @__NO_SIDE_EFFECTS__
-function regex(regex2, msg) {
-	return string.refine((s) => regex2.test(s), msg);
+function canParseURL(s) {
+	try {
+		new URL(s);
+		return true;
+	} catch {
+		return false;
+	}
 }
-var urlString = /* @__PURE__ */ regex(url_re, "Must be URL");
+var string = /* @__PURE__ */ define((blob, ok2, err2) => /* @__PURE__ */ isString(blob) ? ok2(blob) : err2("Must be string"));
+var urlString = /* @__PURE__ */ string.refine((s) => url_re.test(s) && canParseURL(s), "Must be URL");
 var date = /* @__PURE__ */ define((blob, ok2, err2) => {
 	return /* @__PURE__ */ isDate(blob) ? ok2(blob) : err2("Must be a Date");
 });
