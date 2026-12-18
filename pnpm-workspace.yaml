@@ -15,7 +15,7 @@ catalog:
   "@mionjs/bin-compiler": "0.20.0"
   "@mionjs/devtools": "0.20.0"
   "@oxfmt/binding-linux-x64-gnu": ^0.83.0
-  "@ttsc/unplugin": "0.40.2"
+  "@ttsc/unplugin": "0.40.3"
   "@types/node": ^26
   "@types/react": ^19.3.4
   "@types/react-dom": ^19.3.0
@@ -29,7 +29,7 @@ catalog:
   playwright: ^1.66.0
   react: ^19.3.1
   react-dom: ^19.3.1
-  ttsc: "0.40.2"
+  ttsc: "0.40.3"
   typebox: ^1.4.9
   typescript: 7.0.2
   "up-fetch": "^2.6.3"
