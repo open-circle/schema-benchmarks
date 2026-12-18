@@ -75,6 +75,3 @@ permissions:
     skills: true
   up-fetch:
     skills: true
-skills:
-  dirs:
-    - .agents/skills
