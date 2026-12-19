@@ -3856,7 +3856,7 @@ function finalize(ctx, schema) {
 	if (ctx.target === "draft-2020-12") result.$schema = "https://json-schema.org/draft/2020-12/schema";
 	else if (ctx.target === "draft-07") result.$schema = "http://json-schema.org/draft-07/schema#";
 	else if (ctx.target === "draft-04") result.$schema = "http://json-schema.org/draft-04/schema#";
-	else if (ctx.target === "openapi-3.0") {}
+	else ctx.target;
 	if (ctx.external?.uri) {
 		const id = ctx.external.registry.get(schema)?.id;
 		if (!id) throw new Error("Schema is missing an `id` property");

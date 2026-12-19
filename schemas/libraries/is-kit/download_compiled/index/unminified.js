@@ -22,7 +22,6 @@ const isObjectPrototype = (prototype) => {
 	return typeof constructor === "function" && constructor.prototype === prototype && Function.prototype.toString.call(constructor) === OBJECT_CONSTRUCTOR_SOURCE;
 };
 const BUILTIN_BRAND_SENTINEL = Object.freeze({});
-Error.isError;
 const getIntrinsicGetter = (prototype, key) => {
 	return Object.getOwnPropertyDescriptor(prototype, key)?.get ?? (() => {
 		throw new TypeError(`Missing intrinsic getter: ${String(key)}`);
@@ -69,7 +68,6 @@ const isPlainObject = define((value) => {
 	if (proto === null || proto === Object.prototype) return true;
 	return Object.getPrototypeOf(proto) === null && isObjectPrototype(proto);
 });
-Array.isArray;
 /**
 * Checks whether a value is a valid `Date` instance (not `Invalid Date`).
 *
@@ -119,26 +117,12 @@ const isString = define((value) => typeof value === "string");
 * @returns Predicate narrowing to `number` (primitive-only).
 */
 const isNumberPrimitive = define((value) => typeof value === "number");
-Number.isNaN;
-/**
-* Checks whether a value is a finite number.
-*
-* Rejects `NaN`, `Infinity`, and `-Infinity`, so it is stricter than
-* `typeof value === 'number'`. Use {@link isNumberPrimitive} for the full
-* `number` primitive domain.
-* @returns Predicate narrowing to finite `number`.
-*/
-const isNumber = and(isNumberPrimitive, predicateToRefine(Number.isFinite));
-Number.isInteger;
-Number.isSafeInteger;
 /**
 * Checks whether a value is a finite number that equals zero (including `-0`).
 *
 * @returns Predicate narrowing to zero `number`.
 */
-const isZero = and(isNumber, predicateToRefine((n) => n === 0));
-Map.prototype.entries;
-Set.prototype.values;
+const isZero = and(and(isNumberPrimitive, predicateToRefine(Number.isFinite)), predicateToRefine((n) => n === 0));
 /**
 * Checks built-in Array data without invoking an instance-provided iterator.
 * WHY: Indexed reads preserve hole-as-undefined semantics while avoiding iterator

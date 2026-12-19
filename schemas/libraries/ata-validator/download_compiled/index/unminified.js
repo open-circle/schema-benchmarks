@@ -11232,7 +11232,7 @@ var import_tiering = /* @__PURE__ */ __toESM(require_tiering(), 1);
 var import_host_browser = /* @__PURE__ */ __toESM(require_host_browser(), 1);
 const api = /* @__PURE__ */ (() => {
 	import_validator_core.default._internals.host = import_host_browser.default;
-	import_validator_core.default._registerTiering(import_tiering.default.createTiering(() => import("./codegen-engine-B265plUR.js").then((m) => /* @__PURE__ */ __toESM(m.default, 1))));
+	import_validator_core.default._registerTiering(import_tiering.default.createTiering(() => import("./codegen-engine-KAPUab7V.js").then((m) => /* @__PURE__ */ __toESM(m.default, 1))));
 	try {
 		if (typeof document !== "undefined") console.info("ata-validator: this page compiles its schemas in the browser, which takes the validator runtime (about 51 KB gzipped). A schema the build can read can be compiled by the build instead, a few KB for a form: https://github.com/ata-core/unplugin-ata");
 	} catch {}
@@ -20745,7 +20745,7 @@ var require_js_compiler = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 			if (schema.if.properties) {
 				for (const k of Object.keys(schema.if.properties)) if (!result.props.includes(k)) result.props.push(k);
 			}
-			if (schema.if.patternProperties) {}
+			schema.if.patternProperties;
 		}
 		if (schema.dependentSchemas) {
 			result.dynamic = true;
