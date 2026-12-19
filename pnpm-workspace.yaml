@@ -26,12 +26,12 @@ catalog:
   dedent: ^1.7.2
   "mix-n-matchers": "^3.0.0"
   mutative: "^2.0.2"
-  playwright: ^1.66.0
+  playwright: ^1.66.1
   react: ^19.3.1
   react-dom: ^19.3.1
   ttsc: "0.40.3"
-  typebox: ^1.4.9
-  typescript: 7.0.2
+  typebox: ^1.4.10
+  typescript: 7.1.2
   "up-fetch": "^2.6.3"
   valibot: ^1.6.0
   vite: npm:@voidzero-dev/vite-plus-core@8.4.4000
