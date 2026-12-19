@@ -1,4 +1,4 @@
-// ../node_modules/.pnpm/@railway-ts+pipelines@0.16.0_typescript@7.0.2/node_modules/@railway-ts/pipelines/dist/option-DA5ojBZm.mjs
+// ../node_modules/.pnpm/@railway-ts+pipelines@0.17.1_typescript@7.1.2/node_modules/@railway-ts/pipelines/dist/option-DA5ojBZm.mjs
 /**
 * Whether an answer settles later: a value whose `then` is a function, as a `Promise` of any realm has, such as an
 * iframe's or `node:vm`'s, and as any other thenable has, such as a library's lazy query. This is
@@ -98,47 +98,74 @@ function err(error) {
 function isOk(result) {
 	return result.ok;
 }
-// ../node_modules/.pnpm/@railway-ts+pipelines@0.16.0_typescript@7.0.2/node_modules/@railway-ts/pipelines/dist/schema/index.mjs
-let abortEarly = false;
-/** Whether validators may stop at the first failure now. */
-const getAbortEarly = () => abortEarly;
-/**
-* Runs `fn` with the setting at `enabled`, and puts it back as it was when `fn` returns or throws.
-*
-* @param enabled - The setting while `fn` runs
-* @param fn - What runs with it
-* @returns What `fn` returns
-*/
-const withAbortEarly = (enabled, fn) => {
-	const before = abortEarly;
-	abortEarly = enabled;
-	try {
-		return fn();
-	} finally {
-		abortEarly = before;
-	}
+// ../node_modules/.pnpm/@railway-ts+pipelines@0.17.1_typescript@7.1.2/node_modules/@railway-ts/pipelines/dist/schema/index.mjs
+/** No run: what holds while no entry and no union runs. Nothing is ever kept by its answers. */
+const OUTSIDE = {
+	abortEarly: false,
+	answers: {},
+	belowAUnion: false
 };
+let current = OUTSIDE;
+/** Whether validators may stop at the first failure now. */
+const getAbortEarly = () => current.abortEarly;
 /**
-* Calls `validator(value, path)` with the setting at `enabled`, as {@link withAbortEarly} would, with no closure: for a
-* combinator that goes on after an `await` and calls one validator at a time.
+* The run validators share now, no run included: a combinator that goes on after an `await` keeps it to enter it
+* again, and a union keeps its answers by it.
 *
-* @param enabled - The setting while the validator runs, as it was when the combinator ran
+* @returns The run that holds now
+*/
+const currentRun = () => current;
+/**
+* Calls `validator(value, path)` in `run`, and puts back the run that held when it returns or throws: for a combinator
+* that goes on after an `await` and calls one validator at a time, and for whatever starts a run.
+*
+* @param run - The run while the validator runs
 * @param validator - The validator to call
 * @param value - Its value
 * @param path - Its path
 * @returns What the validator answers
 */
-const callWithAbortEarly = (enabled, validator, value, path) => {
-	const before = abortEarly;
-	abortEarly = enabled;
+const callInRun = (run, validator, value, path) => {
+	const before = current;
+	current = run;
 	try {
 		return validator(value, path);
 	} finally {
-		abortEarly = before;
+		current = before;
 	}
 };
 /**
-* Runs `then` once `answer` settles, with the setting as it is now: for a combinator that goes on after a step or a
+* Runs `fn` in a new run with the setting at `enabled`: no union has answered in it yet.
+*
+* @param enabled - The setting while `fn` runs
+* @param fn - What runs with it
+* @returns What `fn` returns
+*/
+const withAbortEarly = (enabled, fn) => callInRun({
+	abortEarly: enabled,
+	answers: {},
+	belowAUnion: false
+}, fn, void 0, void 0);
+/**
+* Runs `fn` in a new run with the setting as it is now: what an entry does when its options don't set it.
+*
+* @param fn - What runs in it
+* @returns What `fn` returns
+*/
+const inNewRun = (fn) => withAbortEarly(current.abortEarly, fn);
+/**
+* The run that holds now as a union's members see it: below a union, where a union reached again gives the answer it
+* gave. Outside any run, a new one.
+*
+* @returns The run below a union
+*/
+const belowAUnion = () => ({
+	abortEarly: current.abortEarly,
+	answers: current === OUTSIDE ? {} : current.answers,
+	belowAUnion: true
+});
+/**
+* Runs `then` once `answer` settles, in the run that holds now: for a combinator that goes on after a step or a
 * predicate that answers later. A native promise of what `then` answers.
 *
 * @param answer - What answers later
@@ -146,8 +173,8 @@ const callWithAbortEarly = (enabled, validator, value, path) => {
 * @returns A native promise of what `then` answers
 */
 const afterAnswer = (answer, then) => {
-	const enabled = abortEarly;
-	return Promise.resolve(answer).then((settled) => withAbortEarly(enabled, () => then(settled)));
+	const run = current;
+	return Promise.resolve(answer).then((settled) => callInRun(run, then, settled, void 0));
 };
 /**
 * What `run` gives for an index with no child, such as an `object()` field whose validator is missing, and what stands
@@ -157,6 +184,30 @@ const afterAnswer = (answer, then) => {
 * Not part of the package's API.
 */
 const NO_ANSWER = Symbol("no answer");
+/** The message of the error a combinator gives at a path of {@link DEEPEST} keys or more. */
+const TOO_DEEP = `Nested too deep: 500 keys or more`;
+/**
+* The error a combinator gives at a path of {@link DEEPEST} keys or more, without reading its value.
+*
+* @param path - The combinator's path, {@link DEEPEST} keys or more
+* @returns One error at that path
+*/
+const tooDeep = (path) => err([{
+	path,
+	message: TOO_DEEP
+}]);
+/**
+* Adds a child's errors to a combinator's, one by one: spread into one call, a list of more than about 100,000, as a
+* list of that many failing items gives, runs the stack out and throws a `RangeError`.
+*
+* Not part of the package's API.
+*
+* @param errors - The combinator's errors, added to
+* @param more - The child's errors
+*/
+const addErrors = (errors, more) => {
+	for (const error of more) errors.push(error);
+};
 /**
 * Finishes a combinator's run from its first child that answers later, so that `object()`, `array()`, `tuple()` and
 * `tupleOf()` give the same answer whether a child is sync or async. Each runs its children in a loop of its own while
@@ -205,7 +256,7 @@ const finishInOrder = (first, answer, count, run, take, errors, abortEarly, outp
 		for (const [k, result] of results.entries()) {
 			if (result === NO_ANSWER) continue;
 			if (result.ok) take(first + k, result.value);
-			else errors.push(...result.error);
+			else addErrors(errors, result.error);
 		}
 		return errors.length > 0 ? err(errors) : ok(output);
 	});
@@ -313,6 +364,31 @@ const bareRecord = () => {
 */
 const recordsSaid = /* @__PURE__ */ new WeakMap();
 /**
+* For each budget, the keys {@link keysOf} gave of each record read on it, so a walk lists a record's keys once
+* ({@link PartsBudget}). Keyed weakly, so a budget dropped, as a walk's is when it ends, takes them with it.
+*/
+const keysRead = /* @__PURE__ */ new WeakMap();
+/**
+* The keys `Object.keys` gives of a record, listed once for each budget: a later read of the record on the same budget
+* reuses them, so a record shared by many members costs one listing in a walk, however many keys of its own it holds
+* that `Object.keys` steps over. With no budget, or one whose `left` is `Infinity`, which bounds nothing, they are
+* listed on every read.
+*/
+const keysOf = (record, budget) => {
+	if (budget === void 0 || budget.left === 1e400) return Object.keys(record);
+	let read = keysRead.get(budget);
+	if (read === void 0) {
+		read = /* @__PURE__ */ new WeakMap();
+		keysRead.set(budget, read);
+	}
+	let keys = read.get(record);
+	if (keys === void 0) {
+		keys = Object.keys(record);
+		read.set(record, keys);
+	}
+	return keys;
+};
+/**
 * A record of validators read as `object()` and `discriminatedUnion()` read it when they run: the keys `Object.keys`
 * gives, each entry read once with the record as its receiver, so a getter runs. An entry they skip, which is one that
 * is `undefined`, `null` or otherwise falsy, is left out. A frozen copy with no prototype ({@link bareRecord}), or
@@ -331,7 +407,7 @@ const recordOf = (record, keep, budget) => {
 	const lastCopy = said !== void 0 && isRecordOf(said.copy) ? said.copy : void 0;
 	let entries;
 	let kept = 0;
-	const keys = Object.keys(record);
+	const keys = keysOf(record, budget);
 	if (!spend(budget, keys.length)) return false;
 	for (const key of keys) {
 		const entry = record[key];
@@ -723,7 +799,16 @@ const oneOfMessage = (values) => values.length === 0 ? "No value is allowed" : `
 * @param value - The value
 * @returns Whether it is a primitive
 */
-const isPrimitive = (value) => value === null || typeof value !== "object" && typeof value !== "function";
+const isPrimitive = (value) => !isObjectLike(value);
+/**
+* Whether a value is an object or a function, `null` left out: a value with an identity, and keys of its own.
+*
+* Not part of the package's API.
+*
+* @param value - The value
+* @returns Whether it is an object or a function
+*/
+const isObjectLike = (value) => typeof value === "object" && value !== null || typeof value === "function";
 /**
 * Whether a list holds `named`, value by value, as {@link sameValueZero} matches them, and no more. It reads the list
 * by its indexes and makes nothing.
@@ -832,6 +917,7 @@ const keysNotFieldsOf = (value, record, fields) => {
 };
 function object(schema, { strict = true } = {}) {
 	return markAsked((obj, parentPath = []) => {
+		if (parentPath.length >= 500) return tooDeep(parentPath);
 		if (!isObjectRecord(obj)) return err([{
 			path: parentPath,
 			message: "Expected an object"
@@ -875,7 +961,7 @@ function object(schema, { strict = true } = {}) {
 			if (isOk(result)) {
 				if (present || result.value !== void 0) setKey(validatedObj, key, result.value);
 			} else {
-				allErrors.push(...result.error);
+				addErrors(allErrors, result.error);
 				if (abortEarly) break;
 			}
 		}
@@ -944,13 +1030,14 @@ function chain(...validators) {
 	});
 }
 /**
-* Runs a chain's steps from `next` on once `answer`, a step's answer that came later, settles, with `abortEarly` as it
-* was when that step ran. Outside {@link stepsFrom}'s loop, so a chain whose steps answer now makes no closure.
+* Runs a chain's steps from `next` on once `answer`, a step's answer that came later, settles, in the run that step ran
+* in, with its `abortEarly` and the answers its unions keep. Outside {@link stepsFrom}'s loop, so a chain whose steps
+* answer now makes no closure.
 */
 const stepsAfter = (validators, next, answer, path) => afterAnswer(answer, (result) => result.ok ? stepsFrom(validators, next, result.value, path) : result);
 /**
 * Runs a chain's steps from `from` on, given `current`: now while each answers now, and once a step that answers later
-* settles, on from the step after it, with `abortEarly` set again as it was when that step ran.
+* settles, on from the step after it, in the run that step ran in.
 */
 const stepsFrom = (validators, from, current, path) => {
 	for (let i = from; i < validators.length; i += 1) {
@@ -964,11 +1051,12 @@ const stepsFrom = (validators, from, current, path) => {
 function validate(value, validator, pathOrOptions = [], maybeOptions) {
 	const path = Array.isArray(pathOrOptions) ? pathOrOptions : [];
 	if ((Array.isArray(pathOrOptions) ? maybeOptions : pathOrOptions)?.abortEarly) return mapAnswer(withAbortEarly(true, () => validator(value, path)), toFirstError);
-	const answer = validator(value, path);
+	const answer = inNewRun(() => validator(value, path));
 	return isPromiseLike(answer) ? Promise.resolve(answer) : answer;
 }
 function array(itemValidator) {
 	return mark((value, parentPath = []) => {
+		if (parentPath.length >= 500) return tooDeep(parentPath);
 		if (!Array.isArray(value)) return err([{
 			path: parentPath,
 			message: "Expected an array"
@@ -983,7 +1071,7 @@ function array(itemValidator) {
 			}, allErrors, abortEarly, validatedItems);
 			if (isOk(result)) validatedItems[i] = result.value;
 			else {
-				allErrors.push(...result.error);
+				addErrors(allErrors, result.error);
 				if (abortEarly) break;
 			}
 		}
@@ -1417,13 +1505,13 @@ function date(message = void 0) {
 function union(validators, options) {
 	const { collectAllErrors = true, errorPrefix } = options || {};
 	const buildError = (allErrors) => {
-		const reported = (collectAllErrors ? allErrors : allErrors.slice(0, 1)).flat();
+		const reported = onceEach(collectAllErrors ? allErrors : allErrors.slice(0, 1));
 		return err(errorPrefix ? reported.map((error) => ({
 			...error,
 			message: `${errorPrefix}: ${error.message}`
 		})) : reported);
 	};
-	return markAsked((value, parentPath = []) => {
+	const tryEach = (value, parentPath) => {
 		if (validators.length === 0) return buildError([[{
 			path: parentPath,
 			message: "No validators provided to union"
@@ -1432,10 +1520,10 @@ function union(validators, options) {
 		for (let i = 0; i < validators.length; i++) {
 			const result = validators[i](value, parentPath);
 			if (isPromiseLike(result)) {
-				const abortEarly = getAbortEarly();
+				const run = currentRun();
 				return (async () => {
 					for (let j = i; j < validators.length; j++) {
-						const r = await (j === i ? result : callWithAbortEarly(abortEarly, validators[j], value, parentPath));
+						const r = await (j === i ? result : callInRun(run, validators[j], value, parentPath));
 						if (isOk(r)) return r;
 						allErrors.push(r.error);
 					}
@@ -1446,11 +1534,103 @@ function union(validators, options) {
 			allErrors.push(result.error);
 		}
 		return buildError(allErrors);
+	};
+	const kept = /* @__PURE__ */ new WeakMap();
+	return markAsked((value, parentPath = []) => {
+		if (!isObjectLike(value)) return tryEach(value, parentPath);
+		const run = currentRun();
+		if (!run.belowAUnion) return callInRun(belowAUnion(), tryEach, value, parentPath);
+		return answerIn(kept, run.answers, value, parentPath, tryEach);
 	}, {
 		kind: "union",
 		members: validators
 	});
 }
+/**
+* Whether two paths name the same place: the same segments, in order.
+*
+* @param a - A path
+* @param b - Another
+* @returns Whether they are the same
+*/
+const samePath = (a, b) => {
+	if (a === b) return true;
+	if (a.length !== b.length) return false;
+	for (let i = 0; i < a.length; i += 1) if (a[i] !== b[i]) return false;
+	return true;
+};
+/**
+* Keeps `answer` for `value` at `path`, against what `answers` holds for `value` now: a union reached again for this
+* value from inside its answer, at another path, may have kept one meanwhile.
+*
+* @param answers - The run's answers, by value
+* @param value - The value
+* @param path - Its path
+* @param key - Its key among the value's other paths, when already made
+* @param answer - What the union answered
+*/
+const keep = (answers, value, path, key, answer) => {
+	const entry = answers.get(value);
+	if (entry === void 0) answers.set(value, {
+		path,
+		answer,
+		others: void 0
+	});
+	else if (samePath(entry.path, path)) entry.answer = answer;
+	else (entry.others ??= /* @__PURE__ */ new Map()).set(key ?? JSON.stringify(path), answer);
+};
+/**
+* The answer kept in this run for `value` at `path`, or, when none is, what `answer` gives, kept there: at once, or
+* for an answer that settles later, once it settles, so that the union reached again for this value at this path from
+* inside that answer tries again rather than waiting for itself.
+*
+* @param kept - The answers kept, by run
+* @param run - What the run keeps answers by
+* @param value - The value: an object or a function
+* @param path - Its path, compared segment by segment
+* @param answer - What gives the answer when none is kept
+* @returns The answer kept, or the one given
+*/
+const answerIn = (kept, run, value, path, answer) => {
+	let answers = kept.get(run);
+	if (answers === void 0) kept.set(run, answers = /* @__PURE__ */ new Map());
+	const entry = answers.get(value);
+	let key;
+	if (entry !== void 0) {
+		if (samePath(entry.path, path)) return entry.answer;
+		key = JSON.stringify(path);
+		const other = entry.others?.get(key);
+		if (other !== void 0) return other;
+	}
+	const given = answer(value, path);
+	if (!isPromiseLike(given)) {
+		keep(answers, value, path, key, given);
+		return given;
+	}
+	const settled = () => keep(answers, value, path, key, given);
+	given.then(settled, settled);
+	return given;
+};
+/** The most errors {@link onceEach} searches for one before it keeps them in a set. */
+const SEARCHED = 16;
+/**
+* The errors of `lists`, each error once, in the order it first comes: an answer kept for a value at a path is one
+* list, reached through every member that reaches it.
+*
+* @param lists - The errors of each member
+* @returns Each error once
+*/
+const onceEach = (lists) => {
+	const errors = [];
+	let seen;
+	for (const list of lists) for (const error of list) {
+		if (seen === void 0 ? errors.includes(error) : seen.has(error)) continue;
+		errors.push(error);
+		if (seen !== void 0) seen.add(error);
+		else if (errors.length > SEARCHED) seen = new Set(errors);
+	}
+	return errors;
+};
 // ../schemas/libraries/@railway-ts/pipelines/download/index.ts
 const imageSchema = object({
 	id: required(number()),
