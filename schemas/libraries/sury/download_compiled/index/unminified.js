@@ -512,7 +512,6 @@ var B_detached = (g, body) => {
 	}
 };
 var B_then = (param, body, ret) => (settle2) => `${param}=>{${settle2 ? `try{${body}}catch(x){return ${settle2}(x)}` : body}return ${ret}}`;
-Promise.prototype.then;
 var B_raiser = (b, fn) => B_embed(b, (a, p) => {
 	B_throw(fn(a, p));
 });

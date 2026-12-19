@@ -2799,8 +2799,7 @@ function stringUuid({ version = 4, nullable = false } = {}, options) {
 }
 function stringDate(options) {
 	return { run(input) {
-		const time = Date.parse(input);
-		return Number.isNaN(time) ? Result.err(new ExpectedConstraintError("s.string().date()", options?.message ?? "Invalid date string", input, "expected to be a valid date string (in the ISO 8601 or ECMA-262 format)")) : Result.ok(input);
+		return Number.isNaN(Date.parse(input)) ? Result.err(new ExpectedConstraintError("s.string().date()", options?.message ?? "Invalid date string", input, "expected to be a valid date string (in the ISO 8601 or ECMA-262 format)")) : Result.ok(input);
 	} };
 }
 function stringPhone(options) {
