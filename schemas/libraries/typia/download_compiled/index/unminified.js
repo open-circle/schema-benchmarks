@@ -1,4 +1,4 @@
-// ../node_modules/.pnpm/typia@15.6.0_ttsc@0.40.3_typescript@7.0.2_/node_modules/typia/lib/internal/_isFormatUrl.mjs
+// ../node_modules/.pnpm/typia@15.6.0_ttsc@0.40.3_typescript@7.1.2_/node_modules/typia/lib/internal/_isFormatUrl.mjs
 /**
 * Checks the `url` format, which is stricter than a generic URI.
 *
@@ -16,7 +16,7 @@
 */
 const _isFormatUrl = (str) => PATTERN.test(str);
 const PATTERN = /^(?:https?|ftp):\/\/(?:[^\s/?#@]+(?::[^\s/?#@]*)?@)?(?:(?!(?:10|127)(?:\.\d{1,3}){3})(?!(?:169\.254|192\.168)(?:\.\d{1,3}){2})(?!172\.(?:1[6-9]|2\d|3[0-1])(?:\.\d{1,3}){2})(?:[1-9]\d?|1\d\d|2[01]\d|22[0-3])(?:\.(?:1?\d{1,2}|2[0-4]\d|25[0-5])){2}(?:\.(?:[1-9]\d?|1\d\d|2[0-4]\d|25[0-4]))|(?=.{1,253}(?::\d{2,5})?(?:\/[^\s]*)?$)(?:[a-z0-9\u00a1-\uffff](?:[-a-z0-9\u00a1-\uffff]{0,61}[a-z0-9\u00a1-\uffff])?\.)+(?:[a-z\u00a1-\uffff](?:[-a-z0-9\u00a1-\uffff]{0,61}[a-z0-9\u00a1-\uffff])))(?::\d{2,5})?(?:\/[^\s]*)?$/iu;
-// ../node_modules/.pnpm/typia@15.6.0_ttsc@0.40.3_typescript@7.0.2_/node_modules/typia/lib/internal/_stringLengthGte.mjs
+// ../node_modules/.pnpm/typia@15.6.0_ttsc@0.40.3_typescript@7.1.2_/node_modules/typia/lib/internal/_stringLengthGte.mjs
 /**
 * Test whether a string has at least the given number of code points.
 *
@@ -39,7 +39,7 @@ const _stringLengthGte = (value, length) => {
 	for (const _ch of value) if (length <= ++count) return true;
 	return false;
 };
-// ../node_modules/.pnpm/typia@15.6.0_ttsc@0.40.3_typescript@7.0.2_/node_modules/typia/lib/internal/_stringLengthLte.mjs
+// ../node_modules/.pnpm/typia@15.6.0_ttsc@0.40.3_typescript@7.1.2_/node_modules/typia/lib/internal/_stringLengthLte.mjs
 /**
 * Test whether a string has at most the given number of code points.
 *
@@ -62,7 +62,7 @@ const _stringLengthLte = (value, length) => {
 	for (const _ch of value) if (!(++count <= length)) return false;
 	return true;
 };
-// ../node_modules/.pnpm/typia@15.6.0_ttsc@0.40.3_typescript@7.0.2_/node_modules/typia/lib/internal/_validateReport.mjs
+// ../node_modules/.pnpm/typia@15.6.0_ttsc@0.40.3_typescript@7.1.2_/node_modules/typia/lib/internal/_validateReport.mjs
 /**
 * Create the reporter that validation functions use to collect errors.
 *
@@ -103,7 +103,7 @@ const _validateReport = (array) => {
 	const _ip1 = (input) => input["created"] instanceof Date;
 	const _ip2 = (input) => "string" === typeof input["title"] && _stringLengthGte(input["title"], 1) && _stringLengthLte(input["title"], 100);
 	const _ip3 = (input) => Array.isArray(input["images"]) && input["images"].every((elem) => "object" === typeof elem && null !== elem && _io1(elem));
-	const _ve0 = "{ id: number; created: Date; title: string & MinLength<1> & MaxLength<100>; brand: string & MinLength<1> & MaxLength<30>; description: string & ... 1 more ... & MaxLength<...>; ... 5 more ...; ratings: RatingSchema[]; }";
+	const _ve0 = "{ id: number; created: Date; title: string & MinLength<1> & MaxLength<100>; brand: string & MinLength<1> & MaxLength<30>; description: string & ... 1 more ... & MaxLength<...>; ... 5 more ...; ratings: ...; }";
 	const _vp0 = (input, _path, _exceptionable = true) => "number" === typeof input["id"] || _report(_exceptionable, {
 		path: _path + ".id",
 		expected: "number",

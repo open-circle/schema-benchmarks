@@ -3,12 +3,12 @@
 /** Installed library versions, read from the built benchmark configs. */
 export const libraryVersions = {
   "@ark/aot": "3.0.10",
-  "@cfworker/json-schema": "4.1.8",
+  "@cfworker/json-schema": "4.1.9",
   "@earendil-works/pi-schema": "1.10.0",
   "@mionjs/run-types": "0.20.0",
   "@paseri/compiler": "0.7.7",
   "@paseri/paseri": "1.9.7",
-  "@railway-ts/pipelines": "0.16.0",
+  "@railway-ts/pipelines": "0.17.1",
   "@remix-run/data-schema": "1.0.2",
   "@sapphire/shapeshift": "6.0.1",
   ajv: "8.20.0",
@@ -23,7 +23,7 @@ export const libraryVersions = {
   runtypes: "7.0.5",
   superstruct: "2.0.2",
   sury: "11.1.0",
-  typebox: "1.4.9",
+  typebox: "1.4.10",
   typia: "15.6.0",
   valibot: "1.6.0",
   yup: "1.7.1",
