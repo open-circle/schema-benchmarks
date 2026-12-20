@@ -36,7 +36,7 @@
     "ajv-draft-04": "^1.0.0",
     "ajv-formats": "^3.0.1",
     "ajv-keywords": "^5.1.0",
-    "arktype": "^3.0.10",
+    "arktype": "^3.0.11",
     "ata-validator": "^1.66.2",
     "decoders": "^2.13.1",
     "dedent": "catalog:",
@@ -44,7 +44,7 @@
     "fp-ts": "^2.16.11",
     "io-ts": "^2.2.22",
     "io-ts-types": "^0.5.19",
-    "is-kit": "1.18.0",
+    "is-kit": "1.18.1",
     "joi": "^18.3.2",
     "joi-to-json": "^5.0.6",
     "jsonschema": "^1.5.0",
@@ -61,7 +61,7 @@
     "zod-to-json-schema": "^3.25.2"
   },
   "devDependencies": {
-    "@ark/aot": "^3.0.10",
+    "@ark/aot": "^3.0.11",
     "@mionjs/bin-compiler": "catalog:",
     "@mionjs/devtools": "catalog:",
     "@ttsc/unplugin": "catalog:",
