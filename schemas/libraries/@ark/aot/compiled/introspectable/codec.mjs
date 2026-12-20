@@ -1,4 +1,4 @@
-import { C as throwOnDefault, E as baseNameOf, S as pipeApplied, T as runtimeConfig, a as fallbackThrower, b as addErrors, c as intern, d as own, f as receiverOf, g as type, h as throwJsonSchemaError, i as deepFreeze, m as standardValidated, n as assign, o as freeze, p as replayedJsonSchema, r as bakedStandardJsonSchema, s as holdHoles, t as applyNodeErrors, u as internedTable, w as fixConfig, y as Traversal } from "./chunk-27ISFCQQ-04f6f5cd.mjs";
+import { C as throwOnDefault, E as baseNameOf, S as pipeApplied, T as runtimeConfig, a as fallbackThrower, b as addErrors, c as intern, d as own, f as receiverOf, g as type, h as throwJsonSchemaError, i as deepFreeze, m as standardValidated, n as assign, o as freeze, p as replayedJsonSchema, r as bakedStandardJsonSchema, s as holdHoles, t as applyNodeErrors, u as internedTable, w as fixConfig, y as Traversal } from "./chunk-GFLJ6N4N-961ed2a5.mjs";
 // \0~arktype/domain1mu881r0ab445z
 const domain1mu881r0ab445z = [function(data, ctx) {
 	return typeof data === "bigint";
@@ -121,7 +121,7 @@ const local1dxw9dp1nkqkb0 = ({ 0: domain1mu881r0ab445zAllows, 1: domain1mu881r0a
 const expression26rchq0akarlk = (() => {
 	return "(In: bigint) => To<string>";
 });
-// \0~arktype/usaay0aq0k0g
+// \0~arktype/jcxbxw049m5cy
 const factory0 = ((p0, p1) => {
 	fixConfig();
 	return intern(internedTable("o5g1x40twzvxs"), [p0, p1], () => {

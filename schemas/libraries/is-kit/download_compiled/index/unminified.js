@@ -1,4 +1,4 @@
-// ../node_modules/.pnpm/is-kit@1.18.0/node_modules/is-kit/dist/index.mjs
+// ../node_modules/.pnpm/is-kit@1.18.1/node_modules/is-kit/dist/index.mjs
 function define(fn) {
 	return (value) => !!fn(value);
 }
@@ -10,7 +10,7 @@ function define(fn) {
 * @returns Whether `key` is present directly on `value`.
 */
 const hasOwnPropertyKey = (value, key) => Object.hasOwn(value, key);
-const OBJECT_CONSTRUCTOR_SOURCE = Function.prototype.toString.call(Object);
+const OBJECT_CONSTRUCTOR_SOURCE = /* @__PURE__ */ Function.prototype.toString.call(Object);
 /**
 * Checks whether an object is `Object.prototype` from any realm.
 *
@@ -21,77 +21,46 @@ const isObjectPrototype = (prototype) => {
 	const constructor = Object.getOwnPropertyDescriptor(prototype, "constructor")?.value;
 	return typeof constructor === "function" && constructor.prototype === prototype && Function.prototype.toString.call(constructor) === OBJECT_CONSTRUCTOR_SOURCE;
 };
-const BUILTIN_BRAND_SENTINEL = Object.freeze({});
-Error.isError;
-const getIntrinsicGetter = (prototype, key) => {
-	return Object.getOwnPropertyDescriptor(prototype, key)?.get ?? (() => {
-		throw new TypeError(`Missing intrinsic getter: ${String(key)}`);
-	});
-};
-const defineIntrinsicBrandGuard = (checkBrand) => define((value) => {
-	try {
-		checkBrand(value);
-		return true;
-	} catch {
-		return false;
-	}
-});
-const dateGetTime = Date.prototype.getTime;
-const mapHas = Map.prototype.has;
-const setHas = Set.prototype.has;
-const weakMapHas = WeakMap.prototype.has;
-const weakSetHas = WeakSet.prototype.has;
-const regExpSource = getIntrinsicGetter(RegExp.prototype, "source");
-const arrayBufferByteLength = getIntrinsicGetter(ArrayBuffer.prototype, "byteLength");
-const dataViewBuffer = getIntrinsicGetter(DataView.prototype, "buffer");
-Object.getOwnPropertyDescriptor(Object.getPrototypeOf(Uint8Array.prototype), Symbol.toStringTag)?.get;
-const defineOptionalInstanceGuard = (constructor) => constructor === void 0 ? define(() => false) : define((value) => typeof constructor === "function" && value instanceof constructor);
+const dateGetTime = /* @__PURE__ */ (() => Date.prototype.getTime)();
 /**
 * Checks whether a value is a function.
 *
 * @returns Predicate narrowing to a callable value.
 */
-const isFunction = define((value) => typeof value === "function");
+const isFunction = /* @__PURE__ */ define((value) => typeof value === "function");
 /**
 * Checks for non-null objects (including arrays, dates, etc.).
 *
 * @returns Predicate narrowing to `Record<PropertyKey, unknown>`.
 */
-const isObject = define((value) => typeof value === "object" && value !== null);
+const isObject = /* @__PURE__ */ define((value) => typeof value === "object" && value !== null);
 /**
 * Checks for plain objects created by object literals or `Object.create(null)`.
 *
 * @returns Predicate narrowing to `Record<string, unknown>`.
 */
-const isPlainObject = define((value) => {
+const isPlainObject = /* @__PURE__ */ define((value) => {
 	if (!isObject(value)) return false;
 	const proto = Object.getPrototypeOf(value);
 	if (proto === null || proto === Object.prototype) return true;
 	return Object.getPrototypeOf(proto) === null && isObjectPrototype(proto);
 });
-Array.isArray;
 /**
 * Checks whether a value is a valid `Date` instance (not `Invalid Date`).
 *
+* From `unknown`, success establishes a valid `Date`. An already-typed `Date`
+* can still fail when it is invalid; that failure does not mean the value left
+* the `Date` type. For validity alone on a known `Date`, use a boolean
+* condition or {@link constraint} rather than relying on false-branch narrowing.
 * @returns Predicate narrowing to `Date`.
 */
-const isDate = define((value) => {
+const isDate = /* @__PURE__ */ define((value) => {
 	try {
 		return !Number.isNaN(dateGetTime.call(value));
 	} catch {
 		return false;
 	}
 });
-defineIntrinsicBrandGuard((value) => regExpSource.call(value));
-defineIntrinsicBrandGuard((value) => mapHas.call(value, BUILTIN_BRAND_SENTINEL));
-defineIntrinsicBrandGuard((value) => setHas.call(value, BUILTIN_BRAND_SENTINEL));
-defineIntrinsicBrandGuard((value) => weakMapHas.call(value, BUILTIN_BRAND_SENTINEL));
-defineIntrinsicBrandGuard((value) => weakSetHas.call(value, BUILTIN_BRAND_SENTINEL));
-defineIntrinsicBrandGuard((value) => arrayBufferByteLength.call(value));
-defineIntrinsicBrandGuard((value) => dataViewBuffer.call(value));
-defineOptionalInstanceGuard(typeof URL === "undefined" ? void 0 : URL);
-defineOptionalInstanceGuard(typeof Blob === "undefined" ? void 0 : Blob);
-defineOptionalInstanceGuard(typeof File === "undefined" ? void 0 : File);
 function and(precondition, condition) {
 	return (input) => !!(precondition(input) && condition(input));
 }
@@ -112,33 +81,20 @@ const predicateToRefine = (fn) => (value) => fn(value);
 *
 * @returns Predicate narrowing to `string`.
 */
-const isString = define((value) => typeof value === "string");
+const isString = /* @__PURE__ */ define((value) => typeof value === "string");
 /**
 * Checks whether a value is a number primitive (may include NaN/±Infinity).
 *
 * @returns Predicate narrowing to `number` (primitive-only).
 */
-const isNumberPrimitive = define((value) => typeof value === "number");
-Number.isNaN;
-/**
-* Checks whether a value is a finite number.
-*
-* Rejects `NaN`, `Infinity`, and `-Infinity`, so it is stricter than
-* `typeof value === 'number'`. Use {@link isNumberPrimitive} for the full
-* `number` primitive domain.
-* @returns Predicate narrowing to finite `number`.
-*/
-const isNumber = and(isNumberPrimitive, predicateToRefine(Number.isFinite));
-Number.isInteger;
-Number.isSafeInteger;
+const isNumberPrimitive = /* @__PURE__ */ define((value) => typeof value === "number");
 /**
 * Checks whether a value is a finite number that equals zero (including `-0`).
 *
+* Note: A false result can still be a number. See {@link isNumber}.
 * @returns Predicate narrowing to zero `number`.
 */
-const isZero = and(isNumber, predicateToRefine((n) => n === 0));
-Map.prototype.entries;
-Set.prototype.values;
+const isZero = /* @__PURE__ */ and(/* @__PURE__ */ and(isNumberPrimitive, /* @__PURE__ */ (() => predicateToRefine(Number.isFinite))()), /* @__PURE__ */ predicateToRefine((n) => n === 0));
 /**
 * Checks built-in Array data without invoking an instance-provided iterator.
 * WHY: Indexed reads preserve hole-as-undefined semantics while avoiding iterator
@@ -158,7 +114,7 @@ function arrayOf(elementGuard) {
 	return define((input) => Array.isArray(input) && everyBrandedArrayValue(input, elementGuard));
 }
 const ONE_OF_VALUES_LINEAR_SCAN_MAX = 8;
-const isSingleArrayArg = define((value) => Array.isArray(value) && value.length === 1 && Array.isArray(value[0]));
+const isSingleArrayArg = /* @__PURE__ */ define((value) => Array.isArray(value) && value.length === 1 && Array.isArray(value[0]));
 const normalizeValues = (args) => isSingleArrayArg(args) ? args[0] : args;
 const createLinearPredicate = (items) => {
 	return define((input) => {
@@ -207,7 +163,7 @@ const assertValidSchemaKeys = (schema) => {
 	if (Object.getOwnPropertySymbols(schema).length > 0 || hasInheritedSymbolKeys(schema)) throw new TypeError("struct schema fields cannot use symbol keys");
 	if (!hasOnlyEnumerableOwnStringKeys(schema) || hasInheritedStringKeys(schema)) throw new TypeError("struct schema fields must be own enumerable string keys");
 };
-const isOptionalSchemaField = define((field) => isObject(field) && field.optional === true && isFunction(field.guard));
+const isOptionalSchemaField = /* @__PURE__ */ define((field) => isObject(field) && field.optional === true && isFunction(field.guard));
 const hasRequiredKeys = (obj, entries) => {
 	for (const entry of entries) {
 		const key = entry[0];

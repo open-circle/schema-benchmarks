@@ -1,4 +1,4 @@
-import { _ as throwOnDefault, a as intern, c as receiverOf, g as pipeApplied, i as holdHoles, l as standardValidated, m as addErrors, n as assign, p as Traversal, r as freeze, s as internedTable, t as applyNodeErrors, u as type, v as fixConfig, y as runtimeConfig } from "./chunk-27ISFCQQ-c4b80353.mjs";
+import { _ as throwOnDefault, a as intern, c as receiverOf, g as pipeApplied, i as holdHoles, l as standardValidated, m as addErrors, n as assign, p as Traversal, r as freeze, s as internedTable, t as applyNodeErrors, u as type, v as fixConfig, y as runtimeConfig } from "./chunk-GFLJ6N4N-dc86f883.mjs";
 // \0~arktype/domain1mu881r0ab445z
 const domain1mu881r0ab445z = [function(data, ctx) {
 	return typeof data === "bigint";
@@ -103,7 +103,7 @@ const local1dxw9dp1nkqkb0 = ({ 0: domain1mu881r0ab445zAllows, 1: domain1mu881r0a
 		morphqiy00c1yso0jjTransform
 	];
 };
-// \0~arktype/9rnxz60h3060w
+// \0~arktype/cxucoo00b5saq
 const factory0 = ((p0, p1) => {
 	fixConfig();
 	return intern(internedTable("1a2dkzp1r018mp"), [p0, p1], () => {
