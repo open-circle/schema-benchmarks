@@ -24,7 +24,7 @@ export const libraryVersions = {
   superstruct: "2.0.2",
   sury: "11.1.0",
   typebox: "1.4.10",
-  typia: "15.6.0",
+  typia: "15.7.0",
   valibot: "1.6.0",
   yup: "1.7.1",
   "z-schema": "12.9.0",
