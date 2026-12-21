@@ -193,8 +193,8 @@ catalogs:
       specifier: ^0.83.0
       version: 0.83.0
     '@ttsc/unplugin':
-      specifier: 0.40.3
-      version: 0.40.3
+      specifier: 0.41.2
+      version: 0.41.2
     '@types/react':
       specifier: ^19.3.4
       version: 19.3.4
@@ -232,8 +232,8 @@ catalogs:
       specifier: ^19.3.1
       version: 19.3.1
     ttsc:
-      specifier: 0.40.3
-      version: 0.40.3
+      specifier: 0.41.2
+      version: 0.41.2
     typebox:
       specifier: ^1.4.10
       version: 1.4.10
@@ -284,8 +284,8 @@ importers:
         specifier: ^2.12.3
         version: 2.12.3(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))
       knip:
-        specifier: ^6.56.2
-        version: 6.56.2
+        specifier: ^6.57.0
+        version: 6.57.0
       playwright:
         specifier: 'catalog:'
         version: 1.66.1
@@ -318,7 +318,7 @@ importers:
         version: link:../utils
       '@ttsc/unplugin':
         specifier: 'catalog:'
-        version: 0.40.3(ttsc@0.40.3(typescript@7.1.2))
+        version: 0.41.2(ttsc@0.41.2(typescript@7.1.2))
       gzip-size:
         specifier: ^7.0.0
         version: 7.0.0
@@ -330,7 +330,7 @@ importers:
         version: 6.2.5
       ttsc:
         specifier: 'catalog:'
-        version: 0.40.3(typescript@7.1.2)
+        version: 0.41.2(typescript@7.1.2)
       typebox:
         specifier: 'catalog:'
         version: 1.4.10
@@ -499,8 +499,8 @@ importers:
         specifier: 'catalog:'
         version: 1.4.10
       typia:
-        specifier: ^15.6.0
-        version: 15.6.0(ttsc@0.40.3(typescript@7.1.2))
+        specifier: ^15.7.0
+        version: 15.7.0(ttsc@0.41.2(typescript@7.1.2))
       valibot:
         specifier: 'catalog:'
         version: 1.6.0(typescript@7.1.2)
@@ -528,7 +528,7 @@ importers:
         version: 0.20.0(@mionjs/bin-compiler@0.20.0)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.1.2)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(typescript@7.1.2)(yaml@2.9.1))(esbuild@0.28.2)(rollup@4.62.2)
       '@ttsc/unplugin':
         specifier: 'catalog:'
-        version: 0.40.3(ttsc@0.40.3(typescript@7.1.2))
+        version: 0.41.2(ttsc@0.41.2(typescript@7.1.2))
       '@types/node':
         specifier: ^26
         version: 26.1.2
@@ -537,7 +537,7 @@ importers:
         version: 5.1.2(@vitest/browser@5.1.2)(vitest@5.1.2)
       ttsc:
         specifier: 'catalog:'
-        version: 0.40.3(typescript@7.1.2)
+        version: 0.41.2(typescript@7.1.2)
       typescript:
         specifier: 'catalog:'
         version: 7.1.2
@@ -4780,43 +4780,43 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@ttsc/darwin-arm64@0.40.3':
-    resolution: {integrity: sha512-Sj9/uPMe7k6GXAvHe0xdfzZaefV5DR12z9/i/zpdnIerJWIlofq9ZYUb11FAG77zg6Rz3zQ5Ug5SuqePWkkZng==}
+  '@ttsc/darwin-arm64@0.41.2':
+    resolution: {integrity: sha512-IGHLy7tSY14/1y0WS+9rDRSNYPtJMnFEbfDKvhAtqr48CAujqOclatpU0ZDgZYC7sj5dDPKY3PRzA0WjVIMqrg==}
     cpu: [arm64]
     os: [darwin]
 
-  '@ttsc/darwin-x64@0.40.3':
-    resolution: {integrity: sha512-bA5icxOqQDN/WUm0oVLozh3sEUOxfy2RDWsiZ0S7mgVSIU/sYvEYhBwVruGjLfaFkWqZYWMAo3Tv6MIj88pplQ==}
+  '@ttsc/darwin-x64@0.41.2':
+    resolution: {integrity: sha512-DA4lDQnfD3S97xCWMDwV4jVFnOp8mQJYzFH/47hN6WxMPo2eGmaj0cEpGzRrws+g5hukn23n1eZiTTQbQt05ag==}
     cpu: [x64]
     os: [darwin]
 
-  '@ttsc/linux-arm64@0.40.3':
-    resolution: {integrity: sha512-rQHavSJsIiaHmdzooNWrs9ENYOkFKt4yfocks4mWF2TVjO1XrUFVFdLOzTJLhez7JNr1Nefz0KELUP66JG+Y5A==}
+  '@ttsc/linux-arm64@0.41.2':
+    resolution: {integrity: sha512-7JEzdp5Qn73EnSH25ivArsO+ZdTuUy7l7ohCYkaLReAiokb7PDHH4ltXWgdgmrYgGd1JSHz3gtaSyvmN3qTweA==}
     cpu: [arm64]
     os: [linux]
 
-  '@ttsc/linux-arm@0.40.3':
-    resolution: {integrity: sha512-6lwoztnddD9gb+Z7dEeIr94me2OjFFpFPrmaeo32ny3PA9VvwMyJfkmgQ42RSVA73wlLtbcUXSBnSWat1Faa+Q==}
+  '@ttsc/linux-arm@0.41.2':
+    resolution: {integrity: sha512-NMJ+IvseK73Piu01oIOhQEd2vS8uSW3jkvVhmKvfzmUjrW8Mj5+SfmqPyxo2vhMPYSsmi5yXTCd82sM1f1IXFA==}
     cpu: [arm]
     os: [linux]
 
-  '@ttsc/linux-x64@0.40.3':
-    resolution: {integrity: sha512-BI4qaqoWpHatQ7VJc1igBK1e4vN0JoKmmm3wLS9IKmviDsQM9VcoWsJHhiF5cLPiYne5C/BbjHLKhnEK7LY8lw==}
+  '@ttsc/linux-x64@0.41.2':
+    resolution: {integrity: sha512-K//T6cMigjdaDUYy/akd9Pa6qe/C6xGAPETWtlp20oKSiRCoDS9kxTZtSRbrE5iSmhTHvbXO6tt1Fvdk46oisw==}
     cpu: [x64]
     os: [linux]
 
-  '@ttsc/unplugin@0.40.3':
-    resolution: {integrity: sha512-QZA+PhjarcVLke5940q6utG1m6XZng/VJQ4ZX08P2Mng2cFh9uTpUDjL2kH9Aa7UBsdnIo+EK0X5PIcmyDEurg==}
+  '@ttsc/unplugin@0.41.2':
+    resolution: {integrity: sha512-5U77Di+x21chq86eG87VHudTAnKGPLJCgHv2Iyw3JGdK5uZtKBU1G8myGRqgD86YLW0Q/EO/2CEKZEXNWrgnsg==}
     peerDependencies:
-      ttsc: ^0.40.3
+      ttsc: ^0.41.2
 
-  '@ttsc/win32-arm64@0.40.3':
-    resolution: {integrity: sha512-PllCrmXe89yo53fKuZ4pPeE+kSITet/oHeHanR60CJ0AA6Bn62xW5hTJiioHVrKSLsBS2+tPFhU1tKSDtA4Hvw==}
+  '@ttsc/win32-arm64@0.41.2':
+    resolution: {integrity: sha512-dEURj1cvTEqh8tI3BybFAoQt3SksCMG+ollF9tQ/u3rV2k1dyQIOBFWqzkAe72xSMif7FEa0hEoPFUFO0SyNIg==}
     cpu: [arm64]
     os: [win32]
 
-  '@ttsc/win32-x64@0.40.3':
-    resolution: {integrity: sha512-+EYnyeOYIUlr5satVQ2OL/mXxkEWOfGEwC4Y831/e5g6zEbSxyGVt+CEwK1Fx/oXZ6qZSzYum7bNZSICmgPNVw==}
+  '@ttsc/win32-x64@0.41.2':
+    resolution: {integrity: sha512-c9aiif/2R2FB2wT+w7TznJ6cQSCoQLGzEAIiHGQXgbDeu2a7676K49WDFnpOtejRNDUvYS7z4ccJjk+EkP50oQ==}
     cpu: [x64]
     os: [win32]
 
@@ -5195,11 +5195,11 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@typia/interface@15.6.0':
-    resolution: {integrity: sha512-cmKyCtUn3ChNMK6f9ukrci/OEfmDfqr7Z4Dfn4H0+UCKy204quKbZ3KAoJmxYhLxtBCnXL4nxKPQih+Zz9j6Bw==}
+  '@typia/interface@15.7.0':
+    resolution: {integrity: sha512-5sory8tL0tlvcRYG3pCUCvBSveDSkaghCelW8dQAVTsuXX8IVgg4PivAh+LrSQM1Dn6MkbKOuqKYNbD7QUw/MA==}
 
-  '@typia/utils@15.6.0':
-    resolution: {integrity: sha512-hSJL9e3X+G4I7fopSw+Q6gGfDP2FPvjskwrerLv8BZfn3ibS7QD+jIBc8kfjQvWIFYxtSTIaASeoDSeBFvN+WA==}
+  '@typia/utils@15.7.0':
+    resolution: {integrity: sha512-FVhUpuZlz7PJ49iWf7JqFw+2fCvtgB98OgXEVsPU8ck5NklAT7zwK3WCr+7RIMkfu2JEXgjuifOJig71X+Urqw==}
 
   '@ungap/structured-clone@1.3.3':
     resolution: {integrity: sha512-60YRaenCQcVjYEKOcG824+DRGGIQ3VKErcBoAEDJZz5bKIs2ZG+X/H9Nk+Q6EVkwJk5QNApxbrc5QtBSwtrXAg==}
@@ -6984,8 +6984,8 @@ packages:
     resolution: {integrity: sha512-c8B/VNLmxRcmqqenRA9t+9IyOjf9+V6lTxPaUJLqOCONdQkWZ0ETYgX0qbtJqPsgCNusT9MZ5Jeidw8Eb9tn2g==}
     engines: {node: '>=20'}
 
-  globster@1.0.1:
-    resolution: {integrity: sha512-vQKXkjX2W/gG5tm4ONpQTQe/7kDnij4Zb7M+QD7px80jVo9xZLwep2jz3UuYvY18WrsJkzKPGafp1nvwshe/0w==}
+  globster@1.0.2:
+    resolution: {integrity: sha512-v8H9jN8c5LfRsefPOHfLctPjjH1+HpsdF+p0GrhuCC7Nnk/Ha51m1+xto9oB172tWyVyQB/1AzucWwVXW7FTwA==}
     engines: {node: ^20.19.0 || >=22.12.0}
 
   gonzales-pe@4.3.0:
@@ -7492,8 +7492,8 @@ packages:
     resolution: {integrity: sha512-dcS1ul+9tmeD95T+x28/ehLgd9mENa3LsvDTtzm3vyBEO7RPptvAD+t44WVXaUjTBRcrpFeFlC8WCruUR456hw==}
     engines: {node: '>=0.10.0'}
 
-  knip@6.56.2:
-    resolution: {integrity: sha512-N20BDG8LLMj8x6KdNuEmzvXvYyJO/iEeCjNwcbt4SZ4Elx3ziWPrwqwtVpoXCssAi5sqdoM+8GD3FRZyPqLjJw==}
+  knip@6.57.0:
+    resolution: {integrity: sha512-F/cqjUy10RKqdWN241Qx4CGNmifNr+Evk7NKp9fO8dLfTOjVqjfkpzZdzMdvkObHD+wtc1kvjP/HXCT6WLzXog==}
     engines: {node: ^20.19.0 || >=22.12.0}
     hasBin: true
 
@@ -9190,12 +9190,12 @@ packages:
     engines: {node: '>=16.20.0'}
     hasBin: true
 
-  ttsc@0.40.3:
-    resolution: {integrity: sha512-hI1w9Qjcr2XgBTyjRLN/61Exy8fvmI0AuRNQkf6E5ER4Um7isxPiYeqcAHzwTwi6wkrKBOFIZBmGLFxtTV7mLw==}
+  ttsc@0.41.2:
+    resolution: {integrity: sha512-FkSOoklDm6aAXF9DCC25QOjO0L7Qgns8PgfaljLsZiR+QbaO0TZ/1h8UY0Gf53O0KGBccKKsFg7kItX8cAnPJQ==}
     engines: {node: '>=22.15.0'}
     hasBin: true
     peerDependencies:
-      typescript: '>=6.0.0 || >=7.1.0-0'
+      typescript: '>=7.1.0'
 
   type-check@0.4.0:
     resolution: {integrity: sha512-XleUoc9uwGXqjWwXaUTZAmzMcFZ5858QA2vvx1Ur5xIcixXIP+8LnFDgRplU30us6teqdlskFfu+ae4K79Ooew==}
@@ -9251,10 +9251,10 @@ packages:
     engines: {node: '>=16.20.0'}
     hasBin: true
 
-  typia@15.6.0:
-    resolution: {integrity: sha512-XHkaJH13Y/xEw+tmM3mC4WJQ3t+QWIqkxh4npom74r5rtcLYiN23HN3kRhgat8En/fIv+PkRhy1cXiX8HggbOQ==}
+  typia@15.7.0:
+    resolution: {integrity: sha512-Gt5LErURpGQecxAyToCgHI++Llhdein+cJ/wglnAIUDA8n6QyifY4zbHzEniONesOZJ88tVdyoWdd43gca1scQ==}
     peerDependencies:
-      ttsc: '>=0.40.0'
+      ttsc: '>=0.41.0'
     peerDependenciesMeta:
       ttsc:
         optional: true
@@ -13390,32 +13390,32 @@ snapshots:
   '@tsrs/win32-x64@7.1.0-rc.5':
     optional: true
 
-  '@ttsc/darwin-arm64@0.40.3':
+  '@ttsc/darwin-arm64@0.41.2':
     optional: true
 
-  '@ttsc/darwin-x64@0.40.3':
+  '@ttsc/darwin-x64@0.41.2':
     optional: true
 
-  '@ttsc/linux-arm64@0.40.3':
+  '@ttsc/linux-arm64@0.41.2':
     optional: true
 
-  '@ttsc/linux-arm@0.40.3':
+  '@ttsc/linux-arm@0.41.2':
     optional: true
 
-  '@ttsc/linux-x64@0.40.3':
+  '@ttsc/linux-x64@0.41.2':
     optional: true
 
-  '@ttsc/unplugin@0.40.3(ttsc@0.40.3(typescript@7.1.2))':
+  '@ttsc/unplugin@0.41.2(ttsc@0.41.2(typescript@7.1.2))':
     dependencies:
-      ttsc: 0.40.3(typescript@7.1.2)
+      ttsc: 0.41.2(typescript@7.1.2)
       unplugin: 2.3.11
     optionalDependencies:
       fsevents: 2.3.3
 
-  '@ttsc/win32-arm64@0.40.3':
+  '@ttsc/win32-arm64@0.41.2':
     optional: true
 
-  '@ttsc/win32-x64@0.40.3':
+  '@ttsc/win32-x64@0.41.2':
     optional: true
 
   '@tybys/wasm-util@0.10.3':
@@ -13799,11 +13799,11 @@ snapshots:
   '@typescript/typescript-win32-x64@7.1.2':
     optional: true
 
-  '@typia/interface@15.6.0': {}
+  '@typia/interface@15.7.0': {}
 
-  '@typia/utils@15.6.0':
+  '@typia/utils@15.7.0':
     dependencies:
-      '@typia/interface': 15.6.0
+      '@typia/interface': 15.7.0
 
   '@ungap/structured-clone@1.3.3': {}
 
@@ -15736,7 +15736,7 @@ snapshots:
       slash: 5.1.0
       unicorn-magic: 0.4.0
 
-  globster@1.0.1:
+  globster@1.0.2:
     dependencies:
       picomatch: 4.0.7
 
@@ -16307,11 +16307,11 @@ snapshots:
 
   kind-of@6.0.3: {}
 
-  knip@6.56.2:
+  knip@6.57.0:
     dependencies:
       formatly: 0.12.3
       get-tsconfig: 4.14.7
-      globster: 1.0.1
+      globster: 1.0.2
       jiti: 2.7.0
       oxc-parser: 0.162.0
       oxc-resolver: 11.25.0
@@ -18481,7 +18481,7 @@ snapshots:
       '@tsrs/win32-arm64': 7.1.0-rc.5
       '@tsrs/win32-x64': 7.1.0-rc.5
 
-  ttsc@0.40.3(typescript@7.1.2):
+  ttsc@0.41.2(typescript@7.1.2):
     dependencies:
       acorn: 8.16.0
       cjs-module-lexer: 2.2.1
@@ -18489,13 +18489,13 @@ snapshots:
       typescript: 7.1.2
       yaml: 2.9.1
     optionalDependencies:
-      '@ttsc/darwin-arm64': 0.40.3
-      '@ttsc/darwin-x64': 0.40.3
-      '@ttsc/linux-arm': 0.40.3
-      '@ttsc/linux-arm64': 0.40.3
-      '@ttsc/linux-x64': 0.40.3
-      '@ttsc/win32-arm64': 0.40.3
-      '@ttsc/win32-x64': 0.40.3
+      '@ttsc/darwin-arm64': 0.41.2
+      '@ttsc/darwin-x64': 0.41.2
+      '@ttsc/linux-arm': 0.41.2
+      '@ttsc/linux-arm64': 0.41.2
+      '@ttsc/linux-x64': 0.41.2
+      '@ttsc/win32-arm64': 0.41.2
+      '@ttsc/win32-x64': 0.41.2
       fsevents: 2.3.3
 
   type-check@0.4.0:
@@ -18575,13 +18575,13 @@ snapshots:
       '@typescript/typescript-win32-arm64': 7.1.2
       '@typescript/typescript-win32-x64': 7.1.2
 
-  typia@15.6.0(ttsc@0.40.3(typescript@7.1.2)):
+  typia@15.7.0(ttsc@0.41.2(typescript@7.1.2)):
     dependencies:
-      '@typia/interface': 15.6.0
-      '@typia/utils': 15.6.0
+      '@typia/interface': 15.7.0
+      '@typia/utils': 15.7.0
       randexp: 0.5.3
     optionalDependencies:
-      ttsc: 0.40.3(typescript@7.1.2)
+      ttsc: 0.41.2(typescript@7.1.2)
 
   ufo@1.6.4: {}
 
