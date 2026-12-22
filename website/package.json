@@ -63,7 +63,7 @@
     "web-haptics": "^0.0.6"
   },
   "devDependencies": {
-    "@content-collections/core": "^0.15.5",
+    "@content-collections/core": "^0.15.6",
     "@content-collections/vite": "^0.3.2",
     "@mdx-js/mdx": "3.1.1",
     "@mdx-js/rollup": "^3.1.1",
@@ -93,7 +93,7 @@
     "esquery": "^1.7.0",
     "jiti": "^2.7.0",
     "mix-n-matchers": "catalog:",
-    "msw": "^3.0.12",
+    "msw": "^3.0.13",
     "msw-storybook-addon": "https://pkg.pr.new/mswjs/msw-storybook-addon@199",
     "oxc-transform-react": "^0.163.0",
     "playwright": "catalog:",
