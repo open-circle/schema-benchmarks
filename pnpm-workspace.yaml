@@ -30,7 +30,7 @@ catalog:
   react: ^19.3.1
   react-dom: ^19.3.1
   ttsc: "0.41.2"
-  typebox: ^1.4.11
+  typebox: ^1.4.12
   typescript: 7.1.2
   "up-fetch": "^2.6.3"
   valibot: ^1.6.0
