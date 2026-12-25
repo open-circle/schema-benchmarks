@@ -22,7 +22,7 @@ var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__ge
 	value: mod,
 	enumerable: true
 }) : target, mod));
-// ../node_modules/.pnpm/@ata-project+keywords@0.3.3_ata-validator@1.66.3_yaml@2.9.1_/node_modules/@ata-project/keywords/index.js
+// ../node_modules/.pnpm/@ata-project+keywords@0.3.5_ata-validator@1.66.3_yaml@2.9.1_/node_modules/@ata-project/keywords/index.js
 var require_keywords$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	const CONSTRUCTORS = {
 		Object,
@@ -41,48 +41,278 @@ var require_keywords$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		Uint8Array,
 		ArrayBuffer
 	};
-	function compileNode(schema) {
-		const ops = [];
-		if (!schema || typeof schema !== "object") return ops;
-		if (schema.instanceof) {
-			const types = Array.isArray(schema.instanceof) ? schema.instanceof : [schema.instanceof];
-			const ctors = types.map((t) => CONSTRUCTORS[t]).filter(Boolean);
-			if (ctors.length > 0) ops.push({
-				type: "instanceof",
-				ctors,
-				types
+	const BRANCHING = {
+		anyOf: "list",
+		oneOf: "list",
+		not: "one",
+		contains: "one",
+		propertyNames: "one",
+		patternProperties: "map",
+		unevaluatedProperties: "one",
+		unevaluatedItems: "one",
+		propertyDependencies: "maps"
+	};
+	const isNode = (s) => s !== null && typeof s === "object" && !Array.isArray(s);
+	const own = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+	const pointer = (key) => String(key).replace(/~/g, "~0").replace(/\//g, "~1");
+	function mentions(value, seen) {
+		if (value === null || typeof value !== "object" || seen.has(value)) return false;
+		seen.add(value);
+		if (value.instanceof || value.typeof) return true;
+		for (const k of Object.keys(value)) if (mentions(value[k], seen)) return true;
+		return false;
+	}
+	function compileSchema(root, docs) {
+		const others = docs || [];
+		const none = {
+			ops: [],
+			defs: [],
+			refused: null
+		};
+		if (!isNode(root)) return none;
+		if (!mentions(root, /* @__PURE__ */ new Set()) && !others.some((d) => mentions(d, /* @__PURE__ */ new Set()))) return none;
+		const old = typeof root.$schema === "string" && /draft-0[3-7]/.test(root.$schema);
+		const idOf = (s) => {
+			const id = typeof s.$id === "string" ? s.$id : old && typeof s.id === "string" ? s.id : null;
+			return id !== null && id[0] !== "#" ? id : null;
+		};
+		let refused = null;
+		const refuse = (why) => {
+			if (refused === null) refused = why;
+		};
+		const parts = (s) => {
+			if (old && typeof s.$ref === "string") return [];
+			const out = [];
+			const add = (sub, at, kind) => {
+				if (isNode(sub)) out.push([
+					sub,
+					at,
+					kind
+				]);
+			};
+			const map = (name, kind) => {
+				if (isNode(s[name])) for (const k of Object.keys(s[name])) add(s[name][k], "/" + name + "/" + pointer(k), kind);
+			};
+			const list = (name, kind) => {
+				if (Array.isArray(s[name])) s[name].forEach((x, i) => add(x, "/" + name + "/" + i, kind));
+			};
+			map("properties", "child");
+			list("prefixItems", "child");
+			list("items", "child");
+			add(s.items, "/items", "child");
+			if (Array.isArray(s.items)) add(s.additionalItems, "/additionalItems", "child");
+			add(s.additionalProperties, "/additionalProperties", isNode(s.patternProperties) && Object.keys(s.patternProperties).length > 0 ? "branch" : "child");
+			list("allOf", "here");
+			map("dependentSchemas", "here");
+			map("dependencies", "here");
+			for (const name of Object.keys(BRANCHING)) {
+				const form = BRANCHING[name];
+				if (form === "one") add(s[name], "/" + name, "branch");
+				else if (form === "list") list(name, "branch");
+				else if (form === "map") map(name, "branch");
+				else if (isNode(s[name])) {
+					for (const k of Object.keys(s[name])) if (isNode(s[name][k])) for (const v of Object.keys(s[name][k])) add(s[name][k][v], "/" + name + "/" + pointer(k) + "/" + pointer(v), "branch");
+				}
+			}
+			if (s.if !== void 0) for (const name of [
+				"if",
+				"then",
+				"else"
+			]) add(s[name], "/" + name, "branch");
+			return out;
+		};
+		const bearing = (s) => !!(s.instanceof || s.typeof) && !(old && typeof s.$ref === "string");
+		let named = null;
+		const collect = () => {
+			if (named !== null) return named;
+			named = others.filter(isNode);
+			const seen = /* @__PURE__ */ new Set();
+			const visit = (v) => {
+				if (v === null || typeof v !== "object" || seen.has(v)) return;
+				seen.add(v);
+				if (isNode(v) && (idOf(v) !== null || typeof v.$id === "string" || typeof v.$anchor === "string" || typeof v.$dynamicAnchor === "string" || v.$recursiveAnchor === true)) named.push(v);
+				for (const k of Object.keys(v)) visit(v[k]);
+			};
+			visit(root);
+			return named;
+		};
+		const follow = (ref, base) => {
+			if (ref === "#") return base;
+			if (ref.slice(0, 2) !== "#/") return void 0;
+			let at = base;
+			let text;
+			try {
+				text = decodeURIComponent(ref.slice(2));
+			} catch {
+				return;
+			}
+			for (const raw of text.split("/")) {
+				let key = raw.replace(/~1/g, "/").replace(/~0/g, "~");
+				if (at === null || typeof at !== "object") return void 0;
+				if (at !== base && isNode(at) && idOf(at) !== null) return void 0;
+				if (!own(at, key) && key === "definitions" && own(at, "$defs")) key = "$defs";
+				if (!own(at, key)) return void 0;
+				at = at[key];
+			}
+			if (typeof at === "boolean") return at;
+			if (!isNode(at) || at !== base && idOf(at) !== null) return void 0;
+			return at;
+		};
+		const reaches = (node, base, seen) => {
+			if (seen.has(node)) return false;
+			seen.add(node);
+			if (node !== base && idOf(node) !== null) base = node;
+			if (bearing(node)) return true;
+			for (const [sub] of parts(node)) if (reaches(sub, base, seen)) return true;
+			return refsOf(node).some(([name, ref]) => {
+				const to = name === "$ref" ? follow(ref, base) : void 0;
+				if (to !== void 0) return isNode(to) && reaches(to, base, seen);
+				return unnamed(ref, seen);
 			});
-		}
-		if (schema.typeof) {
-			const types = Array.isArray(schema.typeof) ? schema.typeof : [schema.typeof];
-			ops.push({
-				type: "typeof",
-				types
+		};
+		const refsOf = (s) => [
+			"$ref",
+			"$dynamicRef",
+			"$recursiveRef"
+		].filter((n) => typeof s[n] === "string").map((n) => [n, s[n]]);
+		const unnamed = (ref, seen) => {
+			if (collect().some((n) => reaches(n, n, seen))) return true;
+			return /^#(\/|$)/.test(ref) && mentions(root, /* @__PURE__ */ new Set());
+		};
+		const here = (node, base, at, held) => {
+			const ops = [];
+			if (held.includes(node)) return ops;
+			const now = held.concat(node);
+			if (node !== base && idOf(node) !== null) base = node;
+			if (bearing(node)) {
+				if (node.instanceof) {
+					const types = Array.isArray(node.instanceof) ? node.instanceof : [node.instanceof];
+					const known = types.filter((t) => own(CONSTRUCTORS, t));
+					if (known.length === 0) refuse("instanceof at \"#" + at + "\" names no constructor in CONSTRUCTORS: " + types.join(", "));
+					ops.push({
+						type: "instanceof",
+						ctors: known.map((t) => CONSTRUCTORS[t]).filter(Boolean),
+						types
+					});
+				}
+				if (node.typeof) ops.push({
+					type: "typeof",
+					types: Array.isArray(node.typeof) ? node.typeof : [node.typeof]
+				});
+			}
+			for (const [name, ref] of refsOf(node)) {
+				const to = name === "$ref" ? follow(ref, base) : void 0;
+				if (to !== void 0) {
+					if (isNode(to)) ops.push(...here(to, base, ref.slice(1), now));
+				} else if (unnamed(ref, /* @__PURE__ */ new Set())) refuse("a custom keyword may stand behind " + name + " \"" + ref + "\" at \"#" + at + "\", which this package does not follow; write the $ref as a pointer in the same schema, \"#/...\"");
+			}
+			if (old && typeof node.$ref === "string") return ops;
+			for (const [sub, below, kind] of parts(node)) if (kind === "branch" && reaches(sub, base, /* @__PURE__ */ new Set())) refuse("instanceof and typeof are not checked under \"" + below.split("/")[1] + "\", and a schema has one at or behind \"#" + at + below + "\"");
+			if (Array.isArray(node.allOf)) node.allOf.forEach((s, i) => {
+				if (isNode(s)) ops.push(...here(s, base, at + "/allOf/" + i, now));
 			});
-		}
-		if (schema.properties) for (const [key, prop] of Object.entries(schema.properties)) {
-			const child = compileNode(prop);
-			if (child.length > 0) ops.push({
-				type: "prop",
-				key,
-				ops: child
-			});
-		}
-		if (schema.items && typeof schema.items === "object" && !Array.isArray(schema.items)) {
-			const item = compileNode(schema.items);
-			if (item.length > 0) ops.push({
-				type: "items",
-				ops: item
-			});
-		}
-		if (Array.isArray(schema.prefixItems)) {
-			const tuple = schema.prefixItems.map(compileNode);
+			for (const name of ["dependentSchemas", "dependencies"]) {
+				if (!isNode(node[name])) continue;
+				for (const key of Object.keys(node[name])) {
+					const s = node[name][key];
+					if (!isNode(s)) continue;
+					const list = here(s, base, at + "/" + name + "/" + pointer(key), now);
+					if (list.length > 0) ops.push({
+						type: "has",
+						key,
+						ops: list
+					});
+				}
+			}
+			if (isNode(node.properties)) for (const key of Object.keys(node.properties)) {
+				const list = child(node.properties[key], base, at + "/properties/" + pointer(key));
+				if (list.length > 0) ops.push({
+					type: "prop",
+					key,
+					ops: list
+				});
+			}
+			if (isNode(node.additionalProperties) && !(isNode(node.patternProperties) && Object.keys(node.patternProperties).length > 0)) {
+				const list = child(node.additionalProperties, base, at + "/additionalProperties");
+				if (list.length > 0) ops.push({
+					type: "additional",
+					names: isNode(node.properties) ? Object.keys(node.properties) : [],
+					ops: list
+				});
+			}
+			const [lead, rest, restAt] = Array.isArray(node.items) ? [
+				node.items,
+				node.additionalItems,
+				"/additionalItems"
+			] : [
+				Array.isArray(node.prefixItems) ? node.prefixItems : [],
+				node.items,
+				"/items"
+			];
+			const tuple = lead.map((s, i) => child(s, base, at + (lead === node.items ? "/items/" : "/prefixItems/") + i));
 			if (tuple.some((o) => o.length > 0)) ops.push({
 				type: "prefixItems",
 				tuple
 			});
+			const item = child(rest, base, at + restAt);
+			if (item.length > 0) ops.push({
+				type: "items",
+				from: lead.length,
+				ops: item
+			});
+			return ops;
+		};
+		const defs = [];
+		const state = /* @__PURE__ */ new Map();
+		const callTo = (s) => {
+			if (s.id === null) {
+				s.id = defs.length;
+				defs.push(s);
+			}
+			return [{
+				type: "call",
+				id: s.id
+			}];
+		};
+		const child = (node, base, at) => {
+			if (!isNode(node)) return [];
+			const known = state.get(node);
+			if (known) return known.ops === null || !known.ops.every((o) => o.type === "instanceof" || o.type === "typeof") ? callTo(known) : known.ops;
+			const s = {
+				id: null,
+				ops: null
+			};
+			state.set(node, s);
+			s.ops = here(node, base, at, []);
+			return s.id === null ? s.ops : [{
+				type: "call",
+				id: s.id
+			}];
+		};
+		const ops = child(root, root, "");
+		const live = /* @__PURE__ */ new Set();
+		const bears = (list) => list.some((o) => o.type === "instanceof" || o.type === "typeof" || (o.type === "call" ? live.has(o.id) : o.type === "prefixItems" ? o.tuple.some(bears) : bears(o.ops)));
+		for (let grew = true; grew;) {
+			grew = false;
+			defs.forEach((d, i) => {
+				if (!live.has(i) && bears(d.ops)) {
+					live.add(i);
+					grew = true;
+				}
+			});
 		}
-		return ops;
+		const strip = (list) => list.filter((o) => bears([o])).map((o) => o.type === "prefixItems" ? {
+			type: o.type,
+			tuple: o.tuple.map(strip)
+		} : o.ops ? {
+			...o,
+			ops: strip(o.ops)
+		} : o);
+		return {
+			ops: strip(ops),
+			defs: defs.map((d) => strip(d.ops)),
+			refused
+		};
 	}
 	function makeError(keyword, path, types) {
 		const expected = types.join(" | ");
@@ -94,7 +324,8 @@ var require_keywords$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 			message: "expected " + keyword + " " + expected
 		};
 	}
-	function runOps(value, ops, path, errors) {
+	const isObject = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
+	function runOps(value, ops, path, errors, defs) {
 		for (let i = 0; i < ops.length; i++) {
 			const op = ops[i];
 			if (op.type === "instanceof") {
@@ -114,19 +345,30 @@ var require_keywords$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 			} else if (op.type === "prop") {
 				if (value && typeof value === "object") {
 					const v = value[op.key];
-					if (v !== void 0) runOps(v, op.ops, path + "/" + op.key, errors);
+					if (v !== void 0) runOps(v, op.ops, path + "/" + pointer(op.key), errors, defs);
 				}
 			} else if (op.type === "items") {
-				if (Array.isArray(value)) for (let k = 0; k < value.length; k++) runOps(value[k], op.ops, path + "/" + k, errors);
+				if (Array.isArray(value)) for (let k = op.from; k < value.length; k++) runOps(value[k], op.ops, path + "/" + k, errors, defs);
 			} else if (op.type === "prefixItems") {
 				if (Array.isArray(value)) {
 					const n = op.tuple.length < value.length ? op.tuple.length : value.length;
-					for (let k = 0; k < n; k++) if (op.tuple[k].length > 0) runOps(value[k], op.tuple[k], path + "/" + k, errors);
+					for (let k = 0; k < n; k++) if (op.tuple[k].length > 0) runOps(value[k], op.tuple[k], path + "/" + k, errors, defs);
 				}
-			}
+			} else if (op.type === "additional") {
+				if (isObject(value)) {
+					for (const k of Object.keys(value)) if (!op.names.includes(k)) runOps(value[k], op.ops, path + "/" + pointer(k), errors, defs);
+				}
+			} else if (op.type === "has") {
+				if (isObject(value) && own(value, op.key) && value[op.key] !== void 0) runOps(value, op.ops, path, errors, defs);
+			} else if (op.type === "call") runOps(value, defs[op.id], path, errors, defs);
 		}
 	}
-	function buildCheck(ops) {
+	function buildCheck(ops, defs) {
+		const built = [];
+		const def = (id) => built[id] || (built[id] = closures(defs[id], def));
+		return closures(ops, def);
+	}
+	function closures(ops, def) {
 		const checks = [];
 		for (let i = 0; i < ops.length; i++) {
 			const op = ops[i];
@@ -150,21 +392,22 @@ var require_keywords$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 				});
 			} else if (op.type === "prop") {
 				const key = op.key;
-				const child = buildCheck(op.ops);
+				const child = closures(op.ops, def);
 				checks.push((v) => {
 					if (v === null || typeof v !== "object") return true;
 					const inner = v[key];
 					return inner === void 0 ? true : child(inner);
 				});
 			} else if (op.type === "items") {
-				const child = buildCheck(op.ops);
+				const child = closures(op.ops, def);
+				const from = op.from;
 				checks.push((v) => {
 					if (!Array.isArray(v)) return true;
-					for (let k = 0; k < v.length; k++) if (!child(v[k])) return false;
+					for (let k = from; k < v.length; k++) if (!child(v[k])) return false;
 					return true;
 				});
 			} else if (op.type === "prefixItems") {
-				const tuple = op.tuple.map((o) => o.length > 0 ? buildCheck(o) : null);
+				const tuple = op.tuple.map((o) => o.length > 0 ? closures(o, def) : null);
 				checks.push((v) => {
 					if (!Array.isArray(v)) return true;
 					const n = tuple.length < v.length ? tuple.length : v.length;
@@ -174,6 +417,21 @@ var require_keywords$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 					}
 					return true;
 				});
+			} else if (op.type === "additional") {
+				const child = closures(op.ops, def);
+				const names = op.names;
+				checks.push((v) => {
+					if (!isObject(v)) return true;
+					for (const k of Object.keys(v)) if (!names.includes(k) && !child(v[k])) return false;
+					return true;
+				});
+			} else if (op.type === "has") {
+				const child = closures(op.ops, def);
+				const key = op.key;
+				checks.push((v) => !isObject(v) || !own(v, key) || v[key] === void 0 || child(v));
+			} else if (op.type === "call") {
+				const id = op.id;
+				checks.push((v) => def(id)(v));
 			}
 		}
 		if (checks.length === 1) return checks[0];
@@ -182,7 +440,10 @@ var require_keywords$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 			return true;
 		};
 	}
-	function buildSource(ops) {
+	const eachKey = (expr, k, names) => "if(" + objectText(expr) + ")for(const " + k + " of Object.keys(" + expr + ")){" + (names.length > 0 ? "if(" + names.map((x) => k + "===" + JSON.stringify(x)).join("||") + ")continue\n" : "");
+	const objectText = (expr) => expr + "!==null&&typeof " + expr + "==='object'&&!Array.isArray(" + expr + ")";
+	const hasKey = (expr, key) => "if(" + objectText(expr) + "&&Object.prototype.hasOwnProperty.call(" + expr + "," + JSON.stringify(key) + ")&&" + expr + "[" + JSON.stringify(key) + "]!==undefined)";
+	function checkText({ ops, defs }) {
 		const ctors = [];
 		let n = 0;
 		const name = () => "_" + n++;
@@ -196,7 +457,7 @@ var require_keywords$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 			for (let i = 0; i < list.length; i++) {
 				const op = list[i];
 				if (op.type === "instanceof") {
-					const test = op.ctors.map((C) => expr + " instanceof " + ctorRef(C)).join("||");
+					const test = op.ctors.map((C) => expr + " instanceof " + ctorRef(C)).join("||") || "false";
 					out += "if(!(" + test + "))return false\n";
 				} else if (op.type === "typeof") {
 					const test = op.types.map((t) => "typeof " + expr + "===" + JSON.stringify(t)).join("||");
@@ -210,7 +471,7 @@ var require_keywords$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 					const k = name();
 					const e = name();
 					out += "if(Array.isArray(" + expr + ")){";
-					out += "for(let " + k + "=0;" + k + "<" + expr + ".length;" + k + "++){";
+					out += "for(let " + k + "=" + op.from + ";" + k + "<" + expr + ".length;" + k + "++){";
 					out += "const " + e + "=" + expr + "[" + k + "]\n" + emit(op.ops, e) + "}}\n";
 				} else if (op.type === "prefixItems") for (let j = 0; j < op.tuple.length; j++) {
 					if (op.tuple[j].length === 0) continue;
@@ -218,18 +479,31 @@ var require_keywords$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 					out += "if(Array.isArray(" + expr + ")&&" + expr + ".length>" + j + "){";
 					out += "const " + e + "=" + expr + "[" + j + "]\n" + emit(op.tuple[j], e) + "}\n";
 				}
+				else if (op.type === "additional") {
+					const k = name();
+					const e = name();
+					out += eachKey(expr, k, op.names) + "const " + e + "=" + expr + "[" + k + "]\n" + emit(op.ops, e) + "}\n";
+				} else if (op.type === "has") out += hasKey(expr, op.key) + "{\n" + emit(op.ops, expr) + "}\n";
+				else if (op.type === "call") out += "if(!r" + op.id + "(" + expr + "))return false\n";
 			}
 			return out;
 		};
-		const body = emit(ops, "d");
+		return {
+			ctors,
+			body: emit(ops, "d") + "return true\n",
+			defs: defs.map((list, i) => list.length > 0 ? "function r" + i + "(d){\n" + emit(list, "d") + "return true\n}\n" : "").join("")
+		};
+	}
+	function buildSource(compiled) {
+		const { ctors, body, defs } = checkText(compiled);
 		const head = ctors.map((_, i) => "const c" + i + "=C[" + i + "]").join("\n");
 		try {
-			return new Function("C", head + "\nreturn function(d){\n" + body + "return true\n}")(ctors);
+			return new Function("C", head + "\n" + defs + "return function(d){\n" + body + "}")(ctors);
 		} catch {
 			return null;
 		}
 	}
-	function buildErrorsSource(ops) {
+	function errorsText({ ops, defs }) {
 		const ctors = [];
 		const typeLists = [];
 		let n = 0;
@@ -257,7 +531,7 @@ var require_keywords$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 			for (let i = 0; i < list.length; i++) {
 				const op = list[i];
 				if (op.type === "instanceof") {
-					const test = op.ctors.map((C) => expr + " instanceof " + ctorRef(C)).join("||");
+					const test = op.ctors.map((C) => expr + " instanceof " + ctorRef(C)).join("||") || "false";
 					out += "if(!(" + test + "))_e.push(mk(\"instanceof\"," + pathExpr(parts) + "," + typesRef(op.types) + "))\n";
 				} else if (op.type === "typeof") {
 					const test = op.types.map((t) => "typeof " + expr + "===" + JSON.stringify(t)).join("||");
@@ -266,12 +540,12 @@ var require_keywords$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 					const v = name();
 					out += "if(" + expr + "&&typeof " + expr + "==='object'){";
 					out += "const " + v + "=" + expr + "[" + JSON.stringify(op.key) + "]\n";
-					out += "if(" + v + "!==undefined){\n" + emit(op.ops, v, addLit(parts, "/" + op.key)) + "}}\n";
+					out += "if(" + v + "!==undefined){\n" + emit(op.ops, v, addLit(parts, "/" + pointer(op.key))) + "}}\n";
 				} else if (op.type === "items") {
 					const k = name();
 					const e = name();
 					out += "if(Array.isArray(" + expr + ")){";
-					out += "for(let " + k + "=0;" + k + "<" + expr + ".length;" + k + "++){";
+					out += "for(let " + k + "=" + op.from + ";" + k + "<" + expr + ".length;" + k + "++){";
 					out += "const " + e + "=" + expr + "[" + k + "]\n" + emit(op.ops, e, addLit(parts, "/").concat({ v: k })) + "}}\n";
 				} else if (op.type === "prefixItems") {
 					const m = name();
@@ -282,14 +556,28 @@ var require_keywords$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 						out += "if(" + m + ">" + j + "){const " + e + "=" + expr + "[" + j + "]\n" + emit(op.tuple[j], e, addLit(parts, "/" + j)) + "}\n";
 					}
 					out += "}\n";
-				}
+				} else if (op.type === "additional") {
+					const k = name();
+					const e = name();
+					const at = "(" + k + ".replace(/~/g,'~0').replace(/\\//g,'~1'))";
+					out += eachKey(expr, k, op.names) + "const " + e + "=" + expr + "[" + k + "]\n" + emit(op.ops, e, addLit(parts, "/").concat({ v: at })) + "}\n";
+				} else if (op.type === "has") out += hasKey(expr, op.key) + "{\n" + emit(op.ops, expr, parts) + "}\n";
+				else if (op.type === "call") out += "r" + op.id + "(" + expr + "," + pathExpr(parts) + ",_e)\n";
 			}
 			return out;
 		};
-		const body = emit(ops, "d", []);
+		return {
+			ctors,
+			typeLists,
+			body: "const _e=[]\n" + emit(ops, "d", []) + "return _e.length>0?_e:null\n",
+			defs: defs.map((list, i) => list.length > 0 ? "function r" + i + "(d,p,_e){\n" + emit(list, "d", [{ v: "p" }]) + "}\n" : "").join("")
+		};
+	}
+	function buildErrorsSource(compiled) {
+		const { ctors, typeLists, body, defs } = errorsText(compiled);
 		const head = ctors.map((_, i) => "const c" + i + "=C[" + i + "]").join("\n") + "\n" + typeLists.map((_, i) => "const t" + i + "=T[" + i + "]").join("\n");
 		try {
-			return new Function("C", "T", "mk", head + "\nreturn function(d){const _e=[]\n" + body + "return _e.length>0?_e:null\n}")(ctors, typeLists, makeError);
+			return new Function("C", "T", "mk", head + "\n" + defs + "return function(d){" + body + "}")(ctors, typeLists, makeError);
 		} catch {
 			return null;
 		}
@@ -311,7 +599,8 @@ var require_keywords$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		for (let i = 0; i < ENTRIES.length; i++) {
 			const name = ENTRIES[i][0];
 			if (skip && skip.has(name)) continue;
-			const desc = Object.getOwnPropertyDescriptor(validator, name) || (proto ? Object.getOwnPropertyDescriptor(proto, name) : void 0);
+			let desc = Object.getOwnPropertyDescriptor(validator, name);
+			for (let p = proto; !desc && p; p = Object.getPrototypeOf(p)) desc = Object.getOwnPropertyDescriptor(p, name);
 			if (!desc) continue;
 			const value = "value" in desc ? desc.value : void 0;
 			if (value !== void 0 && typeof value !== "function") continue;
@@ -361,9 +650,10 @@ var require_keywords$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 			}
 		}
 		for (const [name, slot] of slots) {
-			const wrapper = make(name, (data) => slot.impl(data));
+			const plain = (data) => slot.impl.call(validator, data);
+			const wrapper = make(name, plain);
 			slot.call = function(data) {
-				if (state.depth > 0) return slot.impl(data);
+				if (state.depth > 0) return plain(data);
 				state.depth++;
 				try {
 					return wrapper(data);
@@ -404,24 +694,43 @@ var require_keywords$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		if (inner.valid) return kw;
 		return (typeof inner._ataRaw === "function" ? inner._ataRaw() : inner.errors).concat(kw);
 	};
+	function documentsOf(validator) {
+		const out = [];
+		const take = (from) => {
+			if (from instanceof Map) out.push(...from.values());
+			else if (Array.isArray(from)) out.push(...from);
+			else if (from && typeof from === "object") out.push(...Object.values(from));
+		};
+		take(validator._schemaMap);
+		take(validator._options && validator._options.schemas);
+		return out;
+	}
+	function compileFor(validator) {
+		const compiled = compileSchema(validator._schemaObj, documentsOf(validator));
+		if (compiled.refused !== null) {
+			const refuse = () => {
+				throw new TypeError("@ata-project/keywords: " + compiled.refused);
+			};
+			return {
+				check: refuse,
+				errors: refuse
+			};
+		}
+		if (compiled.ops.length === 0) return false;
+		const errors = buildErrorsSource(compiled) || ((data) => {
+			const out = [];
+			runOps(data, compiled.ops, "", out, compiled.defs);
+			return out.length > 0 ? out : null;
+		});
+		return {
+			check: buildSource(compiled) || buildCheck(compiled.ops, compiled.defs),
+			errors
+		};
+	}
 	function registerChecks(validator) {
 		let compiled = null;
 		validator._extendChecks(() => {
-			if (compiled === null) {
-				const ops = compileNode(validator._schemaObj);
-				if (ops.length === 0) compiled = false;
-				else {
-					const errors = buildErrorsSource(ops) || ((data) => {
-						const out = [];
-						runOps(data, ops, "", out);
-						return out.length > 0 ? out : null;
-					});
-					compiled = {
-						check: buildSource(ops) || buildCheck(ops),
-						errors
-					};
-				}
-			}
+			if (compiled === null) compiled = compileFor(validator);
 			return compiled || null;
 		});
 		return validator;
@@ -430,23 +739,10 @@ var require_keywords$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		if (typeof validator._extendChecks === "function" && !validator._initialized) return registerChecks(validator);
 		let compiled = null;
 		const compile = () => {
-			if (compiled === null) {
-				const ops = compileNode(validator._schemaObj);
-				compiled = ops.length === 0 ? false : {
-					ops,
-					check: buildSource(ops) || buildCheck(ops),
-					errors: buildErrorsSource(ops)
-				};
-			}
+			if (compiled === null) compiled = compileFor(validator);
 			return compiled;
 		};
-		function keywordErrors(data) {
-			const c = compile();
-			if (c.errors) return c.errors(data);
-			const errors = [];
-			runOps(data, c.ops, "", errors);
-			return errors.length > 0 ? errors : null;
-		}
+		const keywordErrors = (data) => compile().errors(data);
 		const check = (data) => compile().check(data);
 		const wrappers = {
 			validate: (inner) => (data) => {
@@ -530,9 +826,14 @@ var require_keywords$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	};
 	Object.defineProperty(module.exports, "_internals", {
 		value: {
-			compileNode,
+			compileSchema,
 			runOps,
-			buildErrorsSource
+			buildCheck,
+			buildSource,
+			buildErrorsSource,
+			checkText,
+			errorsText,
+			makeError
 		},
 		enumerable: false
 	});
