@@ -32,6 +32,7 @@ export const timingSchema = v.object({
    * run, not between runs.
    */
   rme: v.optional(v.number()),
+  /** Fast functions are called many times per sample, so this can be far lower than the number of calls. */
   samplesCount: v.optional(v.number()),
 });
 export type Timing = v.InferOutput<typeof timingSchema>;
