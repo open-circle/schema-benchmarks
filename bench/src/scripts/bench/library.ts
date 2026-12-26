@@ -1,6 +1,12 @@
 import { parseArgs } from "node:util";
 
-import { errorData, invalidStrings, successData, validStrings } from "@schema-benchmarks/schemas";
+import {
+  errorData,
+  invalidStrings,
+  stringFormatSchema,
+  successData,
+  validStrings,
+} from "@schema-benchmarks/schemas";
 import { libraries } from "@schema-benchmarks/schemas/libraries";
 import { ensureArray, partition, unsafeEntries } from "@schema-benchmarks/utils";
 import { getSigintSignal } from "@schema-benchmarks/utils/node";
@@ -12,7 +18,7 @@ import { optionalBenchmarkTypeSchema, Registry } from "#src/bench/registry.ts";
 import { getEmptyResults } from "#src/results/types.ts";
 
 const {
-  values: { lib, type },
+  values: { lib, type, format: formats },
 } = parseArgs({
   options: {
     lib: {
@@ -23,6 +29,11 @@ const {
       type: "string",
       short: "t",
     },
+    format: {
+      type: "string",
+      short: "f",
+      multiple: true,
+    },
   },
 });
 
@@ -31,6 +42,9 @@ if (!lib || !libraries[lib]) {
 }
 if (!v.is(optionalBenchmarkTypeSchema, type)) {
   throw new Error(`Benchmark type not found: ${type}`);
+}
+if (!v.is(v.optional(v.array(stringFormatSchema)), formats)) {
+  throw new Error(`String format not found: ${formats?.join(", ")}`);
 }
 
 const shouldRun = (candidate: BenchmarkType) => !type || type === candidate;
@@ -179,7 +193,7 @@ if (shouldRun("string") && string) {
     ["invalid", invalidStrings],
   ] as const) {
     for (const [stringFormat, benchConfigs] of unsafeEntries(string)) {
-      if (!benchConfigs) continue;
+      if (!benchConfigs || (formats && !formats.includes(stringFormat))) continue;
       for (const benchConfig of ensureArray(benchConfigs)) {
         const { create, snippet, note, optimizeType = libraryOptimizeType, throws } = benchConfig;
         const run = await create();

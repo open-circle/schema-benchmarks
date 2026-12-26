@@ -3,6 +3,7 @@ import * as fs from "node:fs/promises";
 import * as path from "node:path";
 import { parseArgs, promisify } from "node:util";
 
+import { stringFormatSchema } from "@schema-benchmarks/schemas";
 import { libraries } from "@schema-benchmarks/schemas/libraries";
 import { unsafeEntries } from "@schema-benchmarks/utils";
 import { forwardStd, getSigintSignal } from "@schema-benchmarks/utils/node";
@@ -47,11 +48,14 @@ const sigintSignal = getSigintSignal();
 const execFile = promisify(child_process.execFile);
 
 const allResults: Array<BenchResults> = [];
-const libraryEntries = Object.entries(libraries).filter(
-  (_, index) => !shard || index % shard.count === shard.index,
-);
+// Shard by format, not library, so every library in a format's ranking runs on the same machine.
+const shardFormats =
+  shard && stringFormatSchema.options.filter((_, index) => index % shard.count === shard.index);
+if (shardFormats?.length === 0) {
+  throw new Error(`No string formats in shard: ${shardValue}`);
+}
 
-for (const [lib] of libraryEntries) {
+for (const lib of Object.keys(libraries)) {
   const libResult = await forwardStd(
     execFile(
       process.execPath,
@@ -59,6 +63,7 @@ for (const [lib] of libraryEntries) {
         path.resolve(process.cwd(), "./src/scripts/bench/library.ts"),
         `--lib=${lib}`,
         ...(type ? [`--type=${type}`] : []),
+        ...(shardFormats ?? []).map((format) => `--format=${format}`),
       ],
       { signal: sigintSignal },
     ),
