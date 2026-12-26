@@ -38,7 +38,7 @@ export function BaseJsonConversionPlot({ data }: { data: Array<JsonSchemaConvers
     const marks = [
       text(values, {
         id: "conversion-results",
-        key: (result) => `${result.libraryName}:${result.mean}`,
+        key: "id",
         x: "mean",
         y: getLabel,
         color: "mean",
@@ -49,7 +49,7 @@ export function BaseJsonConversionPlot({ data }: { data: Array<JsonSchemaConvers
       whenFocused(
         text(values, {
           id: "conversion-focus",
-          key: (result) => `${result.libraryName}:${result.mean}`,
+          key: "id",
           x: "mean",
           y: getLabel,
           fill: "currentColor",
