@@ -47,6 +47,10 @@ th {
 
 th {
   font-weight: var(--weight-medium);
+  .button--toggle {
+    margin-block: -1rem;
+    vertical-align: middle;
+  }
 }
 
 td {

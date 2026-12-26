@@ -1,9 +1,14 @@
 // oxlint-disable jsx-a11y/control-has-associated-label
 import type { SchemaToJsonResult } from "@schema-benchmarks/bench";
-import { formatDuration, getTransitionName, numFormatter } from "@schema-benchmarks/utils";
+import { formatDuration, getTransitionName } from "@schema-benchmarks/utils";
 import { useMemo, useState } from "react";
 import { ErrorBoundary } from "react-error-boundary";
 
+import {
+  Comparison,
+  ComparisonInfo,
+  getRatio,
+} from "#src/routes/_benchmarks/-components/comparison";
 import { DownloadCount } from "#src/routes/_benchmarks/-components/count";
 import { TimingButton } from "#src/routes/_benchmarks/-components/timing";
 import { Snippet } from "#src/routes/_benchmarks/_runtime/-components/table/snippet";
@@ -16,7 +21,6 @@ import { Scaler } from "#src/shared/components/scaler";
 import { MdSymbol } from "#src/shared/components/symbol";
 import { Bar } from "#src/shared/components/table/bar";
 import { SortableHeaderLink } from "#src/shared/components/table/sort";
-import { useNumberFormatter } from "#src/shared/hooks/format/use-number-formatter";
 import type { SortDirection } from "#src/shared/lib/sort";
 
 export interface ToJsonTableProps {
@@ -25,14 +29,6 @@ export interface ToJsonTableProps {
   sortBy: SortableKey;
   sortDir: SortDirection;
 }
-
-const getRatio = (a: number, b: number) => {
-  // constants aren't timed, so there's no ratio to show against them
-  if (!a || !b) return a === b ? 0 : undefined;
-  if (a === b) return 0;
-  if (a < b) return -(b / a);
-  return a / b;
-};
 
 /** The first row that was actually timed - comparing everything against a constant says nothing. */
 const getDefaultCompareId = (results: Array<SchemaToJsonResult>) =>
@@ -64,7 +60,6 @@ function useComparison(results: Array<SchemaToJsonResult>) {
 
 export function ToJsonTable({ results, meanScaler, ...sortState }: ToJsonTableProps) {
   const { compareId, setCompareId, compareResult, ratioScaler } = useComparison(results);
-  const formatNumber = useNumberFormatter(numFormatter);
   const showComparisonColumns = results.length > 1;
   return (
     <table className="json-schema-table" aria-label="Results">
@@ -116,7 +111,7 @@ export function ToJsonTable({ results, meanScaler, ...sortState }: ToJsonTablePr
             <>
               <th className="bar-after"></th>
               <th className="fit-content action" colSpan={2}>
-                Compare
+                Compare <ComparisonInfo />
               </th>
             </>
           )}
@@ -124,7 +119,7 @@ export function ToJsonTable({ results, meanScaler, ...sortState }: ToJsonTablePr
       </thead>
       <tbody>
         {results.map((result) => {
-          const ratio = compareResult && getRatio(result.mean, compareResult.mean);
+          const ratio = compareResult ? getRatio(result.mean, compareResult.mean) : undefined;
           return (
             <tr
               key={result.id}
@@ -177,29 +172,9 @@ export function ToJsonTable({ results, meanScaler, ...sortState }: ToJsonTablePr
                     />
                   </td>
                   <td className="numeric bar-after">
-                    {compareResult &&
-                      ratioScaler &&
-                      compareId !== result.id &&
-                      (ratio === undefined ? (
-                        <span aria-label="Not comparable">n/a</span>
-                      ) : ratio ? (
-                        <Scaler
-                          {...ratioScaler(ratio)}
-                          symbolLabel={`${ratio > 0 ? "Slower" : "Faster"} than ${compareResult.libraryName}${compareResult.note ? ` (${compareResult.note})` : ""}`}
-                        >
-                          <span aria-label={`${numFormatter.format(Math.abs(ratio))}x`}>
-                            {`${formatNumber(Math.abs(ratio))}x`}
-                          </span>
-                        </Scaler>
-                      ) : (
-                        <Scaler
-                          icon={<MdSymbol>stat_0</MdSymbol>}
-                          color="var(--yellow)"
-                          symbolLabel="Equal"
-                        >
-                          1x
-                        </Scaler>
-                      ))}
+                    {compareResult && ratioScaler && compareId !== result.id && (
+                      <Comparison {...{ ratio, compareResult, ratioScaler }} />
+                    )}
                   </td>
                 </>
               )}
