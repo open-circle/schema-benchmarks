@@ -22,6 +22,7 @@ import { TimingStats } from "#src/routes/_benchmarks/-components/timing";
 import { getJsonSchemaBenchResults } from "#src/routes/json-schema/-query.ts";
 import { ColorDisplay } from "#src/shared/components/color";
 import { type PlotScale, PlotScaleToggle } from "#src/shared/components/plot/scale-toggle";
+import { getLogTicks } from "#src/shared/components/plot/ticks";
 import { ChartTooltipBody, getRank } from "#src/shared/components/plot/tooltip";
 import { color } from "#src/shared/data/scale";
 import { useNumberFormatter } from "#src/shared/hooks/format/use-number-formatter";
@@ -71,6 +72,7 @@ export function BaseJsonConversionPlot({ data }: { data: Array<JsonSchemaConvers
           axis: {
             label: activeScale === "log" ? "Time (log scale)" : "Time",
             ticks: {
+              ...(activeScale === "log" && { values: getLogTicks(values.map(({ mean }) => mean)) }),
               format: (duration: number) => formatDuration(duration, 2),
             },
           },

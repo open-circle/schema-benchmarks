@@ -24,6 +24,7 @@ import { ResponsiveCodeBlock } from "#src/shared/components/code";
 import { ColorDisplay } from "#src/shared/components/color";
 import { getVerticalOffsets } from "#src/shared/components/plot/offset";
 import { type PlotScale, PlotScaleToggle } from "#src/shared/components/plot/scale-toggle";
+import { getLogTicks } from "#src/shared/components/plot/ticks";
 import { ChartTooltipBody, getRank } from "#src/shared/components/plot/tooltip";
 import { Spinner } from "#src/shared/components/spinner";
 import { useNumberFormatter } from "#src/shared/hooks/format/use-number-formatter";
@@ -119,6 +120,7 @@ export function BaseCodecPlot({ data }: { data: Array<CodecResult> }) {
           axis: {
             label: activeScale === "log" ? "Time (log scale)" : "Time",
             ticks: {
+              ...(activeScale === "log" && { values: getLogTicks(points.map(({ mean }) => mean)) }),
               format: (duration: number) => durationFormatter.format(getDuration(duration)),
             },
           },
