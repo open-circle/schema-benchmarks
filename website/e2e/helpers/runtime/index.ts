@@ -1,6 +1,5 @@
 import type { Page } from "@playwright/test";
 import { test } from "@playwright/test";
-import { dataTypeSchema } from "@schema-benchmarks/bench";
 
 import { expect } from "#e2e/fixtures";
 import type { MixinInstanceType, withDataToggle } from "#e2e/fixtures/runtime.ts";
@@ -12,7 +11,7 @@ export async function expectDataTypeToggle(
   page: Page,
   runtimePage: MixinInstanceType<typeof withDataToggle>,
 ) {
-  for (const dataType of dataTypeSchema.options) {
+  for (const dataType of runtimePage.dataTypeProps.options) {
     await test.step(`Select ${dataType} data`, async () => {
       const dataTypeLink = runtimePage.getDataTypeLink(dataType);
 

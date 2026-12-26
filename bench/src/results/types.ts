@@ -20,6 +20,13 @@ export const dataTypeSchema = v.picklist(["invalid", "valid"]);
 export type DataType = v.InferOutput<typeof dataTypeSchema>;
 
 /**
+ * Only cases that collect every error are run with `manyErrors`, as the number of errors makes
+ * little difference to those that stop at the first.
+ */
+export const parsingDataTypeSchema = v.picklist(["invalid", "manyErrors", "valid"]);
+export type ParsingDataType = v.InferOutput<typeof parsingDataTypeSchema>;
+
+/**
  * How long a benchmark took, in milliseconds. Everything but the mean is optional, as results
  * recorded before they were stored (such as blog post snapshots) don't have them.
  */
@@ -261,11 +268,18 @@ export type RuntimeResult = OneOf<
   InitializationResult | ValidationResult | ParsingResult | StandardResult | StringResult
 >;
 
+const parsingResultsByDataType = <Result extends v.GenericSchema>(result: Result) =>
+  v.object({
+    ...v.entriesFromList(dataTypeSchema.options, v.array(result)),
+    // missing from results recorded before it was added
+    manyErrors: v.optional(v.array(result), []),
+  } satisfies Record<ParsingDataType, v.GenericSchema>);
+
 export const benchResultsSchema = v.object({
   initialization: v.array(initializationResultSchema),
-  parsing: v.object(v.entriesFromList(dataTypeSchema.options, v.array(parsingResultSchema))),
+  parsing: parsingResultsByDataType(parsingResultSchema),
   validation: v.object(v.entriesFromList(dataTypeSchema.options, v.array(validationResultSchema))),
-  standard: v.object(v.entriesFromList(dataTypeSchema.options, v.array(standardResultSchema))),
+  standard: parsingResultsByDataType(standardResultSchema),
   string: v.object(
     v.entriesFromList(
       stringFormatSchema.options,
@@ -277,9 +291,9 @@ export const benchResultsSchema = v.object({
 export type BenchResults = v.InferOutput<typeof benchResultsSchema>;
 export const getEmptyResults = (): BenchResults => ({
   initialization: [],
-  parsing: { valid: [], invalid: [] },
+  parsing: { valid: [], invalid: [], manyErrors: [] },
   validation: { valid: [], invalid: [] },
-  standard: { valid: [], invalid: [] },
+  standard: { valid: [], invalid: [], manyErrors: [] },
   string: unsafeFromEntries(
     stringFormatSchema.options.map((format) => [format, { valid: [], invalid: [] }]),
   ),

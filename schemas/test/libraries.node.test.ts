@@ -14,6 +14,7 @@ import type {
 import {
   errorData,
   failureCases,
+  singleErrorData,
   successCases,
   fromJsonBenchSchema,
   jsonSchemaDirectionSchema,
@@ -199,7 +200,8 @@ describe.each(Object.entries(libraries))("%s", async (_name, getConfig) => {
     describe.each(ensureArray(libConfig.validation ?? []))("config %#", (config) => {
       it.each([
         [true, "valid", successData],
-        [false, "invalid", errorData],
+        [false, "single error", singleErrorData],
+        [false, "many errors", errorData],
       ] as const)("should return %s for %s data", async (expected, _dataType, data) => {
         expect(config.run(data)).toBe(expected);
       });
@@ -216,8 +218,11 @@ describe.each(Object.entries(libraries))("%s", async (_name, getConfig) => {
           expect(config.validateResult(result)).toBe(true);
           expect(config.getData(result)).toEqual(successData);
         });
-        it("should return false for invalid data", async () => {
-          const result = await config.run(errorData);
+        it.each([
+          ["single error", singleErrorData],
+          ["many errors", errorData],
+        ] as const)("should return false for %s data", async (_dataType, data) => {
+          const result = await config.run(data);
           expect(config.validateResult(result)).toBe(false);
         });
         itChecksAllRefinements(library, config, async (data) => {
@@ -244,8 +249,11 @@ describe.each(Object.entries(libraries))("%s", async (_name, getConfig) => {
           assert(!result.issues); // typescript
           expect(result.value).toEqual(successData);
         });
-        it("should return an error result for invalid data", async () => {
-          const result = await schema["~standard"].validate(errorData);
+        it.each([
+          ["single error", singleErrorData],
+          ["many errors", errorData],
+        ] as const)("should return an error result for %s data", async (_dataType, data) => {
+          const result = await schema["~standard"].validate(data);
           expect(result.issues).toBeDefined();
           expect(result.issues?.length).toBeGreaterThan(0);
         });

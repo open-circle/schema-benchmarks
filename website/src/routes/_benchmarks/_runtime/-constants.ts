@@ -1,4 +1,9 @@
-import { type DataType, dataTypeSchema } from "@schema-benchmarks/bench";
+import {
+  type DataType,
+  dataTypeSchema,
+  type ParsingDataType,
+  parsingDataTypeSchema,
+} from "@schema-benchmarks/bench";
 import type { StringFormat } from "@schema-benchmarks/schemas";
 import {
   type ErrorType,
@@ -22,6 +27,18 @@ export const dataTypeProps = {
     invalid: { label: "Invalid", icon: "error" },
   },
 } satisfies Pick<PageFilterChipsProps<DataType>, "title" | "labels" | "options">;
+
+export const optionalParsingDataTypeSchema = v.optional(parsingDataTypeSchema, "invalid");
+
+export const parsingDataTypeProps = {
+  title: "Data",
+  options: parsingDataTypeSchema.options,
+  labels: {
+    valid: { label: "Valid", icon: "check_circle" },
+    invalid: { label: "One error", icon: "error" },
+    manyErrors: { label: "Many errors", icon: "warning" },
+  },
+} satisfies Pick<PageFilterChipsProps<ParsingDataType>, "title" | "labels" | "options">;
 
 export const optionalErrorTypeSchema = v.optional(errorTypeSchema);
 

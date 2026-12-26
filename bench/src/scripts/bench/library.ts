@@ -3,10 +3,12 @@ import { parseArgs } from "node:util";
 import {
   errorData,
   invalidStrings,
+  singleErrorData,
   stringFormatSchema,
   successData,
   validStrings,
 } from "@schema-benchmarks/schemas";
+import type { ErrorType } from "@schema-benchmarks/schemas";
 import { libraries } from "@schema-benchmarks/schemas/libraries";
 import { ensureArray, partition, unsafeEntries } from "@schema-benchmarks/utils";
 import { getSigintSignal } from "@schema-benchmarks/utils/node";
@@ -17,7 +19,7 @@ import { addBatched } from "#src/bench/batch.ts";
 import type { BenchmarkConfigEntry, BenchmarkType } from "#src/bench/registry.ts";
 import { optionalBenchmarkTypeSchema, Registry } from "#src/bench/registry.ts";
 import { getTiming } from "#src/bench/timing.ts";
-import type { Timing } from "#src/results/types.ts";
+import type { ParsingDataType, Timing } from "#src/results/types.ts";
 import { getEmptyResults } from "#src/results/types.ts";
 
 const {
@@ -49,6 +51,14 @@ if (!v.is(optionalBenchmarkTypeSchema, type)) {
 if (!v.is(v.optional(v.array(stringFormatSchema)), formats)) {
   throw new Error(`String format not found: ${formats?.join(", ")}`);
 }
+
+const getParsingData = (
+  errorType: ErrorType,
+): Array<[dataType: ParsingDataType, data: unknown]> => [
+  ["valid", successData],
+  ["invalid", singleErrorData],
+  ...(errorType === "allErrors" ? [["manyErrors", errorData] as [ParsingDataType, unknown]] : []),
+];
 
 const shouldRun = (candidate: BenchmarkType) => !type || type === candidate;
 
@@ -97,7 +107,7 @@ if (shouldRun("initialization") && initialization) {
 if (shouldRun("validation") && validation) {
   for (const [dataType, data] of [
     ["valid", successData],
-    ["invalid", errorData],
+    ["invalid", singleErrorData],
   ] as const) {
     for (const benchConfig of ensureArray(validation)) {
       const { run, snippet, note, optimizeType = libraryOptimizeType, throws } = benchConfig;
@@ -130,10 +140,7 @@ if (shouldRun("parsing") && parsing) {
         throws,
         getData,
       } = benchConfig;
-      for (const [dataType, data] of [
-        ["valid", successData],
-        ["invalid", errorData],
-      ] as const) {
+      for (const [dataType, data] of getParsingData(errorType)) {
         const id = caseRegistry.add({
           type: "parsing",
           optimizeType,
@@ -162,12 +169,9 @@ if (shouldRun("parsing") && parsing) {
   }
 }
 if (shouldRun("standard") && standard) {
-  for (const [dataType, data] of [
-    ["valid", successData],
-    ["invalid", errorData],
-  ] as const) {
-    for (const [errorType, benchConfigs] of unsafeEntries(standard)) {
-      if (!benchConfigs) continue;
+  for (const [errorType, benchConfigs] of unsafeEntries(standard)) {
+    if (!benchConfigs) continue;
+    for (const [dataType, data] of getParsingData(errorType)) {
       for (const benchConfig of ensureArray(benchConfigs)) {
         const {
           schema,

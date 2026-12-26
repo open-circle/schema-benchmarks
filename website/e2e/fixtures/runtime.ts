@@ -1,7 +1,7 @@
 import { useTable as createTableHandle } from "@rickcedwhat/playwright-smart-table";
-import type { DataType } from "@schema-benchmarks/bench";
+import type { ParsingDataType } from "@schema-benchmarks/bench";
 import type { OptimizeType, ErrorType } from "@schema-benchmarks/schemas";
-import { lazy } from "@schema-benchmarks/utils";
+import { assert, lazy } from "@schema-benchmarks/utils";
 
 import { PageObjectModel, withFilters } from "#e2e/fixtures/base";
 import { expect } from "#e2e/fixtures/expect";
@@ -68,13 +68,20 @@ export function withDataToggle<
   Constructor extends abstract new (...args: Array<any>) => RuntimePage,
 >(Base: Constructor) {
   abstract class DataToggleMixin extends Base {
+    dataTypeProps: {
+      options: ReadonlyArray<ParsingDataType>;
+      labels: Partial<Record<ParsingDataType, { label: string }>>;
+    } = dataTypeProps;
+
     dataToggle = this.filters.getByRole("list", { name: "Data" });
 
-    getDataTypeLabel(dataType: DataType) {
-      return dataTypeProps.labels[dataType].label;
+    getDataTypeLabel(dataType: ParsingDataType) {
+      const props = this.dataTypeProps.labels[dataType];
+      assert(props, `No label for ${dataType} data`);
+      return props.label;
     }
 
-    getDataTypeLink(dataType: DataType) {
+    getDataTypeLink(dataType: ParsingDataType) {
       return this.dataToggle.getByRole("link", {
         name: this.getDataTypeLabel(dataType),
         exact: true,

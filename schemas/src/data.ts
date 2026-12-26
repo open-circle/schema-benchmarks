@@ -164,6 +164,7 @@ export const successData: ProductData = {
   ],
 };
 
+/** Badly broken data, with errors throughout. For one error at a time, see `singleErrorData`. */
 export const errorData: unknown = {
   id: 252,
   created: new Date(),
@@ -256,6 +257,17 @@ function getFirst<T>(array: Array<T>): T {
   assert(first !== undefined, "Array is empty");
   return first;
 }
+
+/**
+ * Otherwise valid data with one error, about halfway through its fields. An error near the start
+ * favours libraries that abort early, and one near the end takes about as long as valid data.
+ */
+export const singleErrorData: unknown = variant((data) => {
+  const lastImage = data.images.at(-1);
+  assert(lastImage, "No images");
+  // @ts-expect-error
+  lastImage.type = "gif";
+}) satisfies ProductData;
 
 /**
  * A specific case for each type of failure that schemas should catch:
