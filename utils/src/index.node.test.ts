@@ -193,6 +193,8 @@ describe("getDuration", () => {
     expect(getDuration(1.5)).toEqual({ milliseconds: 2 });
     expect(getDuration(1.5, 2)).toEqual({ milliseconds: 1, microseconds: 500 });
     expect(getDuration(1_500, 2)).toEqual({ seconds: 1, milliseconds: 500 });
+    // there's no smaller unit to carry the remainder, so it should round like a single unit would
+    expect(getDuration(0.0000417, 2)).toEqual(getDuration(0.0000417));
   });
 });
 
