@@ -1,6 +1,6 @@
 import type { DownloadResult, MinifyType } from "@schema-benchmarks/bench";
 import { compareNumbers, formatBytes, numFormatter, uniqueBy } from "@schema-benchmarks/utils";
-import { defineChart, text, whenFocused } from "@tanstack/charts";
+import { barX, defineChart } from "@tanstack/charts";
 import type { ChartSpec } from "@tanstack/charts";
 import { Chart } from "@tanstack/charts/react/tooltip";
 import { scaleBand } from "@tanstack/charts/scales/band";
@@ -8,19 +8,42 @@ import { scaleLinear } from "@tanstack/charts/scales/linear";
 import { tooltip } from "@tanstack/charts/tooltip";
 import { portal } from "@tanstack/charts/tooltip/portal";
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { scaleLog, scaleQuantize } from "d3";
+import { max, scaleQuantize, ticks } from "d3";
 import { useMemo, useState } from "react";
 
 import { getCompiledPath, getDownloadResults } from "#src/routes/_benchmarks/download/-query";
 import { InternalLinkToggleButton } from "#src/shared/components/button/toggle";
 import { Checkbox, ControlLabel } from "#src/shared/components/checkbox";
 import { ColorDisplay } from "#src/shared/components/color";
-import { getVerticalOffsets } from "#src/shared/components/plot/offset";
-import { type PlotScale, PlotScaleToggle } from "#src/shared/components/plot/scale-toggle";
 import { ChartTooltipBody, getRank } from "#src/shared/components/plot/tooltip";
 import { MdSymbol } from "#src/shared/components/symbol";
 import { color } from "#src/shared/data/scale";
 import { useNumberFormatter } from "#src/shared/hooks/format/use-number-formatter";
+
+const getSizeTicks = (maxBytes: number) => ticks(0, maxBytes / 1_024, 4).map((kb) => kb * 1_024);
+
+const rowHeight = 14;
+
+/**
+ * Lays out one row per result, with an empty row between libraries.
+ *
+ * A band scale gives every library the same height, so using rows instead lets libraries with more
+ * variants take up more space.
+ */
+const getRows = (results: Array<DownloadResult>) => {
+  const domain: Array<string> = [];
+  // keyed by the row closest to the middle of each library
+  const labels = new Map<string, { libraryName: string; dy: number }>();
+  for (const [libraryName, variants] of Map.groupBy(results, (result) => result.libraryName)) {
+    const middle = variants[Math.floor((variants.length - 1) / 2)]!;
+    labels.set(middle.fileName, {
+      libraryName,
+      dy: variants.length % 2 === 0 ? rowHeight / 2 : 0,
+    });
+    domain.push(...variants.map((variant) => variant.fileName), `gap:${libraryName}`);
+  }
+  return { domain, labels };
+};
 
 export function BaseDownloadPlot({
   data,
@@ -30,7 +53,6 @@ export function BaseDownloadPlot({
   minify: MinifyType;
 }) {
   const [showAllVariants, setShowAllVariants] = useState(false);
-  const [scale, setScale] = useState<PlotScale>("linear");
   const formatNumber = useNumberFormatter(numFormatter);
 
   // When collapsed, show only the best variant per library
@@ -41,75 +63,56 @@ export function BaseDownloadPlot({
   const collapsedData = useMemo(() => uniqueBy(sortedData, (d) => d.libraryName), [sortedData]);
   const displayData = showAllVariants ? sortedData : collapsedData;
   const isCheckboxDisabled = data.length === collapsedData.length;
-  const canUseLogScale =
-    displayData.length > 0 && displayData.every((result) => result.gzipBytes > 0);
-  const activeScale = scale === "log" && canUseLogScale ? "log" : "linear";
-  const verticalOffsets = useMemo(
-    () =>
-      getVerticalOffsets(
-        displayData,
-        (result) => result.libraryName,
-        (result) => result.fileName,
-      ),
-    [displayData],
-  );
-
-  const libraries = useMemo(
-    () =>
-      uniqueBy(displayData, (d) => d.libraryName)
-        .toSorted(compareNumbers((result) => result.gzipBytes))
-        .map((d) => d.libraryName),
-    [displayData],
-  );
-  const height = Math.max(176, libraries.length * 28 + 52);
+  const rows = useMemo(() => getRows(displayData), [displayData]);
+  const height = Math.max(176, rows.domain.length * rowHeight + 52);
   const definition = useMemo(() => {
+    const maxBytes = max(displayData, (result) => result.gzipBytes) ?? 0;
     const marks = [
-      text(displayData, {
+      barX(displayData, {
         id: "download-results",
-        key: (result) => `${result.libraryName}:${result.fileName}`,
-        x: "gzipBytes",
-        y: "libraryName",
-        dy: (result) => verticalOffsets.get(result.fileName) ?? 0,
+        key: "fileName",
+        x1: 0,
+        x2: "gzipBytes",
+        y: "fileName",
         color: "gzipBytes",
-        text: () => "stat_0",
-        anchor: "middle",
-        fontSize: 18,
+        maxThickness: showAllVariants ? 10 : 14,
+        states: [{ when: { focus: "primary" }, style: { fill: "currentColor" } }],
       }),
-      whenFocused(
-        text(displayData, {
-          id: "download-focus",
-          key: (result) => `${result.libraryName}:${result.fileName}`,
-          x: "gzipBytes",
-          y: "libraryName",
-          dy: (result) => verticalOffsets.get(result.fileName) ?? 0,
-          fill: "currentColor",
-          text: () => "nearby",
-          anchor: "middle",
-          fontSize: 18,
-        }),
-      ),
     ] as const;
     const spec = {
       marks,
       scales: {
         x: {
-          scale: activeScale === "log" ? scaleLog : scaleLinear,
+          scale: scaleLinear().domain([0, maxBytes]),
           grid: true,
-          nice: true,
           axis: {
             label: "Size (gzipped)",
-            ticks: { format: (bytes: number) => formatBytes(bytes, { maximumFractionDigits: 0 }) },
+            ticks: {
+              values: getSizeTicks(maxBytes),
+              format: (bytes: number) =>
+                bytes === 0 ? "0" : formatBytes(bytes, { maximumFractionDigits: 1 }),
+            },
           },
         },
         y: {
-          scale: scaleBand().domain(libraries).padding(0.2),
-          axis: { label: "Library", ticks: { size: 0, padding: 8 } },
+          scale: scaleBand().domain(rows.domain).paddingOuter(0.5),
+          axis: {
+            label: "Library",
+            ticks: {
+              size: 0,
+              padding: 8,
+              values: Array.from(rows.labels.keys()),
+              format: (fileName: string) => rows.labels.get(fileName)?.libraryName ?? "",
+            },
+            tickLabels: { dy: ({ value }) => rows.labels.get(value)?.dy },
+          },
         },
       },
       color: { scale: () => scaleQuantize(color.toReversed()) },
     } satisfies ChartSpec<typeof marks>;
 
     return defineChart(() => spec, {
+      focus: "nearest-y",
       focusRing: false,
       svgAnimation: { duration: 200, easing: "ease-out", respectReducedMotion: true },
       tooltip: {
@@ -119,21 +122,18 @@ export function BaseDownloadPlot({
         placement: ["right", "left", "bottom", "top"],
       },
     });
-  }, [activeScale, displayData, libraries, verticalOffsets]);
+  }, [displayData, rows, showAllVariants]);
 
   const controls = (
-    <>
-      <ControlLabel>
-        <Checkbox
-          asLabel={false}
-          checked={showAllVariants}
-          onChange={(e) => setShowAllVariants(e.currentTarget.checked)}
-          disabled={isCheckboxDisabled}
-        />
-        Show all variants
-      </ControlLabel>
-      <PlotScaleToggle value={activeScale} onChange={setScale} logDisabled={!canUseLogScale} />
-    </>
+    <ControlLabel>
+      <Checkbox
+        asLabel={false}
+        checked={showAllVariants}
+        onChange={(e) => setShowAllVariants(e.currentTarget.checked)}
+        disabled={isCheckboxDisabled}
+      />
+      Show all variants
+    </ControlLabel>
   );
 
   return (
@@ -188,7 +188,7 @@ export function BaseDownloadPlot({
                   <dt>Size (gzipped)</dt>
                   <dd>
                     <ColorDisplay color={point.color} size="small" />
-                    {formatBytes(result.gzipBytes, { maximumFractionDigits: 0 })}
+                    {formatBytes(result.gzipBytes, { maximumFractionDigits: 1 })}
                   </dd>
                 </div>
                 <div>
