@@ -1,0 +1,4 @@
+interface:
+  display_name: "Monorepo Like Corbin"
+  short_description: "Organize workspaces and focused, reusable packages"
+  default_prompt: "Use $monorepo-like-corbin to organize this workspace and its reusable package boundaries."

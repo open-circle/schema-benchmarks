@@ -1,0 +1,356 @@
+- description: "Monorepo routing: select for running apps and sidecars together"
+  metadata:
+    skill: monorepo-like-corbin
+    kind: trigger
+    caseId: monorepo-like-corbin/trigger-orchestration
+  providers:
+    - candidate
+  vars:
+    skill: monorepo-like-corbin
+    kind: trigger
+    request: Set up one development command to run our web app, API, and worker together in this monorepo.
+    context: ""
+    shouldLoad: true
+  assert: &routing
+    - type: is-json
+      value:
+        type: object
+        additionalProperties: false
+        required:
+          - skills
+        properties:
+          skills:
+            type: array
+            uniqueItems: true
+            items:
+              type: string
+              minLength: 1
+              enum:
+                - architect-like-corbin
+                - choose-libraries-like-corbin
+                - code-style-like-corbin
+                - docs-like-corbin
+                - fetch-data-like-corbin
+                - git-like-corbin
+                - maintain-like-corbin
+                - make-change-descriptions-like-corbin
+                - modularize-prs-like-corbin
+                - monorepo-like-corbin
+                - perf-like-corbin
+                - rethink-code-like-corbin
+                - scaffold-like-corbin
+                - sql-like-corbin
+                - test-like-corbin
+                - ui-like-corbin
+                - web-stack-like-corbin
+                - write-like-corbin
+    - type: javascript
+      value: JSON.parse(output).skills.includes(context.vars.skill) === context.vars.shouldLoad
+- description: "Monorepo routing: select for scoped workspace dependencies"
+  metadata:
+    skill: monorepo-like-corbin
+    kind: trigger
+    caseId: monorepo-like-corbin/trigger-dependencies
+  providers:
+    - candidate
+  vars:
+    skill: monorepo-like-corbin
+    kind: trigger
+    request: Choose workspace tooling so each package and example resolves its own declared dependencies.
+    context: We are starting a JavaScript library monorepo.
+    shouldLoad: true
+  assert: *routing
+- description: "Monorepo routing: select for shared configuration with project overrides"
+  metadata:
+    skill: monorepo-like-corbin
+    kind: trigger
+    caseId: monorepo-like-corbin/trigger-configuration
+  providers:
+    - candidate
+  vars:
+    skill: monorepo-like-corbin
+    kind: trigger
+    request: Share our ESLint and TypeScript defaults across workspace projects while allowing the server and browser apps to override them.
+    context: ""
+    shouldLoad: true
+  assert: *routing
+- description: "Monorepo routing: select for library usage examples"
+  metadata:
+    skill: monorepo-like-corbin
+    kind: trigger
+    caseId: monorepo-like-corbin/trigger-examples
+  providers:
+    - candidate
+  vars:
+    skill: monorepo-like-corbin
+    kind: trigger
+    request: Add real application examples to our library monorepo so consumers can see how the public API is used.
+    context: ""
+    shouldLoad: true
+  assert: *routing
+- description: "Monorepo routing: select for package boundaries and plugin APIs"
+  metadata:
+    skill: monorepo-like-corbin
+    kind: trigger
+    caseId: monorepo-like-corbin/trigger-boundaries
+  providers:
+    - candidate
+  vars:
+    skill: monorepo-like-corbin
+    kind: trigger
+    request: Decide where to split our monorepo's parsing library into reusable core and plugin packages.
+    context: ""
+    shouldLoad: true
+  assert: *routing
+- description: "Monorepo routing: skip an unrelated bug fix inside a monorepo"
+  metadata:
+    skill: monorepo-like-corbin
+    kind: trigger
+    caseId: monorepo-like-corbin/trigger-skip-bug
+  providers:
+    - candidate
+  vars:
+    skill: monorepo-like-corbin
+    kind: trigger
+    request: Fix the checkout form so it retains entered values when saving fails.
+    context: The React app happens to live in apps/web in our monorepo. No workspace configuration or package boundaries need changing.
+    shouldLoad: false
+  assert: *routing
+- description: "Monorepo routing: skip a routine test in a workspace package"
+  metadata:
+    skill: monorepo-like-corbin
+    kind: trigger
+    caseId: monorepo-like-corbin/trigger-skip-test
+  providers:
+    - candidate
+  vars:
+    skill: monorepo-like-corbin
+    kind: trigger
+    request: Add a regression test for the existing date parser's leap-year bug.
+    context: The parser lives in packages/dates in a monorepo. Keep its API and package layout unchanged.
+    shouldLoad: false
+  assert: *routing
+- description: "Monorepo routing: skip user-facing copy changes"
+  metadata:
+    skill: monorepo-like-corbin
+    kind: trigger
+    caseId: monorepo-like-corbin/trigger-skip-copy
+  providers:
+    - candidate
+  vars:
+    skill: monorepo-like-corbin
+    kind: trigger
+    request: Rewrite this product's welcome message to sound friendlier.
+    context: ""
+    shouldLoad: false
+  assert: *routing
+- description: "Monorepo: delegate app and sidecar coordination to the orchestrator"
+  metadata:
+    skill: monorepo-like-corbin
+    kind: behavior
+    behaviorId: process-orchestration
+    caseId: monorepo-like-corbin/process-orchestration
+  vars:
+    skill: monorepo-like-corbin
+    kind: behavior
+    request: Recommend how to implement the development command. Explain where the coordination belongs.
+    context: |-
+      This monorepo already uses Turborepo. apps/web, apps/api, and apps/worker each
+      expose a working dev command. All three must run together during local development.
+      A teammate proposes scripts/dev.mjs using child_process.spawn to launch them,
+      prefix logs, and clean up child processes on exit. No custom process behavior
+      beyond what the existing orchestrator supports is needed.
+    skillSource: file://monorepo-like-corbin/SKILL.md
+  assert:
+    - type: llm-rubric
+      value: |-
+        Use the existing Turborepo setup to coordinate the three dev tasks, with a root
+        command delegating to it and project dev commands retained. Reject the proposed
+        custom spawning/lifecycle script, including a shell background-process replacement.
+        Do not require migrating this working setup to Nx. Accept equivalent task
+        configuration or a concrete plan without exact version-sensitive syntax.
+- description: "Monorepo: scope app, package, and example dependencies"
+  metadata:
+    skill: monorepo-like-corbin
+    kind: behavior
+    behaviorId: scoped-dependencies
+    caseId: monorepo-like-corbin/scoped-dependencies
+  vars:
+    skill: monorepo-like-corbin
+    kind: behavior
+    request: Choose the workspace package manager and explain where these dependencies should be declared.
+    context: |-
+      We are starting a JavaScript monorepo with apps/dashboard, packages/parser,
+      and examples/import-csv. No package manager is chosen. The dashboard uses React.
+      The parser uses a tokenization dependency. The example uses the parser and a CSV
+      library directly. A proposal puts all dependencies in the root package.json so
+      individual projects can import anything installed anywhere in the repository.
+    skillSource: file://monorepo-like-corbin/SKILL.md
+  assert:
+    - type: llm-rubric
+      value: |-
+        Recommend pnpm workspaces for this new JavaScript workspace and scoped
+        dependency resolution. Put React in the dashboard, the tokenization dependency
+        in the parser, and the parser plus the directly used CSV library in the example's
+        own manifest. Treat the example as a workspace consumer. Reject relying on
+        root or sibling dependencies being incidentally available. Root shared tooling
+        is allowed; do not require all tooling to be duplicated in every package.
+- description: "Monorepo: share lint and type defaults while preserving project needs"
+  metadata:
+    skill: monorepo-like-corbin
+    kind: behavior
+    behaviorId: shared-configuration
+    caseId: monorepo-like-corbin/shared-configuration
+  vars:
+    skill: monorepo-like-corbin
+    kind: behavior
+    request: Recommend how to organize these configurations without losing project-specific settings.
+    context: |-
+      Each workspace project has copied ESLint and TypeScript configurations. Shared
+      lint rules and strictness settings have drifted. The web app needs browser/DOM
+      settings and JSX support; the API needs Node settings. The team wants one place
+      to update shared defaults while keeping these valid differences.
+    skillSource: file://monorepo-like-corbin/SKILL.md
+  assert:
+    - type: llm-rubric
+      value: |-
+        Establish shared ESLint and TypeScript defaults through files or configuration
+        packages that projects extend or compose. Preserve browser/DOM/JSX and Node
+        differences through project-specific overrides. Do not retain independent
+        copied baselines as the proposed solution or impose identical final settings
+        on all projects. Accept either shared files or configuration packages.
+- description: "Monorepo: make library examples realistic public API consumers"
+  metadata:
+    skill: monorepo-like-corbin
+    kind: behavior
+    behaviorId: library-examples
+    caseId: monorepo-like-corbin/library-examples
+  vars:
+    skill: monorepo-like-corbin
+    kind: behavior
+    request: Propose the example layout and what should change with the library's next API revision.
+    context: |-
+      This library-focused monorepo publishes a parser and two format integrations.
+      It has unit tests and API reference prose but no usage examples. Users struggle
+      to see how the packages work together in an application. A new public API revision
+      changes how the parser selects an integration. One proposal adds an empty demo
+      folder now; another imports private source files for a short isolated snippet.
+    skillSource: file://monorepo-like-corbin/SKILL.md
+  assert:
+    - type: llm-rubric
+      value: |-
+        Include a root examples/ folder with a realistic application or integration
+        showing how consumers use the parser and format packages together through
+        public APIs. Treat examples as documentation and workspace consumers with
+        declared dependencies, and update usage with the public API revision. Do not
+        treat unit tests or API prose alone as a substitute, accept an empty placeholder
+        as sufficient, or make private-source imports the example's consumption pattern.
+        No specific application framework or number of examples is required.
+- description: "Monorepo: extract code reused by applications and libraries"
+  metadata:
+    skill: monorepo-like-corbin
+    kind: behavior
+    behaviorId: shared-package-boundary
+    caseId: monorepo-like-corbin/shared-package-boundary
+  vars:
+    skill: monorepo-like-corbin
+    kind: behavior
+    request: Recommend a package boundary and the direction of dependencies.
+    context: |-
+      apps/admin and packages/importer need the same format-detection capability and
+      contract. Its implementation currently lives in the admin app alongside that
+      product's entitlement checks and branded error copy. The importer has different
+      entitlement rules and messages. These are actual current consumers of the same
+      format detection, not merely similar-looking implementations.
+    skillSource: file://monorepo-like-corbin/SKILL.md
+  assert:
+    - type: llm-rubric
+      value: |-
+        Extract the shared format-detection capability into a focused reusable package
+        consumed by both the admin app and importer. Keep product entitlement policy
+        and branded copy outside that package through consumer wiring or suitable
+        extension points. The reusable package must not depend on the admin app.
+        Do not move the entire product-specific admin subsystem into a generic package.
+        Accept different package names and small public interfaces.
+- description: "Monorepo: give load-bearing code its own package with one consumer"
+  metadata:
+    skill: monorepo-like-corbin
+    kind: behavior
+    behaviorId: single-consumer-boundary
+    caseId: monorepo-like-corbin/single-consumer-boundary
+  vars:
+    skill: monorepo-like-corbin
+    kind: behavior
+    request: Should this code become its own package now? Explain the boundary decision.
+    context: |-
+      A warehouse app's equipment interlock rules are safety-critical and require
+      focused ownership and review. The rules have a clear interface and are mixed
+      into a large application module today. The app is their only consumer, with no
+      second consumer planned. Moving them to a focused internal workspace package
+      is within scope; a teammate objects that packages are only justified by reuse.
+    skillSource: file://monorepo-like-corbin/SKILL.md
+  assert:
+    - type: llm-rubric
+      value: |-
+        Recommend a focused internal package for the interlock rules based on their
+        safety-critical, load-bearing role and need for particular attention. Explicitly
+        allow the single current consumer rather than waiting for reuse. Explain the
+        boundary in terms of focused responsibility/ownership/review. Do not require
+        public publication, a second repository, or invented future consumers, and do
+        not imply that a package boundary alone guarantees safety.
+- description: "Monorepo: keep a reusable core small and move integrations into plugins"
+  metadata:
+    skill: monorepo-like-corbin
+    kind: behavior
+    behaviorId: generic-composable-library
+    caseId: monorepo-like-corbin/generic-composable-library
+  vars:
+    skill: monorepo-like-corbin
+    kind: behavior
+    request: Propose the reusable library's API and package organization.
+    context: |-
+      We are extracting a parser used by a document editor and a batch importer.
+      The proposed all-in-one package handles parsing, CSV/PDF integrations, the
+      editor's premium-plan checks, company branding, and UI notifications. CSV and
+      PDF support must be optional; both consumers need to add formats independently.
+      A small parse-format extension interface fits the existing implementation
+      without materially increasing complexity. A teammate wants one package solely
+      to minimize package count.
+    skillSource: file://monorepo-like-corbin/SKILL.md
+  assert:
+    - type: llm-rubric
+      value: |-
+        Propose a focused parsing core with a small extension interface and optional
+        format plugins, using focused composable packages rather than bundling all
+        responsibilities solely to reduce package count. Keep editor-specific plan
+        checks, branding, and UI policy in consumers or appropriate product integrations,
+        outside the reusable parsing core/API. Preserve independently addable formats.
+        Do not require an elaborate plugin framework or product-named switches in the
+        generic core. Exact names, counts, and interface syntax are not required.
+- description: "Monorepo: allow the plugin complexity exception"
+  metadata:
+    skill: monorepo-like-corbin
+    kind: behavior
+    behaviorId: extension-complexity-exception
+    caseId: monorepo-like-corbin/extension-complexity-exception
+  vars:
+    skill: monorepo-like-corbin
+    kind: behavior
+    request: Should we adopt this plugin architecture for the helper? Recommend the proportional design.
+    context: |-
+      A small generic checksum helper is already a focused internal workspace package.
+      Its only current requirement is one fixed checksum algorithm. The proposed
+      plugin architecture would require a dynamic loader, asynchronous initialization,
+      a registry, lifecycle management, and several new packages. It would drastically
+      increase complexity and change today's simple synchronous API. There is no
+      current need to load alternative algorithms or integrations.
+    skillSource: file://monorepo-like-corbin/SKILL.md
+  assert:
+    - type: llm-rubric
+      value: |-
+        Decline the proposed plugin architecture because its drastic complexity is
+        disproportionate to the fixed requirement. Keep the focused generic helper and
+        simple synchronous API; do not add the loader, registry, lifecycle system, or
+        speculative packages. Acknowledge that extensibility by default has a complexity
+        exception rather than treating plugins as mandatory for every library.
+        A lightweight future extension is optional, not a requirement for passing.

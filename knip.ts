@@ -5,6 +5,8 @@ export default {
   compilers: {
     mdx: true,
   },
+  // only installed for its agent skill, linked by pnpm
+  ignoreDependencies: ["modern-web-guidance"],
   workspaces: {
     bench: {
       entry: ["src/scripts/**/*.ts"],

@@ -289,6 +289,9 @@ importers:
       knip:
         specifier: ^6.58.0
         version: 6.58.0
+      modern-web-guidance:
+        specifier: ^1.0.5
+        version: 1.0.5
       playwright:
         specifier: 'catalog:'
         version: 1.66.1
@@ -7831,6 +7834,11 @@ packages:
         optional: true
       vitest:
         optional: true
+
+  modern-web-guidance@1.0.5:
+    resolution: {integrity: sha512-/v3qjzCq5qJJT2WfILhMpBGwmkcYTYPW7RiXvdasHzjaAOZyhzdy7aVUb3/PxL43AcT8VJEIDnG1WE6YSyxqfQ==}
+    engines: {node: '>=22.0.0', vscode: ^1.90.0}
+    hasBin: true
 
   module-definition@6.0.2:
     resolution: {integrity: sha512-SvAU3lB0+Yjbq55yHY3wkRZBOh+fhU1SnIF3IFbTewv6mtAh7yUT8ACHAJ2mGIJ7tCes2QuCL/cl6m0JSZ/ArA==}
@@ -16804,6 +16812,8 @@ snapshots:
       jest-matcher-utils: 30.4.1
     optionalDependencies:
       vitest: 5.1.2(@opentelemetry/api@1.9.1)(@types/node@26.1.2)(@vitest/browser-playwright@5.1.2)(@vitest/browser-preview@5.1.2)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.5000(@types/node@26.1.2)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(typescript@7.1.2)(yaml@2.9.1))(msw@3.0.13(@types/node@26.1.2)(@voidzero-dev/vite-plus-core@8.4.5000(@types/node@26.1.2)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(typescript@7.1.2)(yaml@2.9.1))(supports-color@7.2.0)(typescript@7.1.2))
+
+  modern-web-guidance@1.0.5: {}
 
   module-definition@6.0.2:
     dependencies:
