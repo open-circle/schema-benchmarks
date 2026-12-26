@@ -2,6 +2,9 @@ import * as url from "node:url";
 
 import { getOrInsertComputed, partition } from "@schema-benchmarks/utils";
 
+import type { PrintWidth } from "#src/shared/lib/print-widths";
+import { printWidths } from "#src/shared/lib/print-widths";
+
 // oxlint-disable-next-line typescript/consistent-type-imports
 type OxfmtMod = typeof import("vite-plus/fmt");
 
@@ -28,9 +31,6 @@ export async function getOxfmt(): Promise<OxfmtMod> {
 
   return oxfmtPromise;
 }
-
-export const printWidths = [40, 60, 80, 100] as const;
-export type PrintWidth = (typeof printWidths)[number];
 
 export interface ResponsiveFormattedCodeGroup {
   widths: Array<PrintWidth>;
