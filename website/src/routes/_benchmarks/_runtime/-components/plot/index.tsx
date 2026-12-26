@@ -17,6 +17,7 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 import { scaleLog, scaleQuantize } from "d3";
 import { Suspense, useMemo, useState } from "react";
 
+import { TimingStats } from "#src/routes/_benchmarks/-components/timing";
 import { errorTypeProps, optimizeTypeProps } from "#src/routes/_benchmarks/_runtime/-constants";
 import { getBenchResults } from "#src/routes/_benchmarks/_runtime/-query";
 import { Checkbox, ControlLabel } from "#src/shared/components/checkbox";
@@ -185,6 +186,7 @@ export function BaseBenchPlot({ data }: { data: Array<BenchResult> }) {
                     {`${formatNumber(result.mean)} ms (${formatDuration(result.mean, 2)})`}
                   </dd>
                 </div>
+                <TimingStats timing={result} />
                 <div>
                   <dt>Rank</dt>
                   <dd>

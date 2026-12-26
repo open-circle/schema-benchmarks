@@ -36,6 +36,16 @@
         margin: 0;
         margin-bottom: 0.75rem;
         color: color(from var(--tooltip-foreground) srgb r g b / var(--secondary-text));
+        dl {
+          margin: 0.5rem 0;
+          > div {
+            min-height: 0;
+            gap: 1rem;
+          }
+          dd {
+            margin: 0;
+          }
+        }
       }
       .tooltip__actions {
         margin: 0;

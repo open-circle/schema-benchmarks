@@ -5,6 +5,7 @@ import { useMemo, useState } from "react";
 import { ErrorBoundary } from "react-error-boundary";
 
 import { DownloadCount } from "#src/routes/_benchmarks/-components/count";
+import { TimingButton } from "#src/routes/_benchmarks/-components/timing";
 import { Snippet } from "#src/routes/_benchmarks/_runtime/-components/table/snippet";
 import type { SortableKey } from "#src/routes/_benchmarks/_runtime/-constants";
 import { Radio } from "#src/shared/components/radio";
@@ -95,6 +96,7 @@ export function FromJsonTable({ results, meanScaler, ...sortState }: FromJsonTab
           >
             Mean
           </SortableHeaderLink>
+          <th className="action"></th>
           {showComparisonColumns && (
             <>
               <th className="bar-after"></th>
@@ -134,6 +136,9 @@ export function FromJsonTable({ results, meanScaler, ...sortState }: FromJsonTab
                 </ErrorBoundary>
               </td>
               <td className="numeric">{formatDuration(result.mean)}</td>
+              <td className="action">
+                <TimingButton timing={result} />
+              </td>
               {showComparisonColumns && (
                 <td className="bar-after">
                   <Bar {...meanScaler(result.mean)} />

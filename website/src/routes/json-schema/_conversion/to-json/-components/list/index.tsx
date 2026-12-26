@@ -4,6 +4,7 @@ import bem from "react-bem-helper";
 import { ErrorBoundary } from "react-error-boundary";
 
 import { DownloadCount } from "#src/routes/_benchmarks/-components/count";
+import { TimingStats } from "#src/routes/_benchmarks/-components/timing";
 import { jsonSchemaDirectionProps } from "#src/routes/json-schema/_conversion/-constants";
 import { CodeBlock, ResponsiveCodeBlock } from "#src/shared/components/code";
 import { List, ListItem, ListItemContent } from "#src/shared/components/list";
@@ -66,8 +67,9 @@ export function ToJsonList({ results, meanScaler }: ToJsonListProps) {
                 <dl {...cls("metrics")}>
                   <div>
                     <dt>Mean</dt>
-                    <dd>{formatDuration(result.mean)}</dd>
+                    <dd>{formatDuration(result.mean, 2)}</dd>
                   </div>
+                  <TimingStats timing={result} />
                   <div>
                     <dt>Downloads / wk</dt>
                     <dd>

@@ -13,8 +13,13 @@ import { getReplacementUrlFn } from "#src/routes/libraries/-query";
 import { StyleContext, ThemeContext } from "#src/shared/components/prefs/context";
 import { makeQueryClient } from "#src/shared/data/query";
 import { preloadImage } from "#src/shared/lib/fetch.ts";
-import { getHighlightedAnsiFn, getHighlightedCodeFn } from "#src/shared/lib/highlight";
+import {
+  getHighlightedAnsiFn,
+  getHighlightedCodeFn,
+  getResponsiveFormattedCodeFn,
+} from "#src/shared/lib/highlight";
 import { highlightAnsi, highlightCode } from "#src/shared/lib/highlight";
+import { printWidths } from "#src/shared/lib/oxfmt";
 import {
   styleLabels,
   styleSchema,
@@ -81,6 +86,10 @@ export default definePreview({
     mocked(getHighlightedAnsiFn).mockImplementation(async ({ data }) =>
       highlightAnsi(parseAnsiSequences, data),
     );
+    // oxfmt can't run in the browser, so the code is shown as written
+    mocked(getResponsiveFormattedCodeFn).mockImplementation(async ({ data }) => [
+      { widths: [...printWidths], code: data.sourceText },
+    ]);
     mocked(getReplacementUrlFn).mockImplementation(async () => null);
     mocked(preloadImage).mockImplementation(async (src) => {
       // same as client impl - storybook automocks all server fns and isomorphic fns

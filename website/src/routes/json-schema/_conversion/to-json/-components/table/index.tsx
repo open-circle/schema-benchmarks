@@ -5,6 +5,7 @@ import { useMemo, useState } from "react";
 import { ErrorBoundary } from "react-error-boundary";
 
 import { DownloadCount } from "#src/routes/_benchmarks/-components/count";
+import { TimingButton } from "#src/routes/_benchmarks/-components/timing";
 import { Snippet } from "#src/routes/_benchmarks/_runtime/-components/table/snippet";
 import type { SortableKey } from "#src/routes/_benchmarks/_runtime/-constants";
 import { GeneratedJsonSchema } from "#src/routes/json-schema/_conversion/-components/json-schema";
@@ -110,6 +111,7 @@ export function ToJsonTable({ results, meanScaler, ...sortState }: ToJsonTablePr
           >
             Mean
           </SortableHeaderLink>
+          <th className="action"></th>
           {showComparisonColumns && (
             <>
               <th className="bar-after"></th>
@@ -154,6 +156,9 @@ export function ToJsonTable({ results, meanScaler, ...sortState }: ToJsonTablePr
               </td>
               <td>{jsonSchemaDirectionProps.labels[result.direction].label}</td>
               <td className="numeric">{formatDuration(result.mean)}</td>
+              <td className="action">
+                <TimingButton timing={result} />
+              </td>
               {showComparisonColumns && (
                 <td className="bar-after">
                   <Bar {...meanScaler(result.mean)} />

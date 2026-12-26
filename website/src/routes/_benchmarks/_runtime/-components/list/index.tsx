@@ -5,6 +5,7 @@ import bem from "react-bem-helper";
 import { ErrorBoundary } from "react-error-boundary";
 
 import { DownloadCount } from "#src/routes/_benchmarks/-components/count";
+import { TimingStats } from "#src/routes/_benchmarks/-components/timing";
 import { errorTypeProps, optimizeTypeProps } from "#src/routes/_benchmarks/_runtime/-constants";
 import { ButtonGroup } from "#src/shared/components/button";
 import { ToggleButton } from "#src/shared/components/button/toggle";
@@ -68,8 +69,9 @@ export function BenchList({ results, meanScaler }: BenchListProps) {
                 <dl {...cls("metrics")}>
                   <div>
                     <dt>Mean</dt>
-                    <dd>{formatDuration(result.mean)}</dd>
+                    <dd>{formatDuration(result.mean, 2)}</dd>
                   </div>
+                  <TimingStats timing={result} />
                   <div>
                     <dt>Downloads / wk</dt>
                     <dd>

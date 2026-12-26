@@ -17,6 +17,7 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 import { scaleLog } from "d3";
 import { Suspense, useMemo, useState } from "react";
 
+import { TimingStats } from "#src/routes/_benchmarks/-components/timing";
 import { getBenchResults } from "#src/routes/_benchmarks/_runtime/-query";
 import { Checkbox, ControlLabel } from "#src/shared/components/checkbox";
 import { ResponsiveCodeBlock } from "#src/shared/components/code";
@@ -53,18 +54,16 @@ export function BaseCodecPlot({ data }: { data: Array<CodecResult> }) {
         {
           library: result.libraryName,
           operation: "Encode",
-          mean: result.encode.mean,
           note: result.note,
           behavior: getBehavior(result),
-          snippet: result.encode.snippet,
+          ...result.encode,
         },
         {
           library: result.libraryName,
           operation: "Decode",
-          mean: result.decode.mean,
           note: result.note,
           behavior: getBehavior(result),
-          snippet: result.decode.snippet,
+          ...result.decode,
         },
       ]),
     [displayData],
@@ -185,6 +184,7 @@ export function BaseCodecPlot({ data }: { data: Array<CodecResult> }) {
                     {`${formatNumber(point.mean)} ms (${durationFormatter.format(getDuration(point.mean, 2))})`}
                   </dd>
                 </div>
+                <TimingStats timing={point} />
                 <div>
                   <dt>Rank</dt>
                   <dd>
