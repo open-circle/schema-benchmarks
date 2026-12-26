@@ -13,6 +13,7 @@ import { Bench, type Task, type TaskResultCompleted } from "tinybench";
 
 import type { JsonSchemaBenchmarkConfigEntry } from "#src/bench/registry.ts";
 import { Registry } from "#src/bench/registry.ts";
+import { getTiming } from "#src/bench/timing.ts";
 import type { JsonSchemaSupportMatrix, JsonSchemaSourceResult } from "#src/results/types.ts";
 import { getEmptyJsonSchemaResults } from "#src/results/types.ts";
 
@@ -163,7 +164,7 @@ for (const task of successTasks) {
         version: entry.version,
         snippet: entry.snippet,
         note: entry.note,
-        mean: task.result.latency.mean,
+        ...getTiming(task.result.latency),
         target: entry.target,
         direction: entry.direction,
         jsonSchema: entry.jsonSchema,
@@ -176,7 +177,7 @@ for (const task of successTasks) {
         version: entry.version,
         snippet: entry.snippet,
         note: entry.note,
-        mean: task.result.latency.mean,
+        ...getTiming(task.result.latency),
       });
   }
 }

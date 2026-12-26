@@ -19,6 +19,24 @@ import * as v from "valibot";
 export const dataTypeSchema = v.picklist(["invalid", "valid"]);
 export type DataType = v.InferOutput<typeof dataTypeSchema>;
 
+/**
+ * How long a benchmark took, in milliseconds. Everything but the mean is optional, as results
+ * recorded before they were stored (such as blog post snapshots) don't have them.
+ */
+export const timingSchema = v.object({
+  mean: v.number(),
+  /** The median, which outliers such as GC pauses affect less than the mean. */
+  p50: v.optional(v.number()),
+  /**
+   * The margin of error of the mean, as a percentage of it. Only covers variation within a single
+   * run, not between runs.
+   */
+  rme: v.optional(v.number()),
+  samplesCount: v.optional(v.number()),
+});
+export type Timing = v.InferOutput<typeof timingSchema>;
+const timingKeys = v.keyof(timingSchema).options;
+
 export const baseBenchResultSchema = v.object({
   id: v.string(),
   libraryName: v.string(),
@@ -26,7 +44,7 @@ export const baseBenchResultSchema = v.object({
   note: v.optional(v.string()),
   snippet: v.string(),
   throws: v.optional(v.boolean()),
-  mean: v.number(),
+  ...timingSchema.entries,
 });
 export type BaseBenchResult = v.InferOutput<typeof baseBenchResultSchema>;
 
@@ -111,7 +129,7 @@ export const jsonSchemaSupportMatricesSchema = v.record(
 export type JsonSchemaSupportMatrices = v.InferOutput<typeof jsonSchemaSupportMatricesSchema>;
 
 const jsonComplianceResultSchema = v.object({
-  ...v.omit(baseBenchResultSchema, ["throws", "mean"]).entries,
+  ...v.omit(baseBenchResultSchema, ["throws", ...timingKeys]).entries,
   source: jsonSchemaSourceResultSchema,
   results: complianceResultsSchema,
 });
@@ -223,14 +241,14 @@ const stringResultSchema = v.object({
 export type StringResult = v.InferOutput<typeof stringResultSchema>;
 
 export const codecResultSchema = v.object({
-  ...v.omit(runtimeBenchResultSchema, ["snippet", "mean"]).entries,
+  ...v.omit(runtimeBenchResultSchema, ["snippet", ...timingKeys]).entries,
   encode: v.object({
     snippet: v.string(),
-    mean: v.number(),
+    ...timingSchema.entries,
   }),
   decode: v.object({
     snippet: v.string(),
-    mean: v.number(),
+    ...timingSchema.entries,
   }),
   type: v.literal("codec"),
   acceptsUnknown: v.optional(v.boolean()),

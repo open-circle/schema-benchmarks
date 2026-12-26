@@ -15,6 +15,8 @@ import * as v from "valibot";
 
 import type { BenchmarkConfigEntry, BenchmarkType } from "#src/bench/registry.ts";
 import { optionalBenchmarkTypeSchema, Registry } from "#src/bench/registry.ts";
+import { getTiming } from "#src/bench/timing.ts";
+import type { Timing } from "#src/results/types.ts";
 import { getEmptyResults } from "#src/results/types.ts";
 
 const {
@@ -273,7 +275,7 @@ if (errorTasks.length) {
 }
 const codecResults: Record<
   string,
-  Partial<Record<"encode" | "decode", { snippet: string; mean: number }>>
+  Partial<Record<"encode" | "decode", { snippet: string } & Timing>>
 > = {};
 for (const task of successTasks) {
   const entry = caseRegistry.get(task.name);
@@ -289,7 +291,7 @@ for (const task of successTasks) {
         snippet,
         note,
         throws,
-        mean: task.result.latency.mean,
+        ...getTiming(task.result.latency),
         optimizeType: entry.optimizeType,
       });
       break;
@@ -303,7 +305,7 @@ for (const task of successTasks) {
         snippet,
         note,
         throws,
-        mean: task.result.latency.mean,
+        ...getTiming(task.result.latency),
         optimizeType: entry.optimizeType,
       });
       break;
@@ -317,7 +319,7 @@ for (const task of successTasks) {
         snippet,
         note,
         throws,
-        mean: task.result.latency.mean,
+        ...getTiming(task.result.latency),
         optimizeType: entry.optimizeType,
         errorType: entry.errorType,
         sameObj: entry.sameObj,
@@ -332,7 +334,7 @@ for (const task of successTasks) {
         version,
         snippet,
         note,
-        mean: task.result.latency.mean,
+        ...getTiming(task.result.latency),
         optimizeType: entry.optimizeType,
         errorType: entry.errorType,
       });
@@ -346,7 +348,7 @@ for (const task of successTasks) {
         version,
         snippet,
         note,
-        mean: task.result.latency.mean,
+        ...getTiming(task.result.latency),
         optimizeType: entry.optimizeType,
       });
       break;
@@ -356,7 +358,7 @@ for (const task of successTasks) {
       const codecResult = codecResults[entry.codecId]!;
       codecResult[entry.codecType] = {
         snippet,
-        mean: task.result.latency.mean,
+        ...getTiming(task.result.latency),
       };
       if (codecResult.encode && codecResult.decode) {
         results.codec.push({
