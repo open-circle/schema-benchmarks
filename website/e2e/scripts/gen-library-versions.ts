@@ -1,10 +1,9 @@
-import * as fs from "node:fs/promises";
 import * as path from "node:path";
 
 // the built libraries, so this needs `vpr --filter schemas build` first
 import { libraries } from "@schema-benchmarks/schemas/libraries";
+import { writeFormatted } from "@schema-benchmarks/utils/node";
 import ts from "dedent";
-import { format } from "vite-plus/fmt";
 
 /**
  * Reads the installed version of every benchmarked library from the built benchmark configs, so
@@ -30,5 +29,4 @@ export const libraryVersions = ${JSON.stringify(versions, null, 2)} as const sat
 >;
 `;
 
-const formatted = await format(outputPath, content);
-await fs.writeFile(outputPath, formatted.code);
+await writeFormatted(outputPath, content);

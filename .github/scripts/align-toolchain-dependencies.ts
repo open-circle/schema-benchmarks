@@ -1,7 +1,7 @@
 import { execFileSync } from "node:child_process";
 import * as fs from "node:fs";
 
-import { format } from "vite-plus/fmt";
+import { writeFormatted } from "@schema-benchmarks/utils/node";
 import { parseDocument } from "yaml";
 
 const toolchain = JSON.parse(
@@ -19,9 +19,6 @@ if (typeof vitestVersion !== "string")
   throw new Error("Could not determine the Vitest catalog version");
 workspace.setIn(["overrides", "rolldown"], version);
 workspace.setIn(["catalog", "@vitest/expect"], vitestVersion);
-const formatted = await format(file, workspace.toString());
-if (formatted.errors.length)
-  throw new AggregateError(formatted.errors, "Failed to format pnpm-workspace.yaml");
-fs.writeFileSync(file, formatted.code);
+await writeFormatted(file, workspace.toString());
 process.stdout.write(`Aligned Rolldown override with Vite+: ${version}\n`);
 process.stdout.write(`Aligned @vitest/expect with Vitest: ${vitestVersion}\n`);

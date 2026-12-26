@@ -1,4 +1,5 @@
 import * as child_process from "node:child_process";
+import * as fs from "node:fs/promises";
 import * as path from "node:path";
 import { promisify } from "node:util";
 
@@ -79,6 +80,15 @@ export function forwardStd<T>(promise: child_process.PromiseWithChild<T>) {
   promise.child.stdout?.pipe(process.stdout);
   promise.child.stderr?.pipe(process.stderr);
   return promise;
+}
+
+/** Formats `contents` with the repository's import sorting, then writes it to `filePath`. */
+export async function writeFormatted(filePath: string, contents: string) {
+  // Loaded on demand, so benchmarks that use this module don't load the formatter.
+  const { format } = await import("vite-plus/fmt");
+  const { code, errors } = await format(filePath, contents, { sortImports: true });
+  if (errors.length) throw new AggregateError(errors, `Failed to format ${filePath}`);
+  await fs.writeFile(filePath, code);
 }
 
 let sigintAc: AbortController | undefined;

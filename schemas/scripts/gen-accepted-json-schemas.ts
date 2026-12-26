@@ -1,4 +1,3 @@
-import * as fs from "node:fs/promises";
 import * as path from "node:path";
 
 // the built libraries, so this needs `vpr build` first - same as the benchmarks
@@ -8,7 +7,7 @@ import {
 } from "@schema-benchmarks/schemas";
 import { libraries } from "@schema-benchmarks/schemas/libraries";
 import { ensureArray } from "@schema-benchmarks/utils";
-import { format } from "vite-plus/fmt";
+import { writeFormatted } from "@schema-benchmarks/utils/node";
 
 /**
  * Regenerates the accepted JSON schemas from what the libraries currently generate, so a library
@@ -78,8 +77,8 @@ lines.push(
   "} satisfies Record<JsonSchemaConversionTarget, Record<JsonSchemaDirection, Array<object>>>;",
 );
 
-await fs.writeFile(
+await writeFormatted(
   path.resolve(import.meta.dirname, "../test/accepted-json-schemas.ts"),
-  (await format("accepted-json-schemas.ts", `${lines.join("\n")}\n`)).code,
+  `${lines.join("\n")}\n`,
 );
 console.log("Generated accepted JSON schemas");
