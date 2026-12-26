@@ -86,6 +86,11 @@ jobs:
         if: steps.pick.outputs.version != ''
         run: vp install
 
+      # The `postinstall` script leaves agent instructions alone, so update them with each bump.
+      - name: Update agent instructions
+        if: steps.pick.outputs.version != ''
+        run: vp config --no-hooks
+
       - name: Align toolchain dependencies
         if: steps.pick.outputs.version != ''
         run: |
@@ -109,6 +114,6 @@ jobs:
             - Cooldown: at least 24 hours old
             - Channel: stable releases only
 
-            The workflow ran `vp upgrade`, `vp migrate --no-interactive`, and `vp install`, then aligned the Rolldown override with Vite+'s bundled version, matched `@vitest/expect` to the `vitest` catalog version, and refreshed the lockfile. The pull request's CI runs the project builds, checks, and tests.
+            The workflow ran `vp upgrade`, `vp migrate --no-interactive`, `vp install`, and `vp config --no-hooks`, then aligned the Rolldown override with Vite+'s bundled version, matched `@vitest/expect` to the `vitest` catalog version, and refreshed the lockfile. The pull request's CI runs the project builds, checks, and tests.
           branch: chore/bump-vite-plus
           delete-branch: true
