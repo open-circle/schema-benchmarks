@@ -69,9 +69,13 @@ Read `CONTRIBUTING.md` for setup, Git etiquette, library contribution details, a
 
 Rebasing and force pushing are for humans only. Agents must never rewrite history, including through `gh stack rebase` or `gh stack sync`. If a branch needs it, stop and ask the user to do it.
 
+CI runs on every pull request, including stacked ones, and so do the benchmarks when a pull request changes files that affect them. The benchmarks push a results commit to the pull request's branch, so any branches stacked above it then need a rebase.
+
 When a pull request changes how the website looks, include before and after screenshots in its description:
 
-- Capture the real site. Each pull request has a deploy preview at `https://deploy-preview-<number>--schemabenchmarks.netlify.app`, so in a stack, "before" is the preview of the pull request below.
+- Capture the real site. Pull requests that target `main` have a deploy preview at `https://deploy-preview-<number>--schemabenchmarks.netlify.app`.
+- Stacked pull requests that target another branch don't get a deploy preview. Capture them from a local copy of the site (`vpr website:dev`), with the branch below checked out for "before", and say so in the description.
+- Use the same benchmark results for both images, as `main` may have newer ones than the branch.
 - Capture at the width people will see, not only in Storybook, and check each image before uploading it.
 - Reference the images in the body as `![alt text](./before.png)`, then upload them with `gh pr edit <number> --body-file body.md --attach ./before.png --attach ./after.png`. `gh` replaces each reference with the uploaded URL. `gh pr create` accepts `--attach` too.
 - `--body-file` replaces the whole description, so start from the current one when editing.
