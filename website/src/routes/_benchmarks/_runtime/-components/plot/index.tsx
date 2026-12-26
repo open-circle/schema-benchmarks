@@ -53,9 +53,6 @@ const getOptimizations = (d: BenchResult) => optimizeTypeProps.labels[d.optimize
 const getErrorHandling = (d: BenchResult) =>
   d.errorType ? errorTypeProps.labels[d.errorType].label : undefined;
 
-const getResultKey = (result: BenchResult) =>
-  `${result.libraryName}:${result.note ?? ""}:${result.mean}`;
-
 const getBehavior = (d: BenchResult) => {
   const behaviors = [d.throws && "Throws", d.sameObj && "Returns the same object"].filter(
     (behavior) => behavior !== false && behavior !== undefined,
@@ -76,7 +73,12 @@ export function BaseBenchPlot({ data }: { data: Array<BenchResult> }) {
   const canUseLogScale = displayData.length > 0 && displayData.every((result) => result.mean > 0);
   const activeScale = scale === "log" && canUseLogScale ? "log" : "linear";
   const verticalOffsets = useMemo(
-    () => getVerticalOffsets(displayData, (result) => result.libraryName, getResultKey),
+    () =>
+      getVerticalOffsets(
+        displayData,
+        (result) => result.libraryName,
+        (result) => result.id,
+      ),
     [displayData],
   );
   const libraries = useMemo(
@@ -91,10 +93,10 @@ export function BaseBenchPlot({ data }: { data: Array<BenchResult> }) {
     const marks = [
       text(displayData, {
         id: "runtime-results",
-        key: getResultKey,
+        key: "id",
         x: "mean",
         y: "libraryName",
-        dy: (result) => verticalOffsets.get(getResultKey(result)) ?? 0,
+        dy: (result) => verticalOffsets.get(result.id) ?? 0,
         color: "mean",
         text: () => "stat_0",
         anchor: "middle",
@@ -103,10 +105,10 @@ export function BaseBenchPlot({ data }: { data: Array<BenchResult> }) {
       whenFocused(
         text(displayData, {
           id: "runtime-focus",
-          key: getResultKey,
+          key: "id",
           x: "mean",
           y: "libraryName",
-          dy: (result) => verticalOffsets.get(getResultKey(result)) ?? 0,
+          dy: (result) => verticalOffsets.get(result.id) ?? 0,
           fill: "currentColor",
           text: () => "nearby",
           anchor: "middle",
