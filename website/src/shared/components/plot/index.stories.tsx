@@ -6,6 +6,7 @@ import preview from "#storybook/preview";
 const meta = preview.meta({
   title: "Components/Plot",
   component: BaseDownloadPlot,
+  parameters: { layout: "padded" },
 });
 
 export const Default = meta.story({
