@@ -468,14 +468,18 @@ export const validStrings: Record<StringFormat, string> = {
   duration: "P1Y2M3DT4H5M6S",
 };
 
+/**
+ * Realistic mistakes, near the end of the string where possible, so that libraries can't reject them
+ * at the first character. Every library should reject them, including the less strict ones.
+ */
 export const invalidStrings: Record<StringFormat, string> = {
-  email: "invalid",
-  url: "invalid",
-  uuid: "invalid",
-  ipv4: "invalid",
-  ipv6: "invalid",
-  "date-time": "invalid",
-  date: "invalid",
-  time: "invalid",
-  duration: "invalid",
+  email: "test@exam ple.com",
+  url: "https://www.exa mple.com",
+  uuid: "20354d7a-e4fe-47af-8ff6-187bca92f3fg",
+  ipv4: "192.168.0.256",
+  ipv6: "2001:0db8:85a3:08d3:1319:8a2e:0370:734g",
+  "date-time": "2021-01-01T00:00:0xZ",
+  date: "2021-13-01",
+  time: "25:00:00Z",
+  duration: "P1Y2M3DT4H5M6X",
 };
