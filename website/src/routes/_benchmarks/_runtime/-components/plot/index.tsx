@@ -25,6 +25,7 @@ import { ResponsiveCodeBlock } from "#src/shared/components/code";
 import { ColorDisplay } from "#src/shared/components/color/index.tsx";
 import { getVerticalOffsets } from "#src/shared/components/plot/offset";
 import { type PlotScale, PlotScaleToggle } from "#src/shared/components/plot/scale-toggle";
+import { getLogTicks } from "#src/shared/components/plot/ticks";
 import { ChartTooltipBody, getRank } from "#src/shared/components/plot/tooltip";
 import { Spinner } from "#src/shared/components/spinner/index.tsx";
 import { color } from "#src/shared/data/scale";
@@ -127,7 +128,12 @@ export function BaseBenchPlot({ data }: { data: Array<BenchResult> }) {
           nice: true,
           axis: {
             label: activeScale === "log" ? "Time (log scale)" : "Time",
-            ticks: { format: (duration: number) => formatDuration(duration, 2) },
+            ticks: {
+              ...(activeScale === "log" && {
+                values: getLogTicks(displayData.map(({ mean }) => mean)),
+              }),
+              format: (duration: number) => formatDuration(duration, 2),
+            },
           },
         },
         y: {
