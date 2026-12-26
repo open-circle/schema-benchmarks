@@ -6,12 +6,12 @@ import * as v from "valibot";
 import { DownloadCount } from "#src/routes/_benchmarks/-components/count";
 import { BenchResults } from "#src/routes/_benchmarks/_runtime/-components/results";
 import {
-  dataTypeProps,
   errorTypeProps,
   optimizeTypeProps,
-  optionalDataTypeSchema,
   optionalErrorTypeSchema,
   optionalOptimizeTypeSchema,
+  optionalParsingDataTypeSchema,
+  parsingDataTypeProps,
   sortParamsEntries,
 } from "#src/routes/_benchmarks/_runtime/-constants";
 import { useSortedResults } from "#src/routes/_benchmarks/_runtime/-hooks";
@@ -26,7 +26,7 @@ import Content from "./content.mdx";
 
 const searchSchema = v.object({
   optimizeType: optionalOptimizeTypeSchema,
-  dataType: optionalDataTypeSchema,
+  dataType: optionalParsingDataTypeSchema,
   errorType: optionalErrorTypeSchema,
   ...sortParamsEntries,
 });
@@ -79,7 +79,7 @@ function RouteComponent() {
       <Content components={{ wrapper: "div" }} />
       <PageFilters>
         <PageFilterChips
-          {...dataTypeProps}
+          {...parsingDataTypeProps}
           getLinkOptions={(option) => ({
             from: Route.fullPath,
             to: "/standard",

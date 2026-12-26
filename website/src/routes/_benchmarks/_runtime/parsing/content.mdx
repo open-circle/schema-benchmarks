@@ -9,3 +9,5 @@ import { personSchema } from "./schemas";
 const person = v.parse(personSchema, data);
 // person is of type Person
 ```
+
+Invalid data is tested in two ways. **One error** is otherwise valid data with a single mistake about halfway through, and **many errors** is data with mistakes throughout. Only libraries that collect every error are tested with many errors, as it makes little difference to those that abort early.

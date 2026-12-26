@@ -106,7 +106,7 @@ Parsing valid data:
 
 <BenchPlot type="parsing" dataType="valid" />
 
-Parsing invalid data:
+Parsing data with one error:
 
 <BenchPlot type="parsing" dataType="invalid" />
 
@@ -125,6 +125,8 @@ Some libraries support different error handling strategies. We specifically trac
 
 - **All errors**: Parse the entire value before returning/throwing an error.
 - **Abort early**: Return/throw an error as soon as an issue is found.
+
+The charts above use data with a single mistake, about halfway through. The <Link to="/parsing" search={{ dataType: "manyErrors" }}>parsing</Link> and <Link to="/standard" search={{ dataType: "manyErrors" }}>Standard Schema</Link> pages also cover data with many errors, for libraries that collect them all.
 
 ### <Link to="/standard">Standard Schema</Link>
 
@@ -147,7 +149,7 @@ Parsing valid data:
 
 <BenchPlot type="standard" dataType="valid" />
 
-Parsing invalid data:
+Parsing data with one error:
 
 <BenchPlot type="standard" dataType="invalid" />
 
