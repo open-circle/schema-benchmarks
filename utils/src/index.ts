@@ -201,7 +201,7 @@ export const getDuration = (
 
   for (const [threshold, unit] of units) {
     if (remaining >= threshold) {
-      const isLast = added === unitCount - 1;
+      const isLast = added === unitCount - 1 || unit === "nanoseconds";
       const value = isLast ? Math.round(remaining / threshold) : Math.floor(remaining / threshold);
       result[unit] = value;
       remaining -= value * threshold;
