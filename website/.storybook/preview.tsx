@@ -19,13 +19,13 @@ import {
   getResponsiveFormattedCodeFn,
 } from "#src/shared/lib/highlight";
 import { highlightAnsi, highlightCode } from "#src/shared/lib/highlight";
-import { printWidths } from "#src/shared/lib/oxfmt";
 import {
   styleLabels,
   styleSchema,
   themeLabels,
   themeSchema,
 } from "#src/shared/lib/prefs/constants";
+import { printWidths } from "#src/shared/lib/print-widths";
 
 import "#src/shared/styles/index.css";
 
