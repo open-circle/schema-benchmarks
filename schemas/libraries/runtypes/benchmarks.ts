@@ -26,7 +26,7 @@ export default defineBenchmarks({
     snippet: ts`schema.guard(data)`,
   },
   parsing: {
-    abortEarly: [
+    allErrors: [
       {
         run(data) {
           try {

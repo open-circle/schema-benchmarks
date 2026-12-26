@@ -123,7 +123,8 @@ export default defineBenchmarks({
     },
   ],
   parsing: {
-    allErrors: [
+    // Only the first error is reported, unless the global `maxParseErrors` setting is raised.
+    abortEarly: [
       {
         run(data) {
           try {

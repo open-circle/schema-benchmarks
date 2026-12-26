@@ -229,7 +229,7 @@ describe.each(Object.entries(libraries))("%s", async (_name, getConfig) => {
   });
 
   describe.runIf(libConfig.standard)("standard", () => {
-    describe.each(Object.entries(libConfig.standard ?? {}))("%s", (_errorType, configs) => {
+    describe.each(Object.entries(libConfig.standard ?? {}))("%s", (errorType, configs) => {
       describe.each(ensureArray(configs))("config %#", (config) => {
         const { schema } = config;
         it("should have a schema", async () => {
@@ -248,6 +248,11 @@ describe.each(Object.entries(libraries))("%s", async (_name, getConfig) => {
           const result = await schema["~standard"].validate(errorData);
           expect(result.issues).toBeDefined();
           expect(result.issues?.length).toBeGreaterThan(0);
+        });
+        it(`should be correctly listed under ${errorType}`, async () => {
+          // The invalid data has several errors.
+          const result = await schema["~standard"].validate(errorData);
+          expect(result.issues?.length === 1).toBe(errorType === "abortEarly");
         });
         itChecksAllRefinements(library, config, async (data) => {
           const result = await schema["~standard"].validate(data);

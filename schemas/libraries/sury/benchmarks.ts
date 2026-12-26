@@ -87,41 +87,39 @@ export default defineBenchmarks({
     },
   ],
   parsing: {
-    allErrors: [
-      {
-        run(data) {
-          try {
-            return success.true(parse(data));
-          } catch {
-            return success.false;
-          }
-        },
-        validateResult: (result) => result.success,
-        getData: (result) => result.value,
-        snippet: ts`
+    abortEarly: {
+      run(data) {
+        try {
+          return success.true(parse(data));
+        } catch {
+          return success.false;
+        }
+      },
+      validateResult: (result) => result.success,
+      getData: (result) => result.value,
+      snippet: ts`
           // setup-start
           const parse = S.parseOrThrow(S.schema(value));
           // setup-end
           parse(data);
         `,
-        throws: true,
-        note: "parseOrThrow + compiled",
+      throws: true,
+      note: "parseOrThrow + compiled",
+    },
+    allErrors: {
+      run(data) {
+        return parseAsResult(data);
       },
-      {
-        run(data) {
-          return parseAsResult(data);
-        },
-        validateResult: (result) => result.success,
-        getData: (result) => result.value,
-        snippet: ts`
+      validateResult: (result) => result.success,
+      getData: (result) => result.value,
+      snippet: ts`
           // setup-start
           const parseAsResult = S.parseAsResult(S.schema(value));
           // setup-end
           parseAsResult(data);
         `,
-        note: "asResult",
-      },
-    ],
+      note: "asResult",
+    },
   },
   standard: {
     allErrors: { schema },
