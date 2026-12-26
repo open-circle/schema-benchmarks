@@ -69,6 +69,13 @@ Read `CONTRIBUTING.md` for setup, Git etiquette, library contribution details, a
 
 Rebasing and force pushing are for humans only. Agents must never rewrite history, including through `gh stack rebase` or `gh stack sync`. If a branch needs it, stop and ask the user to do it.
 
+When a pull request changes how the website looks, include before and after screenshots in its description:
+
+- Capture the real site. Each pull request has a deploy preview at `https://deploy-preview-<number>--schemabenchmarks.netlify.app`, so in a stack, "before" is the preview of the pull request below.
+- Capture at the width people will see, not only in Storybook, and check each image before uploading it.
+- Reference the images in the body as `![alt text](./before.png)`, then upload them with `gh pr edit <number> --body-file body.md --attach ./before.png --attach ./after.png`. `gh` replaces each reference with the uploaded URL. `gh pr create` accepts `--attach` too.
+- `--body-file` replaces the whole description, so start from the current one when editing.
+
 AI assistance is welcome for speeding up work, but every change must be reviewed and tested by a human before submission.
 
 ## Aggregate Errors
