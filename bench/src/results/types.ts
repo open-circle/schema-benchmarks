@@ -261,7 +261,29 @@ export type RuntimeResult = OneOf<
   InitializationResult | ValidationResult | ParsingResult | StandardResult | StringResult
 >;
 
+/** The median duration of each fixed reference workload, in milliseconds. */
+export const referenceTimingsSchema = v.object({
+  checks: v.number(),
+  interpret: v.number(),
+  compile: v.number(),
+});
+export type ReferenceTimings = v.InferOutput<typeof referenceTimingsSchema>;
+
+/** The machine that ran a set of benchmarks, so that its speed can be compared between runs. */
+export const runnerSchema = v.object({
+  /** Not set if the runner ran every type. */
+  type: v.optional(v.string()),
+  /** Only set if the runner ran some of the string formats. */
+  formats: v.optional(v.array(stringFormatSchema)),
+  cpu: v.string(),
+  /** In the order they ran, spread across the job. */
+  references: v.array(referenceTimingsSchema),
+});
+export type Runner = v.InferOutput<typeof runnerSchema>;
+
 export const benchResultsSchema = v.object({
+  /** Not set for older results. */
+  runners: v.optional(v.array(runnerSchema)),
   initialization: v.array(initializationResultSchema),
   parsing: v.object(v.entriesFromList(dataTypeSchema.options, v.array(parsingResultSchema))),
   validation: v.object(v.entriesFromList(dataTypeSchema.options, v.array(validationResultSchema))),

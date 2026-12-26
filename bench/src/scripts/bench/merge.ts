@@ -6,10 +6,11 @@ import * as v from "valibot";
 
 import type { BenchmarkType } from "#src/bench/registry.ts";
 import { benchmarkTypeSchema } from "#src/bench/registry.ts";
-import type { BenchResults } from "#src/results/types.ts";
+import type { BenchResults, Runner } from "#src/results/types.ts";
 import { benchResultsSchema, getEmptyResults } from "#src/results/types.ts";
 
 const merged = getEmptyResults();
+const runners: Array<Runner> = [];
 
 function mergeResult<Type extends BenchmarkType>(type: Type, results: Pick<BenchResults, Type>) {
   merged[type] = results[type];
@@ -32,6 +33,7 @@ for (const type of benchmarkTypeSchema.options) {
 
   for (const inputPath of inputPaths) {
     const results = v.parse(benchResultsSchema, JSON.parse(await fs.readFile(inputPath, "utf8")));
+    runners.push(...(results.runners ?? []));
     if (type === "string") {
       for (const [format, formatResults] of unsafeEntries(results.string)) {
         for (const [dataType, data] of unsafeEntries(formatResults)) {
@@ -43,5 +45,7 @@ for (const type of benchmarkTypeSchema.options) {
     }
   }
 }
+
+if (runners.length) merged.runners = runners;
 
 await fs.writeFile(path.resolve(process.cwd(), "./bench.json"), JSON.stringify(merged));

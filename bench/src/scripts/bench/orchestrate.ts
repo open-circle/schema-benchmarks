@@ -1,5 +1,6 @@
 import * as child_process from "node:child_process";
 import * as fs from "node:fs/promises";
+import * as os from "node:os";
 import * as path from "node:path";
 import { parseArgs, promisify } from "node:util";
 
@@ -10,8 +11,8 @@ import { forwardStd, getSigintSignal } from "@schema-benchmarks/utils/node";
 import * as v from "valibot";
 
 import { optionalBenchmarkTypeSchema } from "#src/bench/registry.ts";
-import type { BenchResults } from "#src/results/types.ts";
-import { benchResultsSchema, getEmptyResults } from "#src/results/types.ts";
+import type { BenchResults, ReferenceTimings } from "#src/results/types.ts";
+import { benchResultsSchema, getEmptyResults, referenceTimingsSchema } from "#src/results/types.ts";
 
 const {
   values: { type, shard: shardValue },
@@ -55,7 +56,21 @@ if (shardFormats?.length === 0) {
   throw new Error(`No string formats in shard: ${shardValue}`);
 }
 
-for (const lib of Object.keys(libraries)) {
+/** How many libraries to benchmark between runs of the reference workloads. */
+const referenceInterval = 10;
+const references: Array<ReferenceTimings> = [];
+
+async function runReference() {
+  const { stdout } = await execFile(
+    process.execPath,
+    [path.resolve(process.cwd(), "./src/scripts/bench/reference.ts")],
+    { signal: sigintSignal },
+  );
+  references.push(v.parse(referenceTimingsSchema, JSON.parse(stdout)));
+}
+
+for (const [index, lib] of Object.keys(libraries).entries()) {
+  if (index % referenceInterval === 0) await runReference();
   const libResult = await forwardStd(
     execFile(
       process.execPath,
@@ -73,7 +88,12 @@ for (const lib of Object.keys(libraries)) {
   allResults.push(v.parse(benchResultsSchema, JSON.parse(results)));
 }
 
+await runReference();
+
 const merged = getEmptyResults();
+merged.runners = [
+  { type, formats: shardFormats, cpu: os.cpus()[0]?.model.trim() ?? "unknown", references },
+];
 
 for (const results of allResults) {
   merged.initialization.push(...results.initialization);
