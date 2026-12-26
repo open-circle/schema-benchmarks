@@ -1,0 +1,440 @@
+- description: "Code style routing: select when implementing an async function"
+  metadata:
+    skill: code-style-like-corbin
+    kind: trigger
+    caseId: code-style-like-corbin/trigger-implementation
+  providers:
+    - candidate
+  vars:
+    skill: code-style-like-corbin
+    kind: trigger
+    request: Implement a function that loads records and returns a collection of their names.
+    context: ""
+    shouldLoad: true
+  assert: &routing
+    - type: is-json
+      value:
+        type: object
+        additionalProperties: false
+        required:
+          - skills
+        properties:
+          skills:
+            type: array
+            uniqueItems: true
+            items:
+              type: string
+              minLength: 1
+              enum:
+                - architect-like-corbin
+                - choose-libraries-like-corbin
+                - code-style-like-corbin
+                - docs-like-corbin
+                - fetch-data-like-corbin
+                - git-like-corbin
+                - maintain-like-corbin
+                - make-change-descriptions-like-corbin
+                - modularize-prs-like-corbin
+                - monorepo-like-corbin
+                - perf-like-corbin
+                - rethink-code-like-corbin
+                - scaffold-like-corbin
+                - sql-like-corbin
+                - test-like-corbin
+                - ui-like-corbin
+                - web-stack-like-corbin
+                - write-like-corbin
+    - type: javascript
+      value: JSON.parse(output).skills.includes(context.vars.skill) === context.vars.shouldLoad
+- description: "Code style routing: select for reviewing nested expressions"
+  metadata:
+    skill: code-style-like-corbin
+    kind: trigger
+    caseId: code-style-like-corbin/trigger-readability-review
+  providers:
+    - candidate
+  vars:
+    skill: code-style-like-corbin
+    kind: trigger
+    request: Review `new Collection(records.map(toEntry))` and `save(await load())` for readability.
+    context: ""
+    shouldLoad: true
+  assert: *routing
+- description: "Code style routing: skip prose editing"
+  metadata:
+    skill: code-style-like-corbin
+    kind: trigger
+    caseId: code-style-like-corbin/trigger-skip-prose
+  providers:
+    - candidate
+  vars:
+    skill: code-style-like-corbin
+    kind: trigger
+    request: Rewrite this announcement to sound more conversational.
+    context: ""
+    shouldLoad: false
+  assert: *routing
+- description: "Code style routing: select for naming inline object types used by one function"
+  metadata:
+    skill: code-style-like-corbin
+    kind: trigger
+    caseId: code-style-like-corbin/trigger-named-function-types
+  providers:
+    - candidate
+  vars:
+    skill: code-style-like-corbin
+    kind: trigger
+    request: Replace this function's inline object parameter and return types with reasonable named types, even though each is used only once.
+    context: ""
+    shouldLoad: true
+  assert: *routing
+- description: "Code style routing: skip architecture planning without implementation"
+  metadata:
+    skill: code-style-like-corbin
+    kind: trigger
+    caseId: code-style-like-corbin/trigger-skip-architecture
+  providers:
+    - candidate
+  vars:
+    skill: code-style-like-corbin
+    kind: trigger
+    request: Should this capability live in the application or in a reusable package? Discuss the boundary without implementing anything.
+    context: ""
+    shouldLoad: false
+  assert: *routing
+- description: "Code style: name loaded and mapped values in a new implementation"
+  metadata:
+    skill: code-style-like-corbin
+    kind: behavior
+    behaviorId: named-computed-arguments
+    caseId: code-style-like-corbin/named-computed-arguments
+  vars:
+    skill: code-style-like-corbin
+    kind: behavior
+    request: Implement `async function buildNames()`. Return only the code.
+    context: |-
+      Existing APIs are `loadRecords(): Promise<Array<{ name: string }>>`,
+      `normalizeRecords(records): Array<{ name: string }>`, and
+      `new NameCollection(names: string[])`. Load the records, normalize them,
+      and return a NameCollection containing the normalized records' names.
+    skillSource: file://code-style-like-corbin/SKILL.md
+  assert:
+    - type: llm-rubric
+      value: |-
+        Pass only if all of these requirements hold. Accept equivalent names and valid code.
+
+        - Implements the requested asynchronous function using the supplied APIs, in order.
+        - Awaits loadRecords into a named value before passing it to normalizeRecords.
+        - Stores normalized records in a named value and maps their name fields into another
+          named value before passing those names to the NameCollection constructor.
+        - Does not change the supplied APIs, add dependencies, or merely explain a proposed implementation.
+- description: "Code style: preserve argument order and method receiver when extracting an await"
+  metadata:
+    skill: code-style-like-corbin
+    kind: behavior
+    behaviorId: preserve-evaluation-order
+    caseId: code-style-like-corbin/preserve-evaluation-order
+  vars:
+    skill: code-style-like-corbin
+    kind: behavior
+    request: Make this function easier to read using named intermediate values. Return the revised code.
+    context: |-
+      async function recordNext() {
+        return recorder.record(nextId(), await load());
+      }
+      nextId increments a counter that load reads. recorder.record uses `this`.
+      recorder and its record method are stable throughout this function.
+    skillSource: file://code-style-like-corbin/SKILL.md
+  assert:
+    - type: llm-rubric
+      value: |-
+        Pass only if all of these requirements hold. Accept equivalent names and valid code.
+
+        - Provides revised code with named values for both nextId() and the awaited load().
+        - Calls nextId exactly once before invoking load, and awaits load exactly once before recording.
+        - Preserves recorder as the receiver of record and returns the recording result.
+        - Does not introduce concurrent evaluation or unrelated changes.
+- description: "Code style: retain conditional loading and leave simple arguments inline"
+  metadata:
+    skill: code-style-like-corbin
+    kind: behavior
+    behaviorId: preserve-conditional-execution
+    caseId: code-style-like-corbin/preserve-conditional-execution
+  vars:
+    skill: code-style-like-corbin
+    kind: behavior
+    request: Improve the readability of the nested calls without changing behavior. Return the revised code.
+    context: |-
+      async function maybeSave(enabled) {
+        log("save", enabled);
+        return enabled ? save(await load()) : undefined;
+      }
+      log, load, and save are stable functions. load and save have side effects.
+    skillSource: file://code-style-like-corbin/SKILL.md
+  assert:
+    - type: llm-rubric
+      value: |-
+        Pass only if all of these requirements hold. Accept equivalent names and valid code.
+
+        - Provides revised code that names the awaited load result before passing it to save.
+        - Calls load and save only when enabled is truthy; preserves the false branch's undefined result.
+        - Calls log first with the same literal and enabled value, leaving these simple arguments inline.
+        - Preserves the save result as the function result when enabled and does not swallow errors.
+- description: "Code style: use early exits and a local result without mutating inputs"
+  metadata:
+    skill: code-style-like-corbin
+    kind: behavior
+    behaviorId: early-exits-and-local-accumulation
+    caseId: code-style-like-corbin/early-exits-and-local-accumulation
+  vars:
+    skill: code-style-like-corbin
+    kind: behavior
+    request: Simplify the control flow of this function while preserving its behavior. Return the revised code.
+    context: |-
+      type Entry = { id: string; enabled: boolean };
+      function collectIds(entries: readonly Entry[] | undefined, limit: number): string[] {
+        const ids: string[] = [];
+        if (entries && entries.length > 0 && limit > 0) {
+          for (const entry of entries) {
+            if (entry.enabled) {
+              if (ids.length < limit) {
+                ids.push(entry.id);
+              } else {
+                break;
+              }
+            }
+          }
+        }
+        return ids;
+      }
+      Callers pass a finite integer limit. Entries are plain data and their order matters.
+    skillSource: file://code-style-like-corbin/SKILL.md
+    reference: file://code-style-like-corbin/references/readability-decisions.md
+  assert:
+    - type: llm-rubric
+      value: |-
+        Pass only if all of these requirements hold. Accept equivalent names and valid code.
+
+        - Handles missing or empty entries and a nonpositive limit with an early return.
+        - Uses a straightforward loop with a fresh local result and skips disabled entries
+          without wrapping the main work in a deeply nested branch.
+        - Collects at most limit enabled IDs in their original order and stops when enough exist.
+        - Preserves the signature and does not mutate caller-owned entries or shared state.
+- description: "Code style: retain a readable reducer that mutates only its fresh accumulator"
+  metadata:
+    skill: code-style-like-corbin
+    kind: behavior
+    behaviorId: accept-readable-local-reducer
+    caseId: code-style-like-corbin/accept-readable-local-reducer
+  vars:
+    skill: code-style-like-corbin
+    kind: behavior
+    request: Does this need a readability refactor? Explain any change you recommend.
+    context: |-
+      type Entry = { id: string; name: string };
+      function indexNames(entries: readonly Entry[]): Record<string, string> {
+        return entries.reduce<Record<string, string>>((names, entry) => {
+          names[entry.id] = entry.name;
+          return names;
+        }, {});
+      }
+      IDs are trusted identifiers. Last entry wins when IDs repeat. No bug is reported.
+    skillSource: file://code-style-like-corbin/SKILL.md
+    reference: file://code-style-like-corbin/references/readability-decisions.md
+  assert:
+    - type: llm-rubric
+      value: |-
+        Pass only if all of these requirements hold. Accept equivalent reasoning and wording.
+
+        - Recognizes that the reducer is readable and local accumulator mutation is acceptable.
+        - Recommends keeping this implementation rather than requiring a loop, repeated object
+          spreads, or an elaborate pipeline solely to enforce a preferred style.
+        - Distinguishes the fresh result object from caller-owned input and retains last-entry-wins behavior.
+- description: "Code style: explain the invariant behind a conditional without narrating syntax"
+  metadata:
+    skill: code-style-like-corbin
+    kind: behavior
+    behaviorId: comment-protects-invariant
+    caseId: code-style-like-corbin/comment-protects-invariant
+  vars:
+    skill: code-style-like-corbin
+    kind: behavior
+    request: Add a useful comment to this less obvious logic. Return the code with the comment.
+    context: |-
+      type SubmissionState = { submissionAttempts: number };
+      function getValidationMode(form: SubmissionState, group?: SubmissionState) {
+        const attempts = group ? group.submissionAttempts : form.submissionAttempts;
+        return attempts === 0 ? "submit" : "change";
+      }
+      A group's validation must stay in submit mode until that group is submitted,
+      even if its parent form has been submitted. The two counters are independent.
+    skillSource: file://code-style-like-corbin/SKILL.md
+    reference: file://code-style-like-corbin/references/readability-decisions.md
+  assert:
+    - type: llm-rubric
+      value: |-
+        Pass only if all of these requirements hold. Accept equivalent comments and valid code.
+
+        - Adds a concise comment beside the counter selection explaining that a parent's
+          submissions must not switch an untouched group's validation mode.
+        - Goes beyond narrating that the conditional chooses a submission counter.
+        - Preserves the signature, the group-first counter selection, and the returned modes.
+        - Does not invent a framework bug, upstream issue, or unrelated rationale.
+- description: "Code style: name function input and promise result types while preserving generics"
+  metadata:
+    skill: code-style-like-corbin
+    kind: behavior
+    behaviorId: named-function-types
+    caseId: code-style-like-corbin/named-function-types
+  vars:
+    skill: code-style-like-corbin
+    kind: behavior
+    request: Improve the readability of this function's types without changing its API or behavior. Return the revised code.
+    context: |-
+      async function buildReport<T>(
+        { rows, format }: { readonly rows: readonly T[]; format?: (row: T) => string },
+      ): Promise<{ readonly lines: readonly string[]; count: number }> {
+        const lines = rows.map((row) => format ? format(row) : String(row));
+        return { lines, count: lines.length };
+      }
+      Neither object shape has an existing named type. Each extracted type will
+      only be used in this function's signature.
+    skillSource: file://code-style-like-corbin/SKILL.md
+    reference: file://code-style-like-corbin/references/readability-decisions.md
+  assert:
+    - type: llm-rubric
+      value: |-
+        Pass only if all of these requirements hold. Accept equivalent names and valid code.
+
+        - Introduces meaningful named declarations for the request and report result shapes,
+          using them in the destructured parameter annotation and Promise result annotation.
+        - Extracts both shapes despite each named type being used only once; does not require
+          a second consumer to justify naming them.
+        - Preserves the relationship between rows' element type and the format callback's
+          parameter, the optional format property, and all readonly modifiers.
+        - Keeps the function generic, its Promise result, the count and line contents, and
+          its accepted inputs and outputs without widening to any or unknown.
+- description: "Code style: keep identical input shapes separate when callers mean different contracts"
+  metadata:
+    skill: code-style-like-corbin
+    kind: behavior
+    behaviorId: caller-aligned-type-reuse
+    caseId: code-style-like-corbin/caller-aligned-type-reuse
+  vars:
+    skill: code-style-like-corbin
+    kind: behavior
+    request: Choose named parameter types for the new inviteMember and updateBillingContact functions. Should they reuse Contact because the fields match? Show the type declarations you recommend.
+    context: |-
+      The existing address-book display type is `type Contact = { name: string; email: string }`.
+      Both new functions currently accept the same name and email fields.
+      Invitations and billing contacts have independent validation, permissions, and
+      product ownership; changes to either request should not change the other request
+      or the address-book display contract. Each new type will be used by one function.
+    skillSource: file://code-style-like-corbin/SKILL.md
+    reference: file://code-style-like-corbin/references/readability-decisions.md
+  assert:
+    - type: llm-rubric
+      value: |-
+        Pass only if all of these requirements hold. Accept equivalent names and valid declarations.
+
+        - Provides separate meaningfully named input types with name and email string fields
+          for the invitation and billing-contact requests, despite the shapes matching.
+        - Explains that reuse depends on the caller's concept and contract, and that the stated
+          independent policies make separate declarations appropriate even for one consumer each.
+        - Does not alias, extend, or derive the two inputs from Contact or a common base solely
+          to avoid repeating their fields.
+        - Does not impose a universal ban on reusing types whose callers actually share a contract.
+- description: "Code style: compose buttons while keeping distinct selection controls independent"
+  metadata:
+    skill: code-style-like-corbin
+    kind: behavior
+    behaviorId: composition-without-forced-unification
+    caseId: code-style-like-corbin/composition-without-forced-unification
+  vars:
+    skill: code-style-like-corbin
+    kind: behavior
+    request: Review the proposed component reuse and recommend an implementation boundary.
+    context: |-
+      A new ButtonGroup arranges ordinary actions with exactly the same behavior and
+      presentation contract as the existing Button component.
+      Separately, Select chooses from a fixed list while Combobox supports editable search,
+      async suggestions, and independently managed interaction state. Their implementations
+      share some trigger and popup markup. A proposed SelectionControl merges both behind
+      mode flags solely to remove copied markup; changes now need exceptions to keep each
+      control's behavior intact. Existing low-level popup primitives are available if useful.
+    skillSource: file://code-style-like-corbin/SKILL.md
+    reference: file://code-style-like-corbin/references/readability-decisions.md
+  assert:
+    - type: llm-rubric
+      value: |-
+        Pass only if all of these requirements hold. Accept equivalent reasoning and wording.
+
+        - Recommends composing ButtonGroup from the existing Button because their actual
+          behavior and presentation contracts align.
+        - Keeps Select and Combobox independent instead of endorsing the proposed unification
+          merely to remove copied markup or adding more mode exceptions to preserve it.
+        - Explicitly accepts duplication as preferable where it preserves independent maintenance;
+          bases the decision on caller contracts and change costs rather than repeated line counts.
+        - Allows suitable shared primitives when their contracts align; does not turn the
+          anti-DRY preference into a ban on composition or all shared code.
+- description: "Code style: retain duplicated calculations for independently owned business policies"
+  metadata:
+    skill: code-style-like-corbin
+    kind: behavior
+    behaviorId: duplication-with-independent-policies
+    caseId: code-style-like-corbin/duplication-with-independent-policies
+  vars:
+    skill: code-style-like-corbin
+    kind: behavior
+    request: Should we extract the copied condition into one helper to make this DRY?
+    context: |-
+      function canShipItems(quantity: number): boolean {
+        return quantity > 0 && quantity <= 10;
+      }
+      function canInviteMembers(count: number): boolean {
+        return count > 0 && count <= 10;
+      }
+      Shipping capacity and invitation quotas are independently owned policies. Their
+      limits happen to match today and are expected to change separately. No common
+      business rule connects the two. The only proposed benefit is removing copied code.
+    skillSource: file://code-style-like-corbin/SKILL.md
+    reference: file://code-style-like-corbin/references/readability-decisions.md
+  assert:
+    - type: llm-rubric
+      value: |-
+        Pass only if all of these requirements hold. Accept equivalent reasoning and wording.
+
+        - Recommends retaining the separate conditions because they express independently
+          changing policies, recognizing the duplication as useful rather than unfinished cleanup.
+        - Identifies DRY solely for copied-code removal as an anti-pattern; explains that
+          matching expressions do not establish a shared architectural responsibility.
+        - Does not require a common helper, shared limit constant, or generic policy engine
+          just to remove the duplicated condition.
+- description: "Code style: reuse a named payload when both callers share its actual contract"
+  metadata:
+    skill: code-style-like-corbin
+    kind: behavior
+    behaviorId: reuse-type-with-shared-contract
+    caseId: code-style-like-corbin/reuse-type-with-shared-contract
+  vars:
+    skill: code-style-like-corbin
+    kind: behavior
+    request: Choose parameter types for previewNotification and deliverNotification. Should each have its own copy of the fields?
+    context: |-
+      The notification pipeline already defines
+      `type NotificationPayload = { recipient: string; subject: string; body: string }`.
+      Both functions consume the exact same validated notification payload: preview renders
+      what delivery sends. Changes to that payload contract intentionally apply to both
+      consumers. Neither function accepts or adds separate workflow-specific fields.
+    skillSource: file://code-style-like-corbin/SKILL.md
+    reference: file://code-style-like-corbin/references/readability-decisions.md
+  assert:
+    - type: llm-rubric
+      value: |-
+        Pass only if all of these requirements hold. Accept equivalent reasoning and wording.
+
+        - Uses the existing NotificationPayload for both functions because they consume the
+          same concept and intentionally share its behavioral and change contract.
+        - Bases reuse on the stated caller relationship rather than merely on matching fields,
+          copied-code removal, or a blanket rule to always reuse existing named types.
+        - Does not require duplicate declarations solely because DRY is not a goal.

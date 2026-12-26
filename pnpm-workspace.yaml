@@ -73,5 +73,7 @@ permissions:
     skills: [react-start]
   arktype:
     skills: true
+  modern-web-guidance:
+    skills: [modern-web-guidance]
   up-fetch:
     skills: true

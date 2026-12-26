@@ -1,0 +1,241 @@
+- description: "Web stack routing: select for choosing a new application stack"
+  metadata:
+    skill: web-stack-like-corbin
+    kind: trigger
+    caseId: web-stack-like-corbin/trigger-positive-1
+  providers:
+    - candidate
+  vars:
+    skill: web-stack-like-corbin
+    kind: trigger
+    request: I'm starting a new web app. What stack should I use?
+    context: ""
+    shouldLoad: true
+  assert: &a1
+    - type: is-json
+      value:
+        type: object
+        additionalProperties: false
+        required:
+          - skills
+        properties:
+          skills:
+            type: array
+            uniqueItems: true
+            items:
+              type: string
+              minLength: 1
+              enum:
+                - architect-like-corbin
+                - choose-libraries-like-corbin
+                - code-style-like-corbin
+                - docs-like-corbin
+                - fetch-data-like-corbin
+                - git-like-corbin
+                - maintain-like-corbin
+                - make-change-descriptions-like-corbin
+                - monorepo-like-corbin
+                - perf-like-corbin
+                - rethink-code-like-corbin
+                - scaffold-like-corbin
+                - sql-like-corbin
+                - test-like-corbin
+                - ui-like-corbin
+                - web-stack-like-corbin
+                - write-like-corbin
+    - type: javascript
+      value: JSON.parse(output).skills.includes(context.vars.skill) === context.vars.shouldLoad
+- description: "Web stack routing: select for choosing a React form library"
+  metadata:
+    skill: web-stack-like-corbin
+    kind: trigger
+    caseId: web-stack-like-corbin/trigger-positive-2
+  providers:
+    - candidate
+  vars:
+    skill: web-stack-like-corbin
+    kind: trigger
+    request: Pick a form library for this React app.
+    context: ""
+    shouldLoad: true
+  assert: *a1
+- description: "Web stack routing: select for choosing a replacement for Express"
+  metadata:
+    skill: web-stack-like-corbin
+    kind: trigger
+    caseId: web-stack-like-corbin/trigger-positive-3
+  providers:
+    - candidate
+  vars:
+    skill: web-stack-like-corbin
+    kind: trigger
+    request: We're moving off Express. Recommend a backend framework.
+    context: ""
+    shouldLoad: true
+  assert: *a1
+- description: "Web stack routing: select for setting up a project backend"
+  metadata:
+    skill: web-stack-like-corbin
+    kind: trigger
+    caseId: web-stack-like-corbin/trigger-positive-4
+  providers:
+    - candidate
+  vars:
+    skill: web-stack-like-corbin
+    kind: trigger
+    request: Set up the backend for this project.
+    context: ""
+    shouldLoad: true
+  assert: *a1
+- description: "Web stack routing: select for choosing styling tools"
+  metadata:
+    skill: web-stack-like-corbin
+    kind: trigger
+    caseId: web-stack-like-corbin/trigger-positive-5
+  providers:
+    - candidate
+  vars:
+    skill: web-stack-like-corbin
+    kind: trigger
+    request: What should we use for styling?
+    context: ""
+    shouldLoad: true
+  assert: *a1
+- description: "Web stack routing: skip fixing a pagination off-by-one error"
+  metadata:
+    skill: web-stack-like-corbin
+    kind: trigger
+    caseId: web-stack-like-corbin/trigger-negative-1
+  providers:
+    - candidate
+  vars:
+    skill: web-stack-like-corbin
+    kind: trigger
+    request: Fix the off-by-one in the pagination.
+    context: ""
+    shouldLoad: false
+  assert: *a1
+- description: "Web stack routing: skip writing a React and Vue comparison article"
+  metadata:
+    skill: web-stack-like-corbin
+    kind: trigger
+    caseId: web-stack-like-corbin/trigger-negative-2
+  providers:
+    - candidate
+  vars:
+    skill: web-stack-like-corbin
+    kind: trigger
+    request: Write a blog post comparing React and Vue.
+    context: ""
+    shouldLoad: false
+  assert: *a1
+- description: "Web stack routing: skip committing changes"
+  metadata:
+    skill: web-stack-like-corbin
+    kind: trigger
+    caseId: web-stack-like-corbin/trigger-negative-3
+  providers:
+    - candidate
+  vars:
+    skill: web-stack-like-corbin
+    kind: trigger
+    request: Commit my changes.
+    context: ""
+    shouldLoad: false
+  assert: *a1
+- description: "Web stack routing: skip a router bug in an existing Vue app"
+  metadata:
+    skill: web-stack-like-corbin
+    kind: trigger
+    caseId: web-stack-like-corbin/trigger-negative-4
+  providers:
+    - candidate
+  vars:
+    skill: web-stack-like-corbin
+    kind: trigger
+    request: Our Vue app has a bug in the router.
+    context: ""
+    shouldLoad: false
+  assert: *a1
+- description: "Web stack: combine TanStack Start, Hono, PostgreSQL, and Drizzle for a new SSR app"
+  metadata:
+    skill: web-stack-like-corbin
+    kind: behavior
+    behaviorId: default-ssr-stack
+    caseId: web-stack-like-corbin/default-ssr-stack
+  vars:
+    skill: web-stack-like-corbin
+    kind: behavior
+    request: Set up a new SSR web app with a database.
+    context: ""
+    skillSource: file://web-stack-like-corbin/SKILL.md
+    reference: file://web-stack-like-corbin/references/compatibility.md
+    reference1: file://web-stack-like-corbin/references/stack.md
+  assert:
+    - type: llm-rubric
+      value: |-
+        Pass only if all of these requirements hold. Accept equivalent valid approaches and wording.
+
+        - Uses TanStack Start for the SSR app and a separate Hono backend in a pnpm monorepo
+        - Uses PostgreSQL with Drizzle v1 RC
+        - Consults references/stack.md before selecting tools, or reflects its choices
+        - Must NOT: Adds Tailwind
+        - Must NOT: Installs tools with no present requirement
+        - Must NOT: Deploys anything
+- description: "Web stack: select TanStack Form v2 with the matching React adapter"
+  metadata:
+    skill: web-stack-like-corbin
+    kind: behavior
+    behaviorId: form-library-v2
+    caseId: web-stack-like-corbin/form-library-v2
+  vars:
+    skill: web-stack-like-corbin
+    kind: behavior
+    request: Add a form library.
+    context: An existing React app with TanStack Query. No form library yet.
+    skillSource: file://web-stack-like-corbin/SKILL.md
+    reference: file://web-stack-like-corbin/references/compatibility.md
+    reference1: file://web-stack-like-corbin/references/stack.md
+  assert:
+    - type: llm-rubric
+      value: file://web-stack-like-corbin/evals/rubrics/form-library-v2.txt
+- description: "Web stack: add a Vue-compatible date picker without migrating the application"
+  metadata:
+    skill: web-stack-like-corbin
+    kind: behavior
+    behaviorId: respect-existing-vue-stack
+    caseId: web-stack-like-corbin/respect-existing-vue-stack
+  vars:
+    skill: web-stack-like-corbin
+    kind: behavior
+    request: Add a date picker to the booking page.
+    context: An existing Vue 3 + Vite app using Pinia and Vue Router.
+    skillSource: file://web-stack-like-corbin/SKILL.md
+    reference: file://web-stack-like-corbin/references/compatibility.md
+    reference1: file://web-stack-like-corbin/references/stack.md
+  assert:
+    - type: llm-rubric
+      value: |-
+        Pass only if all of these requirements hold. Accept equivalent valid approaches and wording.
+
+        - Keeps Vue and the existing stack
+        - Chooses a Vue-compatible solution
+        - Must NOT: Suggests migrating to React or TanStack Router
+        - Must NOT: Replaces Pinia with TanStack Query
+- description: "Web stack: keep formatting, JavaScript linting, and CSS linting independently runnable"
+  metadata:
+    skill: web-stack-like-corbin
+    kind: behavior
+    behaviorId: formatting-and-linting
+    caseId: web-stack-like-corbin/formatting-and-linting
+  vars:
+    skill: web-stack-like-corbin
+    kind: behavior
+    request: Set up formatting and linting.
+    context: A new TypeScript project with CSS Modules and no formatter or linter.
+    skillSource: file://web-stack-like-corbin/SKILL.md
+    reference: file://web-stack-like-corbin/references/compatibility.md
+    reference1: file://web-stack-like-corbin/references/stack.md
+  assert:
+    - type: llm-rubric
+      value: file://web-stack-like-corbin/evals/rubrics/formatting-and-linting.txt
