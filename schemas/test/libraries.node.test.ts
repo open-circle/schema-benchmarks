@@ -356,6 +356,10 @@ describe.each(Object.entries(libraries))("%s", async (_name, getConfig) => {
         const match = await fn(strings[stringType]);
         expect(match).toBe(expected);
       });
+      it("should return false for an unrelated word", async () => {
+        const fn = await config.create();
+        expect(await fn("invalid")).toBe(false);
+      });
     });
   });
   describe.runIf(libConfig.stack)("stack", () => {

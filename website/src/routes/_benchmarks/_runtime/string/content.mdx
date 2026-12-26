@@ -4,3 +4,5 @@ Validating different string formats.
 import * as v from "valibot";
 const url = v.parse(v.pipe(v.string(), v.url()), data);
 ```
+
+The invalid strings are near misses, such as `192.168.0.256` for an IPv4 address, so libraries have to check more than the first character.
