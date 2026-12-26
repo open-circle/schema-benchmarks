@@ -67,6 +67,8 @@ Benchmark output and external API data can be regenerated or refreshed by script
 
 Read `CONTRIBUTING.md` for setup, Git etiquette, library contribution details, and pull request expectations. In particular, prefer a linear history without merge commits.
 
+Rebasing and force pushing are for humans only. Agents must never rewrite history, including through `gh stack rebase` or `gh stack sync`. If a branch needs it, stop and ask the user to do it.
+
 AI assistance is welcome for speeding up work, but every change must be reviewed and tested by a human before submission.
 
 ## Aggregate Errors
