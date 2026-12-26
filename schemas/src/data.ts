@@ -164,88 +164,6 @@ export const successData: ProductData = {
   ],
 };
 
-/** Badly broken data, with errors throughout. For one error at a time, see `singleErrorData`. */
-export const errorData: unknown = {
-  id: 252,
-  created: new Date(),
-  title: "", // "Apple"
-  brand: "Sunny Backyard",
-  description: "Red apple from Lake Constance",
-  price: 0, // 89
-  discount: null,
-  quantity: 1_000, // 5
-  tags: ["fruit", null, "round", undefined, "juicy", "healthy"], // ["fruit", "red", "round", "sweet", "juicy", "healthy"]
-  images: [
-    {
-      // id: 248,
-      created: null, // new Date()
-      title: "Close up of an apple on a tree",
-      type: "mp4",
-      size: 92_357_232,
-      url: "https://www.example.com/images/248",
-    },
-    {
-      id: 295,
-      created: new Date(),
-      title: "Our apples in the final packaging",
-      type: "jpg",
-      size: 83_247_232,
-      // url: "https://www.example.com/images/295",
-    },
-    {
-      id: 723,
-      created: new Date(),
-      title: "Our fruit fields at Lake Constance",
-      type: "jpg",
-      size: 72_356_345,
-      url: "https://www.example.com/images/723",
-    },
-  ],
-  ratings: [
-    {
-      id: 315,
-      stars: 4.5,
-      title:
-        "Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor.", // "Tastes super delicious"
-      text: "Tastes super delicious", // "Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor."
-      images: [
-        {
-          id: 835,
-          created: new Date(),
-          title: "The result of our apple pie",
-          type: "jpg",
-          size: 8_247_493,
-          url: "https://www.example.com/images/835",
-        },
-      ],
-    },
-    {
-      id: 642,
-      stars: 5,
-      title: "Very tasty! I will buy them again!",
-      text: "In enim justo, rhoncus ut, imperdiet a, venenatis vitae, justo. Nullam dictum felis eu pede mollis pretium. Integer tincidunt.",
-      images: [
-        {
-          id: "abc", // 352
-          created: undefined, // new Date()
-          title: "The fruit salad in a bowl",
-          type: "jpg",
-          size: 3_582_543,
-          url: "INVALID_URL", // "https://www.example.com/images/352"
-        },
-        {
-          id: 465,
-          created: new Date(),
-          // title: "The fruit salad on a plate",
-          // type: "jpg",
-          // size: 9824742,
-          url: "https://www.example.com/images/465",
-        },
-      ],
-    },
-  ],
-};
-
 const variant = (mutate: (draft: Draft<ProductData>) => void) => {
   const [draft, finalize] = create(successData);
   mutate(draft);
@@ -257,6 +175,45 @@ function getFirst<T>(array: Array<T>): T {
   assert(first !== undefined, "Array is empty");
   return first;
 }
+
+/**
+ * Copies an object without some of its keys. `delete` can switch V8 to a slower representation of
+ * the object, which would skew the benchmarks that use it.
+ */
+function omit<T extends object, Key extends keyof T>(value: T, ...keys: Array<Key>) {
+  return Object.fromEntries(
+    Object.entries(value).filter(([key]) => !keys.some((omitted) => omitted === key)),
+  ) as Omit<T, Key>;
+}
+
+/** Badly broken data, with errors throughout. For one error at a time, see `singleErrorData`. */
+export const errorData: unknown = variant((data) => {
+  data.title = "";
+  data.price = 0;
+  data.quantity = 1_000;
+  // @ts-expect-error
+  data.tags[1] = null;
+  // @ts-expect-error
+  data.tags[3] = undefined;
+
+  const [firstImage, secondImage] = data.images;
+  assert(firstImage && secondImage, "Not enough images");
+  // @ts-expect-error
+  data.images[0] = { ...omit(firstImage, "id"), created: null, type: "mp4" };
+  // @ts-expect-error
+  data.images[1] = omit(secondImage, "url");
+
+  const lastRating = data.ratings.at(-1);
+  const [firstRatingImage, secondRatingImage] = lastRating?.images ?? [];
+  assert(lastRating && firstRatingImage && secondRatingImage, "Not enough rating images");
+  // @ts-expect-error
+  firstRatingImage.id = "abc";
+  // @ts-expect-error
+  firstRatingImage.created = undefined;
+  firstRatingImage.url = "INVALID_URL";
+  // @ts-expect-error
+  lastRating.images[1] = omit(secondRatingImage, "title", "type", "size");
+});
 
 /**
  * Otherwise valid data with one error, about halfway through its fields. An error near the start
@@ -272,6 +229,7 @@ export const singleErrorData: unknown = variant((data) => {
 /**
  * A specific case for each type of failure that schemas should catch:
  * - type errors
+ * - missing fields
  * - string length errors
  * - numeric range errors
  */
@@ -319,6 +277,26 @@ export const failureCases = {
   }),
   "image.url: invalid format": variant((data) => {
     getFirst(data.images).url = "not a url";
+  }),
+
+  // Missing fields
+  "id: missing": omit(successData, "id"),
+  "created: missing": omit(successData, "created"),
+  "title: missing": omit(successData, "title"),
+  "discount: missing": omit(successData, "discount"),
+  "tags: missing": omit(successData, "tags"),
+  "images: missing": omit(successData, "images"),
+  "stars: missing": variant((data) => {
+    // @ts-expect-error
+    data.ratings[0] = omit(getFirst(data.ratings), "stars");
+  }),
+  "image.type: missing": variant((data) => {
+    // @ts-expect-error
+    data.images[0] = omit(getFirst(data.images), "type");
+  }),
+  "image.url: missing": variant((data) => {
+    // @ts-expect-error
+    data.images[0] = omit(getFirst(data.images), "url");
   }),
 
   // String length errors
