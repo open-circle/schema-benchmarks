@@ -4,6 +4,7 @@ import { durationFormatter, getDuration, getTransitionName } from "@schema-bench
 import { ErrorBoundary } from "react-error-boundary";
 
 import { DownloadCount } from "#src/routes/_benchmarks/-components/count";
+import { TimingButton } from "#src/routes/_benchmarks/-components/timing";
 import { Snippet } from "#src/routes/_benchmarks/_runtime/-components/table/snippet";
 import { optimizeTypeProps } from "#src/routes/_benchmarks/_runtime/-constants";
 import type { SortableKey } from "#src/routes/_benchmarks/_runtime/codec/-constants";
@@ -53,6 +54,7 @@ export function CodecTable({ results, encodeScaler, decodeScaler, ...sortState }
           >
             Encode
           </SortableHeaderLink>
+          <th className="action"></th>
           <th className="bar-after"></th>
           <SortableHeaderLink
             {...SortableHeaderLink.getProps("decode", sortState, { to: "/codec" })}
@@ -61,6 +63,7 @@ export function CodecTable({ results, encodeScaler, decodeScaler, ...sortState }
           >
             Decode
           </SortableHeaderLink>
+          <th className="action"></th>
           <th className="bar-after"></th>
         </tr>
       </thead>
@@ -104,6 +107,9 @@ export function CodecTable({ results, encodeScaler, decodeScaler, ...sortState }
               <Snippet code={result.encode.snippet} />
             </td>
             <td className="numeric">{durationFormatter.format(getDuration(result.encode.mean))}</td>
+            <td className="action">
+              <TimingButton timing={result.encode} />
+            </td>
             <td className="bar-after">
               <Bar {...encodeScaler(result.encode.mean)} />
             </td>
@@ -111,6 +117,9 @@ export function CodecTable({ results, encodeScaler, decodeScaler, ...sortState }
               <Snippet code={result.decode.snippet} />
             </td>
             <td className="numeric">{durationFormatter.format(getDuration(result.decode.mean))}</td>
+            <td className="action">
+              <TimingButton timing={result.decode} />
+            </td>
             <td className="bar-after">
               <Bar {...decodeScaler(result.decode.mean)} />
             </td>

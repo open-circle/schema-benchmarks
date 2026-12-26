@@ -44,6 +44,9 @@
       margin: 0.25rem 0 0;
       color: color(from var(--page-foreground) srgb r g b / var(--secondary-text));
     }
+    .codec-list__metrics {
+      margin: 0.75rem 0;
+    }
   }
   .codec-list__downloads {
     white-space: nowrap;

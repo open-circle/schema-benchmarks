@@ -18,6 +18,7 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 import { scaleLog, scaleQuantize } from "d3";
 import { useMemo, useState } from "react";
 
+import { TimingStats } from "#src/routes/_benchmarks/-components/timing";
 import { getJsonSchemaBenchResults } from "#src/routes/json-schema/-query.ts";
 import { ColorDisplay } from "#src/shared/components/color";
 import { type PlotScale, PlotScaleToggle } from "#src/shared/components/plot/scale-toggle";
@@ -121,6 +122,7 @@ export function BaseJsonConversionPlot({ data }: { data: Array<JsonSchemaConvers
                     {`${formatNumber(result.mean)} ms (${formatDuration(result.mean, 2)})`}
                   </dd>
                 </div>
+                <TimingStats timing={result} />
                 <div>
                   <dt>Rank</dt>
                   <dd>

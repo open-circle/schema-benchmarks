@@ -1,9 +1,15 @@
 import type { CodecResult } from "@schema-benchmarks/bench";
-import { durationFormatter, getDuration, getTransitionName } from "@schema-benchmarks/utils";
+import {
+  durationFormatter,
+  formatDuration,
+  getDuration,
+  getTransitionName,
+} from "@schema-benchmarks/utils";
 import bem from "react-bem-helper";
 import { ErrorBoundary } from "react-error-boundary";
 
 import { DownloadCount } from "#src/routes/_benchmarks/-components/count";
+import { TimingStats } from "#src/routes/_benchmarks/-components/timing";
 import { optimizeTypeProps } from "#src/routes/_benchmarks/_runtime/-constants";
 import { ToggleButton } from "#src/shared/components/button/toggle";
 import { ResponsiveCodeBlock } from "#src/shared/components/code";
@@ -72,6 +78,13 @@ export function CodecList({ results, encodeScaler, decodeScaler }: CodecListProp
                   {hasSetup(result.encode.snippet) && (
                     <p className="typo-caption">(Setup code is not benchmarked)</p>
                   )}
+                  <dl {...cls("metrics")}>
+                    <div>
+                      <dt>Mean</dt>
+                      <dd>{formatDuration(result.encode.mean, 2)}</dd>
+                    </div>
+                    <TimingStats timing={result.encode} />
+                  </dl>
                 </div>
 
                 <div {...cls("code")}>
@@ -80,17 +93,16 @@ export function CodecList({ results, encodeScaler, decodeScaler }: CodecListProp
                   {hasSetup(result.decode.snippet) && (
                     <p className="typo-caption">(Setup code is not benchmarked)</p>
                   )}
+                  <dl {...cls("metrics")}>
+                    <div>
+                      <dt>Mean</dt>
+                      <dd>{formatDuration(result.decode.mean, 2)}</dd>
+                    </div>
+                    <TimingStats timing={result.decode} />
+                  </dl>
                 </div>
 
                 <dl {...cls("metrics")}>
-                  <div>
-                    <dt>Encode</dt>
-                    <dd>{encodeMean}</dd>
-                  </div>
-                  <div>
-                    <dt>Decode</dt>
-                    <dd>{decodeMean}</dd>
-                  </div>
                   <div>
                     <dt>Downloads / wk</dt>
                     <dd>
