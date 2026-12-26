@@ -376,8 +376,8 @@ importers:
         specifier: ^8.0.1
         version: 8.0.1
       tar:
-        specifier: ^8.2.0
-        version: 8.2.0
+        specifier: ^8.2.1
+        version: 8.2.1
       typescript:
         specifier: 'catalog:'
         version: 7.1.2
@@ -397,8 +397,8 @@ importers:
         specifier: ^0.0.14
         version: 0.0.14
       '@ata-project/keywords':
-        specifier: ^0.3.5
-        version: 0.3.5(ata-validator@1.66.3(yaml@2.9.1))
+        specifier: ^0.3.6
+        version: 0.3.6(ata-validator@1.66.3(yaml@2.9.1))
       '@cfworker/json-schema':
         specifier: ^4.2.0
         version: 4.2.0
@@ -923,10 +923,10 @@ packages:
   '@ark/util@0.56.9':
     resolution: {integrity: sha512-/yA1me+AMmI75VaQ5owz1A1owopAJ0ZZFXy9SI1Q69kErJfxuglQBYjGeOTFyygJjZ9Rf4UjCtD5XTuEiNiGHw==}
 
-  '@ata-project/keywords@0.3.5':
-    resolution: {integrity: sha512-Hr5EMi3kx+r/egaqSapWAgv4P0a4ymVuQ87H23NUjuwfGLQ7qVWzhI9fdPcm+28HP/mONfQajwgzeobipH82nQ==}
+  '@ata-project/keywords@0.3.6':
+    resolution: {integrity: sha512-VF2YyYe/06ZQzVvVeq0oX3fA4LypZyEiZX91JPOgJoKCKB5gZdscNQa0C8khCS0YFB/emKOkHVN1CA+5MXtYfA==}
     peerDependencies:
-      ata-validator: '>=0.9.3'
+      ata-validator: '>=0.9.3 || >=2.0.0-0'
 
   '@ata-validator/native-darwin-arm64@1.66.3':
     resolution: {integrity: sha512-cVDLqKGSxZs75svrlHXKIoqyWzMEFPc5WnWiHkEtjrrzQwv/7zIcB3GJaZuSyiE2RSs0amEqId0VzBoqCBNzWw==}
@@ -9045,8 +9045,8 @@ packages:
     resolution: {integrity: sha512-to/OxuCk5DeVONcjjODT7aeoRq5NIPPlfPc0tNML+wLlnf6u5BcJz97Uukv3pT3jzorkFhUevylkAiBr+ZmV2w==}
     engines: {node: '>=18'}
 
-  tar@8.2.0:
-    resolution: {integrity: sha512-vxGfN5kBxjZVoLlDE+kbbPdhK1rwJNuY4mnltxJwXEaaxm4lxL6NfAmPdZtfPfSFnzfx61PRypIhthZrjI+U8g==}
+  tar@8.2.1:
+    resolution: {integrity: sha512-UEFA/1FvBZJDftJjqng+aNGmjCOno9kKg2dpKeXDFwn08CwPCfkPOsVj1ChABiMDs/BMPvRMo11KAsKAxh+C5A==}
     engines: {node: '>=22'}
 
   teex@1.0.1:
@@ -9982,7 +9982,7 @@ snapshots:
 
   '@ark/util@0.56.9': {}
 
-  '@ata-project/keywords@0.3.5(ata-validator@1.66.3(yaml@2.9.1))':
+  '@ata-project/keywords@0.3.6(ata-validator@1.66.3(yaml@2.9.1))':
     dependencies:
       ata-validator: 1.66.3(yaml@2.9.1)
 
@@ -18358,7 +18358,7 @@ snapshots:
       minizlib: 3.1.0
       yallist: 5.0.0
 
-  tar@8.2.0: {}
+  tar@8.2.1: {}
 
   teex@1.0.1:
     dependencies:
