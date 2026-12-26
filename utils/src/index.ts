@@ -182,13 +182,15 @@ export const monthFormatter = new Intl.DateTimeFormat("en", {
 
 export const durationFormatter = new Intl.DurationFormat("en");
 
-const units: Array<[threshold: number, Intl.DurationFormatUnit]> = [
-  [3_600_000, "hours"],
-  [60_000, "minutes"],
-  [1_000, "seconds"],
-  [1, "milliseconds"],
-  [0.001, "microseconds"],
-  [0.000001, "nanoseconds"],
+const nsPerMs = 1_000_000;
+
+const units: Array<[nanoseconds: number, Intl.DurationFormatUnit]> = [
+  [3_600_000 * nsPerMs, "hours"],
+  [60_000 * nsPerMs, "minutes"],
+  [1_000 * nsPerMs, "seconds"],
+  [nsPerMs, "milliseconds"],
+  [1_000, "microseconds"],
+  [1, "nanoseconds"],
 ];
 
 export const getDuration = (
@@ -196,13 +198,20 @@ export const getDuration = (
   unitCount = 1,
 ): Partial<Record<Intl.DurationFormatUnit, number>> => {
   const result: Partial<Record<Intl.DurationFormatUnit, number>> = {};
-  let remaining = ms;
+  // whole nanoseconds, so that splitting into units isn't subject to floating point error
+  const total = Math.round(ms * nsPerMs);
+  let remaining = total;
   let added = 0;
 
-  for (const [threshold, unit] of units) {
+  for (const [index, [threshold, unit]] of units.entries()) {
     if (remaining >= threshold) {
-      const isLast = added === unitCount - 1 || unit === "nanoseconds";
+      const isLast = added === unitCount - 1;
       const value = isLast ? Math.round(remaining / threshold) : Math.floor(remaining / threshold);
+      const largerUnit = units[index - 1];
+      if (isLast && largerUnit && value * threshold >= largerUnit[0]) {
+        // rounding filled up the larger unit (e.g. 1,000 μs), so split the rounded total instead
+        return getDuration((total - remaining + value * threshold) / nsPerMs, unitCount);
+      }
       result[unit] = value;
       remaining -= value * threshold;
       added++;
@@ -210,7 +219,7 @@ export const getDuration = (
     }
   }
 
-  if (added === 0) return { nanoseconds: Math.round(ms * 1_000_000) };
+  if (added === 0) return { nanoseconds: total };
   return result;
 };
 

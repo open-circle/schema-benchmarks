@@ -196,6 +196,16 @@ describe("getDuration", () => {
     // there's no smaller unit to carry the remainder, so it should round like a single unit would
     expect(getDuration(0.0000417, 2)).toEqual(getDuration(0.0000417));
   });
+  it("should not lose a unit to floating point error", () => {
+    expect(getDuration(0.173, 2)).toEqual({ microseconds: 173 });
+    expect(getDuration(0.119, 2)).toEqual({ microseconds: 119 });
+    expect(getDuration(0.7, 2)).toEqual({ microseconds: 700 });
+  });
+  it("should carry into the larger unit when rounding fills it", () => {
+    expect(getDuration(0.9996)).toEqual({ milliseconds: 1 });
+    expect(getDuration(1.9996, 2)).toEqual({ milliseconds: 2 });
+    expect(getDuration(59_999.9, 2)).toEqual({ minutes: 1 });
+  });
 });
 
 describe("filterMap", () => {
