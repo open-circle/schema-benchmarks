@@ -4,7 +4,10 @@ import { DownloadPlot } from "#src/routes/_benchmarks/download/-components/plot"
 import { Admonition } from "#src/shared/components/admonition";
 import { CodecPlot } from "#src/routes/_benchmarks/_runtime/codec/-components/plot";
 import { JsonConversionPlot } from "#src/routes/json-schema/_conversion/-components/plot";
-import { CompliancePlot } from "#src/routes/json-schema/compliance/-components/plot";
+import {
+  CompliancePlot,
+  complianceTypeColors,
+} from "#src/routes/json-schema/compliance/-components/plot";
 import { ColorDisplay } from "#src/shared/components/color";
 
 Welcome to the Schema Benchmarks project. This aims to compare the performance of different schema validation libraries in detail, including separating each step of the process.
@@ -228,7 +231,7 @@ assert(Schema.Check(remotes, schema, data) === expected);
 
 The graph shows each library's validation results for Draft 2020-12.
 
-<CompliancePlot type="validation" target="draft2020-12" />
+<CompliancePlot types={["validation"]} target="draft2020-12" />
 
 We also test libraries that allow schemas to be created _from_ JSON Schema, both using their native schema validation ("semantics"), and after converting back into JSON Schema ("roundtrip").
 
@@ -236,14 +239,10 @@ We also test libraries that allow schemas to be created _from_ JSON Schema, both
 assert(z.fromJSONSchema(schema).safeParse(data).success === expected);
 ```
 
-For semantics with Draft 2020-12:
-
-<CompliancePlot type="semantics" target="draft2020-12" />
-
 ```ts title="Roundtrip" responsive
 assert(Schema.Check(remotes, z.toJSONSchema(z.fromJSONSchema(schema)), data) === expected);
 ```
 
-For roundtrip with Draft 2020-12:
+Semantics (<ColorDisplay color={complianceTypeColors.semantics} size="small" />) and roundtrip (<ColorDisplay color={complianceTypeColors.roundtrip} size="small" />) with Draft 2020-12:
 
-<CompliancePlot type="roundtrip" target="draft2020-12" />
+<CompliancePlot types={["semantics", "roundtrip"]} target="draft2020-12" />

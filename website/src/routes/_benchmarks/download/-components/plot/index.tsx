@@ -15,35 +15,13 @@ import { getCompiledPath, getDownloadResults } from "#src/routes/_benchmarks/dow
 import { InternalLinkToggleButton } from "#src/shared/components/button/toggle";
 import { Checkbox, ControlLabel } from "#src/shared/components/checkbox";
 import { ColorDisplay } from "#src/shared/components/color";
+import { getGroupedRows } from "#src/shared/components/plot/rows";
 import { ChartTooltipBody, getRank } from "#src/shared/components/plot/tooltip";
 import { MdSymbol } from "#src/shared/components/symbol";
 import { color } from "#src/shared/data/scale";
 import { useNumberFormatter } from "#src/shared/hooks/format/use-number-formatter";
 
 const getSizeTicks = (maxBytes: number) => ticks(0, maxBytes / 1_024, 4).map((kb) => kb * 1_024);
-
-const rowHeight = 14;
-
-/**
- * Lays out one row per result, with an empty row between libraries.
- *
- * A band scale gives every library the same height, so using rows instead lets libraries with more
- * variants take up more space.
- */
-const getRows = (results: Array<DownloadResult>) => {
-  const domain: Array<string> = [];
-  // keyed by the row closest to the middle of each library
-  const labels = new Map<string, { libraryName: string; dy: number }>();
-  for (const [libraryName, variants] of Map.groupBy(results, (result) => result.libraryName)) {
-    const middle = variants[Math.floor((variants.length - 1) / 2)]!;
-    labels.set(middle.fileName, {
-      libraryName,
-      dy: variants.length % 2 === 0 ? rowHeight / 2 : 0,
-    });
-    domain.push(...variants.map((variant) => variant.fileName), `gap:${libraryName}`);
-  }
-  return { domain, labels };
-};
 
 export function BaseDownloadPlot({
   data,
@@ -63,8 +41,16 @@ export function BaseDownloadPlot({
   const collapsedData = useMemo(() => uniqueBy(sortedData, (d) => d.libraryName), [sortedData]);
   const displayData = showAllVariants ? sortedData : collapsedData;
   const isCheckboxDisabled = data.length === collapsedData.length;
-  const rows = useMemo(() => getRows(displayData), [displayData]);
-  const height = Math.max(176, rows.domain.length * rowHeight + 52);
+  const rows = useMemo(
+    () =>
+      getGroupedRows(
+        displayData,
+        (result) => result.libraryName,
+        (result) => result.fileName,
+      ),
+    [displayData],
+  );
+  const height = Math.max(176, rows.height + 52);
   const definition = useMemo(() => {
     const maxBytes = max(displayData, (result) => result.gzipBytes) ?? 0;
     const marks = [
@@ -102,7 +88,7 @@ export function BaseDownloadPlot({
               size: 0,
               padding: 8,
               values: Array.from(rows.labels.keys()),
-              format: (fileName: string) => rows.labels.get(fileName)?.libraryName ?? "",
+              format: (fileName: string) => rows.labels.get(fileName)?.group ?? "",
             },
             tickLabels: { dy: ({ value }) => rows.labels.get(value)?.dy },
           },
