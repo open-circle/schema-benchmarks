@@ -59,6 +59,7 @@ export default defineBenchmarks({
         validateResult: (result) => !(result instanceof ArkErrors),
         getData: (result) => (result instanceof ArkErrors ? undefined : result),
         snippet: ts`schema(data)`,
+        note: "lazy",
       },
       {
         run(data) {
@@ -67,7 +68,7 @@ export default defineBenchmarks({
         validateResult: (result) => !(result instanceof smallestArkErrors),
         getData: (result) => (result instanceof smallestArkErrors ? undefined : result),
         snippet: ts`schema(data)`,
-        note: "smallest",
+        note: "smallest + lazy",
       },
       {
         run(data) {
@@ -76,7 +77,7 @@ export default defineBenchmarks({
         validateResult: (result) => !(result instanceof introspectableArkErrors),
         getData: (result) => (result instanceof introspectableArkErrors ? undefined : result),
         snippet: ts`schema(data)`,
-        note: "introspectable",
+        note: "introspectable + lazy",
       },
     ],
     allErrors: [
