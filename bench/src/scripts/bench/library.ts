@@ -13,6 +13,7 @@ import { getSigintSignal } from "@schema-benchmarks/utils/node";
 import { Bench, type Task, type TaskResultCompleted } from "tinybench";
 import * as v from "valibot";
 
+import { addBatched } from "#src/bench/batch.ts";
 import type { BenchmarkConfigEntry, BenchmarkType } from "#src/bench/registry.ts";
 import { optionalBenchmarkTypeSchema, Registry } from "#src/bench/registry.ts";
 import { getTiming } from "#src/bench/timing.ts";
@@ -78,7 +79,8 @@ bench.addEventListener("complete", () => {
 if (shouldRun("initialization") && initialization) {
   for (const benchConfig of ensureArray(initialization)) {
     const { run, snippet, note, optimizeType = libraryOptimizeType, throws } = benchConfig;
-    bench.add(
+    addBatched(
+      bench,
       caseRegistry.add({
         type: "initialization",
         optimizeType,
@@ -99,7 +101,8 @@ if (shouldRun("validation") && validation) {
   ] as const) {
     for (const benchConfig of ensureArray(validation)) {
       const { run, snippet, note, optimizeType = libraryOptimizeType, throws } = benchConfig;
-      bench.add(
+      addBatched(
+        bench,
         caseRegistry.add({
           type: "validation",
           optimizeType,
@@ -142,7 +145,7 @@ if (shouldRun("parsing") && parsing) {
           note,
           throws,
         });
-        bench.add(id, () => run(data), {
+        addBatched(bench, id, () => run(data), {
           // Run after this task's own iterations so it can't skew its timing.
           afterAll:
             dataType === "valid"
@@ -172,7 +175,8 @@ if (shouldRun("standard") && standard) {
           note,
           optimizeType = libraryOptimizeType,
         } = benchConfig;
-        bench.add(
+        addBatched(
+          bench,
           caseRegistry.add({
             type: "standard",
             optimizeType,
@@ -199,7 +203,8 @@ if (shouldRun("string") && string) {
       for (const benchConfig of ensureArray(benchConfigs)) {
         const { create, snippet, note, optimizeType = libraryOptimizeType, throws } = benchConfig;
         const run = await create();
-        bench.add(
+        addBatched(
+          bench,
           caseRegistry.add({
             type: "string",
             optimizeType,
@@ -229,7 +234,8 @@ if (shouldRun("codec") && codec) {
       acceptsUnknown,
     } = benchConfig;
     const id = crypto.randomUUID();
-    bench.add(
+    addBatched(
+      bench,
       caseRegistry.add({
         type: "codec",
         optimizeType,
@@ -243,7 +249,8 @@ if (shouldRun("codec") && codec) {
       }),
       () => encode.run(bigint),
     );
-    bench.add(
+    addBatched(
+      bench,
       caseRegistry.add({
         type: "codec",
         optimizeType,
