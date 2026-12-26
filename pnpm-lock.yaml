@@ -265,6 +265,9 @@ importers:
 
   .:
     devDependencies:
+      '@schema-benchmarks/utils':
+        specifier: workspace:*
+        version: link:utils
       '@tanstack/eslint-plugin-query':
         specifier: ^5.108.9
         version: 5.108.9(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@7.1.2)

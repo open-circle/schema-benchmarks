@@ -1,11 +1,10 @@
-import * as fs from "node:fs/promises";
 import * as process from "node:process";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 
+import { writeFormatted } from "@schema-benchmarks/utils/node";
 import { up } from "up-fetch";
 import * as v from "valibot";
-import { format } from "vite-plus/fmt";
 
 import sha from "#constants/sha.gen.ts";
 
@@ -63,7 +62,5 @@ const nextContent = ts`
 export default "${nextCommit}";${commitMessage ? ` // ${commitMessage}` : ""}
 `;
 
-const formatted = await format(refFilePath, nextContent, { sortImports: true });
-
-await fs.writeFile(refFilePath, formatted.code, "utf8");
+await writeFormatted(refFilePath, nextContent);
 console.log(`Updated sha: ${sha} -> ${nextCommit}`);
