@@ -96,7 +96,7 @@ export default defineBenchmarks({
       {
         run(data) {
           const result = smallestSchema(data);
-          if (result instanceof ArkErrors) void result.issues;
+          if (result instanceof smallestArkErrors) void result.issues;
           return result;
         },
         validateResult: (result) => !(result instanceof smallestArkErrors),

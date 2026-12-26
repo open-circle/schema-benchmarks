@@ -96,7 +96,16 @@ export default defineBenchmarks({
     ],
   },
   standard: {
-    allErrors: { schema },
+    allErrors: {
+      schema: schema.prefs({ abortEarly: false }),
+      snippet: ts`
+        // setup-start
+        const standardSchema = schema.prefs({ abortEarly: false });
+        // setup-end
+        upfetch(url, { schema: standardSchema });
+      `,
+    },
+    abortEarly: { schema },
   },
   jsonSchema: {
     conversion: {
