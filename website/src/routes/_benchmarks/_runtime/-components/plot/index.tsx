@@ -1,4 +1,9 @@
-import type { RuntimeResult, BenchResults, DataType } from "@schema-benchmarks/bench";
+import type {
+  RuntimeResult,
+  BenchResults,
+  DataType,
+  ParsingDataType,
+} from "@schema-benchmarks/bench";
 import type { ErrorType } from "@schema-benchmarks/schemas";
 import {
   compareNumbers,
@@ -44,7 +49,7 @@ export type BenchPlotProps =
     }
   | {
       type: "parsing" | "standard";
-      dataType: DataType;
+      dataType: ParsingDataType;
       errorType?: ErrorType;
     };
 
@@ -241,6 +246,7 @@ export function BaseBenchPlot({ data }: { data: Array<BenchResult> }) {
 
 const selectResults = (results: BenchResults, props: BenchPlotProps) => {
   if (props.type === "initialization") return results[props.type];
+  if (props.type === "validation") return results[props.type][props.dataType];
   return results[props.type][props.dataType];
 };
 

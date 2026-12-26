@@ -110,6 +110,10 @@ Parsing data with one error:
 
 <BenchPlot type="parsing" dataType="invalid" />
 
+Parsing data with many errors, for libraries that collect them all:
+
+<BenchPlot type="parsing" dataType="manyErrors" />
+
 #### Tags
 
 ##### Optimizations
@@ -126,7 +130,7 @@ Some libraries support different error handling strategies. We specifically trac
 - **All errors**: Parse the entire value before returning/throwing an error.
 - **Abort early**: Return/throw an error as soon as an issue is found.
 
-The charts above use data with a single mistake, about halfway through. The <Link to="/parsing" search={{ dataType: "manyErrors" }}>parsing</Link> and <Link to="/standard" search={{ dataType: "manyErrors" }}>Standard Schema</Link> pages also cover data with many errors, for libraries that collect them all.
+Data with one error has a single mistake, about halfway through, while data with many errors has mistakes throughout. Only libraries that collect every error are tested with many errors, as it makes little difference to those that abort early.
 
 ### <Link to="/standard">Standard Schema</Link>
 
@@ -152,6 +156,8 @@ Parsing valid data:
 Parsing data with one error:
 
 <BenchPlot type="standard" dataType="invalid" />
+
+Results for data with many errors are on the <Link to="/standard" search={{ dataType: "manyErrors" }}>Standard Schema page</Link>.
 
 ### <Link to="/codec">Codec</Link>
 
