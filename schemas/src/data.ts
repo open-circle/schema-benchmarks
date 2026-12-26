@@ -84,6 +84,10 @@ export const fromJsonBenchSchema = {
   required: ["id", "name", "price"],
 } as const;
 
+/**
+ * Uses both image types, as some libraries try each option in order, so data that only used the
+ * first would show them at their best.
+ */
 export const successData: ProductData = {
   id: 252,
   created: new Date(),
@@ -107,7 +111,7 @@ export const successData: ProductData = {
       id: 295,
       created: new Date(),
       title: "Our apples in the final packaging",
-      type: "jpg",
+      type: "png",
       size: 83_247_232,
       url: "https://www.example.com/images/295",
     },
@@ -131,7 +135,7 @@ export const successData: ProductData = {
           id: 835,
           created: new Date(),
           title: "The result of our apple pie",
-          type: "jpg",
+          type: "png",
           size: 8_247_493,
           url: "https://www.example.com/images/835",
         },
@@ -155,7 +159,7 @@ export const successData: ProductData = {
           id: 465,
           created: new Date(),
           title: "The fruit salad on a plate",
-          type: "jpg",
+          type: "png",
           size: 9_824_742,
           url: "https://www.example.com/images/465",
         },
