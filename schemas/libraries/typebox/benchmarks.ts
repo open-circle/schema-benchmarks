@@ -4,6 +4,7 @@ import ts from "dedent";
 import * as Type from "typebox";
 import Compile from "typebox/compile";
 import * as Schema from "typebox/schema";
+import { Settings } from "typebox/system";
 import * as Value from "typebox/value";
 
 import type { StringBenchmarkConfig } from "#src";
@@ -18,6 +19,9 @@ const createStringBenchmark = (format: Type.TFormat): StringBenchmarkConfig => (
   },
   snippet: ts`Type.String({ format: "${format}" })`,
 });
+
+// Only 8 errors are collected by default. This doesn't affect `Parse`, which has its own setting.
+Settings.Set({ maxErrors: Infinity });
 
 const schema = getTypeboxSchema();
 const compiled = Compile(schema);
@@ -123,6 +127,41 @@ export default defineBenchmarks({
     },
   ],
   parsing: {
+    // Errors aren't collected by compiled code, so the other variants would take a similar time.
+    allErrors: [
+      {
+        run(data) {
+          if (Value.Check(schema, data)) return success.true(data);
+          Value.Errors(schema, data);
+          return success.false;
+        },
+        validateResult: (result) => result.success,
+        getData: (result) => result.value,
+        snippet: ts`
+          // setup-start
+          Settings.Set({ maxErrors: Infinity });
+          // setup-end
+          Value.Check(schema, data) ? data : Value.Errors(schema, data);
+        `,
+      },
+      {
+        run(data) {
+          if (compiled.Check(data)) return success.true(data);
+          compiled.Errors(data);
+          return success.false;
+        },
+        validateResult: (result) => result.success,
+        getData: (result) => result.value,
+        snippet: ts`
+          // setup-start
+          Settings.Set({ maxErrors: Infinity });
+          const compiled = Compile(schema);
+          // setup-end
+          compiled.Check(data) ? data : compiled.Errors(data);
+        `,
+        note: "compile",
+      },
+    ],
     // Only the first error is reported, unless the global `maxParseErrors` setting is raised.
     abortEarly: [
       {
