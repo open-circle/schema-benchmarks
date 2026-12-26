@@ -1,4 +1,4 @@
-import { _ as addErrors, a as failsWith, b as runtimeConfig, c as intern, d as receiverOf, f as standardValidated, g as Traversal, n as assign, o as freeze, p as type, s as holdHoles, t as applyNodeErrors, u as internedTable, v as fixConfig, x as throwOnDefault, y as pipeApplied } from "./chunk-GFLJ6N4N-d79ee5ef.mjs";
+import { Traversal, addErrors, applyNodeErrors, assign, failsWith, fixConfig, freeze, holdHoles, intern, internedTable, pipeApplied, receiverOf, runtimeConfig, standardValidated, throwOnDefault, type } from "./chunk-GFLJ6N4N-d79ee5ef.mjs";
 // \0~arktype/domain5z2eoj13anz1m
 const domain5z2eoj13anz1mAllows = (data, ctx) => {
 	return typeof data === "bigint" || !failsWith(ctx, data, "domain", "a bigint");

@@ -1,4 +1,4 @@
-import { t as CompiledSchema } from "./index-8fe41e34.mjs";
+import { CompiledSchema } from "./index-1a030bdb.mjs";
 import * as z from "zod";
 export declare const compiledProductSchema: z.ZodObject<{
   id: z.ZodNumber;
