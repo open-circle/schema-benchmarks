@@ -29,7 +29,7 @@ import { useNumberFormatter } from "#src/shared/hooks/format/use-number-formatte
 const getLabel = (d: JsonSchemaConversionResult) => d.libraryName;
 
 export function BaseJsonConversionPlot({ data }: { data: Array<JsonSchemaConversionResult> }) {
-  const [scale, setScale] = useState<PlotScale>("linear");
+  const [scale, setScale] = useState<PlotScale>("log");
   const formatNumber = useNumberFormatter(shortNumFormatter);
   const values = useMemo(() => uniqueBy(data, (d) => d.libraryName), [data]);
   const canUseLogScale = values.length > 0 && values.every((result) => result.mean > 0);
@@ -42,7 +42,8 @@ export function BaseJsonConversionPlot({ data }: { data: Array<JsonSchemaConvers
         key: "id",
         x: "mean",
         y: getLabel,
-        color: "mean",
+        // the color bands are evenly spaced, so they need to be spaced the same way as the axis
+        color: ({ mean }) => (activeScale === "log" ? Math.log10(mean) : mean),
         text: () => "stat_0",
         anchor: "middle",
         fontSize: 18,
@@ -68,10 +69,9 @@ export function BaseJsonConversionPlot({ data }: { data: Array<JsonSchemaConvers
           grid: true,
           nice: true,
           axis: {
-            label: "Time",
+            label: activeScale === "log" ? "Time (log scale)" : "Time",
             ticks: {
-              format: (duration: number) =>
-                `${formatNumber(duration)} ms (${formatDuration(duration, 2)})`,
+              format: (duration: number) => formatDuration(duration, 2),
             },
           },
         },
@@ -95,7 +95,7 @@ export function BaseJsonConversionPlot({ data }: { data: Array<JsonSchemaConvers
         placement: ["right", "left", "bottom", "top"],
       },
     });
-  }, [activeScale, formatNumber, values]);
+  }, [activeScale, values]);
 
   return (
     <div className="plot-scroll-container">
@@ -119,7 +119,7 @@ export function BaseJsonConversionPlot({ data }: { data: Array<JsonSchemaConvers
                   <dt>Time</dt>
                   <dd>
                     <ColorDisplay color={point.color} size="small" />
-                    {`${formatNumber(result.mean)} ms (${formatDuration(result.mean, 2)})`}
+                    {formatDuration(result.mean, 2)}
                   </dd>
                 </div>
                 <TimingStats timing={result} />

@@ -35,7 +35,7 @@ const getPointKey = (point: { library: string; note?: string; operation: string 
 
 export function BaseCodecPlot({ data }: { data: Array<CodecResult> }) {
   const [showAllVariants, setShowAllVariants] = useState(false);
-  const [scale, setScale] = useState<PlotScale>("linear");
+  const [scale, setScale] = useState<PlotScale>("log");
   const formatNumber = useNumberFormatter(shortNumFormatter);
 
   // When collapsed, show only the best variant per library
@@ -117,7 +117,7 @@ export function BaseCodecPlot({ data }: { data: Array<CodecResult> }) {
           grid: true,
           nice: true,
           axis: {
-            label: "Time",
+            label: activeScale === "log" ? "Time (log scale)" : "Time",
             ticks: {
               format: (duration: number) => durationFormatter.format(getDuration(duration)),
             },
@@ -181,7 +181,7 @@ export function BaseCodecPlot({ data }: { data: Array<CodecResult> }) {
                   <dt>{point.operation}</dt>
                   <dd>
                     <ColorDisplay color={focusedPoint.color} size="small" />
-                    {`${formatNumber(point.mean)} ms (${durationFormatter.format(getDuration(point.mean, 2))})`}
+                    {durationFormatter.format(getDuration(point.mean, 2))}
                   </dd>
                 </div>
                 <TimingStats timing={point} />

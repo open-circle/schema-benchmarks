@@ -63,7 +63,7 @@ const getBehavior = (d: BenchResult) => {
 
 export function BaseBenchPlot({ data }: { data: Array<BenchResult> }) {
   const [showAllVariants, setShowAllVariants] = useState(false);
-  const [scale, setScale] = useState<PlotScale>("linear");
+  const [scale, setScale] = useState<PlotScale>("log");
   const formatNumber = useNumberFormatter(shortNumFormatter);
 
   // When collapsed, show only the best variant per library
@@ -98,7 +98,8 @@ export function BaseBenchPlot({ data }: { data: Array<BenchResult> }) {
         x: "mean",
         y: "libraryName",
         dy: (result) => verticalOffsets.get(result.id) ?? 0,
-        color: "mean",
+        // the color bands are evenly spaced, so they need to be spaced the same way as the axis
+        color: ({ mean }) => (activeScale === "log" ? Math.log10(mean) : mean),
         text: () => "stat_0",
         anchor: "middle",
         fontSize: 18,
@@ -125,7 +126,7 @@ export function BaseBenchPlot({ data }: { data: Array<BenchResult> }) {
           grid: true,
           nice: true,
           axis: {
-            label: "Time",
+            label: activeScale === "log" ? "Time (log scale)" : "Time",
             ticks: { format: (duration: number) => formatDuration(duration, 2) },
           },
         },
@@ -183,7 +184,7 @@ export function BaseBenchPlot({ data }: { data: Array<BenchResult> }) {
                   <dt>Time</dt>
                   <dd>
                     <ColorDisplay color={point.color} size="small" />
-                    {`${formatNumber(result.mean)} ms (${formatDuration(result.mean, 2)})`}
+                    {formatDuration(result.mean, 2)}
                   </dd>
                 </div>
                 <TimingStats timing={result} />
