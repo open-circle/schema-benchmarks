@@ -45,24 +45,17 @@ export default defineBenchmarks({
     snippet: ts`v.is(schema, data)`,
   },
   parsing: {
-    allErrors: {
-      run(data) {
-        return v.safeParse(schema, data);
-      },
-      validateResult: (result) => result.success,
-      getData: (result) => (result.success ? result.output : undefined),
-      snippet: ts`v.safeParse(schema, data)`,
-    },
-    abortEarly: [
+    allErrors: [
       {
         run(data) {
-          return v.safeParse(schema, data, { abortEarly: true });
+          return v.safeParse(schema, data);
         },
         validateResult: (result) => result.success,
         getData: (result) => (result.success ? result.output : undefined),
-        snippet: ts`v.safeParse(schema, data, { abortEarly: true })`,
+        snippet: ts`v.safeParse(schema, data)`,
       },
       {
+        // Only stops within each field's pipe, so it still collects an error for every bad field.
         run(data) {
           return v.safeParse(schema, data, { abortPipeEarly: true });
         },
@@ -72,6 +65,14 @@ export default defineBenchmarks({
         note: "abortPipeEarly only",
       },
     ],
+    abortEarly: {
+      run(data) {
+        return v.safeParse(schema, data, { abortEarly: true });
+      },
+      validateResult: (result) => result.success,
+      getData: (result) => (result.success ? result.output : undefined),
+      snippet: ts`v.safeParse(schema, data, { abortEarly: true })`,
+    },
   },
   standard: {
     allErrors: { schema },
