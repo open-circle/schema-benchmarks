@@ -1,4 +1,4 @@
-// ../node_modules/.pnpm/runtypes@7.0.5/node_modules/runtypes/esm/utils-internal/defineProperties.js
+// ../node_modules/.pnpm/runtypes@7.1.0/node_modules/runtypes/esm/utils-internal/defineProperties.js
 const defineProperties = (target, properties, descriptor) => {
 	for (const key of Reflect.ownKeys(properties)) {
 		const value = properties[key];
@@ -9,13 +9,13 @@ const defineProperties = (target, properties, descriptor) => {
 	}
 	return target;
 };
-// ../node_modules/.pnpm/runtypes@7.0.5/node_modules/runtypes/esm/utils-internal/defineIntrinsics.js
+// ../node_modules/.pnpm/runtypes@7.1.0/node_modules/runtypes/esm/utils-internal/defineIntrinsics.js
 const defineIntrinsics = (target, properties) => defineProperties(target, properties, {
 	configurable: true,
 	enumerable: false,
 	writable: true
 });
-// ../node_modules/.pnpm/runtypes@7.0.5/node_modules/runtypes/esm/Spread.js
+// ../node_modules/.pnpm/runtypes@7.1.0/node_modules/runtypes/esm/Spread.js
 const Spread = globalThis.Object.assign((content) => ({
 	tag: "spread",
 	content
@@ -24,32 +24,9 @@ const Spread = globalThis.Object.assign((content) => ({
 asSpreadable: (base) => defineIntrinsics(base, { *[Symbol.iterator]() {
 	yield Spread(base);
 } }) });
-// ../node_modules/.pnpm/runtypes@7.0.5/node_modules/runtypes/esm/utils-internal/SUCCESS.js
-const SUCCESS = (value) => ({
-	success: true,
-	value
-});
-// ../node_modules/.pnpm/runtypes@7.0.5/node_modules/runtypes/esm/Literal.js
-/**
-* <https://developer.mozilla.org/en-US/docs/Web/JavaScript/Equality_comparisons_and_sameness#same-value-zero_equality>
-*/
-const sameValueZero = (x, y) => {
-	if (typeof x === "number" && typeof y === "number") return x === y || x !== x && y !== y;
-	return x === y;
-};
-const Literal = (value) => Runtype.create(({ received: x, expected }) => sameValueZero(x, value) ? SUCCESS(x) : typeof x !== typeof value || value === null ? FAILURE.TYPE_INCORRECT({
-	expected,
-	received: x
-}) : FAILURE.VALUE_INCORRECT({
-	expected,
-	received: x
-}), {
-	tag: "literal",
-	value
-});
-// ../node_modules/.pnpm/runtypes@7.0.5/node_modules/runtypes/esm/utils-internal/quoteWithDoubleQuote.js
+// ../node_modules/.pnpm/runtypes@7.1.0/node_modules/runtypes/esm/utils-internal/quoteWithDoubleQuote.js
 const quoteWithDoubleQuote = (string) => `"${string.replaceAll("\"", "\\\"")}"`;
-// ../node_modules/.pnpm/runtypes@7.0.5/node_modules/runtypes/esm/result/Failcode.js
+// ../node_modules/.pnpm/runtypes@7.1.0/node_modules/runtypes/esm/result/Failcode.js
 const Failcode = {
 	/** The type of the received primitive value is incompatible with expected one. */
 	TYPE_INCORRECT: "TYPE_INCORRECT",
@@ -78,19 +55,19 @@ const Failcode = {
 	/** `Symbol.hasInstance` of the class failed. */
 	INSTANCEOF_FAILED: "INSTANCEOF_FAILED"
 };
-// ../node_modules/.pnpm/runtypes@7.0.5/node_modules/runtypes/esm/utils-internal/isObject.js
+// ../node_modules/.pnpm/runtypes@7.1.0/node_modules/runtypes/esm/utils-internal/isObject.js
 const isObject = (object) => object !== null && typeof object === "object";
-// ../node_modules/.pnpm/runtypes@7.0.5/node_modules/runtypes/esm/utils-internal/enumerableKeysOf.js
+// ../node_modules/.pnpm/runtypes@7.1.0/node_modules/runtypes/esm/utils-internal/enumerableKeysOf.js
 const enumerableKeysOf = (object) => isObject(object) ? Reflect.ownKeys(object).filter((key) => globalThis.Object.prototype.propertyIsEnumerable.call(object, key)) : [];
-// ../node_modules/.pnpm/runtypes@7.0.5/node_modules/runtypes/esm/Optional.js
-const Optional = Object.assign(((...args) => ({
+// ../node_modules/.pnpm/runtypes@7.1.0/node_modules/runtypes/esm/Optional.js
+const Optional = Object.assign(((...args) => defineIntrinsics({
 	tag: "optional",
 	underlying: args[0],
 	...args.length === 2 ? { default: args[1] } : {}
-})), { isOptional: (runtype) => runtype.tag === "optional" });
-// ../node_modules/.pnpm/runtypes@7.0.5/node_modules/runtypes/esm/utils-internal/quoteWithBacktick.js
+}, { required: () => args[0] })), { isOptional: (runtype) => runtype.tag === "optional" });
+// ../node_modules/.pnpm/runtypes@7.1.0/node_modules/runtypes/esm/utils-internal/quoteWithBacktick.js
 const quoteWithBacktick = (string) => `\`${string.replaceAll("`", "\\`")}\``;
-// ../node_modules/.pnpm/runtypes@7.0.5/node_modules/runtypes/esm/utils-internal/show.js
+// ../node_modules/.pnpm/runtypes@7.1.0/node_modules/runtypes/esm/utils-internal/show.js
 /**
 * Return the display string for the stringified version of a type, e.g.
 *
@@ -112,8 +89,7 @@ const showStringified = (circular) => (runtype) => {
 	return `\`\${${show(false, circular)(runtype)}}\``;
 };
 /**
-* Return the display string which is to be embedded into the display string of
-* the surrounding template literal type, e.g.
+* Return the display string which is to be embedded into the display string of the surrounding template literal type, e.g.
 *
 * - `Number` -> `${number}`
 * - `String` -> `${string}`
@@ -139,6 +115,7 @@ const showEmbedded = (circular) => (runtype) => {
 	}
 	return `\${${show(false, circular)(runtype)}}`;
 };
+const showLiteral = (value) => typeof value === "bigint" ? globalThis.String(value) + "n" : typeof value === "string" ? quoteWithDoubleQuote(value) : globalThis.String(value);
 const show = (needsParens, circular) => (runtype) => {
 	Runtype.assertIsRuntype(runtype);
 	const parenthesize = (s) => needsParens ? `(${s})` : s;
@@ -154,7 +131,7 @@ const show = (needsParens, circular) => (runtype) => {
 			case "string":
 			case "function": return runtype.tag;
 			case "symbol": return "key" in runtype ? runtype.key === void 0 ? "unique symbol" : "symbol" : "symbol";
-			case "literal": return typeof runtype.value === "bigint" ? globalThis.String(runtype.value) + "n" : typeof runtype.value === "string" ? quoteWithDoubleQuote(runtype.value) : globalThis.String(runtype.value);
+			case "literal": return showLiteral(runtype.value);
 			case "template": {
 				if (runtype.strings.length === 0) return "\"\"";
 				else if (runtype.strings.length === 1) return quoteWithDoubleQuote(runtype.strings[0]);
@@ -200,7 +177,7 @@ const show = (needsParens, circular) => (runtype) => {
 	}
 };
 var show_default = show(false, /* @__PURE__ */ new Set());
-// ../node_modules/.pnpm/runtypes@7.0.5/node_modules/runtypes/esm/utils-internal/typeOf.js
+// ../node_modules/.pnpm/runtypes@7.1.0/node_modules/runtypes/esm/utils-internal/typeOf.js
 const typeOf = (value) => {
 	const type = typeof value;
 	if (type === "object") {
@@ -213,7 +190,7 @@ const typeOf = (value) => {
 	}
 	return type;
 };
-// ../node_modules/.pnpm/runtypes@7.0.5/node_modules/runtypes/esm/utils-internal/FAILURE.js
+// ../node_modules/.pnpm/runtypes@7.1.0/node_modules/runtypes/esm/utils-internal/FAILURE.js
 const FAILURE = new Proxy({}, { get: (target, key, receiver) => {
 	if (key in Failcode) return (failure) => {
 		const content = {
@@ -236,9 +213,9 @@ const toMessage = (failure) => {
 				const received = globalThis.Symbol.keyFor(failure.received);
 				return `Expected ${expected === void 0 ? "unique symbol" : `symbol for key ${quoteWithDoubleQuote(expected)}`}, but was ${received === void 0 ? "unique" : `for ${quoteWithDoubleQuote(received)}`}`;
 			}
-			default: return `Expected ${show_default(failure.expected)}, but was ${show_default(Literal(failure.received))}`;
+			default: return `Expected ${show_default(failure.expected)}, but was ${showLiteral(failure.received)}`;
 		}
-		case Failcode.KEY_INCORRECT: return `Expected key to be ${show_default(failure.expected)}, but was ${"details" in failure ? "incompatible" : show_default(Literal(failure.received))}`;
+		case Failcode.KEY_INCORRECT: return `Expected key to be ${show_default(failure.expected)}, but was ${"details" in failure ? "incompatible" : showLiteral(failure.received)}`;
 		case Failcode.CONTENT_INCORRECT: return `Expected ${show_default(failure.expected)}, but was incompatible`;
 		case Failcode.ARGUMENTS_INCORRECT: return `Received unexpected arguments: ${failure.detail.message}`;
 		case Failcode.RETURN_INCORRECT: return `Returned unexpected value: ${failure.detail.message}`;
@@ -251,7 +228,7 @@ const toMessage = (failure) => {
 		case Failcode.INSTANCEOF_FAILED: return `\`instanceof\` failed in ${show_default(failure.expected)}` + ("thrown" in failure ? `: ${failure.thrown instanceof Error ? failure.thrown.message : failure.thrown}` : "");
 	}
 };
-// ../node_modules/.pnpm/runtypes@7.0.5/node_modules/runtypes/esm/Brand.js
+// ../node_modules/.pnpm/runtypes@7.1.0/node_modules/runtypes/esm/Brand.js
 const Brand = (brand, entity) => {
 	const base = {
 		tag: "brand",
@@ -272,7 +249,12 @@ const Brand = (brand, entity) => {
 		});
 	}, Spread.asSpreadable(base));
 };
-// ../node_modules/.pnpm/runtypes@7.0.5/node_modules/runtypes/esm/Constraint.js
+// ../node_modules/.pnpm/runtypes@7.1.0/node_modules/runtypes/esm/utils-internal/SUCCESS.js
+const SUCCESS = (value) => ({
+	success: true,
+	value
+});
+// ../node_modules/.pnpm/runtypes@7.1.0/node_modules/runtypes/esm/Constraint.js
 const Constraint = (underlying, constraint) => Runtype.create(({ received, innerValidate, expected, parsing }) => {
 	const result = innerValidate({
 		expected: expected.underlying,
@@ -295,7 +277,7 @@ const Constraint = (underlying, constraint) => Runtype.create(({ received, inner
 	underlying,
 	constraint
 });
-// ../node_modules/.pnpm/runtypes@7.0.5/node_modules/runtypes/esm/Intersect.js
+// ../node_modules/.pnpm/runtypes@7.1.0/node_modules/runtypes/esm/Intersect.js
 const Intersect = (...intersectees) => {
 	const base = {
 		tag: "intersect",
@@ -328,7 +310,26 @@ const Intersect = (...intersectees) => {
 		return SUCCESS(parsing ? success.value : received);
 	}, Spread.asSpreadable(base));
 };
-// ../node_modules/.pnpm/runtypes@7.0.5/node_modules/runtypes/esm/Parser.js
+// ../node_modules/.pnpm/runtypes@7.1.0/node_modules/runtypes/esm/utils-internal/sameValueZero.js
+/**
+* <https://developer.mozilla.org/en-US/docs/Web/JavaScript/Equality_comparisons_and_sameness#same-value-zero_equality>
+*/
+const sameValueZero = (x, y) => {
+	if (typeof x === "number" && typeof y === "number") return x === y || x !== x && y !== y;
+	return x === y;
+};
+// ../node_modules/.pnpm/runtypes@7.1.0/node_modules/runtypes/esm/Literal.js
+const Literal = (value) => Runtype.create(({ received: x, expected }) => sameValueZero(x, value) ? SUCCESS(x) : typeof x !== typeof value || value === null ? FAILURE.TYPE_INCORRECT({
+	expected,
+	received: x
+}) : FAILURE.VALUE_INCORRECT({
+	expected,
+	received: x
+}), {
+	tag: "literal",
+	value
+});
+// ../node_modules/.pnpm/runtypes@7.1.0/node_modules/runtypes/esm/Parser.js
 const Parser = (underlying, parser) => Runtype.create(({ received, innerValidate, expected, parsing }) => {
 	try {
 		const result = innerValidate({
@@ -351,7 +352,8 @@ const Parser = (underlying, parser) => Runtype.create(({ received, innerValidate
 	underlying,
 	parser
 });
-// ../node_modules/.pnpm/runtypes@7.0.5/node_modules/runtypes/esm/Union.js
+// ../node_modules/.pnpm/runtypes@7.1.0/node_modules/runtypes/esm/Union.js
+const sameAlternative = (a, b) => a === b || a.tag === "literal" && b.tag === "literal" && "value" in a && "value" in b && sameValueZero(a.value, b.value);
 const Union = (...alternatives) => {
 	const base = {
 		tag: "union",
@@ -379,16 +381,25 @@ const Union = (...alternatives) => {
 			received,
 			details
 		});
-	}, Spread.asSpreadable(base)).with((self) => defineIntrinsics({}, { match: ((...cases) => (value) => {
-		for (let i = 0; i < self.alternatives.length; i++) try {
-			return cases[i](self.alternatives[i].parse(value));
-		} catch (error) {
-			continue;
-		}
-		throw new Error("No alternatives were matched");
-	}) }));
+	}, Spread.asSpreadable(base)).with((self) => {
+		const exclude = (excluded) => {
+			const remaining = self.alternatives.filter((r) => !sameAlternative(excluded, r));
+			return Union(...remaining);
+		};
+		return defineIntrinsics({}, {
+			exclude,
+			nonNull: () => exclude(Literal(null)),
+			match: ((...cases) => (value) => {
+				for (let i = 0; i < self.alternatives.length; i++) {
+					const result = self.alternatives[i].inspect(value);
+					if (result.success) return cases[i](result.value);
+				}
+				throw new Error("No alternatives were matched");
+			})
+		});
+	});
 };
-// ../node_modules/.pnpm/runtypes@7.0.5/node_modules/runtypes/esm/result/ValidationError.js
+// ../node_modules/.pnpm/runtypes@7.1.0/node_modules/runtypes/esm/result/ValidationError.js
 var _a$1;
 const ValidationErrorSymbol = globalThis.Symbol();
 var ValidationError = class extends Error {
@@ -439,11 +450,11 @@ Object.defineProperty(ValidationError, _a$1, {
 	writable: true,
 	value: ValidationError.isValidationError
 });
-// ../node_modules/.pnpm/runtypes@7.0.5/node_modules/runtypes/esm/utils-internal/copyProperties.js
+// ../node_modules/.pnpm/runtypes@7.1.0/node_modules/runtypes/esm/utils-internal/copyProperties.js
 const copyProperties = (dst, src) => {
 	globalThis.Object.defineProperties(dst, globalThis.Object.getOwnPropertyDescriptors(src));
 };
-// ../node_modules/.pnpm/runtypes@7.0.5/node_modules/runtypes/esm/Runtype.js
+// ../node_modules/.pnpm/runtypes@7.1.0/node_modules/runtypes/esm/Runtype.js
 var __classPrivateFieldGet = (0, function(receiver, state, kind, f) {
 	if (kind === "a" && !f) throw new TypeError("Private accessor was defined without a getter");
 	if (typeof state === "function" ? receiver !== state || !f : !state.has(receiver)) throw new TypeError("Cannot read private member from an object whose class did not declare it");
@@ -505,18 +516,25 @@ var Runtype = class {
 					const result = expected[RuntypePrivate].validate({
 						received,
 						innerValidate,
+						memoParsedKey: expected[RuntypePrivate],
 						expected,
 						parsing,
 						memoParsed
 					});
+					memoParsed?.get(received)?.delete(expected[RuntypePrivate]);
 					visited.memo(received, expected, result);
 					return result;
-				} else return SUCCESS(parsing && memoParsed?.get(received) || received);
+				} else {
+					const outputs = memoParsed?.get(received);
+					const parsed = outputs?.get(expected[RuntypePrivate]) ?? (outputs && [...outputs.values()].pop());
+					return SUCCESS(parsing && parsed || received);
+				}
 			} else {
 				const innerValidate = __classPrivateFieldGet(_a, _a, "f", _Runtype_createInnerValidate).call(_a, visited);
 				return expected[RuntypePrivate].validate({
 					received,
 					innerValidate,
+					memoParsedKey: expected[RuntypePrivate],
 					expected,
 					parsing,
 					memoParsed
@@ -589,15 +607,9 @@ var Runtype = class {
 		for (const extension of cloned[RuntypePrivate].extensions) copyProperties(cloned, typeof extension === "function" ? extension(cloned) : extension);
 		return cloned;
 	}
-	/**
-	* Unions this Runtype with another.
-	*/
 	or(other) {
 		return Union(this, other);
 	}
-	/**
-	* Intersects this Runtype with another.
-	*/
 	and(other) {
 		return Intersect(this, other);
 	}
@@ -615,29 +627,15 @@ var Runtype = class {
 	default(value) {
 		return Optional(this, value);
 	}
-	/**
-	* Unions this runtype with `Null`.
-	*/
 	nullable() {
 		return Union(this, Literal(null));
 	}
-	/**
-	* Unions this runtype with `Undefined`.
-	*/
 	undefinedable() {
 		return Union(this, Literal(void 0));
 	}
-	/**
-	* Unions this runtype with `Null` and `Undefined`.
-	*/
 	nullishable() {
 		return Union(this, Literal(null), Literal(void 0));
 	}
-	/**
-	* Uses a constraint function to add additional constraints to this runtype, and manually converts a static type of this runtype into another via the type argument if passed.
-	*
-	* Note that the constraint function always receives a **parsed** value from the base runtype, even when being run in a non-parsing validation method such as `check`. This might result in an unexpected behavior, because not only `Parser` runtypes but also some basic runtypes inherently have different semantics depending on whether executed in a parsing or non-parsing context. For example, `Object` runtypes return the original value itself which may contain additional properties when used with `check`, whereas they return a new object containing only the specified properties when used with `parse`.
-	*/
 	withConstraint(constraint) {
 		return Constraint(this, (x) => {
 			const message = constraint(x);
@@ -645,33 +643,17 @@ var Runtype = class {
 			else if (!message) throw void 0;
 		});
 	}
-	/**
-	* Uses a guard function to add additional constraints to this runtype, and automatically converts a static type of this runtype into another.
-	*
-	* Note that the constraint function always receives a **parsed** value from the base runtype, even when being run in a non-parsing validation method such as `check`. This might result in an unexpected behavior, because not only `Parser` runtypes but also some basic runtypes inherently have different semantics depending on whether executed in a parsing or non-parsing context. For example, `Object` runtypes return the original value itself which may contain additional properties when used with `check`, whereas they return a new object containing only the specified properties when used with `parse`.
-	*/
 	withGuard(guard) {
 		return Constraint(this, (x) => {
 			if (!guard(x)) throw void 0;
 		});
 	}
-	/**
-	* Uses an assertion function to add additional constraints to this runtype, and automatically converts a static type of this runtype into another.
-	*
-	* Note that the constraint function always receives a **parsed** value from the base runtype, even when being run in a non-parsing validation method such as `check`. This might result in an unexpected behavior, because not only `Parser` runtypes but also some basic runtypes inherently have different semantics depending on whether executed in a parsing or non-parsing context. For example, `Object` runtypes return the original value itself which may contain additional properties when used with `check`, whereas they return a new object containing only the specified properties when used with `parse`.
-	*/
 	withAssertion(assert) {
 		return Constraint(this, assert);
 	}
-	/**
-	* Adds a brand to the type.
-	*/
 	withBrand(brand) {
 		return Brand(brand, this);
 	}
-	/**
-	* Chains custom parser after this runtype. Basically only works in the `parse` method, but in certain cases parsing is implied within a chain of normal validation, such as before execution of a constraint, or upon function boundaries enforced with `Contract` and `AsyncContract`.
-	*/
 	withParser(parser) {
 		return Parser(this, parser);
 	}
@@ -741,14 +723,14 @@ const createVisitedState = () => {
 	};
 	return { memo };
 };
-// ../node_modules/.pnpm/runtypes@7.0.5/node_modules/runtypes/esm/utils-internal/isNumberLikeKey.js
+// ../node_modules/.pnpm/runtypes@7.1.0/node_modules/runtypes/esm/utils-internal/isNumberLikeKey.js
 /**
 * Mimicking the behavior of type-level `` `${number}` ``.
 *
 * Note that `` `${NaN}` `` is not assignable to a variable of type `` `${number}` ``, but `` `${NaN as number}` `` is assignable, thus this function also accepts `"NaN"`. The same applies to `Infinity` and `-Infinity`.
 */
 const isNumberLikeKey = (key) => typeof key === "string" && key === globalThis.Number(key).toString();
-// ../node_modules/.pnpm/runtypes@7.0.5/node_modules/runtypes/esm/Array.js
+// ../node_modules/.pnpm/runtypes@7.1.0/node_modules/runtypes/esm/Array.js
 const Array$1 = (element) => {
 	const base = {
 		tag: "array",
@@ -759,27 +741,27 @@ const Array$1 = (element) => {
 			expected,
 			received
 		});
-		const keys = enumerableKeysOf(received).filter(isNumberLikeKey);
-		const results = keys.map((key) => innerValidate({
-			expected: element,
-			received: received[key],
-			parsing
-		}));
-		const details = {};
-		for (let index = 0; index < keys.length; index++) {
-			const key = keys[index];
-			const result = results[index];
-			if (!result.success) details[key] = result;
+		const keys = globalThis.Object.keys(received).filter(isNumberLikeKey);
+		const parsed = parsing ? [] : void 0;
+		let details;
+		for (const key of keys) {
+			const result = innerValidate({
+				expected: element,
+				received: received[key],
+				parsing
+			});
+			if (result.success) parsed?.push(result.value);
+			else (details ??= {})[key] = result;
 		}
-		if (enumerableKeysOf(details).length !== 0) return FAILURE.CONTENT_INCORRECT({
+		if (details) return FAILURE.CONTENT_INCORRECT({
 			expected,
 			received,
 			details
 		});
-		else return SUCCESS(parsing ? results.map((result) => result.value) : received);
+		return SUCCESS(parsed ?? received);
 	}, Spread.asSpreadable(base)).with((self) => defineIntrinsics({}, { asReadonly: () => self }));
 };
-// ../node_modules/.pnpm/runtypes@7.0.5/node_modules/runtypes/esm/InstanceOf.js
+// ../node_modules/.pnpm/runtypes@7.1.0/node_modules/runtypes/esm/InstanceOf.js
 const InstanceOf = (ctor) => Runtype.create(({ received, expected }) => {
 	try {
 		if (received instanceof ctor) return SUCCESS(received);
@@ -798,17 +780,17 @@ const InstanceOf = (ctor) => Runtype.create(({ received, expected }) => {
 	tag: "instanceof",
 	ctor
 });
-// ../node_modules/.pnpm/runtypes@7.0.5/node_modules/runtypes/esm/Never.js
+// ../node_modules/.pnpm/runtypes@7.1.0/node_modules/runtypes/esm/Never.js
 const Never = Runtype.create(({ received, expected }) => FAILURE.NOTHING_EXPECTED({
 	expected,
 	received
 }), { tag: "never" });
-// ../node_modules/.pnpm/runtypes@7.0.5/node_modules/runtypes/esm/Number.js
+// ../node_modules/.pnpm/runtypes@7.1.0/node_modules/runtypes/esm/Number.js
 const Number = Runtype.create(({ received, expected }) => typeof received === "number" ? SUCCESS(received) : FAILURE.TYPE_INCORRECT({
 	expected,
 	received
 }), { tag: "number" });
-// ../node_modules/.pnpm/runtypes@7.0.5/node_modules/runtypes/esm/utils-internal/defineProperty.js
+// ../node_modules/.pnpm/runtypes@7.1.0/node_modules/runtypes/esm/utils-internal/defineProperty.js
 const defineProperty = (target, key, value) => {
 	globalThis.Object.defineProperty(target, key, {
 		value,
@@ -818,11 +800,11 @@ const defineProperty = (target, key, value) => {
 	});
 	return target;
 };
-// ../node_modules/.pnpm/runtypes@7.0.5/node_modules/runtypes/esm/utils-internal/hasEnumerableOwn.js
+// ../node_modules/.pnpm/runtypes@7.1.0/node_modules/runtypes/esm/utils-internal/hasEnumerableOwn.js
 const hasEnumerableOwn = (key, object) => globalThis.Object.prototype.propertyIsEnumerable.call(object, key);
-// ../node_modules/.pnpm/runtypes@7.0.5/node_modules/runtypes/esm/Object.js
+// ../node_modules/.pnpm/runtypes@7.1.0/node_modules/runtypes/esm/Object.js
 const Object$1 = (fields) => {
-	return Runtype.create(({ received: x, innerValidate, expected, parsing, memoParsed: memoParsedInherited }) => {
+	return Runtype.create(({ received: x, innerValidate, expected, parsing, memoParsed: memoParsedInherited, memoParsedKey }) => {
 		if (x === null || x === void 0) return FAILURE.TYPE_INCORRECT({
 			expected,
 			received: x
@@ -832,62 +814,47 @@ const Object$1 = (fields) => {
 			expected,
 			received: x
 		});
-		const keys = [.../* @__PURE__ */ new Set([...keysOfFields, ...enumerableKeysOf(x)])];
-		const results = {};
+		const keys = expected.isExact ? /* @__PURE__ */ new Set([...keysOfFields, ...enumerableKeysOf(x)]) : keysOfFields;
+		let details;
 		const memoParsed = memoParsedInherited ?? /* @__PURE__ */ new WeakMap();
 		const parsed = (() => {
-			if (isObject(x)) {
-				const parsed = memoParsed.get(x) ?? {};
-				memoParsed.set(x, parsed);
-				return parsed;
-			} else return {};
+			if (!parsing) return void 0;
+			if (!isObject(x)) return {};
+			const memo = memoParsed.get(x) ?? /* @__PURE__ */ new Map();
+			memoParsed.set(x, memo);
+			const parsed = memo.get(memoParsedKey) ?? {};
+			memo.set(memoParsedKey, parsed);
+			return parsed;
 		})();
 		for (const key of keys) {
-			const fieldsHasKey = hasEnumerableOwn(key, expected.fields);
-			const xHasKey = hasEnumerableOwn(key, x);
-			if (fieldsHasKey) {
-				const runtype = expected.fields[key];
-				if (xHasKey) {
-					const received = x[key];
-					if (Optional.isOptional(runtype)) defineProperty(results, key, innerValidate({
-						expected: runtype.underlying,
-						received,
-						parsing,
-						memoParsed
-					}));
-					else defineProperty(results, key, innerValidate({
-						expected: runtype,
-						received,
-						parsing,
-						memoParsed
-					}));
-					if (results[key].success) defineProperty(parsed, key, results[key].value);
-				} else if (Optional.isOptional(runtype)) {
-					if ("default" in runtype) {
-						defineProperty(results, key, SUCCESS(runtype.default));
-						defineProperty(parsed, key, runtype.default);
-					} else defineProperty(results, key, SUCCESS(void 0));
-				} else defineProperty(results, key, FAILURE.PROPERTY_MISSING({ expected: runtype }));
-			} else if (xHasKey) {
-				const received = x[key];
-				if (expected.isExact) defineProperty(results, key, FAILURE.PROPERTY_PRESENT({
+			if (!hasEnumerableOwn(key, expected.fields)) {
+				if (hasEnumerableOwn(key, x)) defineProperty(details ??= {}, key, FAILURE.PROPERTY_PRESENT({
 					expected: Never,
-					received
+					received: x[key]
 				}));
-				else defineProperty(results, key, SUCCESS(received));
-			} else throw new Error("impossible");
+				continue;
+			}
+			const runtype = expected.fields[key];
+			if (hasEnumerableOwn(key, x)) {
+				const received = x[key];
+				const result = innerValidate({
+					expected: Optional.isOptional(runtype) ? runtype.underlying : runtype,
+					received,
+					parsing,
+					memoParsed
+				});
+				if (!result.success) defineProperty(details ??= {}, key, result);
+				else if (parsed) defineProperty(parsed, key, result.value);
+			} else if (Optional.isOptional(runtype)) {
+				if (parsed && "default" in runtype) defineProperty(parsed, key, runtype.default);
+			} else defineProperty(details ??= {}, key, FAILURE.PROPERTY_MISSING({ expected: runtype }));
 		}
-		const details = {};
-		for (const key of keys) {
-			const result = results[key];
-			if (!result.success) defineProperty(details, key, result);
-		}
-		if (enumerableKeysOf(details).length !== 0) return FAILURE.CONTENT_INCORRECT({
+		if (details) return FAILURE.CONTENT_INCORRECT({
 			expected,
 			received: x,
 			details
 		});
-		else return SUCCESS(parsing ? parsed : x);
+		return SUCCESS(parsing ? parsed : x);
 	}, {
 		tag: "object",
 		fields,
@@ -936,7 +903,7 @@ const Object$1 = (fields) => {
 		}
 	}));
 };
-// ../node_modules/.pnpm/runtypes@7.0.5/node_modules/runtypes/esm/String.js
+// ../node_modules/.pnpm/runtypes@7.1.0/node_modules/runtypes/esm/String.js
 const String = Runtype.create(({ received, expected }) => typeof received === "string" ? SUCCESS(received) : FAILURE.TYPE_INCORRECT({
 	expected,
 	received
