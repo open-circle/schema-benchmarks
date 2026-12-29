@@ -1,4 +1,4 @@
-// ../node_modules/.pnpm/is-kit@1.18.1/node_modules/is-kit/dist/index.mjs
+// ../node_modules/.pnpm/is-kit@1.18.2/node_modules/is-kit/dist/index.mjs
 function define(fn) {
 	return (value) => !!fn(value);
 }
@@ -65,7 +65,7 @@ function and(precondition, condition) {
 	return (input) => !!(precondition(input) && condition(input));
 }
 function nullable(fn) {
-	return (value) => value === null || fn(value);
+	return (value) => value === null || !!fn(value);
 }
 /**
 * Exposes a boolean predicate as a two-sided refinement to its own input type.
@@ -75,7 +75,7 @@ function nullable(fn) {
 * @param fn Boolean-returning function over a value of type A.
 * @returns Refinement with input and successful type A.
 */
-const predicateToRefine = (fn) => (value) => fn(value);
+const predicateToRefine = (fn) => (value) => !!fn(value);
 /**
 * Checks whether a value is a string.
 *
