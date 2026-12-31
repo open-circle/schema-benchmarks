@@ -15,7 +15,7 @@ export const libraryVersions = {
   arktype: "3.0.11",
   "ata-validator": "1.66.3",
   decoders: "2.13.1",
-  effect: "4.2.2",
+  effect: "4.2.3",
   "io-ts": "2.2.22",
   "is-kit": "1.18.2",
   joi: "18.3.2",

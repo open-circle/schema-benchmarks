@@ -1,4 +1,4 @@
-// ../node_modules/.pnpm/effect@4.2.2/node_modules/effect/dist/Function.js
+// ../node_modules/.pnpm/effect@4.2.3/node_modules/effect/dist/Function.js
 /**
 * Creates a function that can be called in data-first style or data-last
 * (`pipe`-friendly) style.
@@ -224,7 +224,7 @@ function memoizeIdempotent(f) {
 		return result;
 	};
 }
-// ../node_modules/.pnpm/effect@4.2.2/node_modules/effect/dist/internal/equal.js
+// ../node_modules/.pnpm/effect@4.2.3/node_modules/effect/dist/internal/equal.js
 const errorSiteKeys = [
 	"line",
 	"column",
@@ -326,7 +326,7 @@ const mix = (h) => {
 * @internal
 */
 const combine$1 = (self, b) => mix(Math.imul(self, 0x9e3779b1) + Math.imul(b, 0x85ebca6b));
-// ../node_modules/.pnpm/effect@4.2.2/node_modules/effect/dist/internal/predicate.js
+// ../node_modules/.pnpm/effect@4.2.3/node_modules/effect/dist/internal/predicate.js
 /**
 * Data-first `Predicate.hasProperty`.
 *
@@ -336,7 +336,7 @@ const combine$1 = (self, b) => mix(Math.imul(self, 0x9e3779b1) + Math.imul(b, 0x
 * @internal
 */
 const hasProperty$1 = (self, property) => (typeof self === "object" && self !== null || typeof self === "function") && property in self;
-// ../node_modules/.pnpm/effect@4.2.2/node_modules/effect/dist/Hash.js
+// ../node_modules/.pnpm/effect@4.2.3/node_modules/effect/dist/Hash.js
 /**
 * Computes Effect hash values and defines the interface for objects that want
 * to provide their own hash implementation. Hashes are small numeric
@@ -777,7 +777,7 @@ const hashMapEntry = ([k, v]) => combine$1(hash(k), hash(v));
 const hashSetElement = (element) => combine$1(setSeed, hash(element));
 const randomHashCache = /*#__PURE__*/ new WeakMap();
 const visitedObjects = /*#__PURE__*/ new WeakSet();
-// ../node_modules/.pnpm/effect@4.2.2/node_modules/effect/dist/Equal.js
+// ../node_modules/.pnpm/effect@4.2.3/node_modules/effect/dist/Equal.js
 /**
 * Defines the unique string identifier for the `Equal` interface.
 *
@@ -991,7 +991,7 @@ const equalEntries = (self, that) => compareBoth(self[0], that[0]) && compareBot
 * @since 2.0.0
 */
 const isEqual = (u) => hasProperty$1(u, "~effect/Equal") && typeof u["~effect/Equal"] === "function";
-// ../node_modules/.pnpm/effect@4.2.2/node_modules/effect/dist/internal/record.js
+// ../node_modules/.pnpm/effect@4.2.3/node_modules/effect/dist/internal/record.js
 /**
 * Lists own enumerable string and symbol keys without reading property values.
 * Use this when discovering struct fields; explicitly selected fields are read
@@ -1022,13 +1022,13 @@ function assignProperties(self, source) {
 	}
 	for (const key of ownEnumerableKeys(source)) assignProperty(self, key, source[key]);
 }
-// ../node_modules/.pnpm/effect@4.2.2/node_modules/effect/dist/internal/array.js
+// ../node_modules/.pnpm/effect@4.2.3/node_modules/effect/dist/internal/array.js
 /**
 * @since 2.0.0
 */
 /** @internal */
 const isArrayNonEmpty$1 = (self) => self.length > 0;
-// ../node_modules/.pnpm/effect@4.2.2/node_modules/effect/dist/Pipeable.js
+// ../node_modules/.pnpm/effect@4.2.3/node_modules/effect/dist/Pipeable.js
 /**
 * The `Pipeable` module defines the shared interface and implementation helpers
 * for values that support Effect-style method chaining with `.pipe(...)`.
@@ -1119,7 +1119,7 @@ const Class$1 = class {
 		return pipeArguments(this, arguments);
 	}
 };
-// ../node_modules/.pnpm/effect@4.2.2/node_modules/effect/dist/Predicate.js
+// ../node_modules/.pnpm/effect@4.2.3/node_modules/effect/dist/Predicate.js
 /**
 * Defines runtime checks for values.
 *
@@ -1392,7 +1392,7 @@ function isObjectKeyword(input) {
 * @since 2.0.0
 */
 const hasProperty = /*#__PURE__*/ dual(2, hasProperty$1);
-// ../node_modules/.pnpm/effect@4.2.2/node_modules/effect/dist/Redactable.js
+// ../node_modules/.pnpm/effect@4.2.3/node_modules/effect/dist/Redactable.js
 /**
 * Defines the symbol used to identify objects that implement the {@link Redactable}
 * protocol.
@@ -1514,7 +1514,7 @@ const emptyContext$1 = {
 		return pipeArguments(this, arguments);
 	}
 };
-// ../node_modules/.pnpm/effect@4.2.2/node_modules/effect/dist/Formatter.js
+// ../node_modules/.pnpm/effect@4.2.3/node_modules/effect/dist/Formatter.js
 /**
 * Formats JavaScript values into readable strings.
 *
@@ -1702,7 +1702,7 @@ function safeGet(input, key) {
 		return "[property access threw]";
 	}
 }
-// ../node_modules/.pnpm/effect@4.2.2/node_modules/effect/dist/Inspectable.js
+// ../node_modules/.pnpm/effect@4.2.3/node_modules/effect/dist/Inspectable.js
 /**
 * Controls how values appear in logs and debugging output.
 *
@@ -1830,7 +1830,7 @@ const BaseProto = {
 		return format$1(this.toJSON());
 	}
 };
-// ../node_modules/.pnpm/effect@4.2.2/node_modules/effect/dist/internal/stackTraceLimit.js
+// ../node_modules/.pnpm/effect@4.2.3/node_modules/effect/dist/internal/stackTraceLimit.js
 /**
 * Check if `Error.stackTraceLimit` is writable.
 * Returns `false` if the property is frozen, non-writable, or `Error` is non-extensible.
@@ -1865,7 +1865,7 @@ const setStackTraceLimit = (value) => {
 		canWriteStackTraceLimit = false;
 	}
 };
-// ../node_modules/.pnpm/effect@4.2.2/node_modules/effect/dist/Utils.js
+// ../node_modules/.pnpm/effect@4.2.3/node_modules/effect/dist/Utils.js
 /**
 * Yields its wrapped value exactly once, then completes with the value sent
 * back in.
@@ -1951,7 +1951,7 @@ const pickInternalCall = () => {
 };
 /** @internal */
 const internalCall = /*#__PURE__*/ pickInternalCall();
-// ../node_modules/.pnpm/effect@4.2.2/node_modules/effect/dist/internal/core.js
+// ../node_modules/.pnpm/effect@4.2.3/node_modules/effect/dist/internal/core.js
 /** @internal */
 const EffectTypeId = `~effect/Effect`;
 /** @internal */
@@ -2333,7 +2333,7 @@ const TaggedError$1 = (tag) => {
 const DoneTypeId = "~effect/Cause/Done";
 /** @internal */
 const isDone = (u) => hasProperty$1(u, DoneTypeId);
-// ../node_modules/.pnpm/effect@4.2.2/node_modules/effect/dist/internal/option.js
+// ../node_modules/.pnpm/effect@4.2.3/node_modules/effect/dist/internal/option.js
 /**
 * @since 2.0.0
 */
@@ -2403,7 +2403,7 @@ const SomeImpl = function(value) {
 SomeImpl.prototype = SomeProto;
 /** @internal */
 const some$1 = (value) => new SomeImpl(value);
-// ../node_modules/.pnpm/effect@4.2.2/node_modules/effect/dist/internal/result.js
+// ../node_modules/.pnpm/effect@4.2.3/node_modules/effect/dist/internal/result.js
 const TypeId$14 = "~effect/Result";
 const CommonProto = {
 	[TypeId$14]: {
@@ -2472,7 +2472,7 @@ const SuccessImpl = function(success) {
 	this.success = success;
 };
 SuccessImpl.prototype = SuccessProto;
-// ../node_modules/.pnpm/effect@4.2.2/node_modules/effect/dist/Order.js
+// ../node_modules/.pnpm/effect@4.2.3/node_modules/effect/dist/Order.js
 /**
 * Defines comparison functions for ordered values.
 *
@@ -2592,7 +2592,7 @@ const Number$4 = /*#__PURE__*/ make$9((self, that) => {
 	if (globalThis.Number.isNaN(that)) return 1;
 	return self < that ? -1 : 1;
 });
-// ../node_modules/.pnpm/effect@4.2.2/node_modules/effect/dist/Option.js
+// ../node_modules/.pnpm/effect@4.2.3/node_modules/effect/dist/Option.js
 /**
 * Creates an `Option` representing the absence of a value.
 *
@@ -2733,7 +2733,7 @@ const isReadonlyArrayNonEmpty = isArrayNonEmpty$1;
 * @since 2.0.0
 */
 const map$2 = /*#__PURE__*/ dual(2, (self, f) => self.map(f));
-// ../node_modules/.pnpm/effect@4.2.2/node_modules/effect/dist/BigDecimal.js
+// ../node_modules/.pnpm/effect@4.2.3/node_modules/effect/dist/BigDecimal.js
 /**
 * Decimal numbers and arithmetic for cases where JavaScript `number` rounding
 * is not precise enough. A `BigDecimal` stores digits as a `bigint` plus a
@@ -3024,7 +3024,7 @@ const toExponential = (n) => {
 * @since 2.0.0
 */
 const isZero = (n) => n.value === bigint0$1;
-// ../node_modules/.pnpm/effect@4.2.2/node_modules/effect/dist/internal/fiberCachedKeys.js
+// ../node_modules/.pnpm/effect@4.2.3/node_modules/effect/dist/internal/fiberCachedKeys.js
 /**
 * Reading cached services by key lets bundlers drop unused service constructors.
 */
@@ -3327,7 +3327,7 @@ const getReferenceUnsafe = (self, ref) => {
 	const value = lookup(self, ref.key);
 	return value === notFound ? getDefaultValue(ref) : value;
 };
-// ../node_modules/.pnpm/effect@4.2.2/node_modules/effect/dist/Duration.js
+// ../node_modules/.pnpm/effect@4.2.3/node_modules/effect/dist/Duration.js
 const TypeId$11 = "~effect/Duration";
 const bigint0 = /*#__PURE__*/ BigInt(0);
 const bigint1 = /*#__PURE__*/ BigInt(1);
@@ -3740,7 +3740,7 @@ const Equivalence$3 = (self, that) => matchPair(self, that, {
 * @since 2.0.0
 */
 const equals = /*#__PURE__*/ dual(2, (self, that) => Equivalence$3(self, that));
-// ../node_modules/.pnpm/effect@4.2.2/node_modules/effect/dist/Scheduler.js
+// ../node_modules/.pnpm/effect@4.2.3/node_modules/effect/dist/Scheduler.js
 let defaultScheduler;
 /**
 * The scheduler of fibers whose context provides none. `Scheduler` resolves to
@@ -3967,7 +3967,7 @@ var MixedSchedulerDispatcher = class {
 * @since 2.0.0
 */
 const TaggedError = TaggedError$1;
-// ../node_modules/.pnpm/effect@4.2.2/node_modules/effect/dist/internal/effect.js
+// ../node_modules/.pnpm/effect@4.2.3/node_modules/effect/dist/internal/effect.js
 /** @internal */
 var Interrupt = class extends ReasonBase {
 	constructor(fiberId, annotations = constEmptyAnnotations) {
@@ -4680,7 +4680,7 @@ const colors = {
 	bgBrightRed: "101"
 };
 colors.gray, colors.blue, colors.green, colors.yellow, colors.red, colors.bgBrightRed, colors.black;
-// ../node_modules/.pnpm/effect@4.2.2/node_modules/effect/dist/Cause.js
+// ../node_modules/.pnpm/effect@4.2.3/node_modules/effect/dist/Cause.js
 /**
 * Narrows a `Reason` to `Fail`.
 *
@@ -4741,7 +4741,7 @@ const isFailReason = isFailReason$1;
 * @since 2.0.0
 */
 const map = causeMap;
-// ../node_modules/.pnpm/effect@4.2.2/node_modules/effect/dist/Exit.js
+// ../node_modules/.pnpm/effect@4.2.3/node_modules/effect/dist/Exit.js
 /**
 * Creates a successful Exit containing the given value.
 *
@@ -4895,7 +4895,7 @@ const isSuccess = exitIsSuccess;
 * @since 2.0.0
 */
 const mapError$1 = exitMapError;
-// ../node_modules/.pnpm/effect@4.2.2/node_modules/effect/dist/internal/dateTime.js
+// ../node_modules/.pnpm/effect@4.2.3/node_modules/effect/dist/internal/dateTime.js
 /** @internal */
 const TypeId$10 = "~effect/DateTime";
 /** @internal */
@@ -5031,7 +5031,7 @@ const formatIsoOffset = (self) => {
 /** @internal */
 const formatIsoZoned = (self) => self.zone._tag === "Offset" ? formatIsoOffset(self) : `${formatIsoOffset(self)}[${self.zone.id}]`;
 globalThis.String;
-// ../node_modules/.pnpm/effect@4.2.2/node_modules/effect/dist/Effect.js
+// ../node_modules/.pnpm/effect@4.2.3/node_modules/effect/dist/Effect.js
 /**
 * Creates an `Effect` that always succeeds with a given value.
 *
@@ -5615,7 +5615,7 @@ const flatMapEager = flatMapEager$1;
 ({ ...PipeInspectableProto });
 BaseProto.toString, BaseProto[NodeInspectSymbol];
 ({ ...PipeInspectableProto });
-// ../node_modules/.pnpm/effect@4.2.2/node_modules/effect/dist/internal/schema/annotations.js
+// ../node_modules/.pnpm/effect@4.2.3/node_modules/effect/dist/internal/schema/annotations.js
 /** @internal */
 function resolve$1(ast) {
 	return ast.checks ? ast.checks[ast.checks.length - 1].annotations : ast.annotations;
@@ -5632,7 +5632,7 @@ const getExpected = /*#__PURE__*/ memoize((ast) => {
 	if (typeof identifier === "string") return identifier;
 	return ast.getExpected(getExpected);
 });
-// ../node_modules/.pnpm/effect@4.2.2/node_modules/effect/dist/internal/schema/parser.js
+// ../node_modules/.pnpm/effect@4.2.3/node_modules/effect/dist/internal/schema/parser.js
 /** @internal */
 const missing = /*#__PURE__*/ Symbol.for("effect/schema/parser/missing");
 /** @internal */
@@ -5647,7 +5647,7 @@ const isSameExit = (result) => result[missing] === true;
 const toOption = (value) => value === missing ? none() : some(value);
 /** @internal */
 const fromOptionExit = (option) => option._tag === "None" ? missingExit : succeed(option.value);
-// ../node_modules/.pnpm/effect@4.2.2/node_modules/effect/dist/SchemaIssue.js
+// ../node_modules/.pnpm/effect@4.2.3/node_modules/effect/dist/SchemaIssue.js
 /**
 * Describes problems found while decoding, encoding, or checking data with
 * schemas.
@@ -6144,7 +6144,7 @@ function findMessage(issue) {
 	const message = (issue._tag === "Filter" ? issue.filter.annotations : "annotations" in issue ? issue.annotations : issue.ast.annotations)?.[issue._tag === "MissingKey" ? "messageMissingKey" : issue._tag === "UnexpectedKey" ? "messageUnexpectedKey" : "message"];
 	if (typeof message === "string") return message;
 }
-// ../node_modules/.pnpm/effect@4.2.2/node_modules/effect/dist/internal/schema/cause.js
+// ../node_modules/.pnpm/effect@4.2.3/node_modules/effect/dist/internal/schema/cause.js
 /** @internal */
 function getSchemaIssue(cause) {
 	let issue;
@@ -6160,7 +6160,7 @@ function getSchemaIssueOrThrow(cause, message) {
 	if (issue === void 0) throw new Error(message, { cause });
 	return issue;
 }
-// ../node_modules/.pnpm/effect@4.2.2/node_modules/effect/dist/SchemaGetter.js
+// ../node_modules/.pnpm/effect@4.2.3/node_modules/effect/dist/SchemaGetter.js
 const makeGetter = (fields) => Object.assign(Object.create(Prototype$1), fields);
 const passthrough_$1 = /*#__PURE__*/ makeGetter({ _tag: "Passthrough" });
 function passthrough$2() {
@@ -6241,7 +6241,7 @@ function transform$1(f) {
 function Number$3() {
 	return transform$1(globalThis.Number);
 }
-// ../node_modules/.pnpm/effect@4.2.2/node_modules/effect/dist/SchemaTransformation.js
+// ../node_modules/.pnpm/effect@4.2.3/node_modules/effect/dist/SchemaTransformation.js
 /**
 * Constructs schema middleware from its decode and encode functions.
 *
@@ -6393,7 +6393,7 @@ function passthrough$1() {
 * @since 4.0.0
 */
 const numberFromString = /*#__PURE__*/ new Transformation(/*#__PURE__*/ Number$3(), /*#__PURE__*/ transform$1((n) => Object.is(n, -0) ? "-0" : globalThis.String(n)));
-// ../node_modules/.pnpm/effect@4.2.2/node_modules/effect/dist/SchemaAST.js
+// ../node_modules/.pnpm/effect@4.2.3/node_modules/effect/dist/SchemaAST.js
 /**
 * Represents Effect schemas as runtime trees.
 *
@@ -7490,6 +7490,12 @@ const objectPrototypeKeys = /*#__PURE__*/ new Set(Reflect.ownKeys(Object.prototy
 * @internal
 */
 const requiresOwnProperty = (key) => objectPrototypeKeys.has(normalizeKey(key));
+/**
+* Checks whether a key is present, requiring an own property for names in
+* `Object.prototype`.
+*
+* @internal
+*/
 const hasPropertySignature = (input, key) => Object.hasOwn(input, key) || key in input && !requiresOwnProperty(key);
 function matchSentinel(input, key, byValue, isConstructor) {
 	if (!hasPropertySignature(input, key)) return;
@@ -8306,7 +8312,7 @@ function getConstructorDescriptor(ast) {
 	const getDescriptor = ast.annotations?.[CONSTRUCTOR_ANNOTATION_KEY];
 	return isFunction(getDescriptor) ? getDescriptor(ast.typeParameters) : void 0;
 }
-// ../node_modules/.pnpm/effect@4.2.2/node_modules/effect/dist/internal/schema/interpreter.js
+// ../node_modules/.pnpm/effect@4.2.3/node_modules/effect/dist/internal/schema/interpreter.js
 const passthrough = (result, current) => isSameExit(result) ? succeed(current) : result;
 function fromGetter(apply) {
 	return (result, current, options) => {
@@ -8456,7 +8462,7 @@ function resolve(ast) {
 	cache.set(ast, entry);
 	return entry;
 }
-// ../node_modules/.pnpm/effect@4.2.2/node_modules/effect/dist/SchemaParser.js
+// ../node_modules/.pnpm/effect@4.2.3/node_modules/effect/dist/SchemaParser.js
 /**
 * Runs schemas against real values.
 *
@@ -8635,7 +8641,7 @@ function constructEffect(entry, input, options) {
 function constructSync(entry, input, options) {
 	return runSync(constructEffect(entry, input, constructorParseOptions(options)), constructorDefectMessage);
 }
-// ../node_modules/.pnpm/effect@4.2.2/node_modules/effect/dist/internal/schema/make.js
+// ../node_modules/.pnpm/effect@4.2.3/node_modules/effect/dist/internal/schema/make.js
 /** @internal */
 const TypeId$2 = "~effect/Schema/Schema";
 const RebuildInput = /*#__PURE__*/ Symbol();
@@ -8732,13 +8738,13 @@ const makeTuple = /*#__PURE__*/ makeBuilder((self, elements) => {
 });
 function mapMembers(f, options) {
 	const members = f(this.members);
-	return makeUnion(union(members, this.ast.options, options?.unsafePreserveChecks ? this.ast.checks : void 0), members);
+	return makeUnion(union(members, this.ast.options, options?.unsafePreserveChecks ? this.ast.checks : void 0), { members });
 }
 /** @internal */
-const makeUnion = /*#__PURE__*/ makeBuilder((self, members) => {
-	self.members = members;
+const makeUnion = /*#__PURE__*/ makeBuilder((self, input) => {
+	Object.assign(self, input);
 	self.mapMembers = mapMembers;
-	return members;
+	return input;
 });
 /** @internal */
 const makeDecodeTo = /*#__PURE__*/ makeBuilder((self, options) => {
@@ -8751,7 +8757,7 @@ const makeSchema = /*#__PURE__*/ makeBuilder((self, fields) => {
 	Object.assign(self, fields);
 	return fields;
 });
-// ../node_modules/.pnpm/effect@4.2.2/node_modules/effect/dist/Struct.js
+// ../node_modules/.pnpm/effect@4.2.3/node_modules/effect/dist/Struct.js
 /**
 * Wraps a plain function as a {@link Lambda} value so it can be used with
 * {@link map}, {@link mapPick}, and {@link mapOmit}.
@@ -8790,7 +8796,7 @@ const makeSchema = /*#__PURE__*/ makeBuilder((self, fields) => {
 * @since 4.0.0
 */
 const lambda = (f) => f;
-// ../node_modules/.pnpm/effect@4.2.2/node_modules/effect/dist/internal/schemaError.js
+// ../node_modules/.pnpm/effect@4.2.3/node_modules/effect/dist/internal/schemaError.js
 const SchemaErrorTypeId = "~effect/Schema/SchemaError";
 function isSchemaError$1(u) {
 	return hasProperty(u, "~effect/Schema/SchemaError") && u["~effect/Schema/SchemaError"] === "~effect/Schema/SchemaError";
@@ -8803,7 +8809,7 @@ function isSchemaError$1(u) {
 ({ ...BaseProto });
 ({ ...BaseProto });
 ({ ...BaseProto });
-// ../node_modules/.pnpm/effect@4.2.2/node_modules/effect/dist/Schema.js
+// ../node_modules/.pnpm/effect@4.2.3/node_modules/effect/dist/Schema.js
 function makeDeclaration(typeParameters, run, annotations, fields) {
 	return makeSchema(new Declaration(typeParameters.map(getAST), (typeParameters) => run(typeParameters.map((ast) => makeSchema(ast))), annotations), fields);
 }
@@ -9206,7 +9212,7 @@ const mutable = /*#__PURE__*/ lambda((schema) => makeWrapper(mutable$1(schema.as
 * @since 3.10.0
 */
 function Union(members, options) {
-	return makeUnion(union(members, options), members);
+	return makeUnion(union(members, options), { members });
 }
 /**
 * Creates a union schema from a fixed-length tuple of literal values.
