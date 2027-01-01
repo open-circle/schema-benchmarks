@@ -404,10 +404,10 @@ importers:
         version: 0.0.14
       '@ata-project/keywords':
         specifier: ^0.3.6
-        version: 0.3.6(ata-validator@1.66.3(yaml@2.9.1))
+        version: 0.3.6(ata-validator@1.66.4(yaml@2.9.1))
       '@cfworker/json-schema':
-        specifier: ^4.2.0
-        version: 4.2.0
+        specifier: ^4.5.0
+        version: 4.5.0
       '@earendil-works/pi-schema':
         specifier: ^1.12.0
         version: 1.12.0
@@ -457,8 +457,8 @@ importers:
         specifier: ^3.0.11
         version: 3.0.11
       ata-validator:
-        specifier: ^1.66.3
-        version: 1.66.3(yaml@2.9.1)
+        specifier: ^1.66.4
+        version: 1.66.4(yaml@2.9.1)
       decoders:
         specifier: ^2.13.1
         version: 2.13.1
@@ -605,8 +605,8 @@ importers:
         specifier: ^0.27.20
         version: 0.27.20(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@mdx-js/react':
-        specifier: ^3.1.1
-        version: 3.1.1(@types/react@19.3.4)(react@19.3.1)
+        specifier: ^3.2.0
+        version: 3.2.0(@types/react@19.3.4)(react@19.3.1)
       '@schema-benchmarks/bench':
         specifier: workspace:*
         version: link:../bench
@@ -732,11 +732,11 @@ importers:
         specifier: ^0.3.2
         version: 0.3.2(@content-collections/core@0.15.6(typescript@7.1.2))(@voidzero-dev/vite-plus-core@8.4.5000(@types/node@26.1.2)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(typescript@7.1.2)(yaml@2.9.1))
       '@mdx-js/mdx':
-        specifier: 3.1.1
-        version: 3.1.1(supports-color@7.2.0)
+        specifier: 3.2.0
+        version: 3.2.0(supports-color@7.2.0)
       '@mdx-js/rollup':
-        specifier: ^3.1.1
-        version: 3.1.1(rollup@4.62.2)(supports-color@7.2.0)
+        specifier: ^3.2.0
+        version: 3.2.0(rollup@4.62.2)(supports-color@7.2.0)
       '@netlify/vite-plugin-tanstack-start':
         specifier: ^1.4.0
         version: 1.4.0(@tanstack/react-start@1.170.3(@types/react@19.3.4)(@voidzero-dev/vite-plus-core@8.4.5000(@types/node@26.1.2)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(typescript@7.1.2)(yaml@2.9.1))(esbuild@0.28.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rollup@4.62.2)(supports-color@7.2.0))(@voidzero-dev/vite-plus-core@8.4.5000(@types/node@26.1.2)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(typescript@7.1.2)(yaml@2.9.1))(rollup@4.62.2)(srvx@1.0.11)(supports-color@7.2.0)
@@ -934,42 +934,42 @@ packages:
     peerDependencies:
       ata-validator: '>=0.9.3 || >=2.0.0-0'
 
-  '@ata-validator/native-darwin-arm64@1.66.3':
-    resolution: {integrity: sha512-cVDLqKGSxZs75svrlHXKIoqyWzMEFPc5WnWiHkEtjrrzQwv/7zIcB3GJaZuSyiE2RSs0amEqId0VzBoqCBNzWw==}
+  '@ata-validator/native-darwin-arm64@1.66.4':
+    resolution: {integrity: sha512-eC73dFHiAf9RrkburKUVcXzcbtpdJQep1JH0985kOofksHgwWPB9ou+sGISWESYuANtDBfGYVKgDkzo6kV9umw==}
     cpu: [arm64]
     os: [darwin]
 
-  '@ata-validator/native-darwin-x64@1.66.3':
-    resolution: {integrity: sha512-mHaLqKioQsTcD9AU+sxRjQhP5L0KBOMhWDcYEQ9L3KMJ4jNrNikSY/TIafYwXnswcieY7i/2ZRT0KrftAiGVLg==}
+  '@ata-validator/native-darwin-x64@1.66.4':
+    resolution: {integrity: sha512-YfJ1tXUiD8GsPJgjOm3xLX/ORFuXBc0WW7U34O3/objZV0FzEyeWKZfVnsmx+GPcZy77+Fld15lILTaOpIpgvw==}
     cpu: [x64]
     os: [darwin]
 
-  '@ata-validator/native-linux-arm64-gnu@1.66.3':
-    resolution: {integrity: sha512-V/CtpEXuElaKfLsA9Kf6OFVkwaR2deuPx7++EatxfRibGc2AXK5OSxV0V1mr7G1AmG23VtMZw4nN/KZn3a5O4g==}
+  '@ata-validator/native-linux-arm64-gnu@1.66.4':
+    resolution: {integrity: sha512-KEpDSOr916u7sijvw5//1Me30j6EYOphfQoLk+vrF07A9wTP4RqoADr2/LWIXtQ1EikCQxewPnJi4gkWx1yKhw==}
     cpu: [arm64]
     os: [linux]
     libc: [glibc]
 
-  '@ata-validator/native-linux-arm64-musl@1.66.3':
-    resolution: {integrity: sha512-8bTetzJQnsRK+zNIgzbEuxWNND2KwLXDWYYPVDZnigCjWF/jq/u5ZppryFUwsF/PysJK7SQH9Np6os1IA1PVBw==}
+  '@ata-validator/native-linux-arm64-musl@1.66.4':
+    resolution: {integrity: sha512-y6wVeto7jqSaqbw1HGkzAkKWqQ3qoH4i3RYrDgKxIrZtf678XwpFmqJZrvRips44bdnpd1enT9G/NLSkzyT44w==}
     cpu: [arm64]
     os: [linux]
     libc: [musl]
 
-  '@ata-validator/native-linux-x64-gnu@1.66.3':
-    resolution: {integrity: sha512-A2Xi9lQ6Uhw1j2PiM8GWuuUfWxOWSOQzzuwS93lD6DvFxNIUZfQpNWJ56fSKHxizVV5PJWbqWRkoX4g8rOSPrA==}
+  '@ata-validator/native-linux-x64-gnu@1.66.4':
+    resolution: {integrity: sha512-GHFKzvJfzkllutiQqwuoJU/qJ2QIUGlH7ffvMzDPRDnPGD0EA3XcFriND7RSkjhXsVFNaamIPN/qkjwj4RRZoA==}
     cpu: [x64]
     os: [linux]
     libc: [glibc]
 
-  '@ata-validator/native-linux-x64-musl@1.66.3':
-    resolution: {integrity: sha512-9aC/NATiwCUpsCu4s1l5iCxRpyFv75VmE93whCfPuKJzV+drdoOaOMDux65ijlN2F3guCblOws2zCTJi3vn9Rw==}
+  '@ata-validator/native-linux-x64-musl@1.66.4':
+    resolution: {integrity: sha512-nW0ZSzWLE0y7lrRej7EX07Mr+mBIB3DZ0GcaUC0fG6D+GL0Q/xgBV8PMlxxUNcX6dZO3DZNsnjpfXO+StEHpiw==}
     cpu: [x64]
     os: [linux]
     libc: [musl]
 
-  '@ata-validator/native-win32-x64@1.66.3':
-    resolution: {integrity: sha512-TaUbTuYPjh6zxMZhSfcFIVR0ND12BPnnFEEebkNH0ilR+aSvP7aKRdJU6xSSdIJHiHljRcwwzv7+ErkPJQUcag==}
+  '@ata-validator/native-win32-x64@1.66.4':
+    resolution: {integrity: sha512-GDhwjVcUUOPr2k1Bb1iq6Hy8J+VWONzjAIMxNg3urFrFHb4ULTM/Io2dGUt96E77MngzNa0IZCGfHAfc64ysIg==}
     cpu: [x64]
     os: [win32]
 
@@ -1487,8 +1487,8 @@ packages:
   '@cacheable/utils@2.5.0':
     resolution: {integrity: sha512-buipgOVDkkPXNR5+xBpDw7Zk2n1EvU7qBJCNUcL7rhQ//kfpOXPAvQ511Os0vpLYJ1pZnvudNytkQt2hst3wqA==}
 
-  '@cfworker/json-schema@4.2.0':
-    resolution: {integrity: sha512-k6JlpjyFdPKZt9C1FjL2DXIh8ntcPIaPOjlhjv/XvqF5usnJAFaHw3yXB8WOTO9OIjaw40S6Uzfhx7E0ILHzsw==}
+  '@cfworker/json-schema@4.5.0':
+    resolution: {integrity: sha512-VTqaZ7DGu+01Ii+A9Vrt/n9AiSP/j4OB+/72s9kK579PEcabthcEwvIPtWdiO5ajOopxWde6GjAuonq47Nej+g==}
 
   '@colors/colors@1.6.0':
     resolution: {integrity: sha512-Ir+AOibqzrIsL6ajt3Rz3LskB7OiMVHqltZmspbW/TJuTVuyOMirVqAkjfY6JISiLHgyNqicAC8AyHHGzNd/dA==}
@@ -2436,19 +2436,17 @@ packages:
     engines: {node: '>=18'}
     hasBin: true
 
-  '@mdx-js/mdx@3.1.1':
-    resolution: {integrity: sha512-f6ZO2ifpwAQIpzGWaBQT2TXxPv6z3RBzQKpVftEWN78Vl/YweF1uwussDx8ECAXVtr3Rs89fKyG9YlzUs9DyGQ==}
+  '@mdx-js/mdx@3.2.0':
+    resolution: {integrity: sha512-9YUO9LrgMSvsroVtfJJdwCe0j9Ol15g6G9JHn4tQMkanl1Vz3+EtfUTQNnIb1uZi4O+TX9KXJPGaj3YAuQafGg==}
 
-  '@mdx-js/react@3.1.1':
-    resolution: {integrity: sha512-f++rKLQgUVYDAtECQ6fn/is15GkEH9+nZPM3MS0RcxVqoTfawHvDlSCH7JbMhAM6uJ32v3eXLvLmLvjGu7PTQw==}
+  '@mdx-js/react@3.2.0':
+    resolution: {integrity: sha512-7mP3h6GRUI4l8sReo3j/f/tqtaBxasXo8XdkbJwC5hgCLaNUMEaYfq6B8TA/4w4ZLSpWIsyBL95wXqMmnNerQw==}
     peerDependencies:
       '@types/react': '>=16'
       react: '>=16'
 
-  '@mdx-js/rollup@3.1.1':
-    resolution: {integrity: sha512-v8satFmBB+DqDzYohnm1u2JOvxx6Hl3pUvqzJvfs2Zk/ngZ1aRUhsWpXvwPkNeGN9c2NCm/38H29ZqXQUjf8dw==}
-    peerDependencies:
-      rollup: '>=2'
+  '@mdx-js/rollup@3.2.0':
+    resolution: {integrity: sha512-OcIS12F30vliPSWla7GGVd6RvLaVQXFa+DqoYsWYVqMxKVwHG/VJZawdLJDIxmrVwWsbWXsPCPSqLyI6PvT8QQ==}
 
   '@mionjs/bin-compiler@0.20.0':
     resolution: {integrity: sha512-mgadRMjrkoVuzEqemWSEZpkcv2bQ8TAD4MdSg8AOdKDXEihEDIxyjb6zXqgDjQK3+YgKEdSAXrHj6EYN6GUxwg==}
@@ -5657,8 +5655,8 @@ packages:
     resolution: {integrity: sha512-+q/t7Ekv1EDY2l6Gda6LLiX14rU9TV20Wa3ofeQmwPFZbOMo9DXrLbOjFaaclkXKWidIaopwAObQDqwWtGUjqg==}
     engines: {node: '>= 4.0.0'}
 
-  ata-validator@1.66.3:
-    resolution: {integrity: sha512-S+m85ubhWphklj/Ss9WaVS3MnJtOWajDiIGEREksIjPMIklFg2/00XkMfB73OTH3d4eUpFQ72ve6rDoAtbYjgA==}
+  ata-validator@1.66.4:
+    resolution: {integrity: sha512-CRE1odv05ri5nc/u3zN5VpYWuGR2hTwQSHadbQ83PDxuVgbLL6bD6vFchiV1i6ZfNThWQ2j8Ce3YQI/lznalig==}
     engines: {node: '>=20.0.0'}
     hasBin: true
     peerDependencies:
@@ -6631,6 +6629,9 @@ packages:
 
   estree-util-scope@1.0.0:
     resolution: {integrity: sha512-2CAASclonf+JFWBNJPndcOpA8EMJwa0Q8LUFJEKqXLW6+qBvbFZuF5gItbQOs/umBUkjviCSDCbBwU2cXbmrhQ==}
+
+  estree-util-scope@1.1.0:
+    resolution: {integrity: sha512-TtIwF2pk3dAByUKMP4nAbN0/WQLSfuSGbPu3v6+3iFZurX7pjBEqCNaPcTktEY4wawzWk3CwriQ+8hQgvZs9eg==}
 
   estree-util-to-js@2.0.0:
     resolution: {integrity: sha512-WDF+xj5rRWmD5tj6bIqRi6CkLIXbbNQUcxQHzGysQzvHmdYG2G7p/Tf0J0gpxGgkeMZNTIjT/AoSvC9Xehcgdg==}
@@ -9962,29 +9963,29 @@ snapshots:
 
   '@ark/util@0.56.9': {}
 
-  '@ata-project/keywords@0.3.6(ata-validator@1.66.3(yaml@2.9.1))':
+  '@ata-project/keywords@0.3.6(ata-validator@1.66.4(yaml@2.9.1))':
     dependencies:
-      ata-validator: 1.66.3(yaml@2.9.1)
+      ata-validator: 1.66.4(yaml@2.9.1)
 
-  '@ata-validator/native-darwin-arm64@1.66.3':
+  '@ata-validator/native-darwin-arm64@1.66.4':
     optional: true
 
-  '@ata-validator/native-darwin-x64@1.66.3':
+  '@ata-validator/native-darwin-x64@1.66.4':
     optional: true
 
-  '@ata-validator/native-linux-arm64-gnu@1.66.3':
+  '@ata-validator/native-linux-arm64-gnu@1.66.4':
     optional: true
 
-  '@ata-validator/native-linux-arm64-musl@1.66.3':
+  '@ata-validator/native-linux-arm64-musl@1.66.4':
     optional: true
 
-  '@ata-validator/native-linux-x64-gnu@1.66.3':
+  '@ata-validator/native-linux-x64-gnu@1.66.4':
     optional: true
 
-  '@ata-validator/native-linux-x64-musl@1.66.3':
+  '@ata-validator/native-linux-x64-musl@1.66.4':
     optional: true
 
-  '@ata-validator/native-win32-x64@1.66.3':
+  '@ata-validator/native-win32-x64@1.66.4':
     optional: true
 
   '@babel/code-frame@7.29.7':
@@ -10666,7 +10667,7 @@ snapshots:
       hashery: 1.5.1
       keyv: 5.6.0
 
-  '@cfworker/json-schema@4.2.0': {}
+  '@cfworker/json-schema@4.5.0': {}
 
   '@colors/colors@1.6.0': {}
 
@@ -11351,17 +11352,19 @@ snapshots:
       - encoding
       - supports-color
 
-  '@mdx-js/mdx@3.1.1(supports-color@7.2.0)':
+  '@mdx-js/mdx@3.2.0(supports-color@7.2.0)':
     dependencies:
       '@types/estree': 1.0.11
       '@types/estree-jsx': 1.0.5
       '@types/hast': 3.0.5
+      '@types/mdast': 4.0.4
       '@types/mdx': 2.0.14
+      '@types/unist': 3.0.3
       acorn: 8.18.0
       collapse-white-space: 2.1.0
       devlop: 1.1.0
       estree-util-is-identifier-name: 3.0.0
-      estree-util-scope: 1.0.0
+      estree-util-scope: 1.1.0
       estree-walker: 3.0.3
       hast-util-to-jsx-runtime: 2.3.6(supports-color@7.2.0)
       markdown-extensions: 2.0.0
@@ -11372,7 +11375,7 @@ snapshots:
       remark-mdx: 3.1.1(supports-color@7.2.0)
       remark-parse: 11.0.0(supports-color@7.2.0)
       remark-rehype: 11.1.2
-      source-map: 0.7.6
+      source-map: 0.8.0
       unified: 11.0.5
       unist-util-position-from-estree: 2.0.0
       unist-util-stringify-position: 4.0.0
@@ -11381,20 +11384,21 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@mdx-js/react@3.1.1(@types/react@19.3.4)(react@19.3.1)':
+  '@mdx-js/react@3.2.0(@types/react@19.3.4)(react@19.3.1)':
     dependencies:
       '@types/mdx': 2.0.14
       '@types/react': 19.3.4
       react: 19.3.1
 
-  '@mdx-js/rollup@3.1.1(rollup@4.62.2)(supports-color@7.2.0)':
+  '@mdx-js/rollup@3.2.0(rollup@4.62.2)(supports-color@7.2.0)':
     dependencies:
-      '@mdx-js/mdx': 3.1.1(supports-color@7.2.0)
+      '@mdx-js/mdx': 3.2.0(supports-color@7.2.0)
       '@rollup/pluginutils': 5.4.0(rollup@4.62.2)
-      rollup: 4.62.2
-      source-map: 0.7.6
+      devlop: 1.1.0
+      source-map: 0.8.0
       vfile: 6.0.3
     transitivePeerDependencies:
+      - rollup
       - supports-color
 
   '@mionjs/bin-compiler@0.20.0':
@@ -14216,15 +14220,15 @@ snapshots:
 
   at-least-node@1.0.0: {}
 
-  ata-validator@1.66.3(yaml@2.9.1):
+  ata-validator@1.66.4(yaml@2.9.1):
     optionalDependencies:
-      '@ata-validator/native-darwin-arm64': 1.66.3
-      '@ata-validator/native-darwin-x64': 1.66.3
-      '@ata-validator/native-linux-arm64-gnu': 1.66.3
-      '@ata-validator/native-linux-arm64-musl': 1.66.3
-      '@ata-validator/native-linux-x64-gnu': 1.66.3
-      '@ata-validator/native-linux-x64-musl': 1.66.3
-      '@ata-validator/native-win32-x64': 1.66.3
+      '@ata-validator/native-darwin-arm64': 1.66.4
+      '@ata-validator/native-darwin-x64': 1.66.4
+      '@ata-validator/native-linux-arm64-gnu': 1.66.4
+      '@ata-validator/native-linux-arm64-musl': 1.66.4
+      '@ata-validator/native-linux-x64-gnu': 1.66.4
+      '@ata-validator/native-linux-x64-musl': 1.66.4
+      '@ata-validator/native-win32-x64': 1.66.4
       yaml: 2.9.1
 
   atomically@2.1.1:
@@ -15356,6 +15360,11 @@ snapshots:
   estree-util-is-identifier-name@3.0.0: {}
 
   estree-util-scope@1.0.0:
+    dependencies:
+      '@types/estree': 1.0.11
+      devlop: 1.1.0
+
+  estree-util-scope@1.1.0:
     dependencies:
       '@types/estree': 1.0.11
       devlop: 1.1.0

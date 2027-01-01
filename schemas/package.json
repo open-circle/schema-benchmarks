@@ -20,7 +20,7 @@
   "dependencies": {
     "@ark/json-schema": "^0.0.14",
     "@ata-project/keywords": "^0.3.6",
-    "@cfworker/json-schema": "^4.2.0",
+    "@cfworker/json-schema": "^4.5.0",
     "@earendil-works/pi-schema": "^1.12.0",
     "@mionjs/run-types": "^0.20.0",
     "@paseri/compiler": "jsr:^0.7.7",
@@ -37,7 +37,7 @@
     "ajv-formats": "^3.0.1",
     "ajv-keywords": "^5.2.0",
     "arktype": "^3.0.11",
-    "ata-validator": "^1.66.3",
+    "ata-validator": "^1.66.4",
     "decoders": "^2.13.1",
     "dedent": "catalog:",
     "effect": "^4.2.3",
