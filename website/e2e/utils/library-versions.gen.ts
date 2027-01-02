@@ -3,7 +3,7 @@
 /** Installed library versions, read from the built benchmark configs. */
 export const libraryVersions = {
   "@ark/aot": "3.0.11",
-  "@cfworker/json-schema": "4.5.0",
+  "@cfworker/json-schema": "4.6.0",
   "@earendil-works/pi-schema": "1.12.0",
   "@mionjs/run-types": "0.20.0",
   "@paseri/compiler": "0.7.7",
@@ -13,7 +13,7 @@ export const libraryVersions = {
   "@sapphire/shapeshift": "6.0.1",
   ajv: "8.21.0",
   arktype: "3.0.11",
-  "ata-validator": "1.66.4",
+  "ata-validator": "1.66.5",
   decoders: "2.13.1",
   effect: "4.2.3",
   "io-ts": "2.2.22",
