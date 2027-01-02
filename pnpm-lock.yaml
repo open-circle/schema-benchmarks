@@ -382,8 +382,8 @@ importers:
         specifier: ^8.0.1
         version: 8.0.1
       tar:
-        specifier: ^8.2.3
-        version: 8.2.3
+        specifier: ^8.2.4
+        version: 8.2.4
       typescript:
         specifier: 'catalog:'
         version: 7.1.2
@@ -404,10 +404,10 @@ importers:
         version: 0.0.14
       '@ata-project/keywords':
         specifier: ^0.3.6
-        version: 0.3.6(ata-validator@1.66.4(yaml@2.9.1))
+        version: 0.3.6(ata-validator@1.66.5(yaml@2.9.1))
       '@cfworker/json-schema':
-        specifier: ^4.5.0
-        version: 4.5.0
+        specifier: ^4.6.0
+        version: 4.6.0
       '@earendil-works/pi-schema':
         specifier: ^1.12.0
         version: 1.12.0
@@ -457,8 +457,8 @@ importers:
         specifier: ^3.0.11
         version: 3.0.11
       ata-validator:
-        specifier: ^1.66.4
-        version: 1.66.4(yaml@2.9.1)
+        specifier: ^1.66.5
+        version: 1.66.5(yaml@2.9.1)
       decoders:
         specifier: ^2.13.1
         version: 2.13.1
@@ -934,42 +934,42 @@ packages:
     peerDependencies:
       ata-validator: '>=0.9.3 || >=2.0.0-0'
 
-  '@ata-validator/native-darwin-arm64@1.66.4':
-    resolution: {integrity: sha512-eC73dFHiAf9RrkburKUVcXzcbtpdJQep1JH0985kOofksHgwWPB9ou+sGISWESYuANtDBfGYVKgDkzo6kV9umw==}
+  '@ata-validator/native-darwin-arm64@1.66.5':
+    resolution: {integrity: sha512-ROlsyKrC7yZrY5fK5CCSIJUHF9aYki2dqotvR8gQAmehnZNprzhvKl4SN0FEGJqq2pRXBTDdHfxm5qrPqd2hOA==}
     cpu: [arm64]
     os: [darwin]
 
-  '@ata-validator/native-darwin-x64@1.66.4':
-    resolution: {integrity: sha512-YfJ1tXUiD8GsPJgjOm3xLX/ORFuXBc0WW7U34O3/objZV0FzEyeWKZfVnsmx+GPcZy77+Fld15lILTaOpIpgvw==}
+  '@ata-validator/native-darwin-x64@1.66.5':
+    resolution: {integrity: sha512-Jr1fF9o6rndu9QBaWIwOHVdbATlipu732EnsQlgF+B48Fu6tCyXoUw5I/Tx9gOwocAiS7iS4uI7T5+2YnaD7Yg==}
     cpu: [x64]
     os: [darwin]
 
-  '@ata-validator/native-linux-arm64-gnu@1.66.4':
-    resolution: {integrity: sha512-KEpDSOr916u7sijvw5//1Me30j6EYOphfQoLk+vrF07A9wTP4RqoADr2/LWIXtQ1EikCQxewPnJi4gkWx1yKhw==}
+  '@ata-validator/native-linux-arm64-gnu@1.66.5':
+    resolution: {integrity: sha512-1GfgCpdRPpFQUqafdsP66Fz1zIW+3OAaYbCw2VCyiZUcTzbEbGyL8gTZu7bIu3SZc6DljV40nh7L201LQ786OQ==}
     cpu: [arm64]
     os: [linux]
     libc: [glibc]
 
-  '@ata-validator/native-linux-arm64-musl@1.66.4':
-    resolution: {integrity: sha512-y6wVeto7jqSaqbw1HGkzAkKWqQ3qoH4i3RYrDgKxIrZtf678XwpFmqJZrvRips44bdnpd1enT9G/NLSkzyT44w==}
+  '@ata-validator/native-linux-arm64-musl@1.66.5':
+    resolution: {integrity: sha512-jl1ESb1Aer4THrz++KYaO5JQGolo1IOyOgalhqre4oT5ag6/W+sCVeQvBqx9TGqPI+/xKOEnzVisFSEVRdxWYQ==}
     cpu: [arm64]
     os: [linux]
     libc: [musl]
 
-  '@ata-validator/native-linux-x64-gnu@1.66.4':
-    resolution: {integrity: sha512-GHFKzvJfzkllutiQqwuoJU/qJ2QIUGlH7ffvMzDPRDnPGD0EA3XcFriND7RSkjhXsVFNaamIPN/qkjwj4RRZoA==}
+  '@ata-validator/native-linux-x64-gnu@1.66.5':
+    resolution: {integrity: sha512-4qaVCOfqpACsrhJKmAKkukfB5aRa74Xt9WvzBzmRQxSLGJiLIXmAnSSlTxmGmwkiqpf9J+wWWlJrbUkkURwrew==}
     cpu: [x64]
     os: [linux]
     libc: [glibc]
 
-  '@ata-validator/native-linux-x64-musl@1.66.4':
-    resolution: {integrity: sha512-nW0ZSzWLE0y7lrRej7EX07Mr+mBIB3DZ0GcaUC0fG6D+GL0Q/xgBV8PMlxxUNcX6dZO3DZNsnjpfXO+StEHpiw==}
+  '@ata-validator/native-linux-x64-musl@1.66.5':
+    resolution: {integrity: sha512-4AEoVZ/dGbDtELCNOtwga6JRrGWYY61GvcLBtwMTW2GTtklisv1SI2SUXrPnz/aYTPS1HYDCvJVv/2lBisagfA==}
     cpu: [x64]
     os: [linux]
     libc: [musl]
 
-  '@ata-validator/native-win32-x64@1.66.4':
-    resolution: {integrity: sha512-GDhwjVcUUOPr2k1Bb1iq6Hy8J+VWONzjAIMxNg3urFrFHb4ULTM/Io2dGUt96E77MngzNa0IZCGfHAfc64ysIg==}
+  '@ata-validator/native-win32-x64@1.66.5':
+    resolution: {integrity: sha512-JrHw0JPrUaIjx6pKnCd4sn82FsVldNXCRzldLVY4bvvBceJDgvnycQ5hCeBqJpkDPHvJzNxsSPpRwGk/dy6TUA==}
     cpu: [x64]
     os: [win32]
 
@@ -1487,8 +1487,8 @@ packages:
   '@cacheable/utils@2.5.0':
     resolution: {integrity: sha512-buipgOVDkkPXNR5+xBpDw7Zk2n1EvU7qBJCNUcL7rhQ//kfpOXPAvQ511Os0vpLYJ1pZnvudNytkQt2hst3wqA==}
 
-  '@cfworker/json-schema@4.5.0':
-    resolution: {integrity: sha512-VTqaZ7DGu+01Ii+A9Vrt/n9AiSP/j4OB+/72s9kK579PEcabthcEwvIPtWdiO5ajOopxWde6GjAuonq47Nej+g==}
+  '@cfworker/json-schema@4.6.0':
+    resolution: {integrity: sha512-WEYVbL6as3wu3523yBLWSHSyUOxQl4XaMPSLqI4H6LSGKWgiZc0voClIRLaI7BwRv0BczhGHk1MR9HudoiCI3A==}
 
   '@colors/colors@1.6.0':
     resolution: {integrity: sha512-Ir+AOibqzrIsL6ajt3Rz3LskB7OiMVHqltZmspbW/TJuTVuyOMirVqAkjfY6JISiLHgyNqicAC8AyHHGzNd/dA==}
@@ -2404,10 +2404,10 @@ packages:
     resolution: {integrity: sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw==}
 
   '@jsr/paseri__compiler@0.7.7':
-    resolution: {integrity: sha512-OTfk87/gkEZuOyloKcyzMKH0NrKoj40pmZthkAmbpRhzZRf4vG+xkvZdpPhrp1CbgDJ3MDNPuZd2DPqHAJc6qw==, tarball: https://npm.jsr.io/~/11/@jsr/paseri__compiler/0.7.7.tgz}
+    resolution: {integrity: sha512-CGA4KuoatEHI730icJgC71FOoCs2OaLKoIS59lM6/Aa84JkTnSXN8wG8lYX2VSrW9WFWYeg8uvTFfKCCXLZgXg==}
 
   '@jsr/paseri__paseri@1.9.7':
-    resolution: {integrity: sha512-EtWWurDdUhVlL8juq/7FnavNg8ixWRaahEj6+3ccN+7HH3lp1vCgjEnBTayIiWEQhVBsGqI7WTH+7twpKSlTcQ==, tarball: https://npm.jsr.io/~/11/@jsr/paseri__paseri/1.9.7.tgz}
+    resolution: {integrity: sha512-6D+Da1wVt6mdiWAKIuMb/GR2oN7mxpwqu9X6p/p6tezuiOAb++YeRXtUPe2LsXS+l4SC+yxWlo9TMddwfIztIg==}
 
   '@jsr/standard-schema__spec@1.1.0':
     resolution: {integrity: sha512-mWncLgOE1ZVd/xXG+SPmmDmYPQ9Q3OcIbkCn/3oPpp4WOw3RpbHWdxk/jiG8m4Bd9utE2b1yyfynSStpuhdXew==, tarball: https://npm.jsr.io/~/11/@jsr/standard-schema__spec/1.1.0.tgz}
@@ -5655,8 +5655,8 @@ packages:
     resolution: {integrity: sha512-+q/t7Ekv1EDY2l6Gda6LLiX14rU9TV20Wa3ofeQmwPFZbOMo9DXrLbOjFaaclkXKWidIaopwAObQDqwWtGUjqg==}
     engines: {node: '>= 4.0.0'}
 
-  ata-validator@1.66.4:
-    resolution: {integrity: sha512-CRE1odv05ri5nc/u3zN5VpYWuGR2hTwQSHadbQ83PDxuVgbLL6bD6vFchiV1i6ZfNThWQ2j8Ce3YQI/lznalig==}
+  ata-validator@1.66.5:
+    resolution: {integrity: sha512-44sB2jCS0FseHhJ46TF05fbVfmvQh3FjVYqf/lWrtkkYxySFDGCvpsIJFRlUO3Knyxv7IC8tmpqe6HKVi9RlHg==}
     engines: {node: '>=20.0.0'}
     hasBin: true
     peerDependencies:
@@ -9034,8 +9034,8 @@ packages:
     resolution: {integrity: sha512-to/OxuCk5DeVONcjjODT7aeoRq5NIPPlfPc0tNML+wLlnf6u5BcJz97Uukv3pT3jzorkFhUevylkAiBr+ZmV2w==}
     engines: {node: '>=18'}
 
-  tar@8.2.3:
-    resolution: {integrity: sha512-we+Kl9CewW7UKfWyucbG0RaTM19pAroyV7nb1+/nW39rv04rj3Re08IAdsSACxGDbQLWbwTDuToWT0nWVJHBeQ==}
+  tar@8.2.4:
+    resolution: {integrity: sha512-AuMVS/ogNu+hQOm99w0Xp5ploZmO7EbPxXEV7hwy3E5IWj5eRdoO8CaXRdHHhascsTVN7DcGrVTb/YWpOajjiw==}
     engines: {node: '>=22'}
 
   teex@1.0.1:
@@ -9963,29 +9963,29 @@ snapshots:
 
   '@ark/util@0.56.9': {}
 
-  '@ata-project/keywords@0.3.6(ata-validator@1.66.4(yaml@2.9.1))':
+  '@ata-project/keywords@0.3.6(ata-validator@1.66.5(yaml@2.9.1))':
     dependencies:
-      ata-validator: 1.66.4(yaml@2.9.1)
+      ata-validator: 1.66.5(yaml@2.9.1)
 
-  '@ata-validator/native-darwin-arm64@1.66.4':
+  '@ata-validator/native-darwin-arm64@1.66.5':
     optional: true
 
-  '@ata-validator/native-darwin-x64@1.66.4':
+  '@ata-validator/native-darwin-x64@1.66.5':
     optional: true
 
-  '@ata-validator/native-linux-arm64-gnu@1.66.4':
+  '@ata-validator/native-linux-arm64-gnu@1.66.5':
     optional: true
 
-  '@ata-validator/native-linux-arm64-musl@1.66.4':
+  '@ata-validator/native-linux-arm64-musl@1.66.5':
     optional: true
 
-  '@ata-validator/native-linux-x64-gnu@1.66.4':
+  '@ata-validator/native-linux-x64-gnu@1.66.5':
     optional: true
 
-  '@ata-validator/native-linux-x64-musl@1.66.4':
+  '@ata-validator/native-linux-x64-musl@1.66.5':
     optional: true
 
-  '@ata-validator/native-win32-x64@1.66.4':
+  '@ata-validator/native-win32-x64@1.66.5':
     optional: true
 
   '@babel/code-frame@7.29.7':
@@ -10667,7 +10667,7 @@ snapshots:
       hashery: 1.5.1
       keyv: 5.6.0
 
-  '@cfworker/json-schema@4.5.0': {}
+  '@cfworker/json-schema@4.6.0': {}
 
   '@colors/colors@1.6.0': {}
 
@@ -14220,15 +14220,15 @@ snapshots:
 
   at-least-node@1.0.0: {}
 
-  ata-validator@1.66.4(yaml@2.9.1):
+  ata-validator@1.66.5(yaml@2.9.1):
     optionalDependencies:
-      '@ata-validator/native-darwin-arm64': 1.66.4
-      '@ata-validator/native-darwin-x64': 1.66.4
-      '@ata-validator/native-linux-arm64-gnu': 1.66.4
-      '@ata-validator/native-linux-arm64-musl': 1.66.4
-      '@ata-validator/native-linux-x64-gnu': 1.66.4
-      '@ata-validator/native-linux-x64-musl': 1.66.4
-      '@ata-validator/native-win32-x64': 1.66.4
+      '@ata-validator/native-darwin-arm64': 1.66.5
+      '@ata-validator/native-darwin-x64': 1.66.5
+      '@ata-validator/native-linux-arm64-gnu': 1.66.5
+      '@ata-validator/native-linux-arm64-musl': 1.66.5
+      '@ata-validator/native-linux-x64-gnu': 1.66.5
+      '@ata-validator/native-linux-x64-musl': 1.66.5
+      '@ata-validator/native-win32-x64': 1.66.5
       yaml: 2.9.1
 
   atomically@2.1.1:
@@ -18335,7 +18335,7 @@ snapshots:
       minizlib: 3.1.0
       yallist: 5.0.0
 
-  tar@8.2.3: {}
+  tar@8.2.4: {}
 
   teex@1.0.1:
     dependencies:
